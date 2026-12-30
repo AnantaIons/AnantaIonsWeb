@@ -14,6 +14,9 @@ function StudioFrame() {
   useEffect(() => {
     const on = (e) => { if (e.data && e.data.ledEmbedH && e.source === ref.current?.contentWindow) setH(Math.ceil(e.data.ledEmbedH) + 4); };
     window.addEventListener('message', on);
+    // The designer may have loaded, and reported, before this script was listening.
+    const body = ref.current?.contentDocument?.body;
+    if (body && body.querySelector('#grid')?.children.length) setH(Math.ceil(body.getBoundingClientRect().height) + 4);
     return () => window.removeEventListener('message', on);
   }, []);
   return (

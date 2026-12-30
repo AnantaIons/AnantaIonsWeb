@@ -66,6 +66,7 @@ if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('
   .msg { font-size:13px; color:var(--muted); }
   :focus-visible { outline:2px solid #CFA250; outline-offset:2px; }
   /* embed mode (inside the site's Design studio page) */
+  html.embed { scrollbar-width:none; } html.embed::-webkit-scrollbar { display:none; }
   html.embed body { background:transparent; }
   html.embed .top, html.embed .eyebrow, html.embed h1, html.embed .lede, html.embed .fine { display:none !important; }
   html.embed .wrap { padding:0 0 8px; max-width:none; }
@@ -1034,7 +1035,7 @@ document.fonts.ready.then(renderAll);
 if (/[?&]embed=/.test(location.search) && window.parent !== window) {
   const post = () => parent.postMessage({ ledEmbedH: Math.ceil(document.body.getBoundingClientRect().height) }, '*');
   if ('ResizeObserver' in window) new ResizeObserver(post).observe(document.body);
-  window.addEventListener('load', post); post();
+  window.addEventListener('load', post); post(); [300, 1200, 3000].forEach(t => setTimeout(post, t));
 }
 </script>
 </body>
