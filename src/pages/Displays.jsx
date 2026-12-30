@@ -31,15 +31,17 @@ const ORDER_STEPS = [
   ['You use it', 'We show you how to change the message.'],
 ];
 
-/* A link to a folded part (#parts, #layouts) opens it first. */
+/* A link to a folded part (#parts, #layouts, a project) opens it first, also
+   when the same link is pressed a second time. */
 function useUnfold() {
   useEffect(() => {
     const open = () => {
       const el = window.location.hash.length > 1 && document.getElementById(window.location.hash.slice(1));
       if (el && el.tagName === 'DETAILS' && !el.open) { el.open = true; el.scrollIntoView(); }
     };
-    open(); window.addEventListener('hashchange', open);
-    return () => window.removeEventListener('hashchange', open);
+    const again = (e) => { const a = e.target.closest?.('a[href^="#"]'); if (a && a.hash === window.location.hash) open(); };
+    open(); window.addEventListener('hashchange', open); document.addEventListener('click', again);
+    return () => { window.removeEventListener('hashchange', open); document.removeEventListener('click', again); };
   }, []);
 }
 

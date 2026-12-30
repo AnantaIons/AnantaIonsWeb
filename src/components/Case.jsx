@@ -3,7 +3,7 @@ import ProjectDemo from './ProjectDemo.jsx';
 import { path } from '../lib/paths.js';
 
 /* One project in full: what it is, a demonstration or picture, and the facts.
-   `compact` (Displays): smaller heading, and the facts open on request. */
+   `compact` (Displays): one line with a plus sign that opens the rest. */
 export default function Case({ p, level = 2, compact }) {
   const H = `h${level}`;
   const facts = (
@@ -14,11 +14,14 @@ export default function Case({ p, level = 2, compact }) {
     </dl>
   );
   if (compact) return (
-    <article className={`case-s case-s--${p.demo}`} id={p.id} aria-labelledby={`${p.id}-t`}>
-      <header><H className="d-3" id={`${p.id}-t`}>{p.title}</H><StageRing level={p.level} status={p.status} size={56} /><p>{p.summary}</p></header>
+    <details className={`more case-s case-s--${p.demo}`} id={p.id}>
+      <summary>
+        <span className="case-s__t"><H className="h-1">{p.title}</H><span>{p.summary}</span></span>
+        <StageRing level={p.level} status={p.status} size={48} />
+      </summary>
       <ProjectDemo id={p.demo} />
-      <details className="more"><summary>How it works</summary>{facts}</details>
-    </article>
+      {facts}
+    </details>
   );
   return (
     <article className="case" id={p.id} aria-labelledby={`${p.id}-t`}>
