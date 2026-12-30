@@ -31,7 +31,7 @@ export const library = [
   { id: 'internet-motor-control', level: 2, stage: 'Planned', img: '/parts/panel-cables.webp', title: 'Internet Motor Control',
     text: 'Start, stop and set the speed of a DC motor from a web dashboard, with its current on a small screen.',
     learn: ['Speed control with PWM', 'Measuring current and speed', 'Building a live dashboard'], parts: ['esp32-devkit'] },
-  { id: 'quantum-lab', level: 2, stage: 'Live', img: '/work/kqv-devices.webp', title: 'Quantum Lab',
+  { id: 'quantum-lab', level: 2, stage: 'Live', img: '/work/web-learning.webp', title: 'Quantum Lab',
     text: 'A real qubit simulator in the browser, part of our free learning site, Kota Quantum Valley.',
     learn: ['Qubits and gates', 'Simulating a small quantum computer', 'Explaining hard ideas simply'], href: 'https://kotaquantumvalley.in/lab/', cta: 'Open the lab' },
 ];

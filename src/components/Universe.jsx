@@ -6,8 +6,9 @@ import { createPlanets } from './planets.js';
 import Icon from './Icon.jsx';
 
 /* The planets. The ring is the sun; each of the six divisions is a planet on
-   its own orbit, spiralling outward. Choosing a planet brings it close: its surface is cut into
-   sectors, one for each kind of work, and it turns to show the one you pick.
+   its own orbit, spiralling outward. Choosing a planet brings it close: each
+   continent is one kind of work. The planet turns to the one you pick and that
+   land rises from the sea.
 
    Three layers: a 2D canvas (stars, orbits), the ring picture, and a WebGL
    canvas (planets). Names are real links to the division pages, so the map
@@ -59,7 +60,7 @@ export default function Universe({ settle = false, heading: H = 'h2', head = tru
     const el = root.current; const s = st.current;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cx = sky.current.getContext('2d');
-    const planets = createPlanets(glc.current, FONT);
+    const planets = createPlanets(glc.current, FONT, Object.fromEntries(divisions.map((d) => [d.planet, d.sectors.length])), still);
     setMode(planets ? ' is-on' : ' is-on no-gl');
     let W = 0; let H = 0; let dpr = 1; let raf = 0; let on = false; let dead = false; let prev = 0; let board = 60;
     let q = 1; let slow = 0; let seen = 0;                 // drops planet resolution on slower phones
@@ -145,7 +146,7 @@ export default function Universe({ settle = false, heading: H = 'h2', head = tru
           spin = lerp(wrapTo(s.spin, spin), s.spin, f);
         }
         const alpha = (isSel ? 1 : clamp(1 - z * 1.5)) * (settle ? clamp((t - 0.05) / 0.7) : 1);
-        if (planets) planets.draw({ x: x * gs, y: y * gs, r: r * gs, kind: d.planet, light, t, spin, alpha, focus: isSel ? f : 0, sector: s.sector, sectors: n });
+        if (planets) planets.draw({ x: x * gs, y: y * gs, r: r * gs, kind: d.planet, light, t, spin, alpha, focus: isSel ? f : 0, sector: s.sector });
         const node = nodes.current[i];
         if (node) {
           const hit = Math.max(26, r);

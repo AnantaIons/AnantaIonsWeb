@@ -1,14 +1,11 @@
 import Layout from '../components/Layout.jsx';
 import Opening from '../components/Opening.jsx';
-import ProjectDemo from '../components/ProjectDemo.jsx';
 import ProjectRow from '../components/ProjectRow.jsx';
-import StageRing from '../components/StageRing.jsx';
 import { Trace } from '../components/Ui.jsx';
 import { path } from '../lib/paths.js';
 import { waLink } from '../lib/wa.js';
 import { divisions } from '../content/divisions.js';
 import { labProjects } from '../content/projects.js';
-import { programmes } from '../content/research.js';
 import { contact } from '../content/site.js';
 import { APPROACH } from '../content/approach.js';
 
@@ -27,7 +24,6 @@ const PARTNERS = [
 ];
 
 export default function Home() {
-  const lead = programmes[0];
   return (
     <Layout current="/">
       <Opening />
@@ -65,34 +61,6 @@ export default function Home() {
             <p className="lede">What we have built and what is on the bench now. The ring shows how far each one has really got.</p>
           </div>
           <ul className="prows">{labProjects.map((p) => <ProjectRow key={p.id} p={p} />)}</ul>
-          <div className="labs__demo">
-            <div>
-              <h3 className="h-1">Send a text. Switch a pump.</h3>
-              <p className="lede">This is the GSM Remote Switch, running here in your browser with the same rules as the real one.</p>
-            </div>
-            <ProjectDemo id="switch" />
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--soft res" aria-labelledby="res-title">
-        <div className="container res__grid">
-          <figure className="res__fig">
-            <img src={path(lead.img)} alt={lead.alt} width="1500" height="1000" loading="lazy" />
-            <figcaption>Chakra Home. 3D concept image.</figcaption>
-          </figure>
-          <div>
-            <h2 className="d-3" id="res-title">Research that may take years</h2>
-            <ul className="res__list">
-              {programmes.map((r) => (
-                <li key={r.id}>
-                  <StageRing level={r.level} status={r.status} size={44} showLabel={false} />
-                  <div><h3 className="h-3">{r.title}</h3><p>{r.line}</p><span className="res__stage">{r.status}</span></div>
-                </li>
-              ))}
-            </ul>
-            <a className="btn btn--line" href={path('/research/')}>Go to Ananta Research</a>
-          </div>
         </div>
       </section>
 

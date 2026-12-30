@@ -23,8 +23,34 @@
 .phero--img::after { content: ''; position: absolute; inset: 0 0 auto; height: 150px; z-index: 1; background: linear-gradient(to bottom, rgba(8, 8, 8, .86), transparent); }
 .studio-frame { background: transparent; border-radius: 0; }
 
-/* Shade behind the header, so it reads over any picture. */
-.masthead::before { content: ''; position: absolute; inset: 0 0 -46px; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, rgba(8, 8, 8, .9), rgba(8, 8, 8, .55) 52%, transparent); transition: opacity var(--transition-normal); } .masthead.is-scrolled::before, .masthead.is-open::before { opacity: 0; }
+/* Header. ::before is the shade at the top of the page; ::after is the bar
+   behind the links once you scroll. They are separate layers so that nothing
+   inside the header is trapped by a blur. */
+.masthead::before { content: ''; position: absolute; inset: 0 0 -46px; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, rgba(8, 8, 8, .9), rgba(8, 8, 8, .55) 52%, transparent); transition: opacity var(--transition-normal); }
+.masthead::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; background: rgba(8, 8, 8, .84); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); transition: opacity var(--transition-normal); }
+.masthead.is-scrolled::before, .masthead.is-open::before { opacity: 0; } .masthead.is-scrolled::after, .masthead.is-open::after { opacity: 1; } .masthead.is-open::after { background: var(--k); }
+
+/* After scrolling, on a wide screen, the header lives on the left wall. The
+   page keeps a margin there from the start, so nothing moves when it arrives. */
+@media (min-width: 1000px) and (min-height: 540px) {
+  :root { --rail: 96px; --gutter: clamp(116px, 9vw, 132px); }
+  .masthead:not(.is-rail) .masthead__inner { padding-inline: clamp(28px, 4.4vw, 64px); }
+  .masthead:not(.is-rail).is-scrolled::before { opacity: 1; } .masthead:not(.is-rail):not(.is-open)::after { opacity: 0; }
+  .masthead.is-rail { inset: 0 auto 0 0; width: var(--rail); }
+  .is-rail::after { border-right: 1px solid rgba(207, 162, 80, .2); animation: wall .5s cubic-bezier(.22, .8, .2, 1); }
+  .is-rail .masthead__inner { flex-direction: column; justify-content: space-between; gap: 8px; height: 100%; padding: 16px 0 18px; }
+  .is-rail .wordmark { flex-direction: column; gap: 7px; font-size: 14px; }
+  .is-rail .masthead__nav { flex-direction: column; align-items: center; gap: 2px; margin: 0; }
+  .is-rail .masthead__link { justify-content: center; width: var(--rail); padding: 0; font-size: 15px; }
+  .is-rail :is(a, button):focus-visible { outline-offset: -4px; }
+  .is-rail .masthead__tools { flex-direction: column; gap: 10px; }
+  .is-rail .masthead__cta { width: 76px; min-height: 46px; padding: 6px 8px; font-size: 14px; line-height: 1.15; text-align: center; white-space: normal; }
+  .is-rail .basket-btn { flex-direction: column; justify-content: center; gap: 3px; width: 76px; min-height: 56px; padding: 6px 4px; font-size: 14px; }
+  .is-rail .menu { position: absolute; left: 100%; top: 0; width: calc(100vw - var(--rail)); height: 100vh; height: 100dvh; border-top: 0; } .is-rail .menu__inner { padding-inline: clamp(20px, 3vw, 48px); }
+}
+/* On a wide screen the header already shows these. */
+@media (min-width: 900px) { .menu__same { display: none; } }
+@keyframes wall { from { transform: translateX(-100%); } }
 
 /* Pages that open without a picture: clear the fixed header. */
 .hero--page { padding: calc(var(--header-h) + clamp(28px, 5vw, 72px)) 0 clamp(24px, 3vw, 48px); } .hero--page .lede { margin: 18px 0 14px; } .hero--page h1 { max-width: 18ch; } .hero--article + .section { padding-top: clamp(24px, 3vw, 48px); }
@@ -34,11 +60,8 @@
 .article-tip { border-left: 0; border-radius: 4px; background: var(--k-3); } .article-tip svg { color: var(--gold); }
 @media (max-width: 760px) { .buy-bar { right: 0; padding: 10px var(--gutter); background: var(--k-3); border-top: 1px solid var(--line-2); box-shadow: none; } body:has(.buy-bar) .wa-fab { bottom: 88px; } body:has(.buy-bar) .site-footer { padding-bottom: 110px; } }
 
-/* Last line of the footer: name on one side, the brand line on the other. */
-.site-footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
-
 /* Website work: one 3D picture per site. */
-.work { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); } .work__shot { width: 100%; height: auto; display: block; } .work__next { margin: clamp(56px, 7vw, 104px) 0 28px; } .work__note, .case__shot figcaption { color: var(--ink-2); font-size: 15px; margin-top: 12px; }
+.work { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); } .work__shot { width: 100%; height: auto; display: block; } .work__note, .case__shot figcaption { color: var(--ink-2); font-size: 15px; margin-top: 12px; }
 @media (min-width: 901px) { .work--flip { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); } .work--flip .work__shot { order: 2; } } @media (max-width: 900px) { .work { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 1000px) { .works { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
@@ -127,3 +150,10 @@ img.product-art { display: block; object-fit: cover; } .anat { width: 100%; heig
 .with-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 4vw, 64px); margin-top: clamp(40px, 5vw, 80px); } .with-board dt { font: 400 22px/1.2 var(--font-d); margin-bottom: 6px; } .with-board dd { color: var(--ink-2); } @media (max-width: 860px) { .with-board { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 520px) { .with-board { grid-template-columns: 1fr; } }
 .nm__lede { margin-top: 18px; } .nm__teach { margin-top: clamp(64px, 7vw, 112px); } .nm__gold { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 72px); margin-top: 32px; } .nm__gold dt { font: 400 26px/1.2 var(--font-d); color: var(--gold); margin-bottom: 8px; } .nm__gold dd { color: var(--ink-2); max-width: 36ch; } @media (max-width: 860px) { .nm__gold { grid-template-columns: minmax(0, 1fr); } }
 .campus { position: relative; } .campus img { display: block; width: 100%; height: auto; max-height: 92vh; object-fit: cover; object-position: 50% 40%; } .campus figcaption { position: absolute; left: var(--gutter); bottom: 24px; padding: 10px 16px; background: rgba(8, 8, 8, .78); color: #fff; font-size: 16px; } @media (max-width: 640px) { .campus figcaption { position: static; background: none; padding: 12px var(--gutter) 0; color: var(--ink-2); } }
+
+/* Website templates, and who we built for. */
+.tpls { display: grid; gap: clamp(56px, 7vw, 112px); } .tpls .btn { margin-top: 6px; } .tpls .work__note { margin: -8px 0 18px; }
+.built-for { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 8px clamp(28px, 5vw, 88px); } .built-for li { padding: 20px 0; border-top: 1px solid var(--line-2); display: grid; gap: 4px; } .built-for a, .built-for strong { font: 400 clamp(24px, 2.2vw, 32px)/1.2 var(--font-d); color: var(--ink); justify-self: start; } .built-for a { text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 7px; } .built-for a:hover { color: var(--gold); } .built-for span:not(.visually-hidden) { color: var(--ink-2); }
+
+/* The glow behind the last call fades out before the footer begins. */
+.cta:not(.cta--home)::after { content: ''; position: absolute; inset: auto 0 0; height: 55%; z-index: 0; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--k)); } .cta { position: relative; } .cta > .container { position: relative; z-index: 1; }

@@ -65,22 +65,3 @@ projects.push(
 );
 export const displayProjects = projects.filter((p) => p.home === 'displays');
 export const labProjects = projects.filter((p) => p.home !== 'displays');
-
-export const digitalProjects = [
-  {
-    id: 'the-vilasta', title: 'The Vilasta Realty', domain: 'Website development', status: 'In development', level: 2,
-    summary: 'A property website for The Vilasta, for buying, renting and selling homes, land and commercial property in Rajasthan.',
-    problem: 'Buyers want to search by city, type and budget. Owners want an easy way to list what they are selling.',
-    approach: 'A search on the first screen, a page for owners who want to sell, and a section for large corporate land. The design is chosen and we are building the full website.',
-    tech: ['Web development', 'Interface design', 'Property search', 'Phone-first layout'],
-    img: '/work/vilasta-devices.webp', alt: 'The Vilasta Realty website design on a laptop and a phone', note: 'Design preview with sample listings.',
-  },
-  {
-    id: 'kota-quantum-valley', title: 'Kota Quantum Valley', domain: 'Digital experience', status: 'Live', level: 4,
-    summary: 'A free quantum-computing learning website from Kota, for students from Class 8 upwards. Designed, written and built by us.',
-    problem: 'Quantum computing is usually taught in English and at university level. School students in Kota had no simple place to start.',
-    approach: 'Four courses in English and Hindi, with a quantum lab that runs in the browser and a home page sky that follows the real sun and moon over Kota.',
-    tech: ['Web development', 'Interactive learning', 'English and Hindi', 'Accessibility'],
-    href: 'https://kotaquantumvalley.in', img: '/work/kqv-devices.webp', alt: 'Kota Quantum Valley on a laptop and a phone',
-  },
-];

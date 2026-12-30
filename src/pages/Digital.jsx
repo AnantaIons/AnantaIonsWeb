@@ -15,53 +15,52 @@ const DEMOS = [
   { id: 'clinic', brand: 'Arogya Dental', kind: 'Clinic', note: 'Straight answers, clear prices and an appointment picker.' },
 ];
 
-const KQV_FACTS = [
-  ['English + हिन्दी', 'Every page has a Hindi version, one tap away.'],
-  ['Four courses', 'Quantum basics, mathematics, programming and operating systems.'],
-  ['Built-in tools', 'A quantum lab in the browser, site-wide search and a chat button.'],
-  ['Live sky over Kota', 'The home page sky follows the real sun and moon in Kota, in light or dark theme.'],
+/* Designs from our own website work, shown as templates: no names on the
+   pictures or in the text. The people we built for are listed at the end. */
+const TEMPLATES = [
+  {
+    id: 'learning', title: 'Learning website', img: '/work/web-learning.webp', alt: 'A learning website on a laptop and a phone: Think. Build. Explore.',
+    lede: 'For schools, coaching classes and anyone who teaches.',
+    facts: [
+      ['English + हिन्दी', 'Every page has a Hindi version, one tap away.'],
+      ['Courses and lessons', 'Chapters in order, with search across all of them.'],
+      ['Tools inside', 'A practice lab that runs in the browser, and a chat button.'],
+      ['Light and dark', 'The visitor picks, and the site remembers.'],
+    ],
+  },
+  {
+    id: 'property', title: 'Property website', img: '/work/web-property.webp', alt: 'A property website on a laptop and a phone, with a search by city, type and budget',
+    lede: 'For agents and builders who sell, rent and list property.', note: 'Shown with sample listings.',
+    facts: [
+      ['Search first', 'City, type and budget on the first screen, for buying or renting.'],
+      ['For sellers too', 'Owners can send in the property they want to sell.'],
+      ['Every kind of property', 'Homes, plots, farmland, shops, offices and hotels.'],
+      ['Corporate land', 'A separate section for companies looking for large sites.'],
+    ],
+  },
 ];
 
-function OurWork() {
-  return (
-    <div className="work">
-      <img className="work__shot" src={path('/work/kqv-devices.webp')} alt="Kota Quantum Valley on a laptop and a phone: Think. Build. Explore." width="1500" height="1000" loading="lazy" />
-      <div className="work__info">
-        <h3 className="h-1">Kota Quantum Valley</h3>
-        <p className="lede">A free quantum-computing learning website from Kota, for students from Class 8 upwards. Designed, written and built by us.</p>
-        <dl className="work__facts">
-          {KQV_FACTS.map(([t, b]) => <div key={t}><dt>{t}</dt><dd>{b}</dd></div>)}
-        </dl>
-        <div className="btn-row">
-          <a className="btn btn--primary" href="https://kotaquantumvalley.in" target="_blank" rel="noopener">Visit the website<span className="visually-hidden"> (opens in a new tab)</span></a>
-        </div>
-      </div>
+const Template = ({ t, flip }) => (
+  <article className={`work${flip ? ' work--flip' : ''}`}>
+    <img className="work__shot" src={path(t.img)} alt={t.alt} width="1500" height="1000" loading="lazy" />
+    <div className="work__info">
+      <h3 className="h-1">{t.title}</h3>
+      <p className="lede">{t.lede}</p>
+      <dl className="work__facts">
+        {t.facts.map(([k, b]) => <div key={k}><dt>{k}</dt><dd>{b}</dd></div>)}
+      </dl>
+      {t.note ? <p className="work__note">{t.note}</p> : null}
+      <Button href={path(`/start/?service=website`)} variant="line">Start from this one</Button>
     </div>
-  );
-}
+  </article>
+);
 
-const VILASTA_FACTS = [
-  ['Search first', 'City, type and budget on the first screen, for buying or renting.'],
-  ['For sellers too', 'Owners can send in the property they want to sell.'],
-  ['Every kind of property', 'Homes, plots, farmland, shops, offices and hotels.'],
-  ['Corporate land', 'A separate section for companies looking for large sites.'],
+/* True at all times: a site still being built says so and gets its link when
+   it is live, and our own site is called our own. */
+const BUILT_FOR = [
+  { name: 'The Vilasta', what: 'Property website, being built now' },
+  { name: 'Kota Quantum Valley', what: 'Our own free learning website', href: 'https://kotaquantumvalley.in' },
 ];
-
-function InProgress() {
-  return (
-    <div className="work work--flip">
-      <img className="work__shot" src={path('/work/vilasta-devices.webp')} alt="The Vilasta Realty website design on a laptop and a phone: Find your next home in Rajasthan." width="1500" height="1000" loading="lazy" />
-      <div className="work__info">
-        <h3 className="h-1">The Vilasta Realty</h3>
-        <p className="lede">A property website for The Vilasta. The design is chosen and we are building the full website.</p>
-        <dl className="work__facts">
-          {VILASTA_FACTS.map(([t, b]) => <div key={t}><dt>{t}</dt><dd>{b}</dd></div>)}
-        </dl>
-        <p className="work__note">Design preview with sample listings.</p>
-      </div>
-    </div>
-  );
-}
 
 /* The demo websites as moving tiles. Each tile is a real screenshot of the
    site it opens (scripts/demo-shots.mjs). */
@@ -110,10 +109,9 @@ export default function Digital() {
       </Section>
 
       <Section soft labelledBy="work-title" id="work">
-        <SectionHead id="work-title" title="Live and in use" />
-        <OurWork />
-        <h2 className="d-3 work__next">Being built now</h2>
-        <InProgress />
+        <SectionHead id="work-title" title="Templates from our real work"
+          lede="Designed for real websites and shown here without names. Yours gets your own name, colours and content." />
+        <div className="tpls">{TEMPLATES.map((t, i) => <Template key={t.id} t={t} flip={i % 2 === 1} />)}</div>
       </Section>
 
       <Section labelledBy="exp-title" id="experience" className="section--showcase">
@@ -130,6 +128,18 @@ export default function Digital() {
       <Section labelledBy="steps-title">
         <SectionHead id="steps-title" title="Four steps to a live website" />
         <Trace steps={STEPS} />
+      </Section>
+
+      <Section soft labelledBy="for-title" id="clients">
+        <SectionHead id="for-title" title="Happy to build for" />
+        <ul className="built-for">
+          {BUILT_FOR.map((c) => (
+            <li key={c.name}>
+              {c.href ? <a href={c.href} target="_blank" rel="noopener">{c.name}<span className="visually-hidden"> (opens in a new tab)</span></a> : <strong>{c.name}</strong>}
+              <span>{c.what}</span>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <CtaStrip title="What should your website do?" cta={{ label: 'Get a quote', href: '/start/?service=website' }} />

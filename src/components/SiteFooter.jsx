@@ -1,47 +1,41 @@
 import Mark from './Mark.jsx';
-import Kolam from './Kolam.jsx';
+import Pair from './Pair.jsx';
 import WhatsAppFab from './WhatsAppFab.jsx';
 import { path } from '../lib/paths.js';
-import { contact } from '../content/site.js';
+import { contact, nav } from '../content/site.js';
 import { divisions } from '../content/divisions.js';
 
-const COMPANY = [['Explore', '/explore/'], ['About', '/about/'], ['Projects', '/projects/'], ['Research', '/research/'], ['Learning', '/learn/'], ['Journal', '/journal/'], ['Contact', '/start/']];
-const DIRECT = [['Website templates', '/digital/#experience'], ['Component list', '/shop/#catalogue'], ['For AI agents', '/llms.txt']];
-
-const Col = ({ title, links }) => (
-  <div>
-    <h2>{title}</h2>
-    <ul>{links.map(([l, h]) => <li key={h}><a href={path(h)}>{l}</a></li>)}</ul>
-  </div>
-);
-
+/* Kept short on purpose: how to reach us, and the few pages the header does
+   not already show. The header stays with the visitor all the way down, so its
+   links are not repeated here. */
 export default function SiteFooter() {
   const year = new Date().getFullYear();
   const tel = contact.phone.value.replace(/\s/g, '');
   return (
     <footer className="site-footer">
-      <Kolam />
+      <Pair />
       <div className="container">
         <div className="site-footer__top">
-          <Mark size={76} />
+          <Mark size={56} />
           <p className="site-footer__line">Engineering beyond the ordinary.</p>
-          <p className="site-footer__place">Made in India. Building for the world.</p>
+          <ul className="site-footer__reach">
+            <li><a href={`https://wa.me/${contact.whatsapp.value}`} rel="noopener noreferrer" target="_blank">WhatsApp<span className="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a href={`tel:${tel}`}>{contact.phone.value}</a></li>
+            <li><a href={`mailto:${contact.email.value}`}>{contact.email.value}</a></li>
+          </ul>
         </div>
-        <div className="site-footer__grid">
-          <Col title="Divisions" links={divisions.map((d) => [d.name, d.route])} />
-          <Col title="Company" links={COMPANY} />
-          <Col title="Go straight to" links={DIRECT} />
-          <div>
-            <h2>Contact</h2>
-            <ul>
-              <li><a href={`tel:${tel}`}>{contact.phone.value}</a></li>
-              <li><a href={`https://wa.me/${contact.whatsapp.value}`} rel="noopener noreferrer" target="_blank">WhatsApp<span className="visually-hidden"> (opens in a new tab)</span></a></li>
-              <li><a href={`mailto:${contact.email.value}`}>{contact.email.value}</a></li>
-              <li><a href={contact.github.value} rel="noopener noreferrer me" target="_blank">GitHub<span className="visually-hidden"> (opens in a new tab)</span></a></li>
-            </ul>
-          </div>
+        {/* Only shown when scripts are off, where the header menu cannot open. */}
+        <ul className="site-footer__pages">
+          {[...divisions.map((d) => [d.name, d.route]), ...nav.map((n) => [n.label, n.href])].map(([l, h]) => <li key={h}><a href={path(h)}>{l}</a></li>)}
+        </ul>
+        <div className="site-footer__end">
+          <p>© {year} Ananta Ions. Made in India.</p>
+          <ul>
+            <li><a href={path('/journal/')}>Journal</a></li>
+            <li><a href={contact.github.value} rel="noopener noreferrer me" target="_blank">GitHub<span className="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a href={path('/llms.txt')}>For AI agents</a></li>
+          </ul>
         </div>
-        <p className="site-footer__legal"><span>© {year} Ananta Ions</span><span>Technology. Engineering. Innovation.</span></p>
       </div>
       <WhatsAppFab />
     </footer>

@@ -29,13 +29,13 @@ Six divisions, one list in `src/content/divisions.js`. They are where we work to
 | Ananta Components | `/shop/` | bronze world in a ring of parts |
 | Ananta Research | `/research/` | patina green with gold cracks |
 
-**Digital and Design Studio never share work.** Digital: everything that runs on a screen (websites, apps, UI and UX, automation), with Kota Quantum Valley and The Vilasta. Design Studio: everything you hold and recognise (product form, brands, 3D and motion, print). LED board layouts belong to Displays.
+**Digital and Design Studio never share work.** Digital: everything that runs on a screen (websites, apps, UI and UX, automation), with our own website designs shown as templates. Design Studio: everything you hold and recognise (product form, brands, 3D and motion, print). LED board layouts belong to Displays.
 
 Research has two programmes: Chakra and Jeevan. The quantum computing language was removed on purpose, and display work lives only in Displays.
 
 Other pages: Home, Explore (`/explore/`), Projects, Learning (`/learn/`), About, Journal, Contact (`/start/`), research detail (`/research/explore/`). `/websites/` forwards to `/digital/`, `/universe/` to `/explore/`, `/college-projects/` to `/learn/`, and `/displays/templates/` to the design studio on `/displays/#studio`.
 
-**Everything about LED boards is on `/displays/`:** the design studio, ready layouts, boards, prices, size calculator, display projects, LED parts and kits. Other pages do not show boards; Learning keeps two boards as things to build.
+**Everything about LED boards is on `/displays/`:** the design studio (business, single or full colour, battery, size and the price, all in one place), the boards, the display solutions (`src/content/solutions.js`), display projects, LED parts and kits. There is no separate price table or size calculator any more. Other pages do not show boards; Learning keeps two boards as things to build.
 
 Contact details, all real: phone and WhatsApp +91 78911 47275, ananta.ions@outlook.com.
 
@@ -47,7 +47,7 @@ Contact details, all real: phone and WhatsApp +91 78911 47275, ananta.ions@outlo
 4. **Do not describe the internal hardware of our own controller.** Generic teaching material, like the circuit explorer, is fine.
 5. **No personal details** of anyone behind the company.
 6. **Black, gold and copper** are the identity. Patina green is the third colour, used for Research and success states.
-7. **LED prices stay on Displays,** not on the home page. One rule sets every price: `boardPrice()` in `src/content/pricing.js`. A size that matches a ready-made board costs the same as that board; any other size uses the per-sq-ft rate and never goes below the smallest board. The build writes the same rates into `public/display-designer.html`.
+7. **LED prices stay on Displays,** not on the home page. One rule sets every price: `boardPrice()` in `src/content/pricing.js`. Single colour is ₹1,800 per sq ft with a smallest order of ₹7,999; full colour is ₹3,600 per sq ft with a smallest order of ₹12,999; battery backup adds a share that is higher on small boards. The studio (`public/display-designer.html`) gets the same numbers at build time.
 8. **No sale talk.** No discounts, crossed-out prices, "you save" or referral offers. Prices are stated once, plainly.
 9. **Learning is mentorship, not sales.** Students build, we guide. Add every new project, small or large, to `src/content/learn.js` with its true stage.
 10. Show changes before publishing, and publish only when the owner says so. The audit must pass.
@@ -72,7 +72,7 @@ Vite and Preact. Every page is prerendered to plain HTML, then made interactive.
 src/content/      all text and data: divisions, projects, research, approach, pricing, catalogue, journal
 src/lib/pages.js  every route, title and description
 src/pages/        one file per page        src/entries/  one client entry per page
-src/components/   Opening, Universe, planets, StageRing, ProjectDemo, MarkConstruction, Kolam, Ui ...
+src/components/   Opening, Universe, planets, StageRing, ProjectDemo, MarkConstruction, Pair, Masthead, Ui ...
 src/styles/       aurum.css (identity and layout), parts.css (shop, LED and form tools), tune.css (last adjustments)
 public/world/     rendered 3D pictures and the camera move
 ```
@@ -81,7 +81,7 @@ public/world/     rendered 3D pictures and the camera move
 
 **The opening** (`Opening.jsx`): one 3D camera move, scrubbed by scroll, that ends above the board and dissolves into the planets. Frames are packed in `public/world/move-*.webp`, with their layout in `src/content/world.json`. `scripts/world.py <render folder>` rebuilds both. The Blender scripts are in `scripts/world-3d/`.
 
-**The planets** (`Universe.jsx`, `planets.js`): live WebGL with no library. Each division has its own orbit. Sectors come from `divisions.js`. After changing how a planet looks, run `node scripts/planet-stills.mjs`.
+**The planets** (`Universe.jsx`, `planets.js`): live WebGL with no library. Each division has its own orbit. Sectors come from `divisions.js`, and each one is a raised continent: a height map is drawn once per planet (`BAKE`), and every pixel walks down onto that relief, so coasts, cliffs and hills are real. The chosen continent rises. After changing how a planet looks, run `node scripts/planet-stills.mjs`.
 
 Without JavaScript, without WebGL, or with reduced motion, every page still works and reads in full.
 
@@ -98,12 +98,16 @@ Without JavaScript, without WebGL, or with reduced motion, every page still work
 - Colours: black `#080808`, panels `#0E0D0C` and `#171513`, gold `#CFA250`, copper `#B86B43` (small text `#D98F63`), white, warm grey `#B5ADA3`.
 - Type: Jost for headings, Manrope for reading, Noto Sans Devanagari for अनन्त. All self-hosted.
 - Buttons are pills. Panels and pictures have square corners. The stage ring is the brand mark filled as far as a project has got.
-- The gold line pattern above the footer is a kolam.
+- The line above the footer is a twisted pair, one gold strand and one copper (`Pair.jsx`, rendered by `scripts/world-3d/wire.py`), with a light running through it. No infinity symbol: the owner does not want it.
+- The footer stays short. It never repeats links that the header shows.
+- On a wide screen the header moves to the left wall once you scroll (`Masthead.jsx`, `.is-rail` in `tune.css`). `--gutter` keeps that margin free from the start, so nothing shifts. Phones keep the top bar.
+- **Website work is shown without client names** (`Digital.jsx`, `TEMPLATES`), and only on Digital, not on Projects. Who we built for is listed at the end of that page (`BUILT_FOR`). A site still being built says so and gets its link when it is live. Our own site is called our own, not a client.
+- The home page has no live demo and no Chakra section; those are on Projects and Research.
 
 ## 7. Open items
 
 1. Real photos and videos of the boards, for Projects and Displays.
 2. Shop data: exact variants, prices and stock. "Ask price" shows until then.
-3. The Vilasta Realty: add the link and change its stage to Live in `projects.js` when it launches.
+3. The Vilasta: add the link in `BUILT_FOR` (`src/pages/Digital.jsx`) when the site launches on its own address.
 4. Confirm which single LED colours are supplied (the site says amber, red, white and green).
 5. A custom domain.
