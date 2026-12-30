@@ -34,7 +34,7 @@ function revealOnScroll() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const els = document.querySelectorAll(
     '.section .section-head, .section .grid > *, .section .steps > li, .section .project, ' +
-    '.section .shop-mini, .section .demo, .section .calc, .shop-cat, .shop-ask, .cta-strip .container'
+    '.section .shop-mini, .section .demo, .shop-cat, .shop-ask, .cta-strip .container'
   );
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {

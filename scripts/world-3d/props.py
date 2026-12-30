@@ -194,6 +194,78 @@ def school():
     for s in(-1,1): box(s*1.95,0,0,.42,.42,3.0,FACE2,.02); box(s*1.95,0,3.0,.56,.56,.1,COPPER,.02); sphere(s*1.95,0,3.26,.16,GLOW,24); box(s*3.7,0,0,3.0,.18,.9,FACE2,.02); [box(s*2.4+s*i*.2,0,.9,.02,.02,.5,DARKM,0) for i in range(13)]; box(s*3.6,0,1.35,2.6,.03,.03,GOLD,0)
     sign('school',3.3,0,-.05,2.28); [box(-1.68+i*.14,0,0,.022,.03,1.28,GOLD if i in(0,12,24) else DARKM,0) for i in range(25)]; [box(0,0,z,3.4,.03,.03,GOLD,0) for z in(.12,1.2)]
     ncam((0,0,1.7),-80,6,8.6); nlight()
+def bsign(k,w,asp,x,y,z,es=3.4,glow=9):          # board of any shape: asp = width / height
+    h=w/asp; box(x,y+.06,z-h/2-.05,w+.1,.12,h+.1,DARKM,.02); pic(img('b',f'b_{k}.png',es),w,h,(x,y-.012,z),UPR)
+    l=bpy.data.lights.new('s','AREA'); l.shape='RECTANGLE'; l.size=w; l.size_y=h; l.energy=glow*w; l.color=(1,.62,.28); o=link(bpy.data.objects.new('s',l)); o.location=(x,y-.15,z); o.rotation_euler=(math.radians(68),0,0)
+def campus():       # one notice, three boards
+    floor(ROAD); city(8,11,12); box(0,3.0,0,5.6,2.0,3.9,FACE,.02); windows(-2.5,1.98,.55,11,2,.5,.62,.28,.42,.65,3); box(0,1.95,3.9,5.9,.4,.14,COPPER,.01); [box(-2.4+i*.96,1.88,0,.13,.16,3.9,FACE2,.01) for i in range(6)]
+    bsign('campus',2.7,2,0,1.78,2.72); box(0,1.9,0,1.0,.06,1.35,WARM,0)
+    for s,x,y in((-1,-3.5,.1),(1,3.5,.5)):
+        [cyl(x+q*.62,y+.06,0,.045,1.35,DARKM,0,20) for q in(-1,1)]; bsign('campus',1.75,2,x,y,1.62,3.4,7)
+    for a,b in(((-3.5,.0,2.25),(0,1.7,3.62)),((0,1.7,3.62),(3.5,.4,2.25))):
+        P=[Vector(a).lerp(Vector(b),t/40)+Vector((0,-.10,.75*math.sin(math.pi*t/40))) for t in range(41)]; tube([tuple(p) for p in P],.011,GLOW,res=3); [sphere(*p,.05,GLOW,16) for p in(P[0],P[-1])]; sphere(*P[22],.075,GLOW,20)
+    for x in(-2.0,2.05): cyl(x,-.4,0,.03,2.0,DARKM,0,16); sphere(x,-.4,2.08,.13,GLOW,20)
+    ncam((0,0,1.95),-88,7,10.6,36); nlight()
+def token():        # waiting hall
+    fl=mat('hall',(.030,.026,.022),0,.18,coat=.4); box(0,0,-.3,30,30,.3,fl,0); box(0,2.6,0,16,.2,5,FACE,0); box(0,2.42,3.55,16,.3,.06,COPPER,0)
+    for i in range(4):
+        x=-3.6+i*2.4; box(x,2.0,0,2.2,.7,1.0,FACE2,.02); box(x,1.95,1.0,2.3,.85,.05,GOLD,.008); box(x,2.42,1.05,2.0,.03,1.15,WARM if i==1 else DIM,0); box(x+1.15,2.0,1.05,.04,.6,1.2,DARKM,0); box(x-.45,2.05,1.05,.5,.05,.36,EPOXY,.01)
+        cyl(x+.3,2.2,1.05,.17,.38,EPOXY,.05,32); sphere(x+.3,2.2,1.62,.13,FACE2,28)
+    bsign('token',4.4,3.5,0,2.28,3.0-.15,3.6,8); [cyl(s*1.9,2.3,3.5,.025,1.5,DARKM,0,12) for s in(-1,1)]
+    for r,y in enumerate((-.4,-1.7)):
+        for i in range(6):
+            x=-3.0+i*1.2; box(x,y,.45,.92,.72,.08,SHELL,.03); o=box(x,y-.38,.5,.92,.07,.72,SHELL,.03); o.rotation_euler[0]=math.radians(10); [box(x+q*.36,y,0,.04,.6,.45,STEEL,0) for q in(-1,1)]
+            if (i*3+r*2)%4==1: cyl(x,y-.02,.53,.2,.62,(COPPER,PATINA,FACE2)[(i+r)%3],.09,32); sphere(x,y-.02,1.32,.145,FACE2,28)
+    ncam((0,.6,1.75),-82,9,9.4,36); nlight(); area((0,-2,5.5),(0,1,1),7,2,150,(1,.80,.58))
+def temple():
+    floor(ROAD); city(9,11,15); 
+    for i in range(4): box(0,1.6-.0*i,i*.16,6.6-i*.5,3.4-i*.45,.16,FACE2,.01)
+    box(0,2.0,.64,3.6,1.9,1.9,FACE2,.02); [cyl(x,.86,.64,.12,1.75,FACE2,.02,32) for x in(-1.6,-.62,.62,1.6)]; box(0,1.4,2.39,4.0,2.6,.14,COPPER,.02); box(0,1.02,.64,.98,.04,1.45,WARM,0)
+    def tower(x,y,z,s):
+        pr=[(1.0,0)]; 
+        for k in range(9): t=k/9; r=1.0-(t**1.6)*.86; pr+=[(r,k*.27),(r*.97+.02,k*.27+.2),(r*.90,k*.27+.22)]
+        pr+=[(.24,2.46),(.30,2.52),(.30,2.62),(.10,2.72),(.10,2.80),(.16,2.88),(.02,3.05)]
+        n=40;v=[];f=[]
+        for r,h in pr:
+            for i in range(n): a=2*math.pi*i/n; q=r*(1+.05*math.cos(8*a)); v.append((q*math.cos(a)*s,q*math.sin(a)*s,h*s))
+        for j in range(len(pr)-1):
+            for i in range(n): k=j*n; f.append((k+i,k+(i+1)%n,k+n+(i+1)%n,k+n+i))
+        o=mesh('tw',v,f,FACE2,False); o.location=(x,y,z); cyl(x,y,z+3.0*s,.018,.7*s,GOLD,0,10); box(x+.17*s,y,z+3.38*s,.34*s,.01,.2*s,LEDC,0)
+    tower(0,2.2,2.5,1.0); [tower(s*1.55,2.2,2.5,.5) for s in(-1,1)]
+    for i in range(33): x=-2.0+i*4/32; sphere(x,.80,2.36-.16*abs(math.sin(i*math.pi/8)),.03,GLOW,10)
+    for k in range(3):
+        for i in range(15): x=-(2.95-k*.25)+i*(5.9-k*.5)/14; y=-.02+k*.21-.08; cyl(x,y,.16*(k+1),.045,.03,COPPER,0,14); sphere(x,y,.16*(k+1)+.06,.024,GLOW,10)
+    [cyl(3.35+q*.7,-.15,0,.045,1.0,DARKM,0,20) for q in(-1,1)]; bsign('temple',2.1,2,3.35,-.2,1.5,3.5,8)
+    ncam((.75,0,2.15),-94,6,10.6,36); nlight(); area((-5,-5,5),(0,1.5,2.5),3,3,260,(1,.66,.36))
+def rates():
+    def e():
+        for s in(-1,1):
+            box(s*1.45,.06,.35,1.7,.02,1.05,WARM,0)
+            for i in range(4):
+                x=s*1.45-.62+i*.41; cyl(x,-.05,.35,.12,.05,DARKM,.01,32); sphere(x,-.05,.78,.10,DARKM,24); q=cyl(x,-.05,.4,.10,.30,DARKM,.03,28); t=arc_band(.115,.145,.03,math.radians(195),math.radians(345),GOLDP,n=40); t.rotation_euler=(math.radians(68),0,0); t.location=(x,-.12,.76); sphere(x,-.20,.61,.03,GOLDP,16)
+            box(s*1.45,-.05,.30,1.75,.3,.05,GOLD,.006)
+        box(0,.05,0,.9,.04,1.45,DIM,0); box(0,.0,0,.03,.05,1.45,GOLD,0); [box(q,.0,0,.05,.07,1.47,GOLD,0) for q in(-.47,.47)]
+    shop('rates',21,e)
+def factory():
+    fl=mat('fl2',(.022,.020,.018),0,.24,coat=.35); box(0,0,-.3,40,40,.3,fl,0); box(0,5,0,18,.2,7,FACE,0)
+    for i in range(4):
+        y=-1.2+i*1.9; [box(s*4.6,y,0,.22,.22,4.6,DARKM,.01) for s in(-1,1)]; box(0,y,4.6,9.4,.12,.12,DARKM,0); box(0,y,5.2,9.4,.1,.1,DARKM,0); [tube([(-4.6+k*.92,y,4.66 if k%2 else 5.24),(-3.68+k*.92,y,5.24 if k%2 else 4.66)],.03,DARKM,res=2) for k in range(10)]
+        if i<3: [ (cyl(x,y+.9,4.05,.34,.22,DARKM,.02,40),cyl(x,y+.9,4.03,.29,.02,GLOW,0,40)) for x in(-2.4,2.4)]
+    bsign('factory',4.6,2.333,0,4.86,2.75,3.6,9)
+    for s in(-1,1):
+        for k in range(3):
+            x,y=s*3.1,-.2+k*1.9; box(x,y,0,1.7,1.1,.85,FACE2,.03); box(x-.35*s,y,.85,.85,.9,.75,SHELL,.04); cyl(x+.45*s,y,.85,.2,.95,STEEL,.02,32); cyl(x+.45*s,y,1.8,.28,.12,COPPER,.02,32); box(x-.35*s,y-.46,1.15,.42,.02,.24,WARM,0); box(x,y-.56,.35,1.3,.02,.06,GOLD,0); box(x+.65*s,y-.57,.55,.08,.02,.08,PGLOW if k!=1 else LEDC,0)
+    box(0,1.2,.55,1.0,6.4,.08,EPOXY,.01); [cyl(-.5,-1.8+i*.35,.52,.05,1.0,STEEL,0,14).__setattr__('rotation_euler',(0,math.pi/2,0)) for i in range(18)]; [box(q*.42,-1.6+i*2.9,0,.07,.07,.5,DARKM,0) for q in(-1,1) for i in range(3)]
+    [box(.02*((i*7)%5-2),-1.35+i*1.15,.63,.55,.55,.42,(PALE,COPPER,PALE,GOLD,PALE)[i],.02,rot=.06*((i*3)%5-2)) for i in range(5)]
+    ncam((0,0,2.15),-84,7,9.6,32); nlight(); area((0,-3,6),(0,1,1),7,3,190,(1,.80,.60))
+def smsb():
+    floor(); W=2.9*1.12
+    def f(): box(0,0,0,W+.14,1.24,.2,DARKM,.03); pic(img('b','b_sms.png',3.2),W,W/3,(0,0,.205))
+    group(new(f),(-.45,.9,1.05),(math.radians(80),0,math.radians(9))); [box(x,1.12+.16*x,0,.12,.5,.36,GOLD,.02) for x in(-1.5,.7)]
+    def g(): box(0,0,0,.98,1.98,.10,DARKM,.05); pic(img('p','sms_phone.png',.62),.90,.90*800/390,(0,0,.1008)); box(0,0,-.002,1.0,2.0,.05,GOLD,.02)
+    group(new(g),(1.62,-.85,.98),(math.radians(72),0,math.radians(-17))); box(1.66,-.62,0,.55,.35,.16,DARKM,.02)
+    for k in range(3): r=.22+.17*k; o=arc_band(r-.018,r+.018,.012,math.radians(100),math.radians(170),GLOW,n=30); o.rotation_euler=(math.radians(85),0,math.radians(-5)); o.location=(1.05,-.55,1.95)
+    lights(2.0,front=300); aim((.38,0,.98),-86,9,9.2,58,(0,0),6,(0,.2,1))
 # ---------- research ----------
 def chakra():
     floor(); q=Strips2=None
@@ -342,8 +414,8 @@ def nameword():      # the word Ananta in Devanagari, cut from solid copper, wit
     e=link(bpy.data.objects.new('il',bpy.data.lights.new('il','POINT'))); e.data.energy=14; e.data.color=(1,.62,.25); e.data.shadow_soft_size=.2; bpy.context.view_layer.update(); e.location=[q for q in b if q.name.startswith('sph')][0].matrix_world.translation+Vector((0,-.32,.1))
     aim((0,0,.05+H*.44),-94,11,16.6,60,(0,0),4,(0,-.3,H*.5))
 PARTS={'p10-led-module':(p10,-66,42),'smps-5v':(smps,-62,36),'panel-cables':(cables,-70,38),'led-board-complete':(board,-72,9),'esp32-devkit':(esp,-38,38),'arduino-uno':(uno,-62,42),'arduino-mega':(mega,-66,42),'attiny85':(tiny,-58,30),'sim800-gsm':(gsm,-62,38),'relay-module':(relay,-60,34)}
-SC={'n_billboard':billboard,'n_shoes':shoes,'n_medical':medical,'n_hospital':hospital,'n_school':school,'n_restaurant':restaurant,'chakra':chakra,'devices':devices,'vilasta':lambda: devices('v_home.png','v_phone.png',.95),'anatomy':exploded,'learn':learn,'controller':controller,'name':nameword}
-SZ={'name':(2000,1000),'controller':(1800,1125),'learn':(1400,1050),'chakra':(1500,1000),'devices':(1500,1000),'vilasta':(1500,1000),'anatomy':(1160,760)}
+SC={'n_billboard':billboard,'n_shoes':shoes,'n_medical':medical,'n_hospital':hospital,'n_school':school,'n_restaurant':restaurant,'n_campus':campus,'n_token':token,'n_temple':temple,'n_rates':rates,'n_factory':factory,'n_sms':smsb,'chakra':chakra,'devices':devices,'vilasta':lambda: devices('v_home.png','v_phone.png',.95),'anatomy':exploded,'learn':learn,'controller':controller,'name':nameword}
+SZ={'n_campus':(1400,875),'name':(2000,1000),'controller':(1800,1125),'learn':(1400,1050),'chakra':(1500,1000),'devices':(1500,1000),'vilasta':(1500,1000),'anatomy':(1160,760)}
 def clear():
     for o in list(bpy.data.objects):
         if o not in KEEP: bpy.data.objects.remove(o,do_unlink=True)
@@ -351,7 +423,7 @@ def clear():
 for name in list(SC)+list(PARTS):
     if ONLY and name not in ONLY: continue
     if os.path.exists(OUT+name+'.png') and not DRAFT: continue
-    w_,h_=SZ.get(name,(900,562)); k=.4 if DRAFT else 1; setup(int(w_*k),int(h_*k),8 if DRAFT else 40); S.cycles.max_bounces=5; S.cycles.adaptive_threshold=.05
+    w_,h_=SZ.get(name,(900,562)); k=.4 if DRAFT else 1; setup(int(w_*k),int(h_*k),8 if DRAFT else int(os.environ.get('SPP',40))); S.cycles.max_bounces=5; S.cycles.adaptive_threshold=.05
     clear(); t=time.time()
     if name in PARTS: f,az,el=PARTS[name]; o=new(f); floor(); lights(2.1,front=330); fit(o,az,el,62,1.10,5.6)
     else: SC[name]()

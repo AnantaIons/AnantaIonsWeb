@@ -11,6 +11,8 @@
        "Ask price". `stock`: 'confirm' | 'in' | 'out'.
    ========================================================================= */
 
+import { PRICES, inr } from './pricing.js';
+
 export const categories = [
   { id: 'led', title: 'LED display parts', icon: 'display' },
   { id: 'boards', title: 'Development boards', icon: 'chip' },
@@ -64,10 +66,10 @@ export const products = [
     tags: ['Made to order', 'Any size'],
     specs: [['Built from', 'P10 modules, any width × height in whole panels']],
     confirm: ['Size', 'LED colour', 'How you want to update the text'],
-    about: 'A ready-to-mount board built to your size. Use the size calculator to see how many panels your space needs, then send us the size.',
+    about: 'A ready-to-mount board built to your size. Enter your space in the design studio to see the size, the look and the price.',
     uses: ['Schools, shops, offices, temples'],
-    docs: [{ label: 'Size calculator', href: '/displays/#size' }, { label: 'Board designer', href: '/displays/#studio' }],
-    price: null, priceText: 'From ₹2,499/sq ft + GST', stock: 'confirm',
+    docs: [{ label: 'Board design studio', href: '/displays/#studio' }],
+    price: null, priceText: `From ${inr(PRICES.single.smallest)} + GST`, stock: 'confirm',
   },
   {
     id: 'esp32-devkit', cat: 'boards', name: 'ESP32 development board',

@@ -1,5 +1,5 @@
 import LedBoard from './LedBoard.jsx';
-import { SERIES, SIZES, inr } from '../content/pricing.js';
+import { SERIES, SIZES, boardPrice, inr } from '../content/pricing.js';
 import { waLink } from '../lib/wa.js';
 
 /* Jyoti (single colour) / Rangoli (full colour): one switch, three boards.
@@ -25,7 +25,7 @@ export default function BoardSeries() {
                 <div className="pcard__body">
                   <p className="pcard__name">{name}</p>
                   <p className="pcard__size">{z.size}</p>
-                  <p className="pcard__price">{inr(m.price)}</p>
+                  <p className="pcard__price">{inr(boardPrice(z.panels, se.kind).price)}</p>
                   <a className="pcard__buy" href={waLink(`Hello Ananta Ions, I want the ${name} LED board (${z.size}).`)} target="_blank" rel="noopener noreferrer">
                     Order<span className="visually-hidden"> {name} on WhatsApp (opens in a new tab)</span>
                   </a>

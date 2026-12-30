@@ -80,7 +80,7 @@ export const pages = [
     title: 'LED display boards, made in India | Ananta Ions',
     description:
       'Custom LED notice boards and scrolling displays for schools, colleges, shops and ' +
-      'offices, with prices, a size calculator, a board designer, parts and our display projects.',
+      'offices. Design yours, see the price, and browse billboards, campus networks and token displays.',
     priority: '1.0',
   },
   {

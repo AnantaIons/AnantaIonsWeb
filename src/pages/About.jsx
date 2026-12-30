@@ -17,6 +17,12 @@ const BELIEFS = [
   ['Think in decades', 'We would rather build something slowly that lasts than launch something quickly that does not.'],
 ];
 
+const GOLD = [
+  ['It does not rust', 'So we build things to last, and stay with them after they are switched on.'],
+  ['It carries current cleanly', 'The contacts that matter most on a circuit are plated with it. An idea should reach the finished product the same way, with nothing lost.'],
+  ['It is proved by fire', 'We cut the power, drop the network and wire it wrongly, until what is left is sound.'],
+];
+
 export default function About() {
   return (
     <Layout current="/about/">
@@ -28,7 +34,11 @@ export default function About() {
         {IDEAS.map(([t, b]) => <div key={t} className="idea"><h3 className="h-3">{t}</h3><p className="d-3">{b}</p></div>)}
       </Section>
 
-      <figure className="wide-shot"><img src={path('/world/hd0.webp')} alt="The Ananta Ions ring in copper, on a black circuit board" width="1920" height="1080" loading="lazy" /></figure>
+      <figure className="campus">
+        <img src={path('/work/campus.webp')} srcSet={`${path('/work/campus-small.webp')} 1000w, ${path('/work/campus.webp')} 2000w`} sizes="100vw"
+          alt="A curved white and gold building with jali screens, arches, water and gardens. Our ring and the name Ananta Ions are on the front." width="2000" height="1125" loading="lazy" />
+        <figcaption>Concept image: our future campus</figcaption>
+      </figure>
 
       <Section labelledBy="bel-title">
         <div className="why__grid">
@@ -37,12 +47,13 @@ export default function About() {
         </div>
       </Section>
 
-      <section className="nm" aria-labelledby="name-title">
+      <section className="nm" id="gold" aria-labelledby="name-title">
         <div className="nm__pic">
-          <img src={path('/world/name.webp')} alt="The word Ananta in Devanagari, cut from solid copper, standing on a black circuit board. A gold ion circles it on an open ring." width="2000" height="1000" loading="lazy" />
+          <img src={path('/world/hd0.webp')} alt="A gold ion resting in the gap of a copper ring, on a black circuit board" width="1920" height="1080" loading="lazy" />
         </div>
         <div className="container">
-          <h2 className="d-2" id="name-title">What the name means</h2>
+          <h2 className="d-2" id="name-title">Why gold</h2>
+          <p className="lede nm__lede">Our ions are gold. They keep us charged, for infinite time.</p>
           <div className="nm__parts">
             <div>
               <p className="nm__sign" lang="sa">अन् + अन्त</p>
@@ -50,16 +61,20 @@ export default function About() {
               <p>A Sanskrit word made of two. <i lang="sa-Latn">An</i> means without, and <i lang="sa-Latn">anta</i> means end.</p>
             </div>
             <div>
-              <p className="nm__sign nm__sign--ion">Cu<sup>2+</sup></p>
-              <h3 className="h-2">Ion: ready to move</h3>
-              <p>An atom that has lost or gained electrons, so it carries a charge. This one is copper, the metal in every circuit we make.</p>
+              <p className="nm__sign nm__sign--ion">Au<sup>3+</sup></p>
+              <h3 className="h-2">Ion: gold with a charge</h3>
+              <p>An ion is an atom that carries a charge, so it is always ready to move. Ours is gold, the metal that does not rust or fade.</p>
             </div>
             <div>
               <p className="nm__sign nm__sign--mark"><Mark size={150} /></p>
-              <h3 className="h-2">Together: our mark</h3>
-              <p>A ring that is never closed, with an ion sitting in the gap. There is always room for the next idea.</p>
+              <h3 className="h-2">Our mark: both together</h3>
+              <p>A gold ion in a ring that never closes. It stays charged, it keeps moving, and there is always room for the next idea.</p>
             </div>
           </div>
+          <h3 className="d-3 nm__teach">What gold teaches us</h3>
+          <dl className="nm__gold">
+            {GOLD.map(([t, b]) => <div key={t}><dt>{t}</dt><dd>{b}</dd></div>)}
+          </dl>
         </div>
       </section>
 

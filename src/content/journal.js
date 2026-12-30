@@ -37,7 +37,7 @@ export const articles = [
         'Headline plus details (menu, token, notice): 4–6 wide, 2–3 tall.',
         'Wide entrance or temple boards: 6–8 wide, 2 tall.',
       ]],
-      ['tip', 'Measure the space, then use the size calculator on our LED Displays page. It rounds up to whole panels and sends us the size for a quote.'],
+      ['tip', 'Measure the space, then enter it in the board design studio on our Displays page. It rounds up to whole panels and shows the price.'],
     ],
   },
   {

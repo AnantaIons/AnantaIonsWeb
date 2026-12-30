@@ -17,7 +17,8 @@ import TurndownService from 'turndown';
 import { parse } from 'node-html-parser';
 import { pages, ORIGIN } from '../src/lib/pages.js';
 import { site, contact } from '../src/content/site.js';
-import { PRICES, INCLUDED, FEATURES, PRICE_NOTE, inr, SERIES, SIZES } from '../src/content/pricing.js';
+import { solutions } from '../src/content/solutions.js';
+import { PRICES, INCLUDED, FEATURES, PRICE_NOTE, inr, SERIES, SIZES, boardPrice } from '../src/content/pricing.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = resolve(ROOT, 'dist');
@@ -78,9 +79,7 @@ for (const p of listed) {
 const link = (p) => `- [${p.title.split(' | ')[0]}](${at(mdPath(p.route))}): ${p.description}`;
 const group = (test) => docs.filter(({ p }) => test(p)).map(({ p }) => link(p)).join('\n');
 
-const price = (x) =>
-  `- ${x.name}: ${inr(x.price)} per sq ft. ` +
-  `With lithium battery backup: from ${inr(x.backupPrice)} per sq ft. ${x.body}`;
+const price = (x) => `- ${x.name}: ${inr(x.price)} per sq ft, smallest order ${inr(x.smallest)}. ${x.body}`;
 
 const llms = `# ${site.name}
 
@@ -98,16 +97,22 @@ This file is for AI agents and assistants. Every page of the website is also ava
 - Enquiry page: ${at('/start/')}
 - Shipping: across India. Ask about installation in your city.
 
-## Ready-made boards (fixed price, before GST)
+## Ready-made boards (before GST)
 
-${SERIES.map((se) => `${se.name} series — ${se.tag.toLowerCase()}:\n` + se.models.map((m) => `- ${se.name} ${SIZES[m.size].label}, ${SIZES[m.size].size} (${SIZES[m.size].exact}): ${inr(m.price)}`).join('\n')).join('\n\n')}
+${SERIES.map((se) => `${se.name} series — ${se.tag.toLowerCase()}:\n` + se.models.map((m) => `- ${se.name} ${SIZES[m.size].label}, ${SIZES[m.size].size} (${SIZES[m.size].exact}): ${inr(boardPrice(SIZES[m.size].panels, se.kind).price)}`).join('\n')).join('\n\n')}
 
-## Custom sizes — LED display prices
+## LED display prices, any size
+
+Price = area of the board x rate per sq ft, never less than the smallest order. Lithium battery backup costs extra; the design studio on the Displays page shows it.
 
 ${PRICES.single && price(PRICES.single)}
 ${PRICES.rgb && price(PRICES.rgb)}
 
 ${PRICE_NOTE}
+
+## Display solutions
+
+${solutions.map((x) => `- ${x.title} (${x.stage}): ${x.text}${x.size ? ` Example: ${x.size[0]} x ${x.size[1]} panels, ${inr(boardPrice(x.size, x.kind, x.battery).price)} + GST.` : ''}`).join('\n')}
 
 Included with every board:
 ${INCLUDED.map((i) => `- ${i}`).join('\n')}

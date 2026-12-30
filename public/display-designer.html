@@ -32,14 +32,21 @@ if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('
   .biz button { background:#1F1C19; color:var(--text); border:1px solid transparent; }
   .biz button.on { background:#CFA250; color:#14110A; }
   .size { display:grid; grid-template-columns:2fr 1fr 1fr; gap:12px; align-items:end; }
-  @media (max-width:560px) { .size { grid-template-columns:1fr 1fr; } .size > :first-child { grid-column:1/-1; } }
+  @media (max-width:760px) { .size > :first-child { grid-column:1/-1; } } @media (max-width:560px) { .size--3 { grid-template-columns:1fr 1fr; } }
+  .size--4 { grid-template-columns:1.7fr 1fr 1fr 1fr; margin-top:22px; } .size--3 { grid-template-columns:1fr 1fr 1fr; margin-top:20px; }
+  .opts { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px; }
+  .opts > button, .opts > .opt { display:grid; gap:3px; align-content:start; text-align:left; margin:0; padding:16px 18px; border-radius:6px; background:#0E0D0C; color:var(--text); box-shadow:inset 0 0 0 1px #3A342D; cursor:pointer; font-weight:400; }
+  .opts > button:hover, .opts > .opt:hover { background:#14110E; box-shadow:inset 0 0 0 1px #6b5c43; } .opts > .on, .opts > .on:hover { background:#1C1710; box-shadow:inset 0 0 0 2px #CFA250; }
+  .opts b { font-size:16px; font-weight:600; } .opts strong { font-size:24px; font-weight:600; line-height:1.25; font-variant-numeric:tabular-nums; } .opts .on strong { color:#E3BE79; } .opts span { font-size:14px; color:var(--muted); }
+  .opts .opt__t { display:flex; align-items:center; gap:10px; color:var(--text); } .opts input { width:20px; height:20px; padding:0; margin:0; accent-color:#CFA250; flex:none; }
+  .leds { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; } .leds[hidden] { display:none; }
+  .leds button { display:inline-flex; align-items:center; gap:9px; min-height:44px; background:#1F1C19; color:var(--text); } .leds button:hover { background:#2A2622; } .leds button.on { box-shadow:inset 0 0 0 2px #CFA250; } .leds i { width:16px; height:16px; border-radius:50%; background:var(--c); box-shadow:0 0 10px var(--c); }
+  @media (max-width:760px) { .opts { grid-template-columns:1fr 1fr; } .opts > .opt { grid-column:1/-1; } .size--4 { grid-template-columns:1fr 1fr 1fr; } .opts > button, .opts > .opt { padding:14px; } .opts strong { font-size:21px; } }
   .info { margin-top:12px; font-size:13px; color:var(--muted); }
   .info b { color:var(--text); font-weight:600; }
   .price { display:flex; flex-wrap:wrap; align-items:center; gap:14px 28px; margin:20px 0 4px; padding:20px 0; border-block:1px solid #332E28; }
   .price strong { display:block; font-size:clamp(30px,4vw,40px); line-height:1.15; font-weight:600; color:var(--text); font-variant-numeric:tabular-nums; }
   .price__what, .price__gst { display:block; font-size:14px; color:var(--muted); }
-  .price__bat { display:flex; align-items:center; gap:10px; margin:0; min-height:44px; font-size:15px; color:var(--text); cursor:pointer; }
-  .price__bat input { width:20px; height:20px; padding:0; accent-color:#CFA250; }
   .price__go { margin-left:auto; display:inline-flex; align-items:center; min-height:48px; padding:0 24px; border-radius:980px; background:linear-gradient(100deg,#B5822F,#E3BE79 38%,#D0A34F 62%,#AE7B2C); color:#14110A; font-weight:600; text-decoration:none; }
   .price__go:hover { background:#E6C27C; }
   @media (max-width:560px) { .price__go { margin-left:0; width:100%; justify-content:center; } }
@@ -47,6 +54,7 @@ if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('
   label { font-size:13px; color:var(--muted); display:block; margin-bottom:6px; }
   input, select { width:100%; background:#080808; color:var(--text); border:1px solid #554B41; border-radius:6px; padding:11px 12px; font:inherit; font-size:16px; }
   input:focus, select:focus { outline:none; border-color:#CFA250; box-shadow:0 0 0 3px rgba(207,162,80,.25); }
+  .size input, .size select { height:48px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:20px; }
   .grid.wide { grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr)); }
   .card { background:var(--card); border:0; border-radius:4px; padding:16px; }
@@ -72,7 +80,7 @@ if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('
   html.embed .wrap { padding:0 0 8px; max-width:none; }
   /* showcase mode (home page) */
   html.show, html.show body { margin:0; background:#050505; overflow:hidden; }
-  html.show .top, html.show .eyebrow, html.show h1, html.show .lede, html.show .fine, html.show .price, html.show .panel, html.show .note { display:none !important; }
+  html.show .top, html.show .eyebrow, html.show h1, html.show .lede, html.show .fine, html.show .opts, html.show .price, html.show .panel, html.show .note { display:none !important; }
   html.show .wrap { max-width:none; padding:0; }
   html.show .grid { display:block; }
   html.show .card { display:none; padding:0; background:none; border-radius:0; }
@@ -96,35 +104,42 @@ if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('
   </div>
 
   <div class="panel">
-    <h2>Screen size</h2>
-    <div class="size">
-      <div><label>Preset</label>
+    <h2>Type, size and price</h2>
+    <div class="opts" id="opts" role="group" aria-label="Type of board">
+      <button type="button" data-kind="single"><b>Single colour</b><strong></strong><span></span></button>
+      <button type="button" data-kind="rgb"><b>Full colour</b><strong></strong><span></span></button>
+      <label class="opt"><span class="opt__t"><input type="checkbox" id="bat"><b>Lithium battery backup</b></span><strong id="batp"></strong><span>Keeps running in a power cut</span></label>
+    </div>
+    <div class="leds" id="leds" role="group" aria-label="LED colour"></div>
+    <div class="size size--4">
+      <div><label for="preset">Ready sizes</label>
         <select id="preset">
-          <option value="3x1">3 × 1 panels, small strip (~3 × 0.5 ft)</option>
-          <option value="4x1">4 × 1 panels, shop strip (~4 × 0.5 ft)</option>
-          <option value="6x1">6 × 1 panels, long strip (~6 × 0.5 ft)</option>
-          <option value="4x2">4 × 2 panels (~4 × 1 ft)</option>
-          <option value="6x2">6 × 2 panels (~6 × 1 ft)</option>
-          <option value="6x3">6 × 3 panels (~6 × 1.5 ft)</option>
-          <option value="5x5">5 × 5 panels (~5 × 2.5 ft)</option>
-          <option value="8x4">8 × 4 panels (~8.5 × 2 ft)</option>
-          <option value="10x6">10 × 6 panels (~10.5 × 3 ft)</option>
-          <option value="6x10">6 × 10 panels, portrait (~6.3 × 5.2 ft)</option>
-          <option value="10x10">10 × 10 panels (~10.5 × 5.2 ft)</option>
-          <option value="10x19">10 × 19 panels, square (~10 × 10 ft)</option>
-          <option value="custom">Custom</option>
+          <option value="3x1">Mini, 3 × ½ ft</option>
+          <option value="6x2">Shop, 6 × 1 ft</option>
+          <option value="5x5">Max, 5 × 2.5 ft</option>
+          <option value="4x1">4 × ½ ft strip</option>
+          <option value="6x1">6 × ½ ft strip</option>
+          <option value="4x2">4 × 1 ft</option>
+          <option value="6x3">6 × 1.5 ft</option>
+          <option value="8x4">8.5 × 2 ft</option>
+          <option value="10x6">10.5 × 3 ft</option>
+          <option value="6x10">6.3 × 5.2 ft, tall</option>
+          <option value="10x10">10.5 × 5.2 ft</option>
+          <option value="10x19">10 × 10 ft, square</option>
+          <option value="custom">Your own size</option>
         </select>
       </div>
-      <div><label>Panels across</label><input id="pw" type="number" min="1" max="40" value="6"></div>
-      <div><label>Panels down</label><input id="ph" type="number" min="1" max="40" value="2"></div>
+      <div><label for="sw">Width</label><input id="sw" type="number" inputmode="decimal" min="0" step="any"></div>
+      <div><label for="sh">Height</label><input id="sh" type="number" inputmode="decimal" min="0" step="any"></div>
+      <div><label for="unit">Measured in</label><select id="unit"><option value="ft">feet</option><option value="in">inches</option><option value="m">metres</option><option value="p">panels</option></select></div>
+      <input id="pw" type="hidden" value="6"><input id="ph" type="hidden" value="2">
     </div>
     <div class="info" id="info"></div>
     <div class="price" id="price" aria-live="polite">
       <div><span class="price__what" id="pwhat"></span><strong id="pnum"></strong><span class="price__gst" id="pgst"></span></div>
-      <label class="price__bat"><input type="checkbox" id="bat"> With lithium battery backup</label>
       <a class="price__go" id="pgo" target="_blank" rel="noopener noreferrer">Order this board</a>
     </div>
-    <div class="size" style="margin-top:12px">
+    <div class="size size--3">
       <div><label>Divider lines</label>
         <select id="div">
           <option value="off">Off</option>
@@ -170,7 +185,11 @@ if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('
 <script>
 const F = '"Archivo Black", Arial Black, Arial, sans-serif';
 const FH = '"Noto Sans Devanagari", sans-serif';
-const WHITE = '#ffffff', AMBER = '#ffc400', GREEN = '#00d84a', RED = '#e3191c', CYAN = '#22c8ff';
+const FULL = ['#ffffff', '#ffc400', '#00d84a', '#e3191c', '#22c8ff'];
+let [WHITE, AMBER, GREEN, RED, CYAN] = FULL;
+/* Single-colour boards: every LED is one colour, on or off. [on, unlit] */
+const LEDS = { amber: ['Amber', '#FFA000', '#2B1600'], red: ['Red', '#FF3B2F', '#2A0806'], white: ['White', '#F2F4FF', '#1B1C21'], green: ['Green', '#2BE07F', '#06240F'] };
+let KIND = 'rgb', LED = 'amber';
 const fields = ['name','hindi','tag','timing','phone','offer','offer2','hline','big','bigsub','services','ticker'];
 const HINDI = { hindi: true, hline: true };
 const QS = new URLSearchParams(location.search);
@@ -650,8 +669,28 @@ function shine(g, frame, ah) {
   g.putImageData(img, 0, 0);
 }
 
-/* Draws one frame. Returns the loop length in frames (1 when static). */
+function biz() {
+  if (KIND !== 'single') return BIZ[current];
+  const on = LEDS[LED][1];
+  return Object.assign({}, BIZ[current], { pal: { icon: on, acc: on, band: '#000', alt: on, call: '#000' } });
+}
+/* One colour, on or off: no half-lit LEDs. */
+function oneBit(g) {
+  const hex = LEDS[LED][1], c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)), cut = Math.max(...c) * 0.5;
+  const img = g.getImageData(0, 0, W, H), a = img.data;
+  for (let k = 0; k < a.length; k += 4) {
+    const lit = Math.max(a[k], a[k + 1], a[k + 2]) > cut;
+    a[k] = lit ? c[0] : 0; a[k + 1] = lit ? c[1] : 0; a[k + 2] = lit ? c[2] : 0;
+  }
+  g.putImageData(img, 0, 0);
+}
 function renderFrame(g, t, d, b, frame, motion) {
+  const one = KIND === 'single', n = paint(g, t, d, b, frame, one && motion === 'shine' ? 'ticker' : motion);
+  if (one && (W * H <= 160000 || motion === 'off')) oneBit(g);
+  return n;
+}
+/* Draws one frame. Returns the loop length in frames (1 when static). */
+function paint(g, t, d, b, frame, motion) {
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
   g.lineCap = 'butt';
@@ -679,6 +718,14 @@ function renderFrame(g, t, d, b, frame, motion) {
   return loop;
 }
 
+/* Hindi has marks above and below the line, so fit the real height of the letters. */
+function fitTall(g, text, cx, y0, h, col, w) {
+  if (!text) return;
+  g.textBaseline = 'alphabetic'; g.textAlign = 'center'; g.fillStyle = col;
+  setFont(g, h, true); let m = g.measureText(text);
+  setFont(g, h * h / (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent), true); m = g.measureText(text);
+  g.save(); g.translate(cx, y0 + m.actualBoundingBoxAscent); g.scale(Math.min(1, w / m.width), 1); g.fillText(text, 0, 0); g.restore();
+}
 function drawStrip(g, t, d, b, anim) {
   const lines = t.strip(d);
   const n = H >= 32 ? 2 : 1;
@@ -688,20 +735,20 @@ function drawStrip(g, t, d, b, anim) {
   let loop = 1;
   if (n === 1) {
     if (anim) loop = drawTicker(g, anim.text, x0, 0, w, H, H, WHITE, anim.frame, SPEED);
-    else { const [txt, col, hi] = lines[0]; fit(g, txt, cx, H / 2 + 0.5, H, col, w, { hindi: hi }); }
+    else { const [txt, col, hi] = lines[0]; hi ? fitTall(g, txt, cx, 0, H, col, w) : fit(g, txt, cx, H / 2 + 0.5, H, col, w); }
   } else {
     const lh = H / 2, gap = DIV === 'off' ? 0 : 1;
     const y0 = lh / 2 - gap * 0.5 + 0.5;
     const [t0, c0, h0] = lines[0];
-    fit(g, t0, cx, y0, lh - gap, c0, w, { hindi: h0 });
+    if (h0) fitTall(g, t0, cx, 0, lh - gap, c0, w); else fit(g, t0, cx, y0, lh - gap, c0, w);
     if (anim) loop = drawTicker(g, anim.text, x0, lh + gap, w, lh - gap, lh - gap, AMBER, anim.frame, SPEED);
-    else { const [t1, c1, h1] = lines[1]; fit(g, t1, cx, lh + lh / 2 + gap * 0.5 + 0.5, lh - gap, c1, w, { hindi: h1 }); }
+    else { const [t1, c1, h1] = lines[1]; if (h1) fitTall(g, t1, cx, lh + gap, lh - gap, c1, w); else fit(g, t1, cx, lh + lh / 2 + gap * 0.5 + 0.5, lh - gap, c1, w); }
     if (gap) { g.fillStyle = b.pal.acc; g.fillRect(x0, Math.floor(lh) - (H >= 48 ? 1 : 0), w, H >= 48 ? 2 : 1); }
   }
   return loop;
 }
 
-function ft(m) { return (m / 0.3048).toFixed(1); }
+function ft(m) { return (m / 0.3048).toFixed(1).replace(/\.0$/, ''); }
 
 const presetEl = document.getElementById('preset'), pwEl = document.getElementById('pw'), phEl = document.getElementById('ph');
 let MASK = null;
@@ -725,28 +772,44 @@ function buildMask() {
 }
 
 /* ---------- price ----------
-   RATES is written at build time from src/content/pricing.js (scripts/prerender.mjs),
-   so the designer always charges what the rest of the site charges. */
-const RATES = /*RATES*/{"rate":4999,"max":400,"wa":"917891147275","ready":[]}/*END*/;
-const rs = n => '\u20B9' + n.toLocaleString('en-IN');
+   RATES is written at build time from src/content/pricing.js (scripts/prerender.mjs).
+   priceOf() is the same rule as boardPrice() there; scripts/qa.mjs compares them. */
+const RATES = /*RATES*/{"single":{"rate":1800,"smallest":7999,"ready":[]},"rgb":{"rate":3600,"smallest":12999,"ready":[]},"battery":{"small":1.8,"large":1.4,"from":4,"to":40},"max":400,"wa":"917891147275"}/*END*/;
+const rs = n => '\u20B9' + n.toLocaleString('en-IN'), KINDS = { single: 'Single colour', rgb: 'Full colour' };
+function priceOf(pw, ph, kind, bat) {
+  const R = RATES[kind], B = RATES.battery, sqft = pw * 320 * ph * 160 / (304.8 * 304.8), area = sqft * R.rate;
+  if (pw * ph > RATES.max) return null;
+  const share = B.small - (B.small - B.large) * Math.min(1, Math.max(0, (sqft - B.from) / (B.to - B.from)));
+  return Math.round((Math.max(area, R.smallest) + (bat ? area * share : 0)) / 100) * 100 - 1;
+}
+window.priceOf = priceOf;
+const $ = id => document.getElementById(id);
 function showPrice(pw, ph) {
-  const bat = document.getElementById('bat').checked, n = pw * ph;
-  const sqft = pw * 320 * ph * 160 / (304.8 * 304.8);
-  const same = RATES.ready.find(r => r.panels[0] === pw && r.panels[1] === ph);
-  const k = bat ? 2.8 - 0.4 * Math.min(1, Math.max(0, (sqft - 4) / 36)) : 1;
-  let price = Math.round(sqft * RATES.rate * k / 100) * 100 - 1, what = 'Starting price, full colour';
-  if (RATES.ready[0]) price = Math.max(price, RATES.ready[0].price);
-  if (same && !bat) { price = same.price; what = same.name; }
-  const big = n > RATES.max, size = ft(pw * 0.32) + ' × ' + ft(ph * 0.16) + ' ft';
-  document.getElementById('pwhat').textContent = big ? 'A board this big' : what;
-  document.getElementById('pnum').textContent = big ? 'Ask us' : rs(price);
-  document.getElementById('pgst').textContent = big ? 'We quote it for your site.' : '+ GST, about ' + sqft.toFixed(1) + ' sq ft';
-  const name = (document.getElementById('name') || {}).value || '';
-  document.getElementById('pgo').href = 'https://wa.me/' + RATES.wa + '?text=' + encodeURIComponent(
-    'Hello Ananta Ions, I designed a full-colour LED board on your website.\nSize: ' + size + ' (' + pw + ' × ' + ph + ' panels)' + (bat ? ', with battery backup' : '') +
-    (big ? '' : '\nPrice shown: ' + rs(price) + ' + GST') + (name ? '\nName on the board: ' + name : '') + '\nI will send the design picture here.');
+  const bat = $('bat').checked, sqft = pw * 320 * ph * 160 / (304.8 * 304.8), R = RATES[KIND], price = priceOf(pw, ph, KIND, bat);
+  document.querySelectorAll('#opts button').forEach(b => {
+    const p = priceOf(pw, ph, b.dataset.kind, false), on = b.dataset.kind === KIND;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+    b.querySelector('strong').textContent = p ? rs(p) : 'Ask us'; b.querySelector('span').textContent = rs(RATES[b.dataset.kind].rate) + ' per sq ft';
+  });
+  $('bat').closest('.opt').classList.toggle('on', bat);
+  $('batp').textContent = price ? '+ ' + rs(priceOf(pw, ph, KIND, true) - priceOf(pw, ph, KIND, false)) : 'Ask us';
+  $('leds').hidden = KIND !== 'single';
+  [...$('leds').children].forEach(b => { b.classList.toggle('on', b.dataset.led === LED); b.setAttribute('aria-pressed', b.dataset.led === LED); });
+  const same = R.ready.find(r => r.panels[0] === pw && r.panels[1] === ph), size = ft(pw * 0.32) + ' × ' + ft(ph * 0.16) + ' ft';
+  $('pwhat').textContent = (same ? same.name + ', ' + KINDS[KIND].toLowerCase() : KINDS[KIND]) + (bat ? ' with battery' : '');
+  $('pnum').textContent = price ? rs(price) : 'Ask us';
+  $('pgst').textContent = !price ? 'We quote a board this big for your site.' : '+ GST. ' + (sqft * R.rate < R.smallest ? 'This is our smallest order.' : 'Starting price for ' + sqft.toFixed(1) + ' sq ft.');
+  const name = $('name').value || '';
+  $('pgo').href = 'https://wa.me/' + RATES.wa + '?text=' + encodeURIComponent(
+    'Hello Ananta Ions, I designed an LED board on your website.\nType: ' + KINDS[KIND] + (KIND === 'single' ? ', ' + LEDS[LED][0].toLowerCase() : '') + (bat ? ', with battery backup' : '') +
+    '\nSize: ' + size + ' (' + pw + ' × ' + ph + ' panels)' + (price ? '\nPrice shown: ' + rs(price) + ' + GST' : '') + (name ? '\nName on the board: ' + name : '') + '\nI will send the design picture here.');
 }
 const repaintPrice = () => showPrice(W / 32, H / 16);
+function setKind(kind, led) {
+  KIND = kind; LED = led || LED;
+  [WHITE, AMBER, GREEN, RED, CYAN] = KIND === 'single' ? Array(5).fill(LEDS[LED][1]) : FULL;
+  try { localStorage.setItem('ledTplKind', JSON.stringify([KIND, LED])); } catch (e) {}
+}
 
 function applySize(save = true) {
   const pw = Math.max(1, Math.min(40, parseInt(pwEl.value) || 1));
@@ -755,9 +818,7 @@ function applySize(save = true) {
   mode = pickMode();
   const match = [...presetEl.options].find(o => o.value === `${pw}x${ph}`);
   presetEl.value = match ? match.value : 'custom';
-  const label = { sq: 'Square / tall', wide: 'Wide board', strip: 'Strip' }[mode];
-  document.getElementById('info').innerHTML =
-    `<b>${pw * ph} panels</b> · <b>${W} × ${H} px</b> · about <b>${ft(pw * 0.32)} × ${ft(ph * 0.16)} ft</b> (${(pw * 0.32).toFixed(2)} × ${(ph * 0.16).toFixed(2)} m) · layout: <b>${label}</b>`;
+  document.getElementById('info').innerHTML = `<b>${ft(pw * 0.32)} × ${ft(ph * 0.16)} ft</b>, made of ${pw * ph} ${pw * ph === 1 ? 'panel' : 'panels'} (${pw} across, ${ph} down), ${W} × ${H} LEDs`;
   showPrice(pw, ph);
   document.getElementById('grid').classList.toggle('wide', W / H >= 3);
   const P = ledPitch();
@@ -774,10 +835,21 @@ function applySize(save = true) {
 presetEl.addEventListener('change', () => {
   if (presetEl.value === 'custom') return;
   const [a, b] = presetEl.value.split('x');
-  pwEl.value = a; phEl.value = b; applySize();
+  pwEl.value = a; phEl.value = b; applySize(); fillSize();
 });
-pwEl.addEventListener('input', () => applySize());
-phEl.addEventListener('input', () => applySize());
+/* Width and height in the visitor's own unit, rounded up to whole panels. */
+const MM = { ft: 304.8, in: 25.4, m: 1000 }, unitEl = $('unit');
+function fillSize() {
+  const u = unitEl.value, show = (n, mm) => u === 'p' ? n : +(n * mm / MM[u]).toFixed(u === 'in' ? 0 : u === 'm' ? 2 : 1);
+  $('sw').value = show(+pwEl.value, 320); $('sh').value = show(+phEl.value, 160);
+}
+const panelsIn = (v, mm) => Math.max(1, Math.min(40, Math.ceil((unitEl.value === 'p' ? v : v * MM[unitEl.value] / mm) - 0.06)));
+$('sw').addEventListener('input', e => { const v = parseFloat(e.target.value); if (v > 0) { pwEl.value = panelsIn(v, 320); applySize(); } });
+$('sh').addEventListener('input', e => { const v = parseFloat(e.target.value); if (v > 0) { phEl.value = panelsIn(v, 160); applySize(); } });
+unitEl.addEventListener('change', fillSize);
+$('leds').innerHTML = Object.entries(LEDS).map(([k, v]) => `<button type="button" data-led="${k}" style="--c:${v[1]}"><i></i>${v[0]}</button>`).join('');
+$('opts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { setKind(b.dataset.kind); repaintPrice(); renderAll(); } });
+$('leds').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { setKind('single', b.dataset.led); repaintPrice(); renderAll(); } });
 document.getElementById('bat').addEventListener('change', repaintPrice);
 document.getElementById('pgo').addEventListener('pointerdown', repaintPrice);
 document.getElementById('pgo').addEventListener('focus', repaintPrice);
@@ -838,7 +910,7 @@ function getData() {
 function toLed(src, out) {
   const o = out.getContext('2d');
   o.globalCompositeOperation = 'source-over';
-  o.fillStyle = '#161616'; o.fillRect(0, 0, out.width, out.height);
+  o.fillStyle = KIND === 'single' ? LEDS[LED][2] : '#161616'; o.fillRect(0, 0, out.width, out.height);
   o.globalCompositeOperation = 'lighten';
   o.imageSmoothingEnabled = false;
   o.drawImage(src, 0, 0, out.width, out.height);
@@ -847,7 +919,7 @@ function toLed(src, out) {
 }
 
 function drawAll() {
-  const d = getData(), b = BIZ[current];
+  const d = getData(), b = biz();
   cards.forEach(c => {
     if (SHOW && c !== SHOWN) return;
     renderFrame(c.src.getContext('2d'), c.t, d, b, FRAME, MOTION);
@@ -881,7 +953,7 @@ function fileName(c, ext) {
 
 function staticCanvas(c) {
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-  renderFrame(cv.getContext('2d'), c.t, getData(), BIZ[current], 0, 'off');
+  renderFrame(cv.getContext('2d'), c.t, getData(), biz(), 0, 'off');
   return cv;
 }
 
@@ -956,7 +1028,7 @@ async function saveGif(c) {
   if (c.busy) return; c.busy = true;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const g = cv.getContext('2d', { willReadFrequently: true });
-  const d = getData(), b = BIZ[current];
+  const d = getData(), b = biz();
   let frames = renderFrame(g, c.t, d, b, 0, MOTION);
   if (MOTION === 'shine') frames = Math.max(frames, 60);
   frames = Math.min(frames, 900);
@@ -1023,7 +1095,8 @@ if (SHOW) {
 } else {
 selectBiz(BIZ[store()._biz] ? store()._biz : 'medical', false);
 try { const sz = JSON.parse(localStorage.getItem('ledTplSize') || 'null'); if (sz) { pwEl.value = sz[0]; phEl.value = sz[1]; } } catch (e) {}
-applySize(false);
+try { const k = JSON.parse(localStorage.getItem('ledTplKind') || 'null'); if (k && KINDS[k[0]] && LEDS[k[1]]) setKind(k[0], k[1]); } catch (e) {}
+applySize(false); fillSize();
 setMotion();
 }
 Promise.all([

@@ -1,23 +1,22 @@
 import Layout from '../components/Layout.jsx';
 import Button from '../components/Button.jsx';
 import BoardStudio from '../components/BoardStudio.jsx';
-import NightUses from '../components/NightUses.jsx';
-import SizeCalculator from '../components/SizeCalculator.jsx';
 import BoardSeries from '../components/BoardSeries.jsx';
 import BoardAnatomy, { ANATOMY } from '../components/BoardAnatomy.jsx';
 import Case from '../components/Case.jsx';
 import Kit from '../components/Kit.jsx';
 import ProductCard from '../components/ProductCard.jsx';
-import { PriceCards } from '../components/DisplayPricing.jsx';
+import Solutions from '../components/Solutions.jsx';
 import { Section, SectionHead, PageHero, Trace, CtaStrip } from '../components/Ui.jsx';
 import { path } from '../lib/paths.js';
 import { divisionById } from '../content/divisions.js';
 import { displayProjects } from '../content/projects.js';
 import { products, kits } from '../content/catalogue.js';
+import { FEATURES, PRICE_NOTE } from '../content/pricing.js';
 
 const PARTS = products.filter((p) => p.cat === 'led');
 const KITS = kits.filter((k) => k.display);
-const JUMP = [['Design your board', '#studio'], ['Boards', '#boards'], ['Prices', '#pricing'], ['Size calculator', '#size'], ['Projects', '#projects'], ['Parts and kits', '#parts']];
+const JUMP = [['Design your board', '#studio'], ['Boards', '#boards'], ['Display solutions', '#solutions'], ['What you get', '#inside'], ['Demos', '#projects'], ['Parts and kits', '#parts']];
 
 const ORDER_STEPS = [
   ['Tell us', 'Where the board goes, roughly how big, and what it should show.'],
@@ -34,7 +33,7 @@ export default function Displays() {
         lede="LED boards made to the size you need. Change the message from your phone or by SMS.">
         <div className="btn-row">
           <Button href="#studio" size="lg">Design your board</Button>
-          <Button href="#boards" variant="line" size="lg">See boards and prices</Button>
+          <Button href="#solutions" variant="line" size="lg">See display solutions</Button>
         </div>
       </PageHero>
 
@@ -42,7 +41,8 @@ export default function Displays() {
 
       <Section labelledBy="studio-title" id="studio">
         <SectionHead id="studio-title" title="Board design studio"
-          lede="Pick your business, set the size and type your text. The price changes as you go. Your text stays on this device." />
+          lede="Choose single or full colour, set your size and type your text. The price changes as you go." />
+        <span id="pricing" /><span id="size" />
         <BoardStudio />
       </Section>
 
@@ -52,24 +52,13 @@ export default function Displays() {
         <BoardSeries />
       </Section>
 
-      <Section labelledBy="price-title" id="pricing">
-        <SectionHead id="price-title" title="Made to your size"
-          lede="Starting prices per square foot. The final price is confirmed in writing before we build." />
-        <PriceCards calcHref="#size" />
+      <Section labelledBy="sol-title" id="solutions">
+        <SectionHead id="sol-title" title="Display solutions"
+          lede="Complete products built around a board: the screen, its controller, the frame and the software to change what it says." />
+        <Solutions />
       </Section>
 
-      <Section soft labelledBy="calc-title" id="size">
-        <div className="demo-grid">
-          <div>
-            <h2 className="h-1" id="calc-title">How big a board do you need?</h2>
-            <p className="lede">Enter the space you have. We work out how many panels fit, and you can send us the size for a quote.</p>
-            <p><a className="link-more" href={path('/journal/led-board-size-guide/')}>Read the board size guide</a></p>
-          </div>
-          <SizeCalculator />
-        </div>
-      </Section>
-
-      <Section labelledBy="inside-title" id="inside">
+      <Section soft labelledBy="inside-title" id="inside">
         <div className="demo-grid">
           <div>
             <h2 className="h-1" id="inside-title">What comes in the box</h2>
@@ -77,16 +66,12 @@ export default function Displays() {
           </div>
           <BoardAnatomy />
         </div>
-      </Section>
-
-      <Section soft labelledBy="uses-title">
-        <SectionHead id="uses-title" title="Made for after dark"
-          lede="LED boards do most of their work in the evening, when printed signs disappear." />
-        <NightUses pre="dn-" />
+        <dl className="with-board">{FEATURES.map(([t, b]) => <div key={t}><dt>{t}</dt><dd>{b}</dd></div>)}</dl>
+        <p className="pick__fine">{PRICE_NOTE}</p>
       </Section>
 
       <section id="projects" className="cases" aria-labelledby="built-title">
-        <div className="container cases__head"><h2 className="d-2" id="built-title">Display systems from our lab</h2></div>
+        <div className="container cases__head"><h2 className="d-2" id="built-title">Two of them, running here</h2></div>
         {displayProjects.map((p) => <Case key={p.id} p={p} level={3} />)}
       </section>
 

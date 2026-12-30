@@ -21,7 +21,7 @@ function StudioFrame() {
   }, []);
   return (
     <iframe ref={ref} className="studio-frame" src={path('/display-designer.html?embed=1')} style={{ height: `${h}px` }}
-      title="Full-colour LED board designer" loading="lazy" />
+      title="LED board designer" loading="lazy" />
   );
 }
 
@@ -32,7 +32,7 @@ export default function BoardStudio() {
   return (
     <>
       <StudioFrame />
-      <p className="studio-note">Prefer more room? <a href={path('/display-designer.html')}>Open the designer on its own page</a>.</p>
+      <p className="studio-note">Prefer more room? <a href={path('/display-designer.html')}>Open the designer on its own page</a>. Not sure about the size? <a href={path('/journal/led-board-size-guide/')}>Read the size guide</a>.</p>
       <div className="layouts" id="layouts">
         <div className="layouts__head">
           <h3 className="h-1">Ready single-colour layouts</h3>
@@ -56,7 +56,7 @@ export default function BoardStudio() {
             </article>
           );
         }} />
-        <p className="pick__fine">Starting prices + GST. We confirm the final price in writing before we build.</p>
+        <p className="pick__fine">Prices + GST.</p>
       </div>
     </>
   );
