@@ -12,7 +12,7 @@ import { readFile, writeFile, rm } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { pages } from '../src/lib/pages.js';
-import { PRICES, BATTERY, MAX_PANELS, readyMade } from '../src/content/pricing.js';
+import { PRICES, PRICE_LABEL, BATTERY, MAX_PANELS, readyMade } from '../src/content/pricing.js';
 import { contact } from '../src/content/site.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -55,7 +55,7 @@ console.log(`prerender: ${injected} pages rendered`);
 /* The board designer is a plain page: give it the site's real prices. */
 const designer = resolve(ROOT, 'dist/display-designer.html');
 const kind = (k) => ({ rate: PRICES[k].price, smallest: PRICES[k].smallest, ready: readyMade(k) });
-const rates = JSON.stringify({ single: kind('single'), rgb: kind('rgb'), battery: BATTERY, max: MAX_PANELS, wa: contact.whatsapp.value });
+const rates = JSON.stringify({ single: kind('single'), rgb: kind('rgb'), battery: BATTERY, max: MAX_PANELS, wa: contact.whatsapp.value, label: PRICE_LABEL });
 const before = await readFile(designer, 'utf8');
 if (!/\/\*RATES\*\/.*\/\*END\*\//.test(before)) throw new Error('prerender: no RATES marker in display-designer.html');
 await writeFile(designer, before.replace(/\/\*RATES\*\/.*\/\*END\*\//, () => rates), 'utf8');

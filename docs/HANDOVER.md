@@ -48,7 +48,7 @@ Contact details, all real: phone and WhatsApp +91 78911 47275, ananta.ions@outlo
 5. **No personal details** of anyone behind the company.
 6. **Black, gold and copper** are the identity. Patina green is the third colour, used for Research and success states.
 7. **LED prices stay on Displays,** not on the home page. One rule sets every price: `boardPrice()` in `src/content/pricing.js`. A board is always whole panels, and one panel counts as 1 ft wide and 0.5 ft high, so sizes are written width × height in feet and there are no custom sizes (`sizeText()`). Single colour is ₹1,800 per sq ft with a smallest order of ₹7,999; full colour is ₹3,600 per sq ft with a smallest order of ₹12,999; battery backup adds a share that is higher on small boards. Show a price only with `BoardPrice.jsx`: `scripts/check-prices.mjs` recalculates every price on the finished page and stops the build if one differs. The studio gets the same numbers at build time.
-8. **No sale talk.** No discounts, crossed-out prices, "you save" or referral offers. Prices are stated once, plainly.
+8. **No sale talk.** No discounts, crossed-out prices, "you save" or referral offers. Prices are stated once, plainly. On 30 Dec 2026 the owner asked for a launch discount: the boards carry the label "Launch price" (`PRICE_LABEL` in `src/content/pricing.js`). A higher price may be shown beside it only if customers really pay that price outside the offer.
 9. **Learning is mentorship, not sales.** Students build, we guide. Add every new project, small or large, to `src/content/learn.js` with its true stage.
 10. Show changes before publishing, and publish only when the owner says so. The audit must pass.
 

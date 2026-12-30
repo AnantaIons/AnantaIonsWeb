@@ -801,7 +801,7 @@ function showPrice(pw, ph) {
   $('leds').hidden = KIND !== 'single';
   [...$('leds').children].forEach(b => { b.classList.toggle('on', b.dataset.led === LED); b.setAttribute('aria-pressed', b.dataset.led === LED); });
   const same = R.ready.find(r => r.panels[0] === pw && r.panels[1] === ph), size = sizeOf(pw, ph);
-  $('pwhat').textContent = (same ? same.name + ', ' + KINDS[KIND].toLowerCase() : KINDS[KIND]) + (bat ? ' with battery' : '');
+  $('pwhat').textContent = (RATES.label ? RATES.label + '. ' : '') + (same ? same.name + ', ' + KINDS[KIND].toLowerCase() : KINDS[KIND]) + (bat ? ' with battery' : '');
   $('pnum').textContent = price ? rs(price) : 'Ask us';
   $('pgst').textContent = !price ? 'We quote a board this big for your site.' : '+ GST. ' + (sqft * R.rate < R.smallest ? 'This is our smallest order.' : 'Starting price for ' + size + ', ' + sqft + ' sq ft.');
   const name = $('name').value || '';

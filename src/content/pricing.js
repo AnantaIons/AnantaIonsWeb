@@ -10,6 +10,12 @@ export const PRICES = {
   rgb: { id: 'rgb', name: 'Full colour', price: 3600, smallest: 12999,
     body: 'Every colour, with logos and pictures. Made for shop fronts and advertising.' },
 };
+/* Shown above our board prices while the company is launching; set to '' when
+   that is over. There is no crossed-out price or percentage on purpose: a higher
+   price may be shown only if customers really pay it outside the offer
+   (Consumer Protection Act 2019, section 2(47)). */
+export const PRICE_LABEL = 'Launch price';
+
 /* Lithium battery backup adds a share of the area price: 1.8 times on small
    boards, easing to 1.4 times on large ones. Internal, not shown on the site. */
 export const BATTERY = { small: 1.8, large: 1.4, from: 4, to: 40 };
