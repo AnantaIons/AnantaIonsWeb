@@ -1,24 +1,31 @@
 /* LED display prices, before GST. Set by the owner on 2026-12-30.
 
    ONE RULE for every board on the site (boardPrice below):
-     area of the board x rate per sq ft, and never less than the smallest order.
-   Change a number here and the design studio, ready boards, ready layouts,
-   display solutions, shop and llms.txt all follow. */
+     a fixed amount for the controller and power supply
+     + area of the board x rate per sq ft, and never less than the smallest order.
+   The fixed amount is spread over the board, so a bigger board costs less per
+   sq ft. Change a number here and the design studio, ready boards, ready
+   layouts, display solutions, shop and llms.txt all follow. */
 export const PRICES = {
-  single: { id: 'single', name: 'Single colour', price: 1800, smallest: 7999,
+  single: { id: 'single', name: 'Single colour', price: 1500, base: 1800, smallest: 5199,
     body: 'Amber, red, white or green. Clear and bright for notices, offers, timings and token numbers.' },
-  rgb: { id: 'rgb', name: 'Full colour', price: 3600, smallest: 12999,
+  rgb: { id: 'rgb', name: 'Full colour', price: 3150, base: 2400, smallest: 7999,
     body: 'Every colour, with logos and pictures. Made for shop fronts and advertising.' },
 };
 /* Shown above our board prices while the company is launching; set to '' when
-   that is over. There is no crossed-out price or percentage on purpose: a higher
-   price may be shown only if customers really pay it outside the offer
-   (Consumer Protection Act 2019, section 2(47)). */
+   that is over. */
 export const PRICE_LABEL = 'Launch price';
 
-/* Lithium battery backup adds a share of the area price: 1.8 times on small
-   boards, easing to 1.4 times on large ones. Internal, not shown on the site. */
-export const BATTERY = { small: 1.8, large: 1.4, from: 4, to: 40 };
+/* What these six boards really cost on this site from 22 Nov to 30 Dec 2026
+   (git history: 88f3bca to 7192fe3). Shown beside the new price with that date,
+   and hidden by itself after `show`. Never put a price here that was not really
+   asked: that is misleading pricing (Consumer Protection Act 2019, 2(47)). */
+export const EARLIER = { till: '30 Dec 2026', show: '2027-06-30', single: { mini: 7999, shop: 14999, max: 29999 }, rgb: { mini: 12999, shop: 27999, max: 59999 } };
+export const earlier = (kind, size, now) => { const was = EARLIER[kind]?.[size]; return was > now ? { was, less: Math.round((1 - now / was) * 100), till: EARLIER.till } : null; };
+
+/* Lithium battery backup adds its own rate per sq ft times a share: 1.8 on small
+   boards, easing to 1.4 on large ones. Internal, not shown on the site. */
+export const BATTERY = { small: 1.8, large: 1.4, from: 4, to: 40, single: 1800, rgb: 3600 };
 const batteryShare = (sqft) => BATTERY.small - (BATTERY.small - BATTERY.large) * Math.min(1, Math.max(0, (sqft - BATTERY.from) / (BATTERY.to - BATTERY.from)));
 
 export const INCLUDED = [
@@ -78,14 +85,15 @@ export const SERIES = [
 export const MAX_PANELS = 400;
 export const readyMade = (kind) => {
   const se = SERIES.find((x) => x.kind === kind);
-  return se.models.map((m) => ({ panels: SIZES[m.size].panels, name: `${se.name} ${SIZES[m.size].label}` }));
+  return se.models.map((m) => ({ panels: SIZES[m.size].panels, size: m.size, name: `${se.name} ${SIZES[m.size].label}` }));
 };
 export function boardPrice([across, down], kind = 'single', backup = false) {
   const P = PRICES[kind];
   const [w, h] = feet([across, down]); const sqft = w * h;
   const name = readyMade(kind).find((r) => r.panels[0] === across && r.panels[1] === down)?.name || null;
-  if (across * down > MAX_PANELS) return { sqft, price: null, name, smallest: false };
-  const area = sqft * P.price;
-  const total = Math.max(area, P.smallest) + (backup ? area * batteryShare(sqft) : 0);
-  return { sqft, price: Math.round(total / 100) * 100 - 1, name, smallest: area < P.smallest };
+  if (across * down > MAX_PANELS) return { sqft, price: null, name, smallest: false, perSqft: null };
+  const board = P.base + sqft * P.price;
+  const total = Math.max(board, P.smallest) + (backup ? sqft * BATTERY[kind] * batteryShare(sqft) : 0);
+  const price = Math.round(total / 100) * 100 - 1;
+  return { sqft, price, name, smallest: board < P.smallest, perSqft: Math.round(price / sqft) };
 }

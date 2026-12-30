@@ -779,13 +779,13 @@ function buildMask() {
 /* ---------- price ----------
    RATES is written at build time from src/content/pricing.js (scripts/prerender.mjs).
    priceOf() is the same rule as boardPrice() there; scripts/qa.mjs compares them. */
-const RATES = /*RATES*/{"single":{"rate":1800,"smallest":7999,"ready":[]},"rgb":{"rate":3600,"smallest":12999,"ready":[]},"battery":{"small":1.8,"large":1.4,"from":4,"to":40},"max":400,"wa":"917891147275"}/*END*/;
+const RATES = /*RATES*/{"single":{"rate":1500,"base":1800,"smallest":5199,"ready":[]},"rgb":{"rate":3150,"base":2400,"smallest":7999,"ready":[]},"battery":{"small":1.8,"large":1.4,"from":4,"to":40,"single":1800,"rgb":3600},"max":400,"wa":"917891147275"}/*END*/;
 const rs = n => '\u20B9' + n.toLocaleString('en-IN'), KINDS = { single: 'Single colour', rgb: 'Full colour' };
 function priceOf(pw, ph, kind, bat) {
-  const R = RATES[kind], B = RATES.battery, sqft = areaOf(pw, ph), area = sqft * R.rate;
+  const R = RATES[kind], B = RATES.battery, sqft = areaOf(pw, ph), area = R.base + sqft * R.rate;
   if (pw * ph > RATES.max) return null;
   const share = B.small - (B.small - B.large) * Math.min(1, Math.max(0, (sqft - B.from) / (B.to - B.from)));
-  return Math.round((Math.max(area, R.smallest) + (bat ? area * share : 0)) / 100) * 100 - 1;
+  return Math.round((Math.max(area, R.smallest) + (bat ? sqft * B[kind] * share : 0)) / 100) * 100 - 1;
 }
 window.priceOf = priceOf;
 const $ = id => document.getElementById(id);
@@ -794,7 +794,7 @@ function showPrice(pw, ph) {
   document.querySelectorAll('#opts button').forEach(b => {
     const p = priceOf(pw, ph, b.dataset.kind, false), on = b.dataset.kind === KIND;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
-    b.querySelector('strong').textContent = p ? rs(p) : 'Ask us'; b.querySelector('span').textContent = rs(RATES[b.dataset.kind].rate) + ' per sq ft';
+    b.querySelector('strong').textContent = p ? rs(p) : 'Ask us'; b.querySelector('span').textContent = p ? rs(Math.round(p / sqft)) + ' per sq ft' : '';
   });
   $('bat').closest('.opt').classList.toggle('on', bat);
   $('batp').textContent = price ? '+ ' + rs(priceOf(pw, ph, KIND, true) - priceOf(pw, ph, KIND, false)) : 'Ask us';
@@ -803,7 +803,7 @@ function showPrice(pw, ph) {
   const same = R.ready.find(r => r.panels[0] === pw && r.panels[1] === ph), size = sizeOf(pw, ph);
   $('pwhat').textContent = (RATES.label ? RATES.label + '. ' : '') + (same ? same.name + ', ' + KINDS[KIND].toLowerCase() : KINDS[KIND]) + (bat ? ' with battery' : '');
   $('pnum').textContent = price ? rs(price) : 'Ask us';
-  $('pgst').textContent = !price ? 'We quote a board this big for your site.' : '+ GST. ' + (sqft * R.rate < R.smallest ? 'This is our smallest order.' : 'Starting price for ' + size + ', ' + sqft + ' sq ft.');
+  $('pgst').textContent = !price ? 'We quote a board this big for your site.' : '+ GST. ' + (R.base + sqft * R.rate < R.smallest ? 'This is our smallest order.' : 'Starting price for ' + size + ', ' + sqft + ' sq ft.') + (same && same.was > price && !bat && RATES.show && Date.now() < Date.parse(RATES.show + 'T23:59:59+05:30') ? ' Was ' + rs(same.was) + ' till ' + RATES.till + '.' : '');
   const name = $('name').value || '';
   $('pgo').href = 'https://wa.me/' + RATES.wa + '?text=' + encodeURIComponent(
     'Hello Ananta Ions, I designed an LED board on your website.\nType: ' + KINDS[KIND] + (KIND === 'single' ? ', ' + LEDS[LED][0].toLowerCase() : '') + (bat ? ', with battery backup' : '') +

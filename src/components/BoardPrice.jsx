@@ -1,4 +1,4 @@
-import { boardPrice, inr, PRICES } from '../content/pricing.js';
+import { boardPrice, inr } from '../content/pricing.js';
 
 /* The only way a page shows the price of a board. The number comes from
    boardPrice(); data-board lets scripts/check-prices.mjs work it out again
@@ -8,7 +8,7 @@ export default function BoardPrice({ panels, kind = 'single', battery = false, c
   return (
     <>
       <Tag className={className} data-board={`${panels[0]}x${panels[1]}|${kind}|${battery ? 1 : 0}`}>{inr(p.price)}</Tag>
-      {note ? <p className="price-note">{p.smallest ? 'Smallest order' : `${p.sqft} sq ft at ${inr(PRICES[kind].price)}`}{battery ? ', plus battery' : ''}, + GST</p> : null}
+      {note ? <p className="price-note">{p.smallest ? 'Smallest order' : `${inr(p.perSqft)} per sq ft`}{battery ? ' with battery' : ''}, + GST</p> : null}
     </>
   );
 }

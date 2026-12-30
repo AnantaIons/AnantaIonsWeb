@@ -79,7 +79,7 @@ for (const p of listed) {
 const link = (p) => `- [${p.title.split(' | ')[0]}](${at(mdPath(p.route))}): ${p.description}`;
 const group = (test) => docs.filter(({ p }) => test(p)).map(({ p }) => link(p)).join('\n');
 
-const price = (x) => `- ${x.name}: ${inr(x.price)} per sq ft, smallest order ${inr(x.smallest)}. ${x.body}`;
+const price = (x) => `- ${x.name}: ${inr(x.base)} for the controller and power supply + ${inr(x.price)} per sq ft, smallest order ${inr(x.smallest)}. ${x.body}`;
 
 const llms = `# ${site.name}
 
@@ -103,7 +103,7 @@ ${SERIES.map((se) => `${se.name} series — ${se.tag.toLowerCase()}:\n` + se.mod
 
 ## LED display prices, by size
 
-Sizes are width x height in steps of one panel: 1 ft wide, 0.5 ft high. Price = area of the board x rate per sq ft, never less than the smallest order. Lithium battery backup costs extra; the design studio on the Displays page shows it.
+Sizes are width x height in steps of one panel: 1 ft wide, 0.5 ft high. Price = a fixed amount for the controller and power supply + area of the board x rate per sq ft, never less than the smallest order, so a bigger board costs less per sq ft. Lithium battery backup costs extra; the design studio on the Displays page shows it.
 
 ${PRICES.single && price(PRICES.single)}
 ${PRICES.rgb && price(PRICES.rgb)}

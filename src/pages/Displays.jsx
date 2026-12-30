@@ -75,7 +75,7 @@ export default function Displays() {
 
         <Section soft labelledBy="boards-title" id="boards">
           <SectionHead id="boards-title" title="Boards and prices"
-            lede="Jyoti is single colour, for clear text. Rangoli is full colour, for logos and pictures. Every price includes the panels, controller, power supply, frame, testing and set-up." />
+            lede="Jyoti is single colour, for clear text. Rangoli is full colour, for logos and pictures. Every price includes the panels, controller, power supply, frame, testing and set-up, and a bigger board costs less per sq ft." />
           <BoardSeries />
           <h3 className="d-3 payback__title">When does it pay for itself?</h3>
           <Payback />
