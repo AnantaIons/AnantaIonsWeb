@@ -1,5 +1,5 @@
 import Mark from './Mark.jsx';
-import Pair from './Pair.jsx';
+import Cycle from './Cycle.jsx';
 import WhatsAppFab from './WhatsAppFab.jsx';
 import { path } from '../lib/paths.js';
 import { contact, nav } from '../content/site.js';
@@ -13,7 +13,7 @@ export default function SiteFooter() {
   const tel = contact.phone.value.replace(/\s/g, '');
   return (
     <footer className="site-footer">
-      <Pair />
+      <Cycle />
       <div className="container">
         <div className="site-footer__top">
           <Mark size={56} />

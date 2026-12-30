@@ -29,6 +29,16 @@ const TEMPLATES = [
     ],
   },
   {
+    id: 'saree', title: 'Saree and handloom shop', img: '/work/web-saree.webp', alt: 'An online saree shop on a laptop and a phone, with a Banarasi saree on its own page',
+    lede: 'For boutiques, weavers and clothing brands who want to sell online.', note: 'Shown with sample sarees and prices.',
+    facts: [
+      ['Every fold, up close', 'Front, back and pallu of each saree, with a full-size view.'],
+      ['Find it fast', 'Search by name or colour, filter by collection, sort by price.'],
+      ['A bag that remembers', 'Quantities, stock checks and an order request to the shop.'],
+      ['The owner runs it', 'Add a saree, change its price or stock and upload photos, without a developer.'],
+    ],
+  },
+  {
     id: 'property', title: 'Property website', img: '/work/web-property.webp', alt: 'A property website on a laptop and a phone, with a search by city, type and budget',
     lede: 'For agents and builders who sell, rent and list property.', note: 'Shown with sample listings.',
     facts: [
@@ -59,6 +69,7 @@ const Template = ({ t, flip }) => (
    it is live, and our own site is called our own. */
 const BUILT_FOR = [
   { name: 'The Vilasta', what: 'Property website, being built now' },
+  { name: 'Laxmi Handlooms and Sarees', what: 'Online saree shop, on trial now' },
   { name: 'Kota Quantum Valley', what: 'Our own free learning website', href: 'https://kotaquantumvalley.in' },
 ];
 

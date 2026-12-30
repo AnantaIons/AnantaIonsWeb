@@ -1,0 +1,66 @@
+"""The strip at the foot of every page: one product from the first idea to people using it.
+   The product is our own ring, so each stage shows the same object growing up.
+   python3 cycle.py <out dir> [draft]    writes cycle.png and cycle.json (where each stage stands, in %)."""
+import sys,os
+HERE=os.path.dirname(os.path.abspath(__file__))+'/'
+exec(open(HERE+'props.py').read().split("PARTS={")[0].replace("HERE=os.path.dirname(os.path.abspath(__file__))+'/'",""))
+import json
+from bpy_extras.object_utils import world_to_camera_view as wv
+R=math.radians; GAP=3.05; X=[(i-3)*GAP for i in range(7)]; A0,A1=R(65),R(385)
+PAPER=mat('paper',(.80,.72,.60),0,.8); INK=mat('ink',(.10,.045,.025),0,.7); WOOD=mat('wood',(.23,.105,.045),0,.42,coat=.3); CLOTH=[mat('c%d'%i,c,0,.75) for i,c in enumerate([(.42,.13,.06),(.10,.14,.17),(.62,.42,.14)])]; SKIN=mat('skin',(.36,.19,.11),0,.6)
+SPARK=mat('spark',(.92,.55,.14),1,.10,emit=(1,.40,.05),es=.85); GRN=mat('grn',(.2,.9,.5),0,.4,emit=(.22,.95,.5),es=3.0); GLASSB=mat('glassb',(.010,.009,.009),0,.06,coat=1); SOFTW=mat('softw',(1,.8,.55),0,.5,emit=(1,.66,.34),es=1.1)
+def up(f,x,y=0,z=0,tilt=72,turn=0,s=1.0):       # draw flat, then stand it up
+    g=group(new(f),(x,y,z),(R(tilt),0,R(turn))); g.scale=(s,s,s); return g
+def lamp(x,y,z,e,c=(1,.62,.28),r=.12): l=bpy.data.lights.new('p','POINT'); l.energy=e; l.color=c; l.shadow_soft_size=r; o=link(bpy.data.objects.new('p',l)); o.location=(x,y,z)
+def ball(x,y,z,r,m): sphere(x,y,z,r,m,40)
+def body(ring=True,ion=True,face=True,rm=COPPER):
+    if face: cyl(0,0,.02,.60,.14,DARKM,.03,96); cyl(0,0,.16,.56,.012,GLASSB,.004,96)
+    if ring: arc_band(.62,.90,.24,A0,A1,rm,n=140); arc_band(.655,.665,.246,A0,A1,GOLDP,n=140); arc_band(.855,.865,.246,A0,A1,GOLDP,n=140)
+    if ion: ball(.76*math.cos(R(45)),.76*math.sin(R(45)),.14,.135,SPARK)
+def board_():
+    cyl(0,0,0,.86,.05,MASK,.01,96); arc_band(.80,.835,.054,0,R(359.9),GOLD,n=120)
+    for i in range(22):
+        a=R(i*360/22+4); r0,r1=.34+.05*(i%3),.74; strip([(r0*math.cos(a),r0*math.sin(a)),((r0+.16)*math.cos(a),(r0+.16)*math.sin(a)),(r1*math.cos(a+.10),r1*math.sin(a+.10))],.016,.049,TRACE); cyl(r1*math.cos(a+.10),r1*math.sin(a+.10),.05,.030,.006,GOLD,0,16)
+    box(0,0,.05,.42,.42,.07,EPOXY,.01); [box(s*.235,-.17+j*.068,.05,.05,.03,.03,STEEL,0) for s in(-1,1) for j in range(6)]; [box(-.17+j*.068,s*.235,.05,.03,.05,.03,STEEL,0) for s in(-1,1) for j in range(6)]; ringmark(0,0,.121,.09)
+    bits(.05,[(.50,.18,.4),(-.52,.12,-.3),(.36,-.46,1.0),(-.30,-.52,2.0),(.06,.56,0),(-.40,.44,.8)])
+def stage1():
+    x=X[0]; ball(x,0,1.12,.27,SPARK); lamp(x,-.1,1.12,34); cyl(x,0,0,.52,.05,COPPER,.015,80); cyl(x,0,.05,.44,.012,GLASSB,.004,80)
+    for a,b,r in((74,18,.62),(68,-36,.78)):
+        o=arc_band(r-.013,r+.013,.02,0,R(359.9),GOLDP,n=140); o.location=(x,0,1.12); o.rotation_euler=(R(a),R(b),0)
+def stage2():
+    def f():
+        box(0,0,0,1.62,1.98,.022,PAPER,.004); z=.0225
+        for r0,r1 in((.50,.512),(.70,.712)): o=arc_band(r0,r1,.003,A0,A1,INK,n=100); o.location=(0,.10,z)
+        for a in(A0,A1): strip([(.5*math.cos(a),.10+.5*math.sin(a)),(.71*math.cos(a),.10+.71*math.sin(a))],.011,z,INK)
+        o=arc_band(.085,.097,.003,0,R(359.9),INK,n=40); o.location=(.605*math.cos(R(45)),.10+.605*math.sin(R(45)),z)
+        for p in([(-.78,.10),(.78,.10)],[(0,-.70),(0,.90)],[(-.71,-.76),(.71,-.76)],[(-.71,-.82),(-.71,-.70)],[(.71,-.82),(.71,-.70)],[(0,.10),(.42,.52)]): strip(p,.006,z,INK)
+        [box(.40,-.86-i*.045,z,.5-.12*i,.012,.002,INK,0) for i in range(2)]
+    up(f,X[1],.1,.96,74,-7); 
+    def pen(): cyl(0,0,0,.045,1.15,GOLD,.004,6); cyl(0,0,1.15,.045,.10,COPPER,.004,24); v=mesh('tip',[(.045*math.cos(i*math.pi/6),.045*math.sin(i*math.pi/6),0) for i in range(12)]+[(0,0,-.16)],[(i,(i+1)%12,12) for i in range(12)],WOOD)
+    group(new(pen),(X[1]+.52,-.62,.05),(0,R(82),R(24)))
+def stage3(): up(board_,X[2],0,.95,72,-5,1.0); box(X[2],.30,0,.5,.3,.34,DARKM,.02)
+def stage4():
+    x=X[3]; box(x,0,0,2.0,1.25,.07,WOOD,.02); up(board_,x-.12,.18,.98,76,-8,.86); up(lambda:arc_band(.62,.90,.22,R(150),R(385),COPPER,n=90),x-.12,.02,1.02,76,-8,.98)
+    for i,(m,dx) in enumerate(((mat('wr',(.55,.05,.03),0,.4),.0),(mat('wk',(.02,.02,.02),0,.4),.07),(mat('wy',(.75,.45,.05),0,.4),.14))): tube([(x+.45+dx,-.10,.62),(x+.80+dx*.6,-.40,.80-dx),(x+.86,-.45,.34),(x+.62+dx,-.42,.10)],.017,m,res=8)
+    box(x+.66,-.40,.07,.44,.26,.10,EPOXY,.01); box(x+.80,-.46,.17,.05,.05,.012,GRN,0); [cyl(x+s*.9,-.5,.07,.03,.05,GOLD,.005,16) for s in(-1,1)]
+def stage5():
+    x=X[4]; up(lambda:body(),x-.52,.05,.86,80,6,.84); box(x-.52,.16,0,.52,.34,.16,DARKM,.02)
+    box(x+.66,.15,0,.98,.62,1.12,SHELL,.04); box(x+.66,-.165,.40,.80,.02,.60,GLASSB,.01); tube([(x+.30+i*.018,-.185,.70+.16*math.sin(i*.52)*(1 if 8<i<34 else .25)) for i in range(41)],.011,GRN,res=4); [cyl(x+.40+i*.17,-.17,.17,.045,.05,GOLD if i<2 else COPPER,.008,24) for i in range(4)]
+    for m,a in((mat('pr',(.55,.05,.03),0,.4),.0),(mat('pk',(.02,.02,.02),0,.4),.12)): tube([(x+.42+a,-.20,.22),(x+.22,-.62,.10),(x-.15+a,-.62,.16),(x-.24+a,-.24,.62-a)],.017,m,res=8)
+def stage6():
+    x=X[5]; up(lambda:body(),x,0,1.02,82,-10,1.06); cyl(x,.05,0,.50,.10,DARKM,.02,80); cyl(x,.05,.10,.47,.012,GOLD,.004,80); lamp(x+.55,-.45,1.55,9)
+def person(x,y,h,m,turn=0,arm=False):
+    k=h/1.45; v=[]; prof=[(0,.0),(.20,.0),(.215,.10),(.17,.48),(.205,.80),(.215,.96),(.15,1.08),(.06,1.12),(0,1.12)]; n=36
+    for r,z in prof: v+=[(x+r*k*math.cos(2*math.pi*i/n),y+r*k*.78*math.sin(2*math.pi*i/n),z*k) for i in range(n)]
+    f=[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(len(prof)-1) for i in range(n)]; mesh('body',v,f,m,True); ball(x,y,1.29*k,.145*k,SKIN)
+    s=1 if turn>0 else -1; tube([(x+s*.17*k,y-.02,.98*k),(x+s*.30*k,y-.16,.76*k),(x+s*(.52 if arm else .26)*k,y-.20,(.90 if arm else .52)*k)],.045*k,m,res=8); ball(x+s*(.54 if arm else .26)*k,y-.21,(.92 if arm else .50)*k,.05*k,SKIN)
+def stage7():
+    x=X[6]; cyl(x,.35,0,.10,.86,DARKM,.02,32); cyl(x,.35,0,.34,.05,GOLD,.01,60); up(lambda:body(),x,.22,1.42,84,0,.80); lamp(x+.2,-.9,2.0,16); person(x-.86,-.05,1.50,CLOTH[0],1,True); person(x+.92,.0,1.62,CLOTH[1],-1,False); person(x+.40,-.52,.98,CLOTH[2],-1,True)
+floor(mat('fl2',(.0030,.0028,.0026),0,.13))
+for k in range(3): strip([(-13,-1.02-.07*k),(13,-1.02-.07*k)],.018 if k else .03,.004,GOLD if not k else TRACE)
+for x in X: o=arc_band(.075,.105,.012,0,R(359.9),GOLDP,n=48); o.location=(x,-1.02,0); cyl(x,-1.02,0,.045,.02,SPARK,.004,24)
+for f in(stage1,stage2,stage3,stage4,stage5,stage6,stage7): f()
+area((0,5.5,6.4),(0,0,.6),22,1.2,1250,(1,.86,.70)); area((0,-6,8.0),(0,0,.8),20,2.6,760,(1,.94,.86)); area((-13,-3,3.4),(0,0,.8),2,4,420,(1,.80,.58)); area((13,-3,3.4),(0,0,.8),2,4,420,(1,.74,.50))
+W,H=2400,420; k=.42 if DRAFT else 1; setup(int(W*k),int(H*k),16 if DRAFT else 110); S.cycles.max_bounces=5
+d=Vector((0,-math.cos(R(9)),math.sin(R(9)))); t=Vector((0,0,.80)); r=Vector((1,0,0)); M=Matrix((r,d.cross(r),d)).transposed().to_4x4(); M.translation=t+d*30; CO.matrix_world=M; cam.type='ORTHO'; cam.ortho_scale=23.0; cam.dof.use_dof=False
+bpy.context.view_layer.update(); json.dump({'x':[round(wv(S,CO,Vector((x,-1.02,0))).x*100,2) for x in X],'line':round((1-wv(S,CO,Vector((0,-1.02,0))).y)*100,2)},open(OUT+'cycle.json','w')); shot(OUT+'cycle.png'); print('CYCLEDONE',open(OUT+'cycle.json').read())

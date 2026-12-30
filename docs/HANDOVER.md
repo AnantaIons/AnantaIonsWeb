@@ -72,7 +72,7 @@ Vite and Preact. Every page is prerendered to plain HTML, then made interactive.
 src/content/      all text and data: divisions, projects, research, approach, pricing, catalogue, journal
 src/lib/pages.js  every route, title and description
 src/pages/        one file per page        src/entries/  one client entry per page
-src/components/   Opening, Universe, planets, StageRing, ProjectDemo, MarkConstruction, Pair, Masthead, Ui ...
+src/components/   Opening, Universe, planets, StageRing, ProjectDemo, MarkConstruction, Cycle, Masthead, Ui ...
 src/styles/       aurum.css (identity and layout), parts.css (shop, LED and form tools), tune.css (last adjustments)
 public/world/     rendered 3D pictures and the camera move
 ```
@@ -98,7 +98,7 @@ Without JavaScript, without WebGL, or with reduced motion, every page still work
 - Colours: black `#080808`, panels `#0E0D0C` and `#171513`, gold `#CFA250`, copper `#B86B43` (small text `#D98F63`), white, warm grey `#B5ADA3`.
 - Type: Jost for headings, Manrope for reading, Noto Sans Devanagari for अनन्त. All self-hosted.
 - Buttons are pills. Panels and pictures have square corners. The stage ring is the brand mark filled as far as a project has got.
-- The line above the footer is a twisted pair, one gold strand and one copper (`Pair.jsx`, rendered by `scripts/world-3d/wire.py`), with a light running through it. No infinity symbol: the owner does not want it.
+- The strip above the footer shows one product from idea to people using it: idea, drawing, circuit, prototype, testing, product, in people's hands (`Cycle.jsx`, rendered by `scripts/world-3d/cycle.py`). It replaced the gold and copper cable. The owner turned down an infinity symbol there.
 - **LED colours:** single-colour boards come in amber, red, white and green, and a visitor can switch the colour of all of them (`LedPicker.jsx`). Rangoli boards are drawn in moving full colour (`RgbBoard.jsx`). Unlit LEDs stay dark; only lit ones glow.
 - The footer stays short. It never repeats links that the header shows.
 - On a wide screen the header moves to the left wall once you scroll (`Masthead.jsx`, `.is-rail` in `tune.css`). `--gutter` keeps that margin free from the start, so nothing shifts. Phones keep the top bar.
