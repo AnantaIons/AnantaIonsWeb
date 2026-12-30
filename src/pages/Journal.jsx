@@ -13,7 +13,7 @@ export default function Journal() {
       <PageHero
         eyebrow="Ananta Journal"
         title={<>Notes from the <span className="hl">workbench</span></>}
-        lede="Practical guides on LED displays, electronics, embedded systems and websites, written for people who need to make a decision, not pass an exam."
+        lede="Practical guides on electronics, embedded systems and websites, written for people who need to make a decision, not pass an exam."
       />
       <Section labelledBy="list-title">
         <h2 className="visually-hidden" id="list-title">Articles</h2>

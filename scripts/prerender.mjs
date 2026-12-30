@@ -12,6 +12,8 @@ import { readFile, writeFile, rm } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { pages } from '../src/lib/pages.js';
+import { PRICES, MAX_PANELS, readyMade } from '../src/content/pricing.js';
+import { contact } from '../src/content/site.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SSR_OUT = resolve(ROOT, '.ssr-tmp');
@@ -38,10 +40,22 @@ for (const page of pages) {
     throw new Error(`prerender: no <!--app--> marker in ${page.file}`);
   }
   const markup = render(page.component, page.props || {});
-  await writeFile(file, shell.replace('<!--app-->', markup), 'utf8');
+  /* A browser can keep a page from before an update, whose script no longer
+     exists. Then nothing on the page would react, so load the new page, once. */
+  const html = shell.replace('<!--app-->', markup).replace(/<script type="module" crossorigin src=/g,
+    `<script type="module" crossorigin onerror="try{if(!sessionStorage.fresh){sessionStorage.fresh=1;location.reload()}}catch(e){}" src=`);
+  await writeFile(file, html, 'utf8');
   injected += 1;
   console.log(`prerender: ${page.file}  ${(markup.length / 1024).toFixed(1)} kB of HTML`);
 }
 
 await rm(SSR_OUT, { recursive: true, force: true });
 console.log(`prerender: ${injected} pages rendered`);
+
+/* The board designer is a plain page: give it the site's real prices. */
+const designer = resolve(ROOT, 'dist/display-designer.html');
+const rates = JSON.stringify({ rate: PRICES.rgb.price, max: MAX_PANELS, wa: contact.whatsapp.value, ready: readyMade('rgb') });
+const before = await readFile(designer, 'utf8');
+if (!/\/\*RATES\*\/.*\/\*END\*\//.test(before)) throw new Error('prerender: no RATES marker in display-designer.html');
+await writeFile(designer, before.replace(/\/\*RATES\*\/.*\/\*END\*\//, () => rates), 'utf8');
+console.log('prerender: designer prices written');

@@ -247,9 +247,103 @@ def learn():
         tube(pts,.026,(GOLD,WIRE,COPPER,EPOXY)[k],res=3)
     cyl(2.35,-.6,0,.13,.05,GOLDP,.01); b=new(lambda:(cyl(0,0,0,.055,2.3,DARKM,.01,32),cyl(0,0,2.3,.032,.22,STEEL,.01,24),cyl(0,0,-.02,.057,.5,COPPER,.01,32))); group(b,(2.2,-1.5,.07),(math.radians(90),0,math.radians(-28)))
     lights(2.0,front=330); aim((-.75,-.1,.2),-66,32,10.2,55,(0,0),5)
+ANT=mat('ant',(.86,.55,.17),1,.42)
+SOL=mat('sol',(.017,.016,.0155),0,.34,coat=.35)
+def gull(x,y,z,L,W,n,h=.15,sides=2,pin=None):          # chip with bent gold legs on two or four sides
+    box(x,y,z+.03,L,W,h,EPOXY,.018); p=pin or (L-.12)/(n-1)
+    def leg(cx,cy,ux,uy): box(cx+ux*.035,cy+uy*.035,z+.06,.05 if ux else p*.5,.05 if uy else p*.5,.05,GOLD,0); box(cx+ux*.075,cy+uy*.075,z,.03 if ux else p*.5,.03 if uy else p*.5,.10,GOLD,0); box(cx+ux*.125,cy+uy*.125,z,.09 if ux else p*.5,.09 if uy else p*.5,.022,GOLD,0)
+    for i in range(n):
+        t=(i-(n-1)/2)*p
+        for q in(-1,1):
+            leg(x+t,y+q*W/2,0,q)
+            if sides==4: leg(x+q*L/2,y+t,q,0)
+    cyl(x-L/2+.09,y-W/2+.09 if sides==4 else y-W/2+.08,z+.03+h,.028,.002,DARKM,0,20)
+def bus(path,k,pit,z,sh=(0,1),w=.015):
+    for i in range(k):
+        o=(i-(k-1)/2)*pit; strip([(x+sh[0]*o,y+sh[1]*o) for x,y in path],w,z-.0035,TRACE)
+    for i in range(k): o=(i-(k-1)/2)*pit; [cyl(q[0]+sh[0]*o,q[1]+sh[1]*o,z,.02,.005,TRACE,0,14) for q in(path[0],path[-1])]
+def label(t,x,y,z,size,m=None,rot=0,al='CENTER'):
+    cu=bpy.data.curves.new('t','FONT'); cu.body=t; cu.size=size; cu.align_x=al; cu.align_y='CENTER'; cu.extrude=.0006; cu.materials.append(m or SILK); o=link(bpy.data.objects.new('t',cu)); o.location=(x,y,z); o.rotation_euler[2]=rot; return o
+MARK_=mat('laser',(.20,.19,.18),0,.7)
+def controller():
+    global MARKS
+    floor(); W,H=5.3,3.4; box(0,0,.10,W,H,.075,SOL,.05); z=.175
+    for sy in(-1,1): box(0,sy*(H/2+.001),.128,W*.97,.006,.02,GOLD,0)
+    for sx in(-1,1): box(sx*(W/2+.001),0,.128,.006,H*.95,.02,GOLD,0)
+    for x in(-1,1):
+        for y in(-1,1): o=arc_band(.075,.14,.008,0,2*math.pi,ANT,z=z,n=48); o.location=(x*(W/2-.2),y*(H/2-.2),z); cyl(x*(W/2-.2),y*(H/2-.2),z,.074,.003,EPOXY,0,32)
+    rr=random.Random(5)                                  # quiet routing under everything, kept out of the antenna corner
+    for k in range(120):
+        x,y=rr.uniform(-2.3,1.9),rr.uniform(-1.4,1.4); L=rr.uniform(.25,.8); d=rr.choice((-1,1))*rr.uniform(.06,.24)
+        p=[(x,y),(x+L*.45,y),(x+L*.45+abs(d),y+d),(x+L+abs(d),y+d)]
+        if any(a>1.02 and b>.42 for a,b in p) or any(abs(a)>2.42 or abs(b)>1.5 for a,b in p): continue
+        strip(p,.010,z-.0045,UNDER if k%3 else TRACE); [cyl(q[0],q[1],z,.016,.004,TRACE,0,12) for q in(p[0],p[-1])]
+    bus([(.62,.06),(.86,.06),(.96,-.04),(1.14,-.04)],7,.062,z); bus([(-.02,-.62),(-.02,-.74),(.18,-.94),(.28,-.94)],6,.055,z,(.8,.6)); bus([(1.18,-1.0),(1.42,-1.0),(1.58,-1.16),(1.78,-1.16)],5,.09,z)
+    bus([(-1.42,.80),(-1.05,.80),(-.80,.55),(-.80,.38),(-.68,.30)],3,.06,z,(.7,.7),.026); bus([(.18,.68),(.18,.86),(.46,1.12),(1.16,1.12)],1,.05,z,(0,1),.03); bus([(-2.12,-.62),(-1.62,-.62),(-1.12,-.12),(-.70,-.12)],2,.07,z); bus([(-.98,-.50),(-.86,-.38),(-.70,-.30)],2,.07,z,(.7,-.7))
+    gull(-.06,.06,z,1.06,1.06,16,.13,4)                                                  # microcontroller
+    ax,ay=1.24,.90; P=[(ax-.08,1.12),(ax,1.12)]                                          # antenna
+    for i in range(6): P+=[(ax+i*.19,ay+(.50 if i%2==0 else .02)),(ax+(i+1)*.19,ay+(.50 if i%2==0 else .02))]
+    strip(P,.05,z,ANT)
+    for i in range(16): t=i/15; box(1.10+1.30*t,.70,z,.045,.012,.003,SILK,0); (box(1.08,.70+.84*t,z,.012,.03,.003,SILK,0) if i%2==0 else None)
+    box(-1.92,.80,z+.03,.62,.36,.17,EPOXY,.02); box(-1.92,1.03,z,.34,.16,.03,STEEL,.006); [box(-1.92+q*.21,.56,z,.09,.18,.035,GOLD,.004) for q in(-1,0,1)]   # regulator
+    for x,y in((-1.22,1.22),(-1.60,1.38)): box(x,y,z,.26,.26,.05,EPOXY,.02); cyl(x,y,z+.04,.115,.25,STEEL,.02,48); cyl(x,y,z+.286,.10,.006,DARKM,0,40)
+    box(-2.28,.22,z,.36,.36,.16,EPOXY,.05); arc_band(.05,.13,.01,0,2*math.pi,WIRE,z=z+.16,n=40).location=(-2.28,.22,z+.158)
+    box(-1.12,-.62,z,.40,.18,.10,STEEL,.045); [box(-1.12+q*.23,-.62,z,.07,.13,.03,GOLD,0) for q in(-1,1)]                                                   # crystal
+    gull(.72,-.94,z,.86,.40,10,.13)                                                      # level shifter
+    box(1.72,-.06,z,1.06,.92,.05,DARKM,.01); box(1.72,-.06,z+.05,.98,.84,.15,STEEL,.035); [box(1.72+(i-4.5)*.10,-.06+q*.475,z,.05,.05,.056,GOLD,0) for i in range(10) for q in(-1,1)]; cyl(1.36,.26,z+.2,.028,.002,DARKM,0,20)   # gsm
+    cyl(2.42,.30,z,.075,.07,GOLDP,.008,32); cyl(2.42,.30,z+.07,.03,.03,GOLD,.004,20)
+    box(2.20,-1.16,z,.52,.86,.36,EPOXY,.025)                                             # connector
+    for i in range(4): y=-1.46+i*.20; cyl(2.16,y,z+.36,.072,.012,GOLDP,.006,32); box(2.16,y,z+.370,.11,.018,.004,EPOXY,0); box(2.462,y,z+.07,.006,.13,.15,DARKM,0)
+    box(-2.46,-.62,z,.52,.60,.21,STEEL,.07); box(-2.721,-.62,z+.055,.006,.42,.10,EPOXY,.0); [box(-2.17,-.62+i*.055,z,.10,.028,.018,GOLD,0) for i in range(-4,5)]     # usb
+    bits(z,[(-.78,.92,0),(-.52,.92,0),(-.26,.92,0),(.46,.86,1.57),(.80,.62,0),(.80,.48,0),(-1.42,.28,1.57),(-1.24,.28,1.57),(-1.42,-.95,0),(-1.42,-1.10,0),(-.62,-.86,1.57),(-.46,-.86,1.57),(-.30,-1.12,0),(1.30,-.72,0),(1.52,-.72,0),(1.94,-.68,1.57),(-1.80,-1.05,1.57),(-1.96,-1.05,1.57),(.72,-1.36,0),(.96,-1.36,0),(.48,-1.36,0),(-1.86,-.20,0),(-1.86,-.05,0)])
+    box(-.72,-1.36,z,.09,.06,.05,LEDC,.004); box(-.50,-1.36,z,.09,.06,.05,PGLOW,.004); [ (box(x,-1.32,z,.24,.20,.09,STEEL,.012),cyl(x,-1.32,z+.09,.05,.03,GOLD,.006,24)) for x in(-1.16,-1.02+.0) if x<-1.1]
+    header(-2.05,1.42-.02,2,.1,z)
+    for t,x,y,q in(('U1',-.80,.74,.10),('U2',.18,-1.20,.09),('U3',1.26,-.62,.09),('U4',-2.30,1.06,.09),('Y1',-1.12,-.46,.085),('L1',-2.28,.48,.085),('J1',-2.10,-1.02,.09),('J2',1.80,-1.50,.09),('C7',-1.60,1.18,.07),('C8',-1.22,1.02,.07),('R1',-.78,1.02,.065),('R2',-.52,1.02,.065),('R3',-.26,1.02,.065),('C1',1.30,-.82,.065),('C2',1.52,-.82,.065),('D1',-.72,-1.26,.065),('D2',-.50,-1.26,.065),('RESET',-1.16,-1.50,.065),('ANT1',1.36,1.50,.08),('3V3',-1.50,.62,.07),('USB',-2.42,-1.02,.07)): label(t,x,y,z,q)
+    label('Ananta Ions',-1.72,-1.40,z,.17); [label(c,1.90,-1.46+i*.20,z,.07) for i,c in enumerate(('GND','OUT','IN','5V'))]
+    for t,x,y,h,q in(('MCU',-.06,.18,.181,.17),('32-BIT',-.06,-.01,.181,.10),('2650',-.06,-.16,.181,.08),('3.3 / 5 V',.72,-.90,.161,.09),('2650',.72,-1.01,.161,.07),('3.3 V',-1.92,.79,.2,.10)): label(t,x,y,z+h,q,MARK_)
+    label('GSM',1.72,.02,z+.2005,.17,DARKM); label('4G  GPS',1.72,-.18,z+.2005,.075,DARKM) if False else None
+    for x,y in[(a,b) for a in(-1.7,-.3,1.1) for b in(-1.55,1.55)]+[(-2.5,-.1),(2.5,.72)]: cyl(x,y,z,.034,.006,TRACE,0,16)
+    lights(2.3,front=380); area((-1.5,-4.2,2.2),(0,0,.2),4,.7,60,(1,.80,.55)); area((5,3.5,3.2),(1.6,.6,.2),2.6,2.6,70,(1,.86,.66)); aim((-.02,.0,.08),-83,50,11.0,62,(0,0),9,(0,0,.2))
+    bpy.context.view_layer.update(); from bpy_extras.object_utils import world_to_camera_view as wv
+    import json; M={'mcu':(-.06,.06,.34),'antenna':(1.80,1.16,.18),'regulator':(-1.92,.80,.38),'crystal':(-1.12,-.62,.28),'shifter':(.72,-.94,.34),'gsm':(1.72,-.06,.38),'connector':(2.20,-1.16,.55),'usb':(-2.42,-.62,.40)}
+    json.dump({k:[round(q.x*100,1),round((1-q.y)*100,1)] for k,p in M.items() for q in [wv(S,CO,Vector(p))]},open(OUT+'pcb.json','w'))
+def nameword():      # the word Ananta in Devanagari, cut from solid copper, with an ion in orbit
+    import json
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    J=json.load(open(HERE+'tex/ananta.json')); k=1/300
+    def area_(p): return sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(p,p[1:]+p[:1]))
+    big=max(J['p'],key=lambda p:abs(area_(p))); sg=1 if area_(big)>0 else -1
+    U=unary_union([Polygon(p).buffer(0) for p in J['p'] if area_(p)*sg>0]); U=U.difference(unary_union([Polygon(p).buffer(0) for p in J['p'] if area_(p)*sg<0])).simplify(.6)
+    x0,y0,x1,y1=U.bounds; cx=(x0+x1)/2; G=list(U.geoms) if U.geom_type=='MultiPolygon' else [U]
+    cu=bpy.data.curves.new('word','CURVE'); cu.dimensions='2D'; cu.fill_mode='BOTH'; cu.extrude=.26; cu.bevel_depth=.032; cu.bevel_resolution=3; cu.offset=-.03
+    for g in G:
+        for r in [g.exterior]+list(g.interiors):
+            c=list(r.coords)[:-1]; sp=cu.splines.new('POLY'); sp.points.add(len(c)-1); sp.use_cyclic_u=True
+            for q,(x,y) in zip(sp.points,c): q.co=((x-cx)*k,(y-y0)*k,0,1)
+    CW=mat('cword',(.82,.36,.17),1,.27); cu.materials.append(CW); o=link(bpy.data.objects.new('word',cu)); o.rotation_euler=UPR; o.location=(0,0,.05); H=(y1-y0)*k; W=(x1-x0)*k
+    print('WORD',round(W,2),round(H,2))
+    FL=mat('fl',(.0045,.0042,.0040),0,.20); FL.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=.17; floor(FL)
+    rr=random.Random(4)                                   # traces in the floor, running out from under the word
+    for i in range(34):
+        x=-W/2+.1+i*(W-.2)/33; s=-1 if i%2 else 1; L=rr.uniform(.8,3.6); d=rr.choice((-1,1))*rr.uniform(.3,1.4); y=s*.45
+        p=[(x,y),(x,y+s*L),(x+d,y+s*(L+abs(d))),(x+d,y+s*(L+abs(d)+rr.uniform(.5,5)))]; strip(p,.022,0,TRACE); cyl(p[-1][0],p[-1][1],0,.05,.008,TRACE,0,20)
+    # the orbit: open, like the ring in the mark, with the ion in its gap
+    R=W*.60; tilt=(math.radians(17),math.radians(-9),0); a_=math.radians(-52); gap=math.radians(7)
+    ring=[]; N=240
+    for i in range(N+1): t=a_+gap+(2*math.pi-2*gap)*i/N; ring.append((R*math.cos(t),R*.62*math.sin(t),0))
+    b=new(lambda:(tube(ring,.030,GOLDP,res=6),sphere(R*math.cos(a_),R*.62*math.sin(a_),0,.21,IONM)))
+    group(b,(0,0,.05+H*.50),tilt)
+    lights(2.6,back=620,side=150,front=260); area((-6,-3.5,3.2),(0,0,1),2.2,3.2,150,(1,.66,.42)); area((0,5,4.5),(0,0,1),8,.8,260,(1,.74,.48))
+    for p,sx,sy,pw,c in(((-4.5,-8,.5),1.6,3,42,(1,.72,.50)),((3.6,-9,.2),5,.9,22,(1,.78,.56)),((.5,-8,3.6),6,.5,30,(1,.84,.66))):
+        area(p,(0,0,1.1),sx,sy,pw,c); bpy.context.scene.collection.all_objects[-1].visible_camera=False
+    for q in bpy.data.objects:
+        if q.type=='LIGHT': q.visible_camera=False
+    e=link(bpy.data.objects.new('il',bpy.data.lights.new('il','POINT'))); e.data.energy=14; e.data.color=(1,.62,.25); e.data.shadow_soft_size=.2; bpy.context.view_layer.update(); e.location=[q for q in b if q.name.startswith('sph')][0].matrix_world.translation+Vector((0,-.32,.1))
+    aim((0,0,.05+H*.44),-94,11,16.6,60,(0,0),4,(0,-.3,H*.5))
 PARTS={'p10-led-module':(p10,-66,42),'smps-5v':(smps,-62,36),'panel-cables':(cables,-70,38),'led-board-complete':(board,-72,9),'esp32-devkit':(esp,-38,38),'arduino-uno':(uno,-62,42),'arduino-mega':(mega,-66,42),'attiny85':(tiny,-58,30),'sim800-gsm':(gsm,-62,38),'relay-module':(relay,-60,34)}
-SC={'n_billboard':billboard,'n_shoes':shoes,'n_medical':medical,'n_hospital':hospital,'n_school':school,'n_restaurant':restaurant,'chakra':chakra,'devices':devices,'vilasta':lambda: devices('v_home.png','v_phone.png',.95),'anatomy':exploded,'learn':learn}
-SZ={'learn':(1400,1050),'chakra':(1500,1000),'devices':(1500,1000),'vilasta':(1500,1000),'anatomy':(1160,760)}
+SC={'n_billboard':billboard,'n_shoes':shoes,'n_medical':medical,'n_hospital':hospital,'n_school':school,'n_restaurant':restaurant,'chakra':chakra,'devices':devices,'vilasta':lambda: devices('v_home.png','v_phone.png',.95),'anatomy':exploded,'learn':learn,'controller':controller,'name':nameword}
+SZ={'name':(2000,1000),'controller':(1800,1125),'learn':(1400,1050),'chakra':(1500,1000),'devices':(1500,1000),'vilasta':(1500,1000),'anatomy':(1160,760)}
 def clear():
     for o in list(bpy.data.objects):
         if o not in KEEP: bpy.data.objects.remove(o,do_unlink=True)

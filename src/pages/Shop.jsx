@@ -7,8 +7,11 @@ import { Section, SectionHead, PageHero, CtaStrip } from '../components/Ui.jsx';
 import { path } from '../lib/paths.js';
 import { divisionById } from '../content/divisions.js';
 import { waLink } from '../lib/wa.js';
-import { addToBasket } from '../lib/basket.js';
-import { categories, products, kits, productById } from '../content/catalogue.js';
+import Kit from '../components/Kit.jsx';
+import { categories, products as all, kits } from '../content/catalogue.js';
+
+/* Everything for LED boards is sold from the Displays page. */
+const products = all.filter((p) => p.cat !== 'led');
 
 const ORDER_STEPS = [
   ['Build your list', 'Add parts or a whole project kit to your quote list.'],
@@ -16,36 +19,6 @@ const ORDER_STEPS = [
   ['Get price and stock', 'We reply with today’s prices and what is available.'],
   ['Confirm and collect', 'Nothing is ordered until you confirm. Ask us about pickup or delivery.'],
 ];
-
-function Kit({ k }) {
-  const [added, setAdded] = useState(false);
-  const addAll = () => {
-    k.items.forEach(([id, qty]) => addToBasket(id, qty));
-    setAdded(true);
-    window.dispatchEvent(new CustomEvent('ai-basket-open'));
-    window.setTimeout(() => setAdded(false), 2500);
-  };
-  return (
-    <article className="kit card corner" aria-labelledby={`kit-${k.id}`}>
-      <span className="badge badge--ok">Tested build</span>
-      <h3 className="h-2" id={`kit-${k.id}`}>{k.title}</h3>
-      <p>{k.body}</p>
-      <ol className="kit__bom">
-        {k.items.map(([id, qty]) => (
-          <li key={id}>
-            <a href={path(`/shop/${id}/`)}>{productById[id].name}</a>
-            <span className="kit__qty">× {qty}</span>
-          </li>
-        ))}
-      </ol>
-      <p className="kit__help"><Icon name="wrench" size={16} /> {k.help}</p>
-      <button type="button" className="btn btn--primary card__foot" onClick={addAll}>
-        <Icon name={added ? 'check' : 'plus'} size={16} /> {added ? 'Kit added' : 'Add whole kit to quote'}
-        <span className="visually-hidden">, {k.title}</span>
-      </button>
-    </article>
-  );
-}
 
 export default function Shop() {
   const [cat, setCat] = useState('all');
@@ -61,7 +34,7 @@ export default function Shop() {
     <Layout current="/shop/">
       <PageHero name={divisionById.components.name} img="com" alt={divisionById.components.alt}
         title="Parts chosen by engineers."
-        lede="LED display parts, development boards and modules. Build a list, send it on WhatsApp, and we reply with today’s prices.">
+        lede="Development boards, microcontrollers and modules. Build a list, send it on WhatsApp, and we reply with today’s prices.">
         <div className="btn-row">
           <Button href="#catalogue" size="lg">Explore components</Button>
           <Button href="#kits" variant="on-dark" size="lg">Shop by project</Button>
@@ -79,6 +52,7 @@ export default function Shop() {
             </a>
           ))}
         </div>
+        <p className="elsewhere">LED panels, supplies, cables and board kits are in <a href={path('/displays/#parts')}>Ananta Displays</a>.</p>
       </Section>
 
       <Section soft labelledBy="catalogue-title" id="catalogue">
@@ -87,7 +61,7 @@ export default function Shop() {
           <div className="shop-search">
             <Icon name="search" size={18} className="shop-search__icon" />
             <label htmlFor="shop-q" className="visually-hidden">Search components</label>
-            <input id="shop-q" type="search" placeholder="Search, e.g. ESP32, P10, relay"
+            <input id="shop-q" type="search" placeholder="Search, e.g. ESP32, GSM, relay"
               value={q} onInput={(e) => setQ(e.target.value)} autoComplete="off" />
           </div>
           <div className="shop-tabs" role="group" aria-label="Filter by category">
@@ -109,7 +83,7 @@ export default function Shop() {
       <Section labelledBy="kits-title" id="kits">
         <SectionHead eyebrow="Shop by project" id="kits-title" title="Complete parts lists for real builds"
           lede="Each kit is a system we have built ourselves, so the parts work together. Add the whole list in one tap." />
-        <div className="grid grid--2">{kits.map((k) => <Kit key={k.id} k={k} />)}</div>
+        <div className="grid grid--2">{kits.filter((k) => !k.display).map((k) => <Kit key={k.id} k={k} />)}</div>
       </Section>
 
       <Section dark labelledBy="how-title" id="how">

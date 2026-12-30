@@ -86,3 +86,22 @@ export const SERIES = [
     ] },
 ];
 export const FROM_PRICE = 7999;
+
+/* The one price rule for a P10 board of any size (before GST), used by the size
+   calculator, the ready layouts and the board designer.
+   - A size that matches a ready-made board costs what that board costs.
+   - Any other size is the per-sq-ft rate, but never less than the
+     smallest ready-made board: every board needs a controller, supply and frame.
+   Boards over 400 panels are quoted by hand (null). */
+export const MAX_PANELS = 400;
+export const readyMade = (kind) => SERIES[kind === 'rgb' ? 1 : 0].models
+  .map((m) => ({ panels: SIZES[m.size].panels, price: m.price, name: `${SERIES[kind === 'rgb' ? 1 : 0].name} ${SIZES[m.size].label}` }));
+export function boardPrice([across, down], kind = 'single', backup = false) {
+  const sqft = (across * 320 * down * 160) / (304.8 * 304.8);
+  if (across * down > MAX_PANELS) return { sqft, price: null, name: null };
+  const ready = readyMade(kind);
+  const same = ready.find((r) => r.panels[0] === across && r.panels[1] === down);
+  const rate = Math.round((sqft * PRICES[kind].price * (backup ? backupFactor(sqft) : 1)) / 100) * 100 - 1;
+  if (same && !backup) return { sqft, price: same.price, name: same.name };
+  return { sqft, price: Math.max(rate, ready[0].price), name: null };
+}

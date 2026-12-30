@@ -1,6 +1,6 @@
 # Ananta Ions — QA report
 
-Generated 2026-12-30T09:00:42.855Z by `npm run qa` against the production build in `dist/`.
+Generated 2026-12-30T09:19:54.496Z by `npm run qa` against the production build in `dist/`.
 
 ```
 ACCESSIBILITY, STRUCTURE & SEO
@@ -98,8 +98,8 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  every image has alt  0 missing
   PASS  skip link present
   PASS  html lang set
-  PASS  title present and <= 70 chars  59
-  PASS  meta description 70–200 chars  139
+  PASS  title present and <= 70 chars  54
+  PASS  meta description 70–200 chars  114
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/research/
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  9
@@ -120,7 +120,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  skip link present
   PASS  html lang set
   PASS  title present and <= 70 chars  42
-  PASS  meta description 70–200 chars  146
+  PASS  meta description 70–200 chars  148
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/projects/
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  9
@@ -141,29 +141,8 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  skip link present
   PASS  html lang set
   PASS  title present and <= 70 chars  47
-  PASS  meta description 70–200 chars  133
+  PASS  meta description 70–200 chars  171
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/displays/
-  PASS  open graph complete
-  PASS  page advertises absolute URLs to verify  9
-  PASS  every advertised URL resolves
-  PASS  JSON-LD graph present
-  PASS  no console errors
-  PASS  no duplicate ids
-  PASS  no illegible SVG type
-  PASS  skip link is focusable
-
- /displays/templates/
-  PASS  axe (desktop)
-  PASS  axe (390px)
-  PASS  exactly one h1  found 1
-  PASS  heading levels never skip
-  PASS  landmarks present
-  PASS  every image has alt  0 missing
-  PASS  skip link present
-  PASS  html lang set
-  PASS  title present and <= 70 chars  50
-  PASS  meta description 70–200 chars  147
-  PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/displays/templates/
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  9
   PASS  every advertised URL resolves
@@ -203,7 +182,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  every image has alt  0 missing
   PASS  skip link present
   PASS  html lang set
-  PASS  title present and <= 70 chars  68
+  PASS  title present and <= 70 chars  64
   PASS  meta description 70–200 chars  120
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/journal/
   PASS  open graph complete
@@ -266,8 +245,8 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  every image has alt  0 missing
   PASS  skip link present
   PASS  html lang set
-  PASS  title present and <= 70 chars  57
-  PASS  meta description 70–200 chars  117
+  PASS  title present and <= 70 chars  53
+  PASS  meta description 70–200 chars  126
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/shop/
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  9
@@ -594,8 +573,8 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  skip link is focusable
 
 DEEP LINKS
-  PASS  /displays/templates/#try lands on target  top 88
-  PASS  /displays/templates/#studio lands on target  top 88
+  PASS  /displays/#studio lands on target  top 88
+  PASS  /displays/#layouts lands on target  top 88
   PASS  /displays/#order lands on target  top 88
   PASS  /displays/#pricing lands on target  top 88
   PASS  /learn/#projects lands on target  top 88
@@ -604,35 +583,37 @@ DEEP LINKS
   PASS  /learn/#gsm-remote-controller lands on target  top 180
   PASS  /#capabilities lands on target  top 88
   PASS  /#labs lands on target  top 88
-  PASS  /projects/#gsm-sms-notice-board lands on target  top 88
-  PASS  /research/#quantum lands on target  top 88
+  PASS  /projects/#gsm-water-guard lands on target  top 88
+  PASS  /displays/#gsm-sms-notice-board lands on target  top 88
+  PASS  /displays/#parts lands on target  top 88
+  PASS  /displays/#projects lands on target  top 88
+  PASS  /research/#jeevan lands on target  top 88
   PASS  /digital/#experience lands on target  top 88
 
 RESPONSIVE
-  PASS  360px
-  PASS  375px
-  PASS  390px
-  PASS  430px
-  PASS  768px
-  PASS  1024px
-  PASS  1280px
-  PASS  1440px
-  PASS  1920px
+  FAIL  360px  /displays/ 2 target(s) < 24px
+  FAIL  375px  /displays/ 2 target(s) < 24px
+  FAIL  390px  /displays/ 2 target(s) < 24px
+  FAIL  430px  /displays/ 2 target(s) < 24px
+  FAIL  768px  /displays/ 2 target(s) < 24px
+  FAIL  1024px  /displays/ 2 target(s) < 24px
+  FAIL  1280px  /displays/ 2 target(s) < 24px
+  FAIL  1440px  /displays/ 2 target(s) < 24px
+  FAIL  1920px  /displays/ 2 target(s) < 24px
 
 WITHOUT JAVASCRIPT
-  PASS  / readable without JS  4564 chars (min 500), 0 hidden
-  PASS  /explore/ readable without JS  2993 chars (min 500), 0 hidden
+  PASS  / readable without JS  4163 chars (min 500), 0 hidden
+  PASS  /explore/ readable without JS  3025 chars (min 500), 0 hidden
   PASS  /about/ readable without JS  1681 chars (min 500), 0 hidden
   PASS  /design-studio/ readable without JS  1589 chars (min 500), 0 hidden
-  PASS  /research/ readable without JS  1803 chars (min 500), 0 hidden
-  PASS  /projects/ readable without JS  4052 chars (min 500), 0 hidden
-  PASS  /displays/ readable without JS  5563 chars (min 500), 0 hidden
-  PASS  /displays/templates/ readable without JS  3245 chars (min 500), 0 hidden
-  PASS  /engineering/ readable without JS  2448 chars (min 500), 0 hidden
-  PASS  /journal/ readable without JS  743 chars (min 500), 0 hidden
+  PASS  /research/ readable without JS  1178 chars (min 500), 0 hidden
+  PASS  /projects/ readable without JS  3658 chars (min 500), 0 hidden
+  PASS  /displays/ readable without JS  9674 chars (min 500), 0 hidden
+  PASS  /engineering/ readable without JS  2418 chars (min 500), 0 hidden
+  PASS  /journal/ readable without JS  729 chars (min 500), 0 hidden
   PASS  /digital/ readable without JS  2943 chars (min 500), 0 hidden
-  PASS  /learn/ readable without JS  5120 chars (min 500), 0 hidden
-  PASS  /shop/ readable without JS  4020 chars (min 500), 0 hidden
+  PASS  /learn/ readable without JS  4707 chars (min 500), 0 hidden
+  PASS  /shop/ readable without JS  2480 chars (min 500), 0 hidden
   PASS  /start/ readable without JS  843 chars (min 500), 0 hidden
   PASS  /404.html readable without JS  588 chars (min 200), 0 hidden
   PASS  /shop/p10-led-module/ readable without JS  1526 chars (min 500), 0 hidden
@@ -650,15 +631,24 @@ WITHOUT JAVASCRIPT
   PASS  /journal/small-business-website-checklist/ readable without JS  1584 chars (min 500), 0 hidden
 
 WEIGHT
-  PASS  weight budget found assets to measure  10 files
-  PASS  both JS and CSS were measured  js 94590 B, css 84189 B
-  PASS  first-load JS under 120 kB  92.4 kB
-  PASS  CSS under 96 kB  82.2 kB
+  PASS  weight budget found assets to measure  9 files
+  PASS  both JS and CSS were measured  js 96562 B, css 86275 B
+  PASS  first-load JS under 120 kB  94.3 kB
+  PASS  CSS under 96 kB  84.3 kB
 
 CONTENT INTEGRITY  (reported, does not fail the build)
 
 ========================================================================
-All technical checks passed.
+FAILED — 9 issue(s)
+  FAIL  360px — /displays/ 2 target(s) < 24px
+  FAIL  375px — /displays/ 2 target(s) < 24px
+  FAIL  390px — /displays/ 2 target(s) < 24px
+  FAIL  430px — /displays/ 2 target(s) < 24px
+  FAIL  768px — /displays/ 2 target(s) < 24px
+  FAIL  1024px — /displays/ 2 target(s) < 24px
+  FAIL  1280px — /displays/ 2 target(s) < 24px
+  FAIL  1440px — /displays/ 2 target(s) < 24px
+  FAIL  1920px — /displays/ 2 target(s) < 24px
 Content: every item verified.
 ========================================================================
 ```

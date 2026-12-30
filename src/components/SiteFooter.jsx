@@ -6,7 +6,7 @@ import { contact } from '../content/site.js';
 import { divisions } from '../content/divisions.js';
 
 const COMPANY = [['Explore', '/explore/'], ['About', '/about/'], ['Projects', '/projects/'], ['Research', '/research/'], ['Learning', '/learn/'], ['Journal', '/journal/'], ['Contact', '/start/']];
-const DIRECT = [['LED board prices', '/displays/#pricing'], ['Design your own board', '/displays/templates/'], ['Website templates', '/digital/#experience'], ['Component list', '/shop/#catalogue'], ['For AI agents', '/llms.txt']];
+const DIRECT = [['Website templates', '/digital/#experience'], ['Component list', '/shop/#catalogue'], ['For AI agents', '/llms.txt']];
 
 const Col = ({ title, links }) => (
   <div>

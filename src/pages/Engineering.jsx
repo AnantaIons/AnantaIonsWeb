@@ -5,7 +5,7 @@ import ProjectRow from '../components/ProjectRow.jsx';
 import { Section, SectionHead, PageHero, Services, Trace, CtaStrip } from '../components/Ui.jsx';
 import { path } from '../lib/paths.js';
 import { divisionById } from '../content/divisions.js';
-import { projects } from '../content/projects.js';
+import { labProjects } from '../content/projects.js';
 import { APPROACH } from '../content/approach.js';
 
 export default function Engineering() {
@@ -33,7 +33,7 @@ export default function Engineering() {
 
       <Section labelledBy="work-title" id="work">
         <SectionHead id="work-title" title="Systems from our lab" />
-        <ul className="prows">{projects.map((p) => <ProjectRow key={p.id} p={p} />)}</ul>
+        <ul className="prows">{labProjects.map((p) => <ProjectRow key={p.id} p={p} />)}</ul>
       </Section>
 
       <Section soft labelledBy="steps-title">

@@ -9,7 +9,6 @@ import Research from './pages/Research.jsx';
 import Projects from './pages/Projects.jsx';
 import Learn from './pages/Learn.jsx';
 import Shop from './pages/Shop.jsx';
-import BoardGallery from './pages/BoardGallery.jsx';
 import Engineering from './pages/Engineering.jsx';
 import Journal from './pages/Journal.jsx';
 import Article from './pages/Article.jsx';
@@ -17,7 +16,7 @@ import Product from './pages/Product.jsx';
 import Start from './pages/Start.jsx';
 import NotFound from './pages/NotFound.jsx';
 
-const PAGES = { Home, Displays, BoardGallery, Engineering, Journal, Article, Product, Digital, UniversePage, About, DesignStudio, Research, Projects, Learn, Shop, Start, NotFound };
+const PAGES = { Home, Displays, Engineering, Journal, Article, Product, Digital, UniversePage, About, DesignStudio, Research, Projects, Learn, Shop, Start, NotFound };
 
 /** Render one page to static HTML for the prerender step. */
 export function render(componentName, props = {}) {

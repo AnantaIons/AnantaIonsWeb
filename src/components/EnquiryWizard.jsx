@@ -51,7 +51,7 @@ const DETAILS = {
     { id: 'help', label: 'What do you need?', type: 'select', options: ['A mentor for a new project', 'Help with one I have started', 'Research paper guidance'] },
   ],
   components: [
-    { id: 'parts', label: 'Parts you need', type: 'text', placeholder: 'e.g. ESP32, 2 × P10 module, 5 V SMPS' },
+    { id: 'parts', label: 'Parts you need', type: 'text', placeholder: 'e.g. ESP32, relay module, 5 V supply' },
     { id: 'use', label: 'For', type: 'select', options: ['College project', 'Business / production', 'Hobby'] },
   ],
 };

@@ -71,8 +71,8 @@ export const pages = [
     key: 'projects', route: '/projects/', file: 'projects/index.html', component: 'Projects',
     title: 'Projects: inside Ananta Labs | Ananta Ions',
     description:
-      'Real Ananta Ions projects with working demonstrations: LED display networks, SMS notice ' +
-      'boards, a factory climate monitor and a GSM remote switch.',
+      'Real Ananta Ions projects with working demonstrations: a factory climate monitor, ' +
+      'a GSM remote switch, a water guard and the websites we have built.',
     priority: '0.9',
   },
   {
@@ -80,16 +80,8 @@ export const pages = [
     title: 'LED display boards, made in India | Ananta Ions',
     description:
       'Custom LED notice boards and scrolling displays for schools, colleges, shops and ' +
-      'offices, updated by SMS or Wi-Fi. Try the live demo.',
+      'offices, with prices, a size calculator, a board designer, parts and our display projects.',
     priority: '1.0',
-  },
-  {
-    key: 'led-templates', route: '/displays/templates/', file: 'displays/templates/index.html', component: 'BoardGallery',
-    title: 'LED board designer and ready layouts | Ananta Ions',
-    description:
-      'Design your LED board: a full-colour designer for any board size, single-colour layouts ' +
-      'for notices, offers and tokens, and a quick notice preview.',
-    priority: '0.9',
   },
   {
     key: 'engineering', route: '/engineering/', file: 'engineering/index.html', component: 'Engineering',
@@ -101,7 +93,7 @@ export const pages = [
   },
   {
     key: 'journal', route: '/journal/', file: 'journal/index.html', component: 'Journal',
-    title: 'Ananta Journal: LED displays, electronics and websites | Ananta Ions',
+    title: 'Ananta Journal: electronics, firmware and websites | Ananta Ions',
     description:
       'Practical guides on LED board sizes, choosing between ESP32 and Arduino, and what a ' +
       'small-business website really needs.',
@@ -125,9 +117,9 @@ export const pages = [
   },
   {
     key: 'shop', route: '/shop/', file: 'shop/index.html', component: 'Shop',
-    title: 'Components: P10 LED modules, ESP32, Arduino | Ananta Ions',
+    title: 'Components: ESP32, Arduino, GSM modules | Ananta Ions',
     description:
-      'P10 LED modules, LED power supplies, ESP32 and Arduino boards and GSM modules. ' +
+      'ESP32 and Arduino boards, microcontrollers, GSM and relay modules, chosen by engineers. ' +
       'Order on WhatsApp, pickup or delivery.',
     priority: '0.9',
   },

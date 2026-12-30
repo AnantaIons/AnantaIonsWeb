@@ -27,7 +27,7 @@ export default function Product({ id }) {
           <nav className="crumbs" aria-label="Breadcrumb">
             <ol>
               <li><a href={path('/shop/')}>Shop</a></li>
-              <li><a href={path('/shop/#catalogue')}>{cat.title}</a></li>
+              <li><a href={path(p.cat === 'led' ? '/displays/#parts' : '/shop/#catalogue')}>{cat.title}</a></li>
               <li aria-current="page">{p.name}</li>
             </ol>
           </nav>

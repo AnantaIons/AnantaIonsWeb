@@ -1,13 +1,13 @@
 import Layout from '../components/Layout.jsx';
 import Opening from '../components/Opening.jsx';
-import LedDemo from '../components/LedDemo.jsx';
+import ProjectDemo from '../components/ProjectDemo.jsx';
 import ProjectRow from '../components/ProjectRow.jsx';
 import StageRing from '../components/StageRing.jsx';
 import { Trace } from '../components/Ui.jsx';
 import { path } from '../lib/paths.js';
 import { waLink } from '../lib/wa.js';
 import { divisions } from '../content/divisions.js';
-import { projects } from '../content/projects.js';
+import { labProjects } from '../content/projects.js';
 import { programmes } from '../content/research.js';
 import { contact } from '../content/site.js';
 import { APPROACH } from '../content/approach.js';
@@ -64,13 +64,13 @@ export default function Home() {
             <h2 className="d-2" id="labs-title">Inside Ananta Labs</h2>
             <p className="lede">What we have built and what is on the bench now. The ring shows how far each one has really got.</p>
           </div>
-          <ul className="prows">{projects.map((p) => <ProjectRow key={p.id} p={p} />)}</ul>
+          <ul className="prows">{labProjects.map((p) => <ProjectRow key={p.id} p={p} />)}</ul>
           <div className="labs__demo">
             <div>
-              <h3 className="h-1">Type something. See it on a board.</h3>
-              <p className="lede">This is how our LED boards draw text: 32 by 16 lights on every panel, one column at a time.</p>
+              <h3 className="h-1">Send a text. Switch a pump.</h3>
+              <p className="lede">This is the GSM Remote Switch, running here in your browser with the same rules as the real one.</p>
             </div>
-            <LedDemo />
+            <ProjectDemo id="switch" />
           </div>
         </div>
       </section>

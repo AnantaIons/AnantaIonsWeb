@@ -32,7 +32,7 @@ export default function Masthead({ current = '' }) {
 
   const toggle = (e) => { from.current = e.currentTarget; setOpen((v) => !v); };
   const inDivision = divisions.some((d) => current.startsWith(d.route) && !nav.some((n) => n.href === d.route));
-  const shop = current.startsWith('/shop/');
+  const shop = current.startsWith('/shop/') || current === '/displays/';
 
   return (
     <header className={`masthead${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}>

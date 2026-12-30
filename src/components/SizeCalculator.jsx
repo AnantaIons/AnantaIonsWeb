@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Icon from './Icon.jsx';
 import { waLink } from '../lib/wa.js';
-import { PRICES, backupFactor, inr } from '../content/pricing.js';
+import { PRICES, MAX_PANELS, boardPrice, inr } from '../content/pricing.js';
 
 /* How many P10 panels does a wall need?
    A P10 module is 320 mm × 160 mm with 32 × 16 LEDs. The board is rounded UP
@@ -29,11 +29,8 @@ export default function SizeCalculator() {
   const across = Math.max(1, Math.ceil(wmm / PANEL_W - 0.02));
   const down = Math.max(1, Math.ceil(hmm / PANEL_H - 0.02));
   const total = across * down;
-  const valid = wmm > 0 && hmm > 0 && total <= 400;
-  const sqft = (across * PANEL_W * down * PANEL_H) / (304.8 * 304.8);
-  const P = PRICES[kind];
-  const k = backup ? backupFactor(sqft) : 1;
-  const estimate = Math.round((sqft * P.price * k) / 100) * 100 - 1;
+  const valid = wmm > 0 && hmm > 0 && total <= MAX_PANELS;
+  const { sqft, price: estimate, name: ready } = boardPrice([across, down], kind, backup);
   const shown = Math.min(across, 24);
   const shownDown = Math.min(down, 12);
 
@@ -42,7 +39,7 @@ export default function SizeCalculator() {
     `Space: ${w} × ${h} ${LABEL[unit]}\n` +
     `Board: ${across} × ${down} P10 panels (${total} total), ` +
     `${fmt(across * PANEL_W, unit)} × ${fmt(down * PANEL_H, unit)}\n` +
-    `Type: ${PRICES[kind].name}${backup ? ' with lithium battery backup' : ''} (about ${sqft.toFixed(1)} sq ft, from ${inr(estimate)} + GST)\n` +
+    `Type: ${PRICES[kind].name}${backup ? ' with lithium battery backup' : ''} (about ${sqft.toFixed(1)} sq ft, ${ready ? `${ready}, ` : 'from '}${inr(estimate)} + GST)\n` +
     `Message to show: `;
 
   return (
@@ -95,7 +92,7 @@ export default function SizeCalculator() {
             <div><dt>Board size</dt><dd>{fmt(across * PANEL_W, unit)} × {fmt(down * PANEL_H, unit)}</dd></div>
             <div><dt>LEDs</dt><dd>{(across * 32).toLocaleString('en-IN')} × {down * 16} dots</dd></div>
           </dl>
-          <p className="calc__estimate">Starting estimate <strong>{inr(estimate)}</strong> <span>+ GST · about {sqft.toFixed(1)} sq ft</span></p>
+          <p className="calc__estimate">{ready || 'Starting estimate'} <strong>{inr(estimate)}</strong> <span>+ GST · about {sqft.toFixed(1)} sq ft</span></p>
           <a className="btn btn--whatsapp btn--lg" href={waLink(message)} target="_blank" rel="noopener noreferrer">
             <Icon name="whatsapp" size={18} /> Get a quote for this size
             <span className="visually-hidden"> (opens WhatsApp in a new tab)</span>

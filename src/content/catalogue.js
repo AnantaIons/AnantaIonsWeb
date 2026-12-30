@@ -66,7 +66,7 @@ export const products = [
     confirm: ['Size', 'LED colour', 'How you want to update the text'],
     about: 'A ready-to-mount board built to your size. Use the size calculator to see how many panels your space needs, then send us the size.',
     uses: ['Schools, shops, offices, temples'],
-    docs: [{ label: 'Size calculator', href: '/displays/#size' }, { label: 'Board designer', href: '/displays/templates/' }],
+    docs: [{ label: 'Size calculator', href: '/displays/#size' }, { label: 'Board designer', href: '/displays/#studio' }],
     price: null, priceText: 'From ₹2,499/sq ft + GST', stock: 'confirm',
   },
   {
@@ -171,7 +171,7 @@ export const categoryById = Object.fromEntries(categories.map((c) => [c.id, c]))
    ------------------------------------------------------------------------- */
 export const kits = [
   {
-    id: 'sms-notice-board', title: 'SMS notice board',
+    id: 'sms-notice-board', display: true, title: 'SMS notice board',
     body: 'A P10 board you update by sending an SMS. Based on our own SMS notice board build.',
     items: [['arduino-mega', 1], ['sim800-gsm', 1], ['p10-led-module', 2], ['smps-5v', 1], ['panel-cables', 1]],
     help: 'We can supply the firmware and help you assemble it.',
@@ -183,7 +183,7 @@ export const kits = [
     help: 'Firmware available, fits in the ATtiny85.',
   },
   {
-    id: 'wifi-led-board', title: 'Wi-Fi LED board',
+    id: 'wifi-led-board', display: true, title: 'Wi-Fi LED board',
     body: 'A small P10 board you update from your phone over Wi-Fi.',
     items: [['esp32-devkit', 1], ['p10-led-module', 2], ['smps-5v', 1], ['panel-cables', 1]],
     help: 'Needs level shifting between the 3.3 V ESP32 and the 5 V panels. We will show you how.',
@@ -192,6 +192,6 @@ export const kits = [
     id: 'wifi-smart-switch', title: 'Wi-Fi smart switch',
     body: 'Control an appliance from your phone, a good first IoT project.',
     items: [['esp32-devkit', 1], ['relay-module', 1]],
-    help: 'A common final-year starting point; we can extend it with sensors.',
+    help: 'A good base to extend with sensors.',
   },
 ];

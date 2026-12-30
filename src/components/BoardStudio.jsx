@@ -1,0 +1,60 @@
+import { useEffect, useRef, useState } from 'react';
+import LedBoard from './LedBoard.jsx';
+import Reel from './Reel.jsx';
+import { path } from '../lib/paths.js';
+import { waLink } from '../lib/wa.js';
+import { templates } from '../content/templates.js';
+import { boardPrice, inr } from '../content/pricing.js';
+
+/* The board designer (public/display-designer.html) runs inside the page and
+   reports its height, so it reads as part of the page. */
+function StudioFrame() {
+  const ref = useRef(null);
+  const [h, setH] = useState(1400);
+  useEffect(() => {
+    const on = (e) => { if (e.data && e.data.ledEmbedH && e.source === ref.current?.contentWindow) setH(Math.ceil(e.data.ledEmbedH) + 4); };
+    window.addEventListener('message', on);
+    return () => window.removeEventListener('message', on);
+  }, []);
+  return (
+    <iframe ref={ref} className="studio-frame" src={path('/display-designer.html?embed=1')} style={{ height: `${h}px` }}
+      title="Full-colour LED board designer" loading="lazy" />
+  );
+}
+
+const ft = (n) => (n / 304.8).toFixed(1).replace(/\.0$/, '');
+
+/* Designer first, then ready single-colour layouts with their prices. */
+export default function BoardStudio() {
+  return (
+    <>
+      <StudioFrame />
+      <p className="studio-note">Prefer more room? <a href={path('/display-designer.html')}>Open the designer on its own page</a>.</p>
+      <div className="layouts" id="layouts">
+        <div className="layouts__head">
+          <h3 className="h-1">Ready single-colour layouts</h3>
+          <p>Drawn at true LED size. Swap in your own text.</p>
+        </div>
+        <Reel label="Ready single-colour layouts" items={templates} render={(t, copy) => {
+          const { price } = boardPrice(t.panels, 'single');
+          const size = `${ft(t.panels[0] * 320)} × ${ft(t.panels[1] * 160)} ft`;
+          return (
+            <article className="layout" key={t.id}>
+              <div className="layout__stage"><LedBoard id={`${copy ? 'l2' : 'l'}-${t.id}`} panels={t.panels} items={t.items} colour={t.colour} /></div>
+              <div className="layout__body">
+                <h4 className="pcard__name">{t.title}</h4>
+                <p className="pcard__size">{size}, {t.panels[0] * t.panels[1]} panels</p>
+                <p className="pcard__price">{inr(price)}</p>
+                <a className="pcard__buy" target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : undefined}
+                  href={waLink(`Hello Ananta Ions, I like the "${t.title}" LED board (${size}, single colour, ${inr(price)} + GST). My text: `)}>
+                  Order<span className="visually-hidden"> {t.title} on WhatsApp (opens in a new tab)</span>
+                </a>
+              </div>
+            </article>
+          );
+        }} />
+        <p className="pick__fine">Starting prices + GST. We confirm the final price in writing before we build.</p>
+      </div>
+    </>
+  );
+}

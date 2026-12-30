@@ -11,7 +11,6 @@ import Research from '../pages/Research.jsx';
 import Projects from '../pages/Projects.jsx';
 import Learn from '../pages/Learn.jsx';
 import Shop from '../pages/Shop.jsx';
-import BoardGallery from '../pages/BoardGallery.jsx';
 import Engineering from '../pages/Engineering.jsx';
 import Journal from '../pages/Journal.jsx';
 import Start from '../pages/Start.jsx';
@@ -34,7 +33,6 @@ const ROUTES = {
   '/projects/': Projects,
   '/learn/': Learn,
   '/shop/': Shop,
-  '/displays/templates/': BoardGallery,
   '/engineering/': Engineering,
   '/journal/': Journal,
   '/start/': Start,

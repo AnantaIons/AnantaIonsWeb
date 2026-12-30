@@ -51,6 +51,7 @@ function revealOnScroll() {
 }
 
 export default function mount(Page) {
+  try { delete window.sessionStorage.fresh; } catch { /* storage blocked */ }
   document.documentElement.classList.add('js');
   document.documentElement.classList.remove('no-js');
   const root = document.getElementById('root');

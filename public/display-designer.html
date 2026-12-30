@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Design your LED board — Ananta Ions</title>
+<title>Design your LED board | Ananta Ions</title>
 <link rel="icon" href="favicon.svg">
 <script>/* ?show=1 : showcase mode used on the home page — one board, random layouts, no controls */
 if (/[?&]show=/.test(location.search)) document.documentElement.classList.add('show');
@@ -35,12 +35,20 @@ if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('
   @media (max-width:560px) { .size { grid-template-columns:1fr 1fr; } .size > :first-child { grid-column:1/-1; } }
   .info { margin-top:12px; font-size:13px; color:var(--muted); }
   .info b { color:var(--text); font-weight:600; }
+  .price { display:flex; flex-wrap:wrap; align-items:center; gap:14px 28px; margin:20px 0 4px; padding:20px 0; border-block:1px solid #332E28; }
+  .price strong { display:block; font-size:clamp(30px,4vw,40px); line-height:1.15; font-weight:600; color:var(--text); font-variant-numeric:tabular-nums; }
+  .price__what, .price__gst { display:block; font-size:14px; color:var(--muted); }
+  .price__bat { display:flex; align-items:center; gap:10px; margin:0; min-height:44px; font-size:15px; color:var(--text); cursor:pointer; }
+  .price__bat input { width:20px; height:20px; padding:0; accent-color:#D4AF37; }
+  .price__go { margin-left:auto; display:inline-flex; align-items:center; min-height:48px; padding:0 24px; border-radius:980px; background:#D4AF37; color:#14110A; font-weight:600; text-decoration:none; }
+  .price__go:hover { background:#E9CB6A; }
+  @media (max-width:560px) { .price__go { margin-left:0; width:100%; justify-content:center; } }
   .form { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:32px; }
   label { font-size:13px; color:var(--muted); display:block; margin-bottom:6px; }
   input, select { width:100%; background:#080808; color:var(--text); border:1px solid #554B41; border-radius:6px; padding:11px 12px; font:inherit; font-size:16px; }
   input:focus, select:focus { outline:none; border-color:#D4AF37; box-shadow:0 0 0 3px rgba(212,175,55,.25); }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:20px; }
-  .grid.wide { grid-template-columns:1fr; }
+  .grid.wide { grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr)); }
   .card { background:var(--card); border:0; border-radius:4px; padding:16px; }
   .frame { background:#1D1D1F; padding:8px; border-radius:10px; }
   canvas.led { width:100%; display:block; background:#050505; border-radius:2px; }
@@ -63,7 +71,7 @@ if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('
   html.embed .wrap { padding:0 0 8px; max-width:none; }
   /* showcase mode (home page) */
   html.show, html.show body { margin:0; background:#050505; overflow:hidden; }
-  html.show .top, html.show .eyebrow, html.show h1, html.show .lede, html.show .fine, html.show .panel, html.show .note { display:none !important; }
+  html.show .top, html.show .eyebrow, html.show h1, html.show .lede, html.show .fine, html.show .price, html.show .panel, html.show .note { display:none !important; }
   html.show .wrap { max-width:none; padding:0; }
   html.show .grid { display:block; }
   html.show .card { display:none; padding:0; background:none; border-radius:0; }
@@ -74,7 +82,7 @@ if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('
 </style>
 </head>
 <body>
-<header class="top"><div class="top__in"><a href="displays/templates/">← Design studio</a><a class="cta" href="start/?service=display">Get a quote</a></div></header>
+<header class="top"><div class="top__in"><a href="displays/#studio">← Displays</a><a class="cta" href="start/?service=display">Get a quote</a></div></header>
 <main class="wrap">
   <p class="eyebrow">Display designer</p>
   <h1>Design your board.</h1>
@@ -91,24 +99,30 @@ if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('
     <div class="size">
       <div><label>Preset</label>
         <select id="preset">
-          <option value="3x1">3 × 1 panels — small strip (~3 × 0.5 ft)</option>
-          <option value="4x1">4 × 1 panels — shop strip (~4 × 0.5 ft)</option>
-          <option value="6x1">6 × 1 panels — long strip (~6 × 0.5 ft)</option>
+          <option value="3x1">3 × 1 panels, small strip (~3 × 0.5 ft)</option>
+          <option value="4x1">4 × 1 panels, shop strip (~4 × 0.5 ft)</option>
+          <option value="6x1">6 × 1 panels, long strip (~6 × 0.5 ft)</option>
           <option value="4x2">4 × 2 panels (~4 × 1 ft)</option>
           <option value="6x2">6 × 2 panels (~6 × 1 ft)</option>
           <option value="6x3">6 × 3 panels (~6 × 1.5 ft)</option>
+          <option value="5x5">5 × 5 panels (~5 × 2.5 ft)</option>
           <option value="8x4">8 × 4 panels (~8.5 × 2 ft)</option>
           <option value="10x6">10 × 6 panels (~10.5 × 3 ft)</option>
-          <option value="6x10">6 × 10 panels — portrait (~6.3 × 5.2 ft)</option>
+          <option value="6x10">6 × 10 panels, portrait (~6.3 × 5.2 ft)</option>
           <option value="10x10">10 × 10 panels (~10.5 × 5.2 ft)</option>
-          <option value="10x19">10 × 19 panels — square (~10 × 10 ft)</option>
+          <option value="10x19">10 × 19 panels, square (~10 × 10 ft)</option>
           <option value="custom">Custom</option>
         </select>
       </div>
-      <div><label>Panels across</label><input id="pw" type="number" min="1" max="40" value="10"></div>
-      <div><label>Panels down</label><input id="ph" type="number" min="1" max="40" value="10"></div>
+      <div><label>Panels across</label><input id="pw" type="number" min="1" max="40" value="6"></div>
+      <div><label>Panels down</label><input id="ph" type="number" min="1" max="40" value="2"></div>
     </div>
     <div class="info" id="info"></div>
+    <div class="price" id="price" aria-live="polite">
+      <div><span class="price__what" id="pwhat"></span><strong id="pnum"></strong><span class="price__gst" id="pgst"></span></div>
+      <label class="price__bat"><input type="checkbox" id="bat"> With lithium battery backup</label>
+      <a class="price__go" id="pgo" target="_blank" rel="noopener noreferrer">Order this board</a>
+    </div>
     <div class="size" style="margin-top:12px">
       <div><label>Divider lines</label>
         <select id="div">
@@ -709,6 +723,30 @@ function buildMask() {
   MASK = m;
 }
 
+/* ---------- price ----------
+   RATES is written at build time from src/content/pricing.js (scripts/prerender.mjs),
+   so the designer always charges what the rest of the site charges. */
+const RATES = /*RATES*/{"rate":4999,"max":400,"wa":"917891147275","ready":[]}/*END*/;
+const rs = n => '\u20B9' + n.toLocaleString('en-IN');
+function showPrice(pw, ph) {
+  const bat = document.getElementById('bat').checked, n = pw * ph;
+  const sqft = pw * 320 * ph * 160 / (304.8 * 304.8);
+  const same = RATES.ready.find(r => r.panels[0] === pw && r.panels[1] === ph);
+  const k = bat ? 2.8 - 0.4 * Math.min(1, Math.max(0, (sqft - 4) / 36)) : 1;
+  let price = Math.round(sqft * RATES.rate * k / 100) * 100 - 1, what = 'Starting price, full colour';
+  if (RATES.ready[0]) price = Math.max(price, RATES.ready[0].price);
+  if (same && !bat) { price = same.price; what = same.name; }
+  const big = n > RATES.max, size = ft(pw * 0.32) + ' × ' + ft(ph * 0.16) + ' ft';
+  document.getElementById('pwhat').textContent = big ? 'A board this big' : what;
+  document.getElementById('pnum').textContent = big ? 'Ask us' : rs(price);
+  document.getElementById('pgst').textContent = big ? 'We quote it for your site.' : '+ GST, about ' + sqft.toFixed(1) + ' sq ft';
+  const name = (document.getElementById('name') || {}).value || '';
+  document.getElementById('pgo').href = 'https://wa.me/' + RATES.wa + '?text=' + encodeURIComponent(
+    'Hello Ananta Ions, I designed a full-colour LED board on your website.\nSize: ' + size + ' (' + pw + ' × ' + ph + ' panels)' + (bat ? ', with battery backup' : '') +
+    (big ? '' : '\nPrice shown: ' + rs(price) + ' + GST') + (name ? '\nName on the board: ' + name : '') + '\nI will send the design picture here.');
+}
+const repaintPrice = () => showPrice(W / 32, H / 16);
+
 function applySize(save = true) {
   const pw = Math.max(1, Math.min(40, parseInt(pwEl.value) || 1));
   const ph = Math.max(1, Math.min(40, parseInt(phEl.value) || 1));
@@ -719,6 +757,7 @@ function applySize(save = true) {
   const label = { sq: 'Square / tall', wide: 'Wide board', strip: 'Strip' }[mode];
   document.getElementById('info').innerHTML =
     `<b>${pw * ph} panels</b> · <b>${W} × ${H} px</b> · about <b>${ft(pw * 0.32)} × ${ft(ph * 0.16)} ft</b> (${(pw * 0.32).toFixed(2)} × ${(ph * 0.16).toFixed(2)} m) · layout: <b>${label}</b>`;
+  showPrice(pw, ph);
   document.getElementById('grid').classList.toggle('wide', W / H >= 3);
   const P = ledPitch();
   cards.forEach(c => {
@@ -738,6 +777,9 @@ presetEl.addEventListener('change', () => {
 });
 pwEl.addEventListener('input', () => applySize());
 phEl.addEventListener('input', () => applySize());
+document.getElementById('bat').addEventListener('change', repaintPrice);
+document.getElementById('pgo').addEventListener('pointerdown', repaintPrice);
+document.getElementById('pgo').addEventListener('focus', repaintPrice);
 
 /* ---------- UI ---------- */
 const bizEl = document.getElementById('biz');
@@ -863,7 +905,7 @@ async function offer(c, blob, name) {
 async function savePng(c) {
   c.msg.textContent = '';
   const blob = await new Promise(r => staticCanvas(c).toBlob(r, 'image/png'));
-  if (!(await offer(c, blob, fileName(c, 'png')))) { showPng(c); c.msg.textContent = downloads ? 'Download not completed — showing the image instead.' : ''; }
+  if (!(await offer(c, blob, fileName(c, 'png')))) { showPng(c); c.msg.textContent = downloads ? 'Download not completed. Showing the image instead.' : ''; }
 }
 
 /* ---------- GIF encoder (6x7x6 colour cube, LZW) ---------- */
@@ -990,7 +1032,7 @@ Promise.all([
 document.fonts.ready.then(renderAll);
 /* embed: tell the parent page our height so the frame never scrolls */
 if (/[?&]embed=/.test(location.search) && window.parent !== window) {
-  const post = () => parent.postMessage({ ledEmbedH: document.documentElement.scrollHeight }, '*');
+  const post = () => parent.postMessage({ ledEmbedH: Math.ceil(document.body.getBoundingClientRect().height) }, '*');
   if ('ResizeObserver' in window) new ResizeObserver(post).observe(document.body);
   window.addEventListener('load', post); post();
 }

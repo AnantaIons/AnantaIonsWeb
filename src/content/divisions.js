@@ -60,7 +60,7 @@ const list = [
     name: 'Ananta Components', short: 'Components',
     line: 'Parts we use ourselves, for workshops, labs and classrooms.',
     sectors: [
-      ['Electronic components', 'P10 LED modules, power supplies, cables, relays and GSM modules.'],
+      ['Electronic components', 'Microcontrollers, GSM modules, relays and the parts that work around them.'],
       ['Development boards', 'ESP32 and Arduino boards, and the ATtiny85 for small projects.'],
       ['Engineering resources', 'Complete parts lists for real builds, with guides on choosing the right part.'],
     ],

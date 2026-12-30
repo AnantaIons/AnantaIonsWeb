@@ -8,7 +8,7 @@ export const LEVELS = ['Concept', 'In development', 'Prototype', 'Complete'];
 
 export const projects = [
   {
-    id: 'p10-display-controller', verified: true, featured: true,
+    id: 'p10-display-controller', home: 'displays', verified: true, featured: true,
     title: 'Campus Display Network', domain: 'Custom LED display controller',
     status: 'In development', level: 2, demo: 'campus',
     summary: 'Our own controller for LED notice boards. One person updates every board on campus from a browser.',
@@ -20,13 +20,13 @@ export const projects = [
     id: 'industrial-iot-p10-monitor', verified: true, featured: true,
     title: 'Factory Climate Monitor', domain: 'Smart electronic systems',
     status: 'Prototype', level: 3, demo: 'climate',
-    summary: 'Shows time, temperature and humidity on a large LED board, sends readings to a server, and switches fans or heaters by SMS.',
+    summary: 'Watches heat and humidity on a shop floor, sends readings to a server, and switches fans or heaters by SMS.',
     problem: 'Shop floors need to keep heat and humidity in range, but nobody watches a small thermometer, and many sites have no reliable Wi-Fi.',
     approach: 'A reading goes to the server every minute over the mobile network. Above 40 °C or 80% humidity a buzzer sounds and an SMS alert goes out. Six SMS commands switch the fan and heater or ask for status.',
-    tech: ['ATmega2560', 'DHT22 sensor', 'DS3231 clock', 'P10 LED panels', 'Cellular modem', 'Relay control'],
+    tech: ['ATmega2560', 'DHT22 sensor', 'DS3231 clock', 'Cellular modem', 'Relay control'],
   },
   {
-    id: 'gsm-sms-notice-board', verified: true, featured: true,
+    id: 'gsm-sms-notice-board', home: 'displays', verified: true, featured: true,
     title: 'GSM SMS Notice Board', domain: 'LED display technology',
     status: 'Built', level: 4, demo: 'sms',
     summary: 'An LED notice board that you update by sending it an SMS. No Wi-Fi or app needed.',
@@ -44,6 +44,27 @@ export const projects = [
     tech: ['Embedded C', 'GSM modem', 'Caller authentication', 'Relay output'],
   },
 ];
+
+projects.push(
+  {
+    id: 'gsm-water-guard', verified: true, title: 'GSM Water Guard', domain: 'Smart electronic systems',
+    status: 'Being tested', level: 3, img: '/parts/attiny85.webp', alt: 'The eight-pin chip that runs the Water Guard, on a dark surface',
+    summary: 'Switches a pump off when the water runs out, and tells the owner by SMS.',
+    problem: 'A pump that keeps running without water can burn out, and nobody is standing beside it.',
+    approach: 'If the sensor reports no water for 20 seconds, the pump output goes off and an SMS goes out. A shorter gap is ignored.',
+    tech: ['Embedded C', 'GSM modem', 'Water sensor', 'Pump protection'],
+  },
+  {
+    id: 'smart-pump-controller', verified: true, title: 'Smart Water Pump Controller', domain: 'IoT and connected devices',
+    status: 'In development', level: 2, img: '/parts/esp32-devkit.webp', alt: 'The ESP32 board that runs the pump controller',
+    summary: 'Fills a tank by itself, protects the pump and can be checked from a phone.',
+    problem: 'Tanks overflow or run dry because someone has to remember the switch.',
+    approach: 'Level sensors start and stop the pump. A dry run or a very long run stops it. The phone app shows the level and can take over by hand.',
+    tech: ['ESP32 firmware', 'Phone app', 'MQTT', 'Level sensors'],
+  },
+);
+export const displayProjects = projects.filter((p) => p.home === 'displays');
+export const labProjects = projects.filter((p) => p.home !== 'displays');
 
 export const digitalProjects = [
   {
