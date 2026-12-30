@@ -55,8 +55,8 @@ export const pages = [
     key: 'careers', route: '/careers/', file: 'careers/index.html', component: 'Careers',
     title: 'Internships and careers | Ananta Ions',
     description:
-      'We are looking for interns in software and electronics. Show us something you made: a board, ' +
-      'a website, an app or a college project.',
+      'We are looking for interns in software and electronics, and for two subject matter experts. ' +
+      'Show us something you made or solved.',
     priority: '0.7',
   },
   {

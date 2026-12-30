@@ -103,7 +103,7 @@ export default function About() {
           alt="People working around a copper bench shaped like our ring, with one place open" width="2000" height="1000" loading="lazy" />
         <div className="container">
           <h2 className="d-2" id="join-title">There is a place in the ring</h2>
-          <p className="lede">We are looking for interns in software and electronics.</p>
+          <p className="lede">We are looking for interns in software and electronics, and for two subject matter experts.</p>
           <div className="btn-row"><Button href={path('/careers/')} size="lg">See careers</Button></div>
         </div>
       </section>
