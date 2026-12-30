@@ -54,7 +54,7 @@ console.log(`prerender: ${injected} pages rendered`);
 
 /* The board designer is a plain page: give it the site's real prices. */
 const designer = resolve(ROOT, 'dist/display-designer.html');
-const kind = (k) => ({ rate: PRICES[k].price, base: PRICES[k].base, smallest: PRICES[k].smallest, ready: readyMade(k).map((x) => ({ ...x, was: EARLIER[k][x.size] })) });
+const kind = (k) => ({ rate: PRICES[k].price, base: PRICES[k].base, smallest: PRICES[k].smallest, ready: readyMade(k), was: EARLIER[k], wasRate: EARLIER.rate[k] });
 const rates = JSON.stringify({ single: kind('single'), rgb: kind('rgb'), battery: BATTERY, max: MAX_PANELS, wa: contact.whatsapp.value, label: PRICE_LABEL, till: EARLIER.till, show: EARLIER.show });
 const before = await readFile(designer, 'utf8');
 if (!/\/\*RATES\*\/.*\/\*END\*\//.test(before)) throw new Error('prerender: no RATES marker in display-designer.html');

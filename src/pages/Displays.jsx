@@ -10,6 +10,7 @@ import ProductCard from '../components/ProductCard.jsx';
 import { Advantages, Payback, Questions } from '../components/WhyDigital.jsx';
 import WorkDay from '../components/UseCases.jsx';
 import Solutions from '../components/Solutions.jsx';
+import { OLD_NOTE } from '../components/BoardPrice.jsx';
 import { Section, SectionHead, PageHero, CtaStrip } from '../components/Ui.jsx';
 import { waLink } from '../lib/wa.js';
 import { divisionById } from '../content/divisions.js';
@@ -84,6 +85,7 @@ export default function Displays() {
         <Section className="section--showcase" labelledBy="sol-title" id="solutions">
           <SectionHead id="sol-title" title="Display solutions" />
           <Solutions />
+          <p className="price-note">{OLD_NOTE}</p>
         </Section>
 
         <Section soft labelledBy="inside-title" id="inside">
