@@ -136,7 +136,7 @@ export const pages = [
     title: 'Contact | Ananta Ions',
     description:
       'Contact Ananta Ions by WhatsApp, phone or email about LED displays, ' +
-      'websites, college projects or components.',
+      'websites, components or a mentor for your project.',
     priority: '0.8',
   },
   {
@@ -144,7 +144,7 @@ export const pages = [
     title: 'Page not found | Ananta Ions',
     description:
       'That page is not here. Routes back to the Ananta Ions LED displays, websites, ' +
-      'college projects, shop and contact page.',
+      'learning, shop and contact pages.',
     priority: '0.0',
     // Not a destination: kept out of the sitemap and marked noindex.
     indexable: false,
