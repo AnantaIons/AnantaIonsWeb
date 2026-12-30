@@ -39,7 +39,7 @@ const DETAILS = {
   ],
   research: [
     { id: 'org', label: 'Organisation (if any)', type: 'text', placeholder: 'e.g. college, lab or company' },
-    { id: 'topic', label: 'What would you like to work on?', type: 'text', placeholder: 'e.g. display technology' },
+    { id: 'topic', label: 'What would you like to work on?', type: 'text', placeholder: 'e.g. sorting mixed waste' },
   ],
   new: [
     { id: 'idea', label: 'What is the idea?', type: 'text', placeholder: 'e.g. a machine that does not exist yet' },

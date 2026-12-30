@@ -14,11 +14,5 @@ export const programmes = [
     body: 'The first study would use public, de-identified data to see how walking speed and grip strength relate to independence later in life. We make no claim of reversing ageing.',
     link: ['Read the study plan', '/research/explore/#jeevan'],
   },
-  {
-    id: 'display', title: 'Advanced display research', field: 'LED displays', status: 'In development', level: 2,
-    line: 'One controller for both our single-colour and full-colour boards.',
-    body: 'Today the two types usually need different controllers. We are developing one that can run either, updated over Wi-Fi, Bluetooth or USB.',
-    link: ['See our displays', '/displays/'],
-  },
 ];
 export const interests = ['Advanced materials for electronics', 'Experimental technologies', 'Future Ananta Ions products'];

@@ -37,7 +37,7 @@ const list = [
     line: 'LED boards and the controllers that run them, made in India.',
     sectors: [
       ['LED display technology', 'Single-colour and full-colour boards, built and tested in India as one complete unit.'],
-      ['Display controllers', 'We are developing our own controller, so a board can be updated from a phone or a browser.'],
+      ['Display controllers', 'We are developing our own: one controller for single-colour and full-colour boards, updated from a phone or a browser.'],
       ['Digital signage', 'Shop fronts, token counters, notice boards and timings that change through the day.'],
       ['Custom display solutions', 'Unusual sizes, special messages and boards connected to sensors or your own software.'],
     ],
@@ -73,7 +73,7 @@ const list = [
     sectors: [
       ['Advanced materials', 'What the next boards, displays and enclosures could be made of. An interest, not yet a running project.'],
       ['Experimental technologies', 'Doorstep waste sorting, and how people recover as they age. Both are at concept stage.'],
-      ['Future product development', 'One controller for single-colour and full-colour displays. In development now.'],
+      ['Future product development', 'What Ananta Ions could make next, tried on the bench before we promise it.'],
     ],
     alt: 'A crystal lattice of gold and copper spheres above a circuit board.',
   },

@@ -11,7 +11,7 @@ export default function Research() {
   return (
     <Layout current="/research/">
       <PageHero name={d.name} img="res" alt={d.alt} title="We start before the answer is known."
-        lede="Three programmes, from recycling at the doorstep to the next generation of LED displays. Most are early, and we say so.">
+        lede="Two programmes: waste that sorts itself at the doorstep, and why people age so differently. Both are early, and we say so.">
         <div className="btn-row"><Button href="#programmes" size="lg">See the programmes</Button></div>
       </PageHero>
 
