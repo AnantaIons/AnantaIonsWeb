@@ -308,7 +308,7 @@ say(warn.length
 say('='.repeat(72));
 
 await writeFile(resolve(ROOT, 'docs/QA-REPORT.md'),
-  ['# ANANTA IONS — QA report', '',
+  ['# Ananta Ions — QA report', '',
    `Generated ${new Date().toISOString()} by \`npm run qa\` against the production build in \`dist/\`.`,
    '', '```', ...out, '```', ''].join('\n'), 'utf8');
 process.exit(fail.length ? 1 : 0);

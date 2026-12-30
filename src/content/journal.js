@@ -1,5 +1,5 @@
 /* ============================================================================
-   ANANTA JOURNAL — plain-language articles. Facts in these articles come
+   Ananta Journal — plain-language articles. Facts in these articles come
    from manufacturer specifications or from the arithmetic of P10 panels; no
    statistics or claims that are not checked.
    Blocks: ['p', text] · ['h2', text] · ['ul', [items]] · ['table', [head], [rows]] · ['tip', text]

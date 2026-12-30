@@ -5,8 +5,8 @@ export const programmes = [
     id: 'chakra', title: 'Ananta Chakra', field: 'Waste to resource', status: 'Concept', level: 1,
     line: 'A smart doorstep bin that sorts waste at home, with daily pickup and cleaning.',
     body: 'A camera, a scale and a metal sensor check one item at a time, and a gate guides it to the right container. Sorting accuracy, cost and durability still have to be measured before any pilot.',
-    link: ['See the Chakra Home concept', '/research/explore/'], img: '/research/explore/porch.webp',
-    alt: 'Concept image of a smart bin on a covered porch inside a home gate.',
+    link: ['See the Chakra Home concept', '/research/explore/'], img: '/work/chakra.webp',
+    alt: '3D concept of the Chakra Home smart bin in front of a gold lattice screen.',
   },
   {
     id: 'quantum', title: 'A language for quantum computing', field: 'Scientific computing', status: 'Concept', level: 1,
@@ -27,4 +27,4 @@ export const programmes = [
     link: ['See our displays', '/displays/'],
   },
 ];
-export const interests = ['Advanced materials for electronics', 'Experimental technologies', 'Future ANANTA IONS products'];
+export const interests = ['Advanced materials for electronics', 'Experimental technologies', 'Future Ananta Ions products'];

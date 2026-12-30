@@ -5,7 +5,7 @@ import { waLink } from '../lib/wa.js';
    India, so it is one tap away on every page. */
 export default function WhatsAppFab() {
   return (
-    <a className="wa-fab" href={waLink('Hello ANANTA IONS, ')} target="_blank" rel="noopener noreferrer">
+    <a className="wa-fab" href={waLink('Hello Ananta Ions, ')} target="_blank" rel="noopener noreferrer">
       <Icon name="whatsapp" size={26} />
       <span className="wa-fab__label">WhatsApp us</span>
       <span className="visually-hidden"> (opens in a new tab)</span>

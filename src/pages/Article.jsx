@@ -38,7 +38,7 @@ export default function Article({ slug }) {
             </nav>
             <h1 className="h-display" id="page-title">{a.title}</h1>
             <p className="lede">{a.dek}</p>
-            <p className="journal-meta"><time dateTime={a.date}>{fmt(a.date)}</time> · {a.minutes} min read · ANANTA IONS</p>
+            <p className="journal-meta"><time dateTime={a.date}>{fmt(a.date)}</time> · {a.minutes} min read · Ananta Ions</p>
           </div>
         </div>
       </section>

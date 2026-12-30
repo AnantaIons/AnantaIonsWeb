@@ -1,4 +1,4 @@
-/* The ANANTA IONS mark, as geometry.
+/* The Ananta Ions mark, as geometry.
 
    It was a 143 kB PNG painted at 28 CSS pixels, in the masthead and again in
    the footer. The mark is two shapes — an open copper ring and an ivory ion

@@ -30,7 +30,7 @@ export default function QuoteBasket() {
   }, [open]);
 
   const message = [
-    'Hello ANANTA IONS, please send me a quote for:',
+    'Hello Ananta Ions, please send me a quote for:',
     '',
     ...items.map((i, n) => `${n + 1}. ${productById[i.id].name} — qty ${i.qty}`),
     '',

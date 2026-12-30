@@ -20,7 +20,7 @@ export function organizationSchema() {
   return {
     '@type': 'Organization',
     '@id': ORG_ID,
-    name: 'ANANTA IONS',
+    name: 'Ananta Ions',
     url: at('/'),
     logo: at('/logo.png'),
     description: site.description,
@@ -51,7 +51,7 @@ export function websiteSchema() {
     '@type': 'WebSite',
     '@id': `${at('/')}#website`,
     url: at('/'),
-    name: 'ANANTA IONS',
+    name: 'Ananta Ions',
     publisher: { '@id': ORG_ID },
     inLanguage: 'en',
   };

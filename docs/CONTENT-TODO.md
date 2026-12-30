@@ -60,7 +60,7 @@ both on the visitor.
 
 ## 4. Photography
 
-No ANANTA IONS hardware photography was supplied. Rather than use stock or
+No Ananta Ions hardware photography was supplied. Rather than use stock or
 generated imagery — which would imply a product that has not been verified to
 exist — the site uses original engineering **drawings**, labelled as such.
 

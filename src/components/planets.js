@@ -7,7 +7,8 @@
         2 Displays      a globe of LEDs with a message running round the equator
         3 Design Studio copper and cream storm bands
         4 Components    bronze world inside a ring of parts
-        5 Research      patina green, split by glowing gold cracks */
+        5 Research      patina green, split by glowing gold cracks
+        6 The next one  not a planet yet: dust turning round a young core */
 
 const VS = `#version 300 es
 in vec2 a; uniform vec2 uC, uRes; uniform float uR; out vec2 q;
@@ -38,8 +39,8 @@ void main(){
   float r=length(q), px=1.4/uR; vec4 acc=vec4(0.); vec3 L=normalize(uL);
   mat3 tilt=rz(-.32)*rx(.34);
   float disc=1.-smoothstep(1.-px*1.6,1.,r);
-  if(uK!=4){ float a=exp(-max(0.,r-1.)*9.)*(.10+.42*max(0.,dot(normalize(vec3(q,0.)),L))); vec3 g=uK==5?vec3(.55,.85,.66):uK==1?vec3(.95,.84,.68):vec3(1.,.62,.26); acc=vec4(g*a,a*.4)*(1.-smoothstep(1.5,2.2,r)); }
-  if(disc>0.){
+  if(uK!=4&&uK<6){ float a=exp(-max(0.,r-1.)*9.)*(.10+.42*max(0.,dot(normalize(vec3(q,0.)),L))); vec3 g=uK==5?vec3(.55,.85,.66):uK==1?vec3(.95,.84,.68):vec3(1.,.62,.26); acc=vec4(g*a,a*.4)*(1.-smoothstep(1.5,2.2,r)); }
+  if(disc>0.&&uK<6){
     vec2 e=r>1.?q/r:q; vec3 n=vec3(e,sqrt(max(0.,1.-dot(e,e))));
     vec3 m=ry(uSpin)*(transpose(tilt)*n);
     float lat=asin(clamp(m.y,-1.,1.)), lon=atan(m.x,m.z), fw=px/max(n.z,.16);
@@ -97,6 +98,13 @@ void main(){
       vec3 rc=(pc*part*.95+vec3(.9,.55,.26)*haze)*sh; float ra=max(part,haze)*smoothstep(0.,.05,t)*(1.-smoothstep(.95,1.,t)); acc=vec4(rc*ra+acc.rgb*(1.-ra),ra+acc.a*(1.-ra));
     }
   }
+  if(uK==6){
+    vec2 e=mat2(.94,.34,-.34,.94)*q; e.y*=2.1; float rr=length(e), sw=atan(e.y,e.x)+2.8*log(rr+.22)-uT*.22; vec3 sp3=vec3(cos(sw)*rr*2.1,sin(sw)*rr*2.1,uT*.04+4.);
+    float d=fbm(sp3), arm=smoothstep(.36,.70,d+.13*cos(sw*2.)), fall=(1.-smoothstep(.7,2.15,rr))*smoothstep(.05,.5,rr);
+    float gr=step(.965,h1(floor(vec2(sw*9.,rr*16.))))*fall*(.5+.5*sin(uT*2.+rr*30.)); float core=exp(-dot(q,q)*13.), halo=exp(-dot(q,q)*2.6);
+    vec3 c=mix(vec3(.62,.25,.11),vec3(1.,.70,.28),d*1.3)*arm*fall*1.15+vec3(1.,.8,.45)*(gr*.9+core*1.5)+vec3(.9,.42,.14)*halo*.30;
+    c=1.-exp(-c*1.4); acc=vec4(c,clamp(max(c.r,c.g)*.9,0.,1.));
+  }
   o=acc*uA;
 }`;
 
@@ -121,7 +129,7 @@ export function createPlanets(canvas, font) {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const a = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
   const u = {}; ['uC', 'uRes', 'uR', 'uT', 'uSpin', 'uA', 'uK', 'uL', 'uTx', 'uFocus', 'uSec', 'uN'].forEach((n) => { u[n] = gl.getUniformLocation(pr, n); });
-  const { W, px } = messageTexture(font, 'ANANTA IONS · MADE IN INDIA · ');
+  const { W, px } = messageTexture(font, 'Ananta Ions · MADE IN INDIA · ');
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, W, 16, 0, gl.RED, gl.UNSIGNED_BYTE, px);
   [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach((p) => gl.texParameteri(gl.TEXTURE_2D, p, gl.NEAREST));

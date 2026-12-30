@@ -14,8 +14,9 @@ const STEPS = [
 
 const WORK = [
   ['world/s_des', 'The Ananta world', 'One circuit board, six divisions. Modelled and rendered for this site.'],
-  ['work/kqv-home', 'Kota Quantum Valley', 'Identity and interface for a learning website, in English and Hindi.'],
-  ['work/boards/restaurant', 'LED board layouts', 'Ready designs for shops, schools and clinics.'],
+  ['work/kqv-devices', 'Kota Quantum Valley', 'Identity and interface for a learning website, in English and Hindi.'],
+  ['work/vilasta-devices', 'The Vilasta Realty', 'Interface design for a property website, on laptop and phone.'],
+  ['work/night/restaurant', 'LED board layouts', 'Ready designs for shops, schools and clinics.'],
 ];
 
 export default function DesignStudio() {

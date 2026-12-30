@@ -6,8 +6,8 @@ import { divisions } from '../content/divisions.js';
 
 export default function UniversePage() {
   return (
-    <Layout current="/universe/">
-      <section className="uni-page" aria-label="Ananta Universe"><Universe heading="h1" /></section>
+    <Layout current="/explore/">
+      <section className="uni-page" aria-label="Six worlds, and growing"><Universe heading="h1" /></section>
       <section className="section" aria-labelledby="sect-title">
         <div className="container">
           <h2 className="d-2" id="sect-title">Every sector, planet by planet</h2>
@@ -21,10 +21,17 @@ export default function UniversePage() {
                 </div>
               </article>
             ))}
+            <article className="world" aria-labelledby="w-next">
+              <img src={path('/world/p_next.webp')} alt="" width="360" height="360" loading="lazy" />
+              <div>
+                <h3 className="h-1" id="w-next"><a href={path('/start/?service=new')}>What comes next?</a></h3>
+                <p className="lede">These six are where we work today. They are not a boundary. When a problem needs a field we have not entered yet, we learn it, test it and add it here.</p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
-      <CtaStrip title="Which world do you need?" />
+      <CtaStrip title="Bring us something new." />
     </Layout>
   );
 }

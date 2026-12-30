@@ -20,14 +20,14 @@ export default function About() {
   return (
     <Layout current="/about/">
       <PageHero title="Engineering beyond the ordinary."
-        lede="ANANTA IONS is a technology and engineering company from India. We build products, systems and experiences for tomorrow." />
+        lede="Ananta Ions is a technology and engineering company from India. We build products, systems and experiences for tomorrow." />
 
       <Section tight className="about-ideas" labelledBy="vm-title">
         <h2 className="visually-hidden" id="vm-title">Vision and mission</h2>
         {IDEAS.map(([t, b]) => <div key={t} className="idea"><h3 className="h-3">{t}</h3><p className="d-3">{b}</p></div>)}
       </Section>
 
-      <figure className="wide-shot"><img src={path('/world/hd0.webp')} alt="The ANANTA IONS ring in copper, on a black circuit board" width="1920" height="1080" loading="lazy" /></figure>
+      <figure className="wide-shot"><img src={path('/world/hd0.webp')} alt="The Ananta Ions ring in copper, on a black circuit board" width="1920" height="1080" loading="lazy" /></figure>
 
       <Section labelledBy="bel-title">
         <div className="why__grid">
@@ -47,7 +47,8 @@ export default function About() {
       </Section>
 
       <Section labelledBy="div-title">
-        <h2 className="d-2" id="div-title">Six divisions</h2>
+        <h2 className="d-2" id="div-title">Six divisions, so far</h2>
+        <p className="lede div-lede">Ananta means endless. We add a new field when there is a problem worth solving in it.</p>
         <ul className="index-list">
           {divisions.map((d) => <li key={d.id}><a href={path(d.route)}><span>{d.name}</span><span>{d.line}</span></a></li>)}
         </ul>

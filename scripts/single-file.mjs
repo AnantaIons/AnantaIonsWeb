@@ -64,7 +64,7 @@ if (!css.includes('url(data:font/woff2') || /url\([^)]*\.\.data:/.test(css)) {
   throw new Error('single-file: the font was not inlined cleanly — check the url() rewrite');
 }
 
-const html = `<title>ANANTA IONS</title>
+const html = `<title>Ananta Ions</title>
 <meta name="color-scheme" content="dark">
 <style>
 ${css}
@@ -74,7 +74,7 @@ html, body { background: var(--surface-base); }
 </style>
 <div id="root">
   <noscript>
-    <h1>ANANTA IONS</h1>
+    <h1>Ananta Ions</h1>
     <p>Engineering intelligence between silicon and the real world. We engineer
     electronics, embedded systems, firmware, connectivity and intelligent products
     — from architecture and prototype to real-world deployment.</p>

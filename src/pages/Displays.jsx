@@ -87,7 +87,7 @@ export default function Displays() {
       </Section>
 
       <Section soft labelledBy="built-title" id="built">
-        <SectionHead id="built-title" title="Display systems we have built" />
+        <SectionHead id="built-title" title="Display systems from our lab" />
         <ul className="prows">{built.map((p) => <ProjectRow key={p.id} p={p} />)}</ul>
       </Section>
 

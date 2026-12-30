@@ -32,7 +32,7 @@ export default function Engineering() {
       </Section>
 
       <Section labelledBy="work-title" id="work">
-        <SectionHead id="work-title" title="Systems we have built" />
+        <SectionHead id="work-title" title="Systems from our lab" />
         <ul className="prows">{projects.map((p) => <ProjectRow key={p.id} p={p} />)}</ul>
       </Section>
 

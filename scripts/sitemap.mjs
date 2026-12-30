@@ -27,14 +27,14 @@ const xml = [
 
 const INDEXABLE = process.env.INDEXABLE === 'true';
 const robots = INDEXABLE
-  ? `# ANANTA IONS
+  ? `# Ananta Ions
 User-agent: *
 Allow: /
 
 # AI agents: ${at('/llms.txt')}
 Sitemap: ${at('/sitemap.xml')}
 `
-  : `# ANANTA IONS — preview deployment, not for indexing.
+  : `# Ananta Ions — preview deployment, not for indexing.
 # Set INDEXABLE=true at build time to open this up for the real launch.
 User-agent: *
 Allow: ${BASE}llms.txt

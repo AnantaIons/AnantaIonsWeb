@@ -9,11 +9,11 @@ await p.setContent(`<style>@font-face{font-family:J;src:url(data:font/woff2;base
 *{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#080808;font-family:J;color:#fff;position:relative;overflow:hidden}
 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
 i{position:absolute;inset:0;background:linear-gradient(to right,#080808 8%,rgba(8,8,8,.72) 40%,transparent 68%),linear-gradient(to top,#080808,transparent 30%)}
-div{position:absolute;left:64px;top:56px;display:flex;align-items:center;gap:14px;font-size:34px;font-weight:500;letter-spacing:.075em}
+div{position:absolute;left:64px;top:56px;display:flex;align-items:center;gap:14px;font-size:38px;font-weight:500}
 h1{position:absolute;left:64px;bottom:118px;font-size:82px;line-height:.98;font-weight:400;letter-spacing:-.02em;width:600px}
 p{position:absolute;left:64px;bottom:58px;font-size:27px;color:#D8D0C6}</style>
 <img src="data:image/webp;base64,${img}"><i></i>
-<div><svg width="62" height="62" viewBox="18 18 64 64"><path d="M60.99 26.44 A26 26 0 1 0 73.56 39.01" fill="none" stroke="#B86B43" stroke-width="10"/><circle cx="68.38" cy="31.62" r="5.6" fill="#D4AF37"/></svg>ANANTA IONS</div>
+<div><svg width="62" height="62" viewBox="18 18 64 64"><path d="M60.99 26.44 A26 26 0 1 0 73.56 39.01" fill="none" stroke="#B86B43" stroke-width="10"/><circle cx="68.38" cy="31.62" r="5.6" fill="#D4AF37"/></svg>Ananta Ions</div>
 <h1>Engineering beyond the ordinary.</h1><p>Technology, engineering and innovation. Made in India.</p>`);
 await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
 await writeFile('public/og-image.jpg', await p.screenshot({ type: 'jpeg', quality: 86 })); await b.close(); console.log('og-image written');

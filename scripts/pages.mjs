@@ -42,21 +42,21 @@ const html = (page) => {
 <meta name="color-scheme" content="dark">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="ANANTA IONS">
+<meta property="og:site_name" content="Ananta Ions">
 <meta property="og:title" content="${esc(page.title)}">
 <meta property="og:description" content="${esc(page.description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${ORIGIN}${asset('/og-image.jpg')}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The ANANTA IONS copper ring on a black circuit board.">
+<meta property="og:image:alt" content="The Ananta Ions copper ring on a black circuit board.">
 <meta property="og:locale" content="en">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(page.title)}">
 <meta name="twitter:description" content="${esc(page.description)}">
 <meta name="twitter:image" content="${ORIGIN}${asset('/og-image.jpg')}">
 
-${page.indexable === false ? '' : `<link rel="alternate" type="text/markdown" href="${asset(page.route)}index.md" title="This page as Markdown">\n`}<link rel="alternate" type="text/plain" href="${asset('/llms.txt')}" title="ANANTA IONS for AI agents">
+${page.indexable === false ? '' : `<link rel="alternate" type="text/markdown" href="${asset(page.route)}index.md" title="This page as Markdown">\n`}<link rel="alternate" type="text/plain" href="${asset('/llms.txt')}" title="Ananta Ions for AI agents">
 
 <link rel="icon" href="${asset('/favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${asset('/logo.png')}">

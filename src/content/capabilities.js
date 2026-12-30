@@ -1,6 +1,6 @@
 import { divisions } from './divisions.js';
 /* ============================================================================
-   What ANANTA IONS offers. The six divisions come from divisions.js; each one
+   What Ananta Ions offers. The six divisions come from divisions.js; each one
    is also a schema.org Service.
    ========================================================================= */
 

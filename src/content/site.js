@@ -1,21 +1,21 @@
 /* ============================================================================
-   ANANTA IONS: site-level content.
+   Ananta Ions: site-level content.
 
    CONTENT RULE: nothing unverified is presented as fact. No invented
    customers, numbers, awards or installations. Stages are the true stages.
    ========================================================================= */
 
 export const site = {
-  name: 'ANANTA IONS',
+  name: 'Ananta Ions',
   proposition: 'Engineering beyond the ordinary.',
   discipline: 'Technology, engineering and innovation',
   description:
-    'ANANTA IONS is a technology and engineering company from India. We design electronics, ' +
+    'Ananta Ions is a technology and engineering company from India. We design electronics, ' +
     'firmware, LED displays, software and new products.',
   origin: 'https://anantaions.com',
 };
 
-/* Contact details, all supplied by ANANTA IONS. */
+/* Contact details, all supplied by Ananta Ions. */
 export const contact = {
   email:    { value: 'ananta.ions@outlook.com',        verified: true },
   github:   { value: 'https://github.com/AnantaIons',  verified: true },
@@ -27,7 +27,7 @@ export const contact = {
 
 /* Header links. The six divisions sit in their own menu (content/divisions.js). */
 export const nav = [
-  { label: 'Universe', href: '/universe/' },
+  { label: 'Explore', href: '/explore/' },
   { label: 'Projects', href: '/projects/' },
   { label: 'Research', href: '/research/' },
   { label: 'About',    href: '/about/' },

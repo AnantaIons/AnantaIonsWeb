@@ -167,7 +167,7 @@ export const categoryById = Object.fromEntries(categories.map((c) => [c.id, c]))
 
 /* ---------------------------------------------------------------------------
    Shop by project — kits built only from products listed above. These are
-   the same systems ANANTA IONS has built, so the parts list is tested.
+   the same systems Ananta Ions has built, so the parts list is tested.
    ------------------------------------------------------------------------- */
 export const kits = [
   {

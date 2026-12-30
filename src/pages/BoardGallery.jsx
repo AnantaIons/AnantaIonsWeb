@@ -86,7 +86,7 @@ export default function BoardGallery() {
                 <p>{t.note}</p>
                 <p className="gallery-card__size">{sizeLabel(t.panels)}</p>
                 <a className="btn btn--whatsapp btn--sm" target="_blank" rel="noopener noreferrer"
-                  href={waLink(`Hello ANANTA IONS, I like the "${t.title}" board (${t.panels[0]} × ${t.panels[1]} panels, ${LED_COLOURS[t.colour].label.toLowerCase()}). My text: `)}>
+                  href={waLink(`Hello Ananta Ions, I like the "${t.title}" board (${t.panels[0]} × ${t.panels[1]} panels, ${LED_COLOURS[t.colour].label.toLowerCase()}). My text: `)}>
                   <Icon name="whatsapp" size={16} /> I want this board
                   <span className="visually-hidden"> — {t.title}, opens WhatsApp in a new tab</span>
                 </a>

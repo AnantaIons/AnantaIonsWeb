@@ -30,7 +30,7 @@ export default function Research() {
                 <p>{r.body}</p>
                 <a className="link-more" href={path(r.link[1])}>{r.link[0]}</a>
               </div>
-              {r.img ? <figure><img src={path(r.img)} alt={r.alt} width="1200" height="800" loading="lazy" /><figcaption>AI-generated concept image</figcaption></figure> : null}
+              {r.img ? <figure><img src={path(r.img)} alt={r.alt} width="1500" height="1000" loading="lazy" /><figcaption>3D concept image</figcaption></figure> : null}
             </article>
           ))}
         </div>

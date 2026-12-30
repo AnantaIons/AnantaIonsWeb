@@ -18,7 +18,7 @@ export default function Product({ id }) {
   const cat = categoryById[p.cat];
   const related = products.filter((x) => x.cat === p.cat && x.id !== p.id).slice(0, 3);
   const inKits = kits.filter((k) => k.items.some(([kid]) => kid === p.id));
-  const ask = `Hello ANANTA IONS, I am interested in: ${p.name}.\nPlease confirm price and stock${p.confirm.length ? ` (and ${p.confirm.join(', ').toLowerCase()})` : ''}.\nQuantity: `;
+  const ask = `Hello Ananta Ions, I am interested in: ${p.name}.\nPlease confirm price and stock${p.confirm.length ? ` (and ${p.confirm.join(', ').toLowerCase()})` : ''}.\nQuantity: `;
 
   return (
     <Layout current="/shop/">
@@ -35,7 +35,7 @@ export default function Product({ id }) {
           <div className="pdp__grid">
             <div className="pdp__media">
               <ProductArt id={p.id} />
-              <p className="pdp__media-note">Illustration — photos coming soon.</p>
+              <p className="pdp__media-note">3D illustration. Photos coming soon.</p>
             </div>
 
             <div className="pdp__info">

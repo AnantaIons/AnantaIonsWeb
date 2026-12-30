@@ -5,11 +5,11 @@ import world from '../content/world.json';
 import Universe from './Universe.jsx';
 
 /* The opening: one continuous camera move over a 3D circuit board, driven by
-   scroll. It starts beside the copper ring (the ANANTA IONS mark), rises, and
+   scroll. It starts beside the copper ring (the Ananta Ions mark), rises, and
    ends directly above the board. There the board dissolves into space: the ring
    becomes the sun and the six divisions become its planets.
 
-   Three beats of text ride on the move: hero, philosophy, Ananta Universe.
+   Three beats of text ride on the move: hero, philosophy, the six planets.
 
    Without JavaScript, or with reduced motion, there is no pinning and no
    canvas: the beats are three ordinary sections with still pictures. */
@@ -165,7 +165,7 @@ export default function Opening() {
   }, [live]);
 
   return (
-    <section className={`open${live ? ' is-live' : ''}`} ref={root} aria-label="ANANTA IONS">
+    <section className={`open${live ? ' is-live' : ''}`} ref={root} aria-label="Ananta Ions">
       <div className="open__pin">
         <canvas className="open__canvas" ref={canvas} aria-hidden="true" />
 

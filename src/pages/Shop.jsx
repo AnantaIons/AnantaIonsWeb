@@ -132,7 +132,7 @@ export default function Shop() {
               <h2 className="h-2" id="help-title">Can’t find a part?</h2>
               <p>Send us the part name or a photo and we will tell you if we can get it.</p>
             </div>
-            <a className="btn btn--whatsapp btn--lg" href={waLink('Hello ANANTA IONS, I am looking for this part: ')}
+            <a className="btn btn--whatsapp btn--lg" href={waLink('Hello Ananta Ions, I am looking for this part: ')}
               target="_blank" rel="noopener noreferrer">
               <Icon name="whatsapp" size={18} /> Ask on WhatsApp<span className="visually-hidden"> (opens in a new tab)</span>
             </a>

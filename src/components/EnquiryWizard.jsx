@@ -14,7 +14,8 @@ const SERVICES = [
   { id: 'design', icon: 'layers', label: 'Design', hint: 'Product, interface or brand' },
   { id: 'components', icon: 'chip', label: 'Components', hint: 'Parts or a complete project kit' },
   { id: 'college', icon: 'book', label: 'College project', hint: 'Final-year, mini project, research help' },
-  { id: 'research', icon: 'network', label: 'Research or partnership', hint: 'Work with us on something new' },
+  { id: 'research', icon: 'network', label: 'Research or partnership', hint: 'Work with us on a study or a pilot' },
+  { id: 'new', icon: 'plus', label: 'Something new', hint: 'An idea outside all of these' },
 ];
 
 const DETAILS = {
@@ -39,6 +40,10 @@ const DETAILS = {
   research: [
     { id: 'org', label: 'Organisation (if any)', type: 'text', placeholder: 'e.g. college, lab or company' },
     { id: 'topic', label: 'What would you like to work on?', type: 'text', placeholder: 'e.g. display technology' },
+  ],
+  new: [
+    { id: 'idea', label: 'What is the idea?', type: 'text', placeholder: 'e.g. a machine that does not exist yet' },
+    { id: 'why', label: 'What problem does it solve?', type: 'text', placeholder: 'Who has this problem today?' },
   ],
   college: [
     { id: 'branch', label: 'Branch and year', type: 'text', placeholder: 'e.g. ECE, final year' },
@@ -88,7 +93,7 @@ export default function EnquiryWizard() {
   const back = () => { setErr(''); setStep((s) => Math.max(0, s - 1)); };
 
   const brief = [
-    'Hello ANANTA IONS, new enquiry:',
+    'Hello Ananta Ions, new enquiry:',
     '',
     `Service: ${service?.label || ''}`,
     ...fields.filter((f) => d[f.id]).map((f) => `${f.label} ${d[f.id]}`),

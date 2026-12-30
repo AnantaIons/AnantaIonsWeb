@@ -9,6 +9,11 @@ import LedBoard from './LedBoard.jsx';
    the message scrolls one LED column per step, never between LEDs. */
 
 export const FONT = {
+  a: ['00000','00000','01110','00001','01111','10001','01111'],
+  n: ['00000','00000','10110','11001','10001','10001','10001'],
+  o: ['00000','00000','01110','10001','10001','10001','01110'],
+  s: ['00000','00000','01111','10000','01110','00001','11110'],
+  t: ['01000','01000','11110','01000','01000','01001','00110'],
   A: ['01110','10001','10001','11111','10001','10001','10001'],
   B: ['11110','10001','10001','11110','10001','10001','11110'],
   H: ['10001','10001','10001','11111','10001','10001','10001'],
@@ -106,7 +111,7 @@ function glyphPath(text, x0, top) {
    right-to-left; the others are centred and static. Default is the first
    real build: a 4 × 3 board, 12 panels. */
 const DEFAULT_LINES = [
-  { text: 'ANANTA IONS · CAMPUS DISPLAY NETWORK · ', scroll: true },
+  { text: 'Ananta Ions · CAMPUS DISPLAY NETWORK · ', scroll: true },
   { text: 'NOTICES' },
   { text: 'TIMETABLES' },
 ];

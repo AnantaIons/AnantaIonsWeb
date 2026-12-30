@@ -39,7 +39,7 @@ export default function SizeCalculator() {
   const shownDown = Math.min(down, 12);
 
   const message =
-    `Hello ANANTA IONS, I want a quote for an LED board.\n` +
+    `Hello Ananta Ions, I want a quote for an LED board.\n` +
     `Space: ${w} × ${h} ${LABEL[unit]}\n` +
     `Board: ${across} × ${down} P10 panels (${total} total), ` +
     `${fmt(across * PANEL_W, unit)} × ${fmt(down * PANEL_H, unit)}\n` +

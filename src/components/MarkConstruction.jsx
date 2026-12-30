@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-/* The ANANTA IONS mark as a working drawing. One unit, R, sets everything:
+/* The Ananta Ions mark as a working drawing. One unit, R, sets everything:
    band 0.385R, 40° gap centred on 45°, ion 0.215R on the ring centreline.
    The two sliders show what happens when a proportion changes. */
 const D = Math.PI / 180;

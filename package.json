@@ -2,7 +2,7 @@
   "name": "ananta-ions-web",
   "version": "1.0.0",
   "private": true,
-  "description": "ANANTA IONS — electronics and embedded product engineering. Static, prerendered marketing site.",
+  "description": "Ananta Ions — electronics and embedded product engineering. Static, prerendered marketing site.",
   "type": "module",
   "scripts": {
     "dev": "node scripts/pages.mjs && vite",

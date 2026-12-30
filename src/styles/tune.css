@@ -38,6 +38,9 @@
 .phero--img::after { content: ''; position: absolute; inset: 0 0 auto; height: 150px; z-index: 1; background: linear-gradient(to bottom, rgba(8, 8, 8, .86), transparent); }
 .studio-frame { background: transparent; border-radius: 0; }
 
+/* Shade behind the header, so it reads over any picture. */
+.masthead::before { content: ''; position: absolute; inset: 0 0 -46px; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, rgba(8, 8, 8, .9), rgba(8, 8, 8, .55) 52%, transparent); transition: opacity var(--transition-normal); } .masthead.is-scrolled::before, .masthead.is-open::before { opacity: 0; }
+
 /* Pages that open without a picture: clear the fixed header. */
 .hero--page { padding: calc(var(--header-h) + clamp(28px, 5vw, 72px)) 0 clamp(24px, 3vw, 48px); } .hero--page .lede { margin: 18px 0 14px; } .hero--page h1 { max-width: 18ch; } .hero--article + .section { padding-top: clamp(24px, 3vw, 48px); }
 .pdp { padding-top: calc(var(--header-h) + 28px); } .aside { border: 0; } .crumbs ol { margin-bottom: 22px; }
@@ -47,3 +50,20 @@
 .work__info .h-1 { margin: 0 0 12px; } .studio-jump { margin-left: 0; margin-right: 0; max-width: 1000px; }
 .article-tip { border-left: 0; border-radius: 4px; background: var(--k-3); } .article-tip svg { color: var(--gold); }
 @media (max-width: 760px) { .buy-bar { right: 0; padding: 10px var(--gutter); background: var(--k-3); border-top: 1px solid var(--line-2); box-shadow: none; } body:has(.buy-bar) .wa-fab { bottom: 88px; } body:has(.buy-bar) .site-footer { padding-bottom: 110px; } }
+
+/* Last line of the footer: name on one side, the brand line on the other. */
+.site-footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
+
+/* Website work: one 3D picture per site. */
+.work { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); } .work__shot { width: 100%; height: auto; display: block; } .work__next { margin: clamp(56px, 7vw, 104px) 0 28px; } .work__note, .case__shot figcaption { color: var(--ink-2); font-size: 15px; margin-top: 12px; }
+@media (min-width: 901px) { .work--flip { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); } .work--flip .work__shot { order: 2; } } @media (max-width: 900px) { .work { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 1000px) { .works { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 3D pictures of parts, night scenes and the open board. */
+img.product-art { display: block; object-fit: cover; } .night-use__art img { display: block; width: 100%; height: 100%; object-fit: cover; } .anat { width: 100%; height: auto; } .anat__dot text { font-size: 25px; }
+
+/* The open door after the six divisions. */
+.beyond { display: grid; grid-template-columns: minmax(150px, 280px) minmax(0, 1fr); gap: clamp(24px, 5vw, 88px); align-items: center; padding-block: clamp(56px, 7vw, 104px) 0; } .beyond img { width: 100%; height: auto; } .beyond .lede { margin: 14px 0 24px; max-width: 58ch; } .div-lede { margin-top: 14px; }
+@media (max-width: 700px) { .beyond { grid-template-columns: minmax(0, 1fr); gap: 8px; } .beyond img { width: 190px; margin-left: -20px; } }
+@media (min-aspect-ratio: 9/10) { .uni__head .d-2 { max-width: 7ch; } }
+.is-on .uni__node--next span { color: var(--gold); } @media (max-aspect-ratio: 9/10) { .is-on .uni__node--next span { top: 0; left: calc(var(--pr, 30px) + 6px); transform: translateY(-50%); } }

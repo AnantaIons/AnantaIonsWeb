@@ -37,9 +37,9 @@ export default function Masthead({ current = '' }) {
   return (
     <header className={`masthead${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}>
       <div className="masthead__inner">
-        <a className="wordmark" href={path('/')} aria-label="ANANTA IONS, home">
+        <a className="wordmark" href={path('/')} aria-label="Ananta Ions, home">
           <Mark size={34} />
-          <span>ANANTA IONS</span>
+          <span>Ananta Ions</span>
         </a>
         <nav className="masthead__nav" aria-label="Main">
           <button type="button" className={`masthead__link${inDivision ? ' is-active' : ''}`} aria-expanded={open} aria-controls="site-menu" onClick={toggle}>

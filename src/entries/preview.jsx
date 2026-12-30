@@ -27,7 +27,7 @@ const ROUTES = {
   '/': Home,
   '/displays/': Displays,
   '/digital/': Digital,
-  '/universe/': UniversePage,
+  '/explore/': UniversePage,
   '/about/': About,
   '/design-studio/': DesignStudio,
   '/research/': Research,

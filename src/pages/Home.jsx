@@ -48,6 +48,14 @@ export default function Home() {
             </li>
           ))}
         </ul>
+        <div className="container beyond">
+          <img src={path('/world/p_next.webp')} alt="" width="360" height="360" loading="lazy" />
+          <div>
+            <h3 className="d-3">Not on this list? Ask us anyway.</h3>
+            <p className="lede">These are the fields we work in today, not a limit. If your idea needs something new, we will study it and tell you honestly if we can build it.</p>
+            <a className="btn btn--line" href={path('/start/?service=new')}>Bring us something new</a>
+          </div>
+        </div>
       </section>
 
       <section className="section labs" id="labs" aria-labelledby="labs-title">
@@ -70,8 +78,8 @@ export default function Home() {
       <section className="section section--soft res" aria-labelledby="res-title">
         <div className="container res__grid">
           <figure className="res__fig">
-            <img src={path(lead.img)} alt={lead.alt} width="1200" height="800" loading="lazy" />
-            <figcaption>Chakra Home. AI-generated concept image.</figcaption>
+            <img src={path(lead.img)} alt={lead.alt} width="1500" height="1000" loading="lazy" />
+            <figcaption>Chakra Home. 3D concept image.</figcaption>
           </figure>
           <div>
             <h2 className="d-3" id="res-title">Research that may take years</h2>
@@ -97,7 +105,7 @@ export default function Home() {
 
       <section className="section why" aria-labelledby="why-title">
         <div className="container why__grid">
-          <h2 className="d-2" id="why-title">Why work with ANANTA IONS</h2>
+          <h2 className="d-2" id="why-title">Why work with Ananta Ions</h2>
           <dl>{WHY.map(([t, b]) => <div key={t}><dt>{t}</dt><dd>{b}</dd></div>)}</dl>
         </div>
       </section>
@@ -122,7 +130,7 @@ export default function Home() {
           <h2 className="d-1" id="cta-title">Tell us what you want to exist.</h2>
           <div className="btn-row">
             <a className="btn btn--primary btn--lg" href={path('/start/')}>Start a project</a>
-            <a className="btn btn--line btn--lg" href={waLink('Hello ANANTA IONS, ')} target="_blank" rel="noopener noreferrer">WhatsApp {contact.phone.value}<span className="visually-hidden"> (opens in a new tab)</span></a>
+            <a className="btn btn--line btn--lg" href={waLink('Hello Ananta Ions, ')} target="_blank" rel="noopener noreferrer">WhatsApp {contact.phone.value}<span className="visually-hidden"> (opens in a new tab)</span></a>
           </div>
         </div>
       </section>

@@ -29,25 +29,25 @@ import { articles } from '../content/journal.js';
 export const pages = [
   {
     key: 'home', route: '/', file: 'index.html', component: 'Home',
-    title: 'ANANTA IONS | Engineering beyond the ordinary',
+    title: 'Ananta Ions | Engineering beyond the ordinary',
     description:
       'A technology and engineering company from India. Electronics, firmware, LED displays, ' +
       'software, design and research under one roof.',
     priority: '1.0',
   },
   {
-    key: 'universe', route: '/universe/', file: 'universe/index.html', component: 'UniversePage',
-    title: 'Ananta Universe: six divisions, one company | ANANTA IONS',
+    key: 'explore', route: '/explore/', file: 'explore/index.html', component: 'UniversePage',
+    title: 'Explore our worlds | Ananta Ions',
     description:
-      'Explore ANANTA IONS as a universe. Six planets for engineering, digital, displays, design, ' +
+      'Six worlds, and growing: engineering, digital, displays, design, ' +
       'components and research, each with its own sectors of work.',
     priority: '0.9',
   },
   {
     key: 'about', route: '/about/', file: 'about/index.html', component: 'About',
-    title: 'About ANANTA IONS | Vision, mission and philosophy',
+    title: 'About Ananta Ions | Vision, mission and philosophy',
     description:
-      'ANANTA IONS is a technology and engineering company from India, building products, ' +
+      'Ananta Ions is a technology and engineering company from India, building products, ' +
       'systems and experiences for tomorrow. Our vision, mission and beliefs.',
     priority: '0.8',
   },
@@ -55,29 +55,29 @@ export const pages = [
     key: 'design-studio', route: '/design-studio/', file: 'design-studio/index.html', component: 'DesignStudio',
     title: 'Ananta Design Studio: product, interface and brand design',
     description:
-      'Product design, UI and UX, branding and creative work from ANANTA IONS, by ' +
+      'Product design, UI and UX, branding and creative work from Ananta Ions, by ' +
       'people who also build the products.',
     priority: '0.8',
   },
   {
     key: 'research', route: '/research/', file: 'research/index.html', component: 'Research',
-    title: 'Ananta Research: displays, recycling, quantum | ANANTA IONS',
+    title: 'Ananta Research: displays, recycling, quantum | Ananta Ions',
     description:
-      'Early research programmes at ANANTA IONS: doorstep waste sorting, a language for quantum ' +
+      'Early research programmes at Ananta Ions: doorstep waste sorting, a language for quantum ' +
       'computing, human longevity and display technology.',
     priority: '0.8',
   },
   {
     key: 'projects', route: '/projects/', file: 'projects/index.html', component: 'Projects',
-    title: 'Projects: inside Ananta Labs | ANANTA IONS',
+    title: 'Projects: inside Ananta Labs | Ananta Ions',
     description:
-      'Real ANANTA IONS projects with working demonstrations: LED display networks, SMS notice ' +
+      'Real Ananta Ions projects with working demonstrations: LED display networks, SMS notice ' +
       'boards, a factory climate monitor and a GSM remote switch.',
     priority: '0.9',
   },
   {
     key: 'displays', route: '/displays/', file: 'displays/index.html', component: 'Displays',
-    title: 'LED display boards, made in India | ANANTA IONS',
+    title: 'LED display boards, made in India | Ananta Ions',
     description:
       'Custom LED notice boards and scrolling displays for schools, colleges, shops and ' +
       'offices, updated by SMS or Wi-Fi. Try the live demo.',
@@ -85,7 +85,7 @@ export const pages = [
   },
   {
     key: 'led-templates', route: '/displays/templates/', file: 'displays/templates/index.html', component: 'BoardGallery',
-    title: 'LED design studio — designer and board layouts | ANANTA IONS',
+    title: 'LED design studio — designer and board layouts | Ananta Ions',
     description:
       'Design your LED board: a full-colour designer for any board size, single-colour layouts ' +
       'for notices, offers and tokens, and a quick notice preview.',
@@ -93,7 +93,7 @@ export const pages = [
   },
   {
     key: 'engineering', route: '/engineering/', file: 'engineering/index.html', component: 'Engineering',
-    title: 'Embedded engineering — firmware, IoT, electronics | ANANTA IONS',
+    title: 'Embedded engineering — firmware, IoT, electronics | Ananta Ions',
     description:
       'Embedded firmware, IoT connectivity, electronics and product development, made in India. ' +
       'Explore an interactive circuit board and the systems we have built.',
@@ -101,7 +101,7 @@ export const pages = [
   },
   {
     key: 'journal', route: '/journal/', file: 'journal/index.html', component: 'Journal',
-    title: 'Ananta Journal — LED displays, electronics and websites | ANANTA IONS',
+    title: 'Ananta Journal — LED displays, electronics and websites | Ananta Ions',
     description:
       'Practical guides on LED board sizes, choosing between ESP32 and Arduino, and what a ' +
       'small-business website really needs.',
@@ -109,23 +109,23 @@ export const pages = [
   },
   {
     key: 'digital', route: '/digital/', file: 'digital/index.html', component: 'Digital',
-    title: 'Ananta Digital: websites, web apps and automation | ANANTA IONS',
+    title: 'Ananta Digital: websites, web apps and automation | Ananta Ions',
     description:
       'Fast, mobile-friendly websites with WhatsApp and call buttons, set up on your own ' +
-      'domain. Built by ANANTA IONS.',
+      'domain. Built by Ananta Ions.',
     priority: '0.9',
   },
   {
     key: 'college-projects', route: '/college-projects/', file: 'college-projects/index.html', component: 'CollegeProjects',
-    title: 'College projects — electronics, IoT, LED displays | ANANTA IONS',
+    title: 'College projects — electronics, IoT, LED displays | Ananta Ions',
     description:
       'Final-year and mini projects that work: hardware, source code and viva support. ' +
-      '10% student discount. ANANTA IONS.',
+      '10% student discount. Ananta Ions.',
     priority: '0.9',
   },
   {
     key: 'shop', route: '/shop/', file: 'shop/index.html', component: 'Shop',
-    title: 'Components — P10 LED modules, ESP32, Arduino | ANANTA IONS',
+    title: 'Components — P10 LED modules, ESP32, Arduino | Ananta Ions',
     description:
       'P10 LED modules, LED power supplies, ESP32 and Arduino boards and GSM modules. ' +
       'Order on WhatsApp, pickup or delivery.',
@@ -133,17 +133,17 @@ export const pages = [
   },
   {
     key: 'start', route: '/start/', file: 'start/index.html', component: 'Start',
-    title: 'Contact | ANANTA IONS',
+    title: 'Contact | Ananta Ions',
     description:
-      'Contact ANANTA IONS by WhatsApp, phone or email about LED displays, ' +
+      'Contact Ananta Ions by WhatsApp, phone or email about LED displays, ' +
       'websites, college projects or components.',
     priority: '0.8',
   },
   {
     key: 'notfound', route: '/404.html', file: '404.html', component: 'NotFound',
-    title: 'Page not found | ANANTA IONS',
+    title: 'Page not found | Ananta Ions',
     description:
-      'That page is not here. Routes back to the ANANTA IONS LED displays, websites, ' +
+      'That page is not here. Routes back to the Ananta Ions LED displays, websites, ' +
       'college projects, shop and contact page.',
     priority: '0.0',
     // Not a destination: kept out of the sitemap and marked noindex.
@@ -153,7 +153,7 @@ export const pages = [
     key: `product-${p.id}`, entry: 'product', route: `/shop/${p.id}/`, file: `shop/${p.id}/index.html`,
     component: 'Product', props: { id: p.id },
     title: `${p.name} | Ananta Components`.slice(0, 70),
-    description: `${p.short} Specifications, documents and quote on WhatsApp from ANANTA IONS.`.slice(0, 160),
+    description: `${p.short} Specifications, documents and quote on WhatsApp from Ananta Ions.`.slice(0, 160),
     priority: '0.6',
   })),
   ...articles.map((a) => ({

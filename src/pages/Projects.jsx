@@ -26,17 +26,18 @@ function Case({ p, children }) {
 }
 
 export default function Projects() {
-  const kqv = digitalProjects[0];
   return (
     <Layout current="/projects/">
       <PageHero title="Inside Ananta Labs" lede="Real projects, with working demonstrations you can try here. The ring beside each name shows its true stage: concept, in development, prototype or complete." />
       {projects.map((p) => <Case key={p.id} p={p}><ProjectDemo id={p.demo} /></Case>)}
-      <Case p={kqv}>
-        <figure className="case__shot">
-          <img src={path('/work/kqv-home.webp')} alt="Kota Quantum Valley home page" width="1600" height="1000" loading="lazy" />
-          <figcaption><a className="link-more" href={kqv.href} target="_blank" rel="noopener">Visit the website<span className="visually-hidden"> (opens in a new tab)</span></a></figcaption>
-        </figure>
-      </Case>
+      {digitalProjects.map((p) => (
+        <Case key={p.id} p={p}>
+          <figure className="case__shot">
+            <img src={path(p.img)} alt={p.alt} width="1500" height="1000" loading="lazy" />
+            <figcaption>{p.href ? <a className="link-more" href={p.href} target="_blank" rel="noopener">Visit the website<span className="visually-hidden"> (opens in a new tab)</span></a> : p.note}</figcaption>
+          </figure>
+        </Case>
+      ))}
       <CtaStrip title="Yours could be the next one." />
     </Layout>
   );

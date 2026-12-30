@@ -1,11 +1,11 @@
-/* The ANANTA IONS display network — the company's own product.
+/* The Ananta Ions display network — the company's own product.
 
    Everything here describes the design as it stands (Rev A). Status is stated
    plainly: the controller and the content platform are in development, so
    nothing below claims installations, customers or measured performance. */
 
 export const product = {
-  name: 'ANANTA IONS Display Network',
+  name: 'Ananta Ions Display Network',
   status: 'In development',
   oneLine:
     'P10 LED boards connected over Wi-Fi, so every board on a campus can be updated ' +

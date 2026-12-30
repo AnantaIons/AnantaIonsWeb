@@ -1,6 +1,6 @@
-# ANANTA IONS — QA report
+# Ananta Ions — QA report
 
-Generated 2026-12-30T07:42:11.318Z by `npm run qa` against the production build in `dist/`.
+Generated 2026-12-30T08:23:49.345Z by `npm run qa` against the production build in `dist/`.
 
 ```
 ACCESSIBILITY, STRUCTURE & SEO
@@ -26,7 +26,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  no illegible SVG type
   PASS  skip link is focusable
 
- /universe/
+ /explore/
   PASS  axe (desktop)
   PASS  axe (390px)
   PASS  exactly one h1  found 1
@@ -35,9 +35,9 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  every image has alt  0 missing
   PASS  skip link present
   PASS  html lang set
-  PASS  title present and <= 70 chars  57
-  PASS  meta description 70–200 chars  150
-  PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/universe/
+  PASS  title present and <= 70 chars  32
+  PASS  meta description 70–200 chars  124
+  PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/explore/
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  9
   PASS  every advertised URL resolves
@@ -620,40 +620,40 @@ RESPONSIVE
   PASS  1920px
 
 WITHOUT JAVASCRIPT
-  PASS  / readable without JS  4351 chars (min 500), 0 hidden
-  PASS  /universe/ readable without JS  2796 chars (min 500), 0 hidden
-  PASS  /about/ readable without JS  1599 chars (min 500), 0 hidden
-  PASS  /design-studio/ readable without JS  1478 chars (min 500), 0 hidden
-  PASS  /research/ readable without JS  1813 chars (min 500), 0 hidden
-  PASS  /projects/ readable without JS  3481 chars (min 500), 0 hidden
-  PASS  /displays/ readable without JS  5727 chars (min 500), 0 hidden
+  PASS  / readable without JS  4567 chars (min 500), 0 hidden
+  PASS  /explore/ readable without JS  2978 chars (min 500), 0 hidden
+  PASS  /about/ readable without JS  1695 chars (min 500), 0 hidden
+  PASS  /design-studio/ readable without JS  1561 chars (min 500), 0 hidden
+  PASS  /research/ readable without JS  1803 chars (min 500), 0 hidden
+  PASS  /projects/ readable without JS  4052 chars (min 500), 0 hidden
+  PASS  /displays/ readable without JS  5720 chars (min 500), 0 hidden
   PASS  /displays/templates/ readable without JS  3247 chars (min 500), 0 hidden
-  PASS  /engineering/ readable without JS  2441 chars (min 500), 0 hidden
+  PASS  /engineering/ readable without JS  2450 chars (min 500), 0 hidden
   PASS  /journal/ readable without JS  746 chars (min 500), 0 hidden
-  PASS  /digital/ readable without JS  2428 chars (min 500), 0 hidden
+  PASS  /digital/ readable without JS  2835 chars (min 500), 0 hidden
   PASS  /college-projects/ readable without JS  2584 chars (min 500), 0 hidden
   PASS  /shop/ readable without JS  4046 chars (min 500), 0 hidden
-  PASS  /start/ readable without JS  806 chars (min 500), 0 hidden
+  PASS  /start/ readable without JS  854 chars (min 500), 0 hidden
   PASS  /404.html readable without JS  602 chars (min 200), 0 hidden
-  PASS  /shop/p10-led-module/ readable without JS  1530 chars (min 500), 0 hidden
-  PASS  /shop/smps-5v/ readable without JS  1433 chars (min 500), 0 hidden
-  PASS  /shop/panel-cables/ readable without JS  1450 chars (min 500), 0 hidden
-  PASS  /shop/led-board-complete/ readable without JS  1240 chars (min 500), 0 hidden
-  PASS  /shop/esp32-devkit/ readable without JS  1212 chars (min 500), 0 hidden
-  PASS  /shop/arduino-uno/ readable without JS  881 chars (min 500), 0 hidden
-  PASS  /shop/arduino-mega/ readable without JS  1044 chars (min 500), 0 hidden
-  PASS  /shop/attiny85/ readable without JS  664 chars (min 500), 0 hidden
-  PASS  /shop/sim800-gsm/ readable without JS  835 chars (min 500), 0 hidden
-  PASS  /shop/relay-module/ readable without JS  784 chars (min 500), 0 hidden
+  PASS  /shop/p10-led-module/ readable without JS  1532 chars (min 500), 0 hidden
+  PASS  /shop/smps-5v/ readable without JS  1435 chars (min 500), 0 hidden
+  PASS  /shop/panel-cables/ readable without JS  1452 chars (min 500), 0 hidden
+  PASS  /shop/led-board-complete/ readable without JS  1242 chars (min 500), 0 hidden
+  PASS  /shop/esp32-devkit/ readable without JS  1214 chars (min 500), 0 hidden
+  PASS  /shop/arduino-uno/ readable without JS  883 chars (min 500), 0 hidden
+  PASS  /shop/arduino-mega/ readable without JS  1046 chars (min 500), 0 hidden
+  PASS  /shop/attiny85/ readable without JS  666 chars (min 500), 0 hidden
+  PASS  /shop/sim800-gsm/ readable without JS  837 chars (min 500), 0 hidden
+  PASS  /shop/relay-module/ readable without JS  786 chars (min 500), 0 hidden
   PASS  /journal/led-board-size-guide/ readable without JS  2121 chars (min 500), 0 hidden
   PASS  /journal/esp32-or-arduino-uno/ readable without JS  1658 chars (min 500), 0 hidden
   PASS  /journal/small-business-website-checklist/ readable without JS  1588 chars (min 500), 0 hidden
 
 WEIGHT
   PASS  weight budget found assets to measure  11 files
-  PASS  both JS and CSS were measured  js 90850 B, css 79837 B
-  PASS  first-load JS under 120 kB  88.7 kB
-  PASS  CSS under 96 kB  78.0 kB
+  PASS  both JS and CSS were measured  js 94733 B, css 82721 B
+  PASS  first-load JS under 120 kB  92.5 kB
+  PASS  CSS under 96 kB  80.8 kB
 
 CONTENT INTEGRITY  (reported, does not fail the build)
 

@@ -24,16 +24,9 @@ const KQV_FACTS = [
 ];
 
 function OurWork() {
-  const img = (n) => path(`/work/${n}.webp`);
   return (
     <div className="work">
-      <div className="work__shots">
-        <div className="device device--desktop work__main">
-          <div className="device__bar"><i /><i /><i /><span>kotaquantumvalley.in</span></div>
-          <img src={img('kqv-home')} alt="Kota Quantum Valley home page: Think. Build. Explore." width="1600" height="1000" loading="lazy" />
-        </div>
-        <div className="work__phone"><img src={img('kqv-mobile')} alt="Kota Quantum Valley on a phone" width="600" height="1298" loading="lazy" /></div>
-      </div>
+      <img className="work__shot" src={path('/work/kqv-devices.webp')} alt="Kota Quantum Valley on a laptop and a phone: Think. Build. Explore." width="1500" height="1000" loading="lazy" />
       <div className="work__info">
         <h3 className="h-1">Kota Quantum Valley</h3>
         <p className="lede">A free quantum-computing learning website from Kota, for students from Class 8 upwards. Designed, written and built by us.</p>
@@ -44,10 +37,28 @@ function OurWork() {
           <a className="btn btn--primary" href="https://kotaquantumvalley.in" target="_blank" rel="noopener">Visit the website<span className="visually-hidden"> (opens in a new tab)</span></a>
         </div>
       </div>
-      <div className="work__strip">
-        <figure><img src={img('kqv-courses')} alt="Courses page" width="1600" height="1000" loading="lazy" /><figcaption>Courses</figcaption></figure>
-        <figure><img src={img('kqv-hi')} alt="Hindi home page" width="1600" height="1000" loading="lazy" /><figcaption>हिन्दी version</figcaption></figure>
-        <figure><img src={img('kqv-greatminds')} alt="Great minds page" width="1600" height="1000" loading="lazy" /><figcaption>Great minds</figcaption></figure>
+    </div>
+  );
+}
+
+const VILASTA_FACTS = [
+  ['Search first', 'City, type and budget on the first screen, for buying or renting.'],
+  ['For sellers too', 'Owners can send in the property they want to sell.'],
+  ['Every kind of property', 'Homes, plots, farmland, shops, offices and hotels.'],
+  ['Corporate land', 'A separate section for companies looking for large sites.'],
+];
+
+function InProgress() {
+  return (
+    <div className="work work--flip">
+      <img className="work__shot" src={path('/work/vilasta-devices.webp')} alt="The Vilasta Realty website design on a laptop and a phone: Find your next home in Rajasthan." width="1500" height="1000" loading="lazy" />
+      <div className="work__info">
+        <h3 className="h-1">The Vilasta Realty</h3>
+        <p className="lede">A property website for The Vilasta. The design is chosen and we are building the full website.</p>
+        <dl className="work__facts">
+          {VILASTA_FACTS.map(([t, b]) => <div key={t}><dt>{t}</dt><dd>{b}</dd></div>)}
+        </dl>
+        <p className="work__note">Design preview with sample listings.</p>
       </div>
     </div>
   );
@@ -131,6 +142,8 @@ export default function Digital() {
       <Section soft labelledBy="work-title" id="work">
         <SectionHead id="work-title" title="Live and in use" />
         <OurWork />
+        <h2 className="d-3 work__next">Being built now</h2>
+        <InProgress />
       </Section>
 
       <Section labelledBy="exp-title" id="experience" className="section--showcase">

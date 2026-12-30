@@ -1,4 +1,4 @@
-/* The six divisions. One list drives the opening scene, the Ananta Universe,
+/* The six divisions. One list drives the opening scene, the planets,
    the capability plates, the menu, the footer and the structured data.
    deg     where the division sits around the ring on the 3D board
    planet  which surface the planet has (see components/planets.js)
@@ -17,7 +17,7 @@ const list = [
       ['Electronics design', 'Circuit design, part selection, power supplies and board layout review, for boards that can be built and repaired.'],
       ['IoT and connected devices', 'Wi-Fi, Bluetooth, GSM, LoRa and wired links, with firmware that recovers by itself when the connection drops.'],
     ],
-    alt: 'A processor on a black circuit board, with the ANANTA IONS ring inlaid in gold.',
+    alt: 'A processor on a black circuit board, with the Ananta Ions ring inlaid in gold.',
   },
   {
     id: 'digital', img: 'dig', route: '/digital/', deg: 30, planet: 1,
@@ -26,7 +26,7 @@ const list = [
     sectors: [
       ['Website development', 'Sites for companies, shops, schools and clinics. Fast on slow mobile data, readable by everyone, and set up so Google can find them.'],
       ['Web applications', 'Tools your team or customers log in to: listings, bookings, orders, records and dashboards.'],
-      ['Digital experiences', 'Interactive pages people remember, like the board designer, the quantum lab and the universe on this site.'],
+      ['Digital experiences', 'Interactive pages people remember, like the board designer, the quantum lab and the planets on this site.'],
       ['Business automation', 'Enquiries, reminders, reports and data entry that run without someone doing them by hand.'],
     ],
     alt: 'A web page pulled apart into floating glass layers above a circuit board.',
@@ -41,7 +41,7 @@ const list = [
       ['Digital signage', 'Shop fronts, token counters, notice boards and timings that change through the day.'],
       ['Custom display solutions', 'Unusual sizes, special messages and boards connected to sensors or your own software.'],
     ],
-    alt: 'An LED matrix lit in amber, showing the ANANTA IONS ring.',
+    alt: 'An LED matrix lit in amber, showing the Ananta Ions ring.',
   },
   {
     id: 'design', img: 'des', route: '/design-studio/', deg: -90, planet: 3,

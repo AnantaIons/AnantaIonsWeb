@@ -4,5 +4,5 @@ export const APPROACH = [
   ['Design', 'Parts chosen, and the plan for hardware and software written down.'],
   ['Prototype', 'A working version you can hold, switch on and criticise.'],
   ['Test', 'On the bench and on site, with power cuts and bad networks.'],
-  ['Hand over', 'Design files, code and documents are yours. Support continues.'],
+  ['Hand over', 'You get the design files, the code and the documents. Support continues.'],
 ];
