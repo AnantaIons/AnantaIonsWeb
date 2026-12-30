@@ -152,7 +152,7 @@ export default function Opening() {
           const r = unit * 0.11;
           const g = cx.createRadialGradient(px, py, 0, px, py, r);
           const fade = alpha * Math.sin(ph * Math.PI);
-          g.addColorStop(0, `rgba(255,236,178,${0.95 * fade})`); g.addColorStop(0.25, `rgba(212,175,55,${0.6 * fade})`); g.addColorStop(1, 'rgba(212,175,55,0)');
+          g.addColorStop(0, `rgba(255,236,178,${0.95 * fade})`); g.addColorStop(0.25, `rgba(207,162,80,${0.6 * fade})`); g.addColorStop(1, 'rgba(207,162,80,0)');
           cx.fillStyle = g; cx.fillRect(px - r, py - r, r * 2, r * 2);
         }
       });

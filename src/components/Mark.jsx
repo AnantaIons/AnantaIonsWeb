@@ -25,7 +25,7 @@ export default function Mark({ size = 28, className = '' }) {
         strokeWidth="10"
         strokeLinecap="butt"
       />
-      <circle cx="68.38" cy="31.62" r="5.6" fill="var(--mark-ion, #D4AF37)" />
+      <circle cx="68.38" cy="31.62" r="5.6" fill="var(--mark-ion, #CFA250)" />
     </svg>
   );
 }

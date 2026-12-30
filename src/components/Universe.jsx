@@ -109,7 +109,7 @@ export default function Universe({ settle = false, heading: H = 'h2', head = tru
       lanes.forEach((ln) => {
         const rr = lerp(3.05, ln, k) * U * spread;
         cx.beginPath(); cx.ellipse(mx, my, rr * sx, rr * sy, 0, 0, 6.29);
-        cx.strokeStyle = `rgba(212,175,55,${0.24 * k * (1 - z)})`; cx.lineWidth = 1; cx.stroke();
+        cx.strokeStyle = `rgba(207,162,80,${0.24 * k * (1 - z)})`; cx.lineWidth = 1; cx.stroke();
       });
 
       for (let i = 0; i < 3; i += 1) {                         // rings leave the last orbit and keep growing

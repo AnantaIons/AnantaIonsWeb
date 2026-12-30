@@ -1,145 +1,45 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lakshya Classes | Demo website by Ananta Ions</title>
+<meta name="description" content="Demo website for a coaching institute, with a batch finder and a live timetable.">
 <meta name="robots" content="noindex">
-<title>Lakshya Classes — Demo coaching site by Ananta Ions</title>
-<script src="../demo-bar.js"></script>
+<meta name="theme-color" content="#1F49E0">
+<link rel="stylesheet" href="../base.css">
 <style>
-  :root { --ink:#0F1B3D; --navy:#14245A; --saffron:#E8790C; --saffron-d:#B35A00; --paper:#F7F8FC; --line:#DDE2EE; --mute:#4A5470; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif; color:var(--ink); background:#fff; line-height:1.55; }
-  .wrap { max-width:1160px; margin:0 auto; padding:0 24px; }
-  header { position:sticky; top:0; z-index:5; background:rgba(255,255,255,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
-  .bar { height:68px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
-  .logo { font-weight:800; font-size:20px; letter-spacing:-.02em; display:flex; align-items:center; gap:10px; }
-  .logo b { width:30px; height:30px; border-radius:8px; background:var(--navy); color:#fff; display:grid; place-items:center; font-size:15px; }
-  .logo span { color:var(--saffron-d); }
-  nav { display:flex; gap:22px; align-items:center; }
-  nav a { color:var(--mute); text-decoration:none; font-weight:600; font-size:15px; }
-  .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:999px; font-weight:700; text-decoration:none; border:0; cursor:pointer; font-size:15px; }
-  .btn--primary { background:var(--saffron-d); color:#fff; }
-  .btn--ghost { background:#fff; color:var(--navy); border:1.5px solid var(--navy); }
-  @media (max-width:760px) { nav a:not(.btn) { display:none; } }
-  .hero { background:radial-gradient(70% 90% at 85% 10%, #FFE6CC 0, transparent 60%), linear-gradient(180deg,#EEF2FF,#fff); padding:72px 0 56px; }
-  .hero .wrap { display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center; }
-  @media (max-width:860px) { .hero .wrap { grid-template-columns:1fr; } }
-  .tag { display:inline-block; background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-weight:700; font-size:13px; color:var(--navy); }
-  h1 { font-size:clamp(38px,5.4vw,64px); line-height:1.02; letter-spacing:-.035em; margin:18px 0; }
-  h1 em { font-style:normal; color:var(--saffron-d); }
-  .lead { font-size:19px; color:var(--mute); max-width:46ch; }
-  .row { display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; }
-  .board { background:var(--navy); color:#fff; border-radius:24px; padding:28px; box-shadow:0 40px 80px -40px rgba(20,36,90,.6); }
-  .board h3 { margin:0 0 4px; font-size:14px; letter-spacing:.08em; text-transform:uppercase; color:#FFC48A; }
-  .board .when { font-size:26px; font-weight:800; margin:0 0 18px; }
-  .slot { display:flex; justify-content:space-between; padding:12px 0; border-top:1px solid rgba(255,255,255,.14); font-size:15px; }
-  .slot span:last-child { color:#C9D3F5; }
-  section { padding:80px 0; }
-  h2 { font-size:clamp(28px,3.6vw,42px); letter-spacing:-.03em; margin:0 0 10px; }
-  .sub { color:var(--mute); font-size:18px; margin:0 0 32px; max-width:60ch; }
-  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px; }
-  .tabs button { border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:10px 18px; font:700 15px system-ui; color:var(--mute); cursor:pointer; }
-  .tabs button[aria-selected=true] { background:var(--navy); color:#fff; border-color:var(--navy); }
-  .courses { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:18px; }
-  .course { border:1px solid var(--line); border-radius:20px; padding:24px; background:#fff; transition:.2s; }
-  .course:hover { transform:translateY(-3px); box-shadow:0 20px 40px -28px rgba(20,36,90,.5); }
-  .course small { font-weight:700; color:var(--saffron-d); }
-  .course h3 { margin:6px 0 8px; font-size:21px; }
-  .course p { margin:0 0 14px; color:var(--mute); }
-  .course ul { margin:0; padding-left:18px; color:var(--mute); font-size:15px; }
-  .soft { background:var(--paper); }
-  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:18px; counter-reset:s; }
-  .step { background:#fff; border-radius:18px; padding:22px; border:1px solid var(--line); }
-  .step::before { counter-increment:s; content:counter(s); display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:#FFE6CC; color:var(--saffron-d); font-weight:800; margin-bottom:12px; }
-  .step b { display:block; font-size:18px; margin-bottom:4px; }
-  .step p { margin:0; color:var(--mute); font-size:15px; }
-  form { display:grid; grid-template-columns:1fr 1fr; gap:14px; background:#fff; border:1px solid var(--line); border-radius:24px; padding:28px; }
-  @media (max-width:640px) { form { grid-template-columns:1fr; } }
-  label { font-weight:700; font-size:14px; display:block; margin-bottom:6px; }
-  input, select { width:100%; padding:13px 14px; border:1.5px solid var(--line); border-radius:12px; font:inherit; font-size:16px; }
-  input:focus, select:focus { outline:3px solid #FFC48A; border-color:var(--saffron-d); }
-  .full { grid-column:1/-1; }
-  .ok { display:none; grid-column:1/-1; background:#EAF7EF; color:#1B6E45; border-radius:12px; padding:12px 14px; font-weight:700; }
-  footer { background:var(--ink); color:#C9D3F5; padding:40px 0 90px; font-size:14px; }
-  footer b { color:#fff; }
+@font-face{font-family:'Bricolage';src:url(../fonts/bricolage.woff2) format('woff2');font-weight:200 800;font-display:swap}
+:root{--bl:#1B45DE;--nv:#0B1B5C;--ye:#FFC928;--or:#FF5A36;--wh:#fff}
+body{font:400 18px/1.5 Bricolage,sans-serif;color:var(--nv);background:var(--wh)}.d{font-weight:800;letter-spacing:-.045em;line-height:.94}
+header{position:absolute;inset:0 0 auto;z-index:3;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,4vw,64px)}header a{text-decoration:none;font-weight:600}.logo{font-size:24px;font-weight:800;letter-spacing:-.03em}nav{display:flex;gap:28px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:0;border-radius:8px;background:var(--ye);color:var(--nv);font-weight:700;text-decoration:none;box-shadow:0 5px 0 #c79300;transition:transform .12s,box-shadow .12s}.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #c79300}.btn:active{transform:translateY(5px);box-shadow:none}
+.hero{position:relative;background:var(--bl);color:#fff;min-height:min(100svh,900px);overflow:hidden;display:flex;align-items:center}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}.hero div{position:relative;padding:100px clamp(18px,4vw,64px) 60px;max-width:820px}.hero h1{font-size:clamp(66px,8.6vw,144px)}.hero p{font-size:21px;max-width:30ch;margin:26px 0 32px}
+.find{background:var(--ye);padding:clamp(60px,7vw,110px) clamp(18px,4vw,64px)}.find h2{font-size:clamp(42px,6vw,96px);max-width:14ch}.line{font-size:clamp(26px,3.4vw,52px);font-weight:600;letter-spacing:-.03em;line-height:1.5;margin-top:36px;max-width:44ch}.line select{font-weight:800;border:0;border-bottom:5px solid var(--nv);background:none;padding:0 6px;border-radius:0;color:var(--or);color:#B52A0B;max-width:100%}
+.out{margin-top:40px;background:var(--nv);color:#fff;border-radius:16px;padding:clamp(24px,3vw,44px);display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:24px;align-items:end}.out h3{font-size:clamp(30px,3vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1.05}.out dt{font-size:16px;color:#b5c3ff}.out dd{font-size:22px;font-weight:700}
+.day{padding:clamp(70px,8vw,130px) clamp(18px,4vw,64px);display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,110px)}.day h2{font-size:clamp(42px,5.4vw,84px)}.day>div p{margin-top:20px;max-width:34ch}.tt li{display:grid;grid-template-columns:7.5em 1fr auto;gap:18px;align-items:center;padding:19px 22px;border-radius:12px}.tt li:nth-child(odd){background:#EEF2FF}.tt b{font-size:22px;letter-spacing:-.02em}.tt span:last-child{opacity:.75}.tt .now{background:var(--or)!important;color:#1c0500}.tt .now span:last-child{opacity:1;font-weight:700}
+.how{background:var(--bl);color:#fff;padding:clamp(70px,8vw,130px) clamp(18px,4vw,64px)}.how h2{font-size:clamp(42px,6vw,96px);max-width:15ch}.how ul{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,72px);margin-top:56px}.how strong{display:block;font-size:clamp(64px,8vw,124px);font-weight:800;letter-spacing:-.06em;line-height:.9;color:var(--ye);margin-bottom:16px}.how h3{font-size:26px;letter-spacing:-.02em;margin-bottom:6px}
+.join{padding:clamp(70px,8vw,130px) clamp(18px,4vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,110px);align-items:start}.join h2{font-size:clamp(42px,6vw,96px)}form{display:grid;gap:16px}form label{font-weight:700;display:grid;gap:6px}form input,form select{min-height:56px;border:2.5px solid var(--nv);border-radius:8px;padding:0 14px;background:#fff;width:100%}form .btn{justify-self:start}footer{background:var(--nv);color:#fff;padding:32px clamp(18px,4vw,64px);display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
+@media (max-width:860px){nav a:not(.btn){display:none}nav .btn{min-height:46px;padding:0 18px}.hero{align-items:flex-start;min-height:800px}.hero img{top:auto;height:58%;object-position:82% 100%;-webkit-mask-image:linear-gradient(transparent,#000 24%);mask-image:linear-gradient(transparent,#000 24%)}.hero div{padding-top:104px}.out,.day,.join{grid-template-columns:1fr}.out{align-items:start}.how ul{grid-template-columns:1fr}.tt li{grid-template-columns:5.6em 1fr;padding:16px 14px}.tt span:last-child{grid-column:2}}
 </style>
+<script src="../demo-bar.js"></script>
 </head>
 <body>
-<header><div class="wrap bar">
-  <div class="logo"><b>L</b>Lakshya <span>Classes</span></div>
-  <nav><a href="#courses">Courses</a><a href="#how">How it works</a><a class="btn btn--primary" href="#enquire">Book a demo class</a></nav>
-</div></header>
-
-<main>
-<section class="hero"><div class="wrap">
-  <div>
-    <span class="tag">Kota · Classes 9–12 · JEE &amp; NEET</span>
-    <h1>Small batches. <em>Big clarity.</em></h1>
-    <p class="lead">Concept-first teaching, weekly tests with detailed feedback, and doubt sessions every evening — so no question stays unanswered.</p>
-    <div class="row"><a class="btn btn--primary" href="#enquire">Book a free demo class</a><a class="btn btn--ghost" href="#courses">See courses</a></div>
-  </div>
-  <aside class="board" aria-label="Today's timetable">
-    <h3>Today at Lakshya</h3>
-    <p class="when">Doubt desk open till 8 PM</p>
-    <div class="slot"><span>JEE Physics · Rotation</span><span>7:00 AM</span></div>
-    <div class="slot"><span>NEET Biology · Genetics</span><span>10:30 AM</span></div>
-    <div class="slot"><span>Class 10 Maths · Trigonometry</span><span>4:00 PM</span></div>
-    <div class="slot"><span>Weekly test review</span><span>6:30 PM</span></div>
-  </aside>
-</div></section>
-
-<section id="courses"><div class="wrap">
-  <h2>Choose your course</h2>
-  <p class="sub">Every course has a fixed batch size, printed study material and a weekly test.</p>
-  <div class="tabs" role="tablist" aria-label="Course type">
-    <button role="tab" aria-selected="true" data-f="all">All</button>
-    <button role="tab" aria-selected="false" data-f="jee">JEE</button>
-    <button role="tab" aria-selected="false" data-f="neet">NEET</button>
-    <button role="tab" aria-selected="false" data-f="found">Foundation</button>
-  </div>
-  <div class="courses">
-    <article class="course" data-k="jee"><small>2-year · Class 11 + 12</small><h3>JEE Main + Advanced</h3><p>Physics, Chemistry and Maths from the basics to advanced problem solving.</p><ul><li>Morning or evening batch</li><li>Weekly part tests</li></ul></article>
-    <article class="course" data-k="jee"><small>1-year · Droppers</small><h3>JEE Target</h3><p>A full revision of the syllabus with timed practice and mock papers.</p><ul><li>Daily practice sheets</li><li>Monthly full mock</li></ul></article>
-    <article class="course" data-k="neet"><small>2-year · Class 11 + 12</small><h3>NEET Complete</h3><p>Biology-first teaching with NCERT line-by-line coverage and diagrams.</p><ul><li>Diagram practice</li><li>Weekly OMR tests</li></ul></article>
-    <article class="course" data-k="found"><small>1-year · Class 9 or 10</small><h3>Foundation</h3><p>Strong school results now, and a head start for JEE, NEET and Olympiads.</p><ul><li>School + olympiad</li><li>Parent updates every month</li></ul></article>
-  </div>
-</div></section>
-
-<section class="soft" id="how"><div class="wrap">
-  <h2>How it works</h2>
-  <p class="sub">From first visit to your first test, in four simple steps.</p>
-  <div class="steps">
-    <div class="step"><b>Free demo class</b><p>Sit in a real class before you decide.</p></div>
-    <div class="step"><b>Short assessment</b><p>A 30-minute test helps us place you in the right batch.</p></div>
-    <div class="step"><b>Join your batch</b><p>Get your timetable, material and test calendar.</p></div>
-    <div class="step"><b>Track progress</b><p>Test results and feedback after every week.</p></div>
-  </div>
-</div></section>
-
-<section id="enquire"><div class="wrap">
-  <h2>Book a free demo class</h2>
-  <p class="sub">We will call you back to confirm a time.</p>
-  <form id="f">
-    <div><label for="n">Student name</label><input id="n" required autocomplete="name"></div>
-    <div><label for="p">Phone</label><input id="p" type="tel" required autocomplete="tel" inputmode="tel"></div>
-    <div><label for="c">Class</label><select id="c"><option>Class 9</option><option>Class 10</option><option>Class 11</option><option selected>Class 12</option><option>Dropper</option></select></div>
-    <div><label for="g">Course</label><select id="g"><option>JEE</option><option>NEET</option><option>Foundation</option></select></div>
-    <div class="full"><button class="btn btn--primary" type="submit">Request demo class</button></div>
-    <p class="ok" id="ok" role="status">Thank you! In a real site, this would reach the institute on WhatsApp or email.</p>
-  </form>
-</div></section>
-</main>
-
-<footer><div class="wrap"><b>Lakshya Classes</b> · Fictional coaching institute, Kota · Demo website</div></footer>
+<header><a class="logo" href="#top">Lakshya Classes</a><nav aria-label="Main"><a href="#find">Find a batch</a><a href="#day">A day here</a><a class="btn" href="#join">Free class</a></nav></header>
+<main id="top">
+<section class="hero"><img src="hero.webp" alt="A pile of coloured books with a target on top and an arrow in it" width="1620" height="990"><div><h1 class="d">Aim. Then practise.</h1><p>Coaching for classes 9 to 12, JEE and NEET, thirty students at a time.</p><a class="btn" href="#join">Sit in a free class</a></div></section>
+<section class="find" id="find"><h2 class="d">Which batch is mine?</h2><p class="line">I am in <label class="sr" for="c">Class</label><select id="c"><option>class 9</option><option>class 10</option><option selected>class 11</option><option>class 12</option><option>a gap year</option></select> and I want <label class="sr" for="g">Goal</label><select id="g"><option>JEE</option><option>NEET</option><option>better marks</option></select></p><div class="out" aria-live="polite"><h3 id="bn"></h3><dl><dt>Length</dt><dd id="bl"></dd></dl><dl><dt>Classes</dt><dd id="bt"></dd></dl><dl><dt>Test</dt><dd>Every Sunday</dd></dl></div></section>
+<section class="day" id="day"><div><h2 class="d">What today looks like</h2><p>The class running now is marked. Doors open fifteen minutes before each one.</p></div><ul class="tt" id="tt"></ul></section>
+<section class="how"><h2 class="d">Three rules we do not break</h2><ul><li><strong>30</strong><h3>Students in a batch</h3><p>The teacher knows your name, and knows when you have stopped following.</p></li><li><strong>24 h</strong><h3>To clear a doubt</h3><p>Ask at the desk or send a photo. You get a worked answer by the next day.</p></li><li><strong>1</strong><h3>Test every week</h3><p>Then an hour on what went wrong, which is where the marks are.</p></li></ul></section>
+<section class="join" id="join"><h2 class="d">Try one class. Pay nothing.</h2><form id="f"><label>Student's name<input required autocomplete="name"></label><label>Parent's phone<input type="tel" required autocomplete="tel"></label><label>Subject to try<select><option>Physics</option><option>Chemistry</option><option>Mathematics</option><option>Biology</option></select></label><button class="btn">Save my seat</button><p role="status" id="ok"></p></form></section>
+</main><footer><span>Lakshya Classes, a made-up institute.</span><span>Pictures are 3D artwork.</span></footer>
 <script>
-  document.querySelectorAll('.tabs button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
-      document.querySelectorAll('.course').forEach(function (c) { c.hidden = b.dataset.f !== 'all' && c.dataset.k !== b.dataset.f; });
-    });
-  });
-  document.getElementById('f').addEventListener('submit', function (e) { e.preventDefault(); document.getElementById('ok').style.display = 'block'; });
+var $=function(i){return document.getElementById(i)};
+function b(){var c=$('c').value,g=$('g').value,y=c=='a gap year';$('bn').textContent=g=='better marks'?(y?'Restart batch':'School batch, '+c):y?g+' one-year batch':c=='class 11'?g+' two-year batch':c=='class 12'?g+' alongside boards':g+' foundation, '+c;$('bl').textContent=g=='better marks'?'One school year':c=='class 11'?'Two years':c=='class 9'?'Two years':'One year';$('bt').textContent=y?'Six mornings a week':c=='class 9'||c=='class 10'?'Four evenings a week':'Five evenings a week'}
+$('c').onchange=$('g').onchange=b;b();
+var T=[[7,'7:00 am','Physics: rotation','JEE'],[9,'9:00 am','Biology: genetics','NEET'],[11,'11:00 am','Doubt desk','Everyone'],[16,'4:00 pm','Maths: trigonometry','Class 10'],[18,'6:00 pm','Chemistry: bonding','Class 11'],[20,'8:00 pm','Test review','Class 12']],h=new Date().getHours();
+$('tt').innerHTML=T.map(function(t,i){var on=h>=t[0]&&h<t[0]+2;return '<li'+(on?' class="now"':'')+'><b>'+t[1]+'</b><span>'+t[2]+'</span><span>'+(on?'On now':t[3])+'</span></li>'}).join('');
+$('f').onsubmit=function(e){e.preventDefault();$('ok').textContent='Seat saved on paper only: this is a demo, so nothing was sent.'};
 </script>
 </body>
 </html>

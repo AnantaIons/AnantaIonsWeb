@@ -23,7 +23,7 @@ export default function MarkConstruction() {
           <path d={`M${C} ${C}L${f(pt(a0, 228))}M${C} ${C}L${f(pt(a1, 228))}M${C} ${C}L${f(pt(45, 228))}`} />
         </g>
         <path d={`M${f(pt(a0))} A${R} ${R} 0 1 0 ${f(pt(a1))}`} fill="none" stroke="#B86B43" strokeWidth={w} />
-        <circle cx={ix} cy={iy} r={R * 0.215} fill="#D4AF37" />
+        <circle cx={ix} cy={iy} r={R * 0.215} fill="#CFA250" />
         <path className="construct__dim" d={`M${f(pt(a0, 214))} A214 214 0 0 1 ${f(pt(a1, 214))}`} />
         <text x={pt(45, 236)[0] - 6} y={pt(45, 236)[1]} className="construct__t">{gap}°</text>
         <path className="construct__dim" d={`M${C} ${C}H${C - R}`} /><text x={C - R / 2} y={C - 10} textAnchor="middle" className="construct__t">R</text>

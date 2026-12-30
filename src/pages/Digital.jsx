@@ -1,19 +1,18 @@
-import { useEffect, useRef, useState } from 'react';
 import Layout from '../components/Layout.jsx';
 import Button from '../components/Button.jsx';
-import Icon from '../components/Icon.jsx';
 import { Section, SectionHead, PageHero, Services, Trace, CtaStrip } from '../components/Ui.jsx';
+import Reel from '../components/Reel.jsx';
 import { path } from '../lib/paths.js';
 import { websiteIncludes } from '../content/capabilities.js';
 import { divisionById } from '../content/divisions.js';
 
 const DEMOS = [
-  { id: 'commerce', name: 'Luxury commerce', brand: 'Kesar & Clay', note: 'A calm, premium online shop: filters, product cards and a working bag.', style: 'Serif · cream & forest green' },
-  { id: 'business', name: 'Modern business', brand: 'Suryansh Solar', note: 'A service company site: clear services, a live savings calculator, FAQ and enquiry form.', style: 'Sans · white & electric blue' },
-  { id: 'portfolio', name: 'Digital portfolio', brand: 'Studio Ira', note: 'An editorial portfolio: masonry gallery, filters and a full-screen viewer.', style: 'Editorial · black & vermilion' },
-  { id: 'coaching', name: 'Coaching institute', brand: 'Lakshya Classes', note: 'A Kota-style coaching site: course filters, today’s timetable and a demo-class booking form.', style: 'Sans · navy & saffron' },
-  { id: 'restaurant', name: 'Restaurant', brand: 'Haveli Rasoi', note: 'A warm restaurant site: menu tabs, opening hours and table reservations.', style: 'Serif · maroon & marigold' },
-  { id: 'clinic', name: 'Clinic', brand: 'Arogya Dental', note: 'A calm clinic site: treatments, an appointment picker with live slots, and FAQs.', style: 'Rounded · white & teal' },
+  { id: 'commerce', brand: 'Kesar & Clay', kind: 'Online shop', note: 'Filters, a working bag and pictures that do the selling.' },
+  { id: 'coaching', brand: 'Lakshya Classes', kind: 'Coaching institute', note: 'A batch finder, today’s timetable and free-class booking.' },
+  { id: 'restaurant', brand: 'Haveli Rasoi', kind: 'Restaurant', note: 'Tap the thali to meet each dish, then book a table.' },
+  { id: 'business', brand: 'Suryansh Solar', kind: 'Local business', note: 'A saving estimate that moves with your bill.' },
+  { id: 'portfolio', brand: 'Studio Ira', kind: 'Portfolio', note: 'Big pictures, a project index and a full-screen viewer.' },
+  { id: 'clinic', brand: 'Arogya Dental', kind: 'Clinic', note: 'Straight answers, clear prices and an appointment picker.' },
 ];
 
 const KQV_FACTS = [
@@ -64,54 +63,24 @@ function InProgress() {
   );
 }
 
+/* The demo websites as moving tiles. Each tile is a real screenshot of the
+   site it opens (scripts/demo-shots.mjs). */
 function Showcase() {
-  const [active, setActive] = useState(DEMOS[0].id);
-  const demo = DEMOS.find((d) => d.id === active);
-  const url = path(`/demos/${demo.id}/`);
-  const phoneRef = useRef(null);
-  // Scale the 390px-wide phone page to fit the drawn phone.
-  useEffect(() => {
-    const el = phoneRef.current;
-    if (!el || !('ResizeObserver' in window)) return undefined;
-    const ro = new ResizeObserver(([e]) => el.style.setProperty('--phone-scale', (e.contentRect.width / 390).toFixed(4)));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
   return (
-    <div className="showcase">
-      <div className="showcase__tabs" role="tablist" aria-label="Demo websites">
-        {DEMOS.map((d) => (
-          <button key={d.id} role="tab" aria-selected={active === d.id} aria-controls="showcase-panel"
-            className={`showcase__tab${active === d.id ? ' is-active' : ''}`} onClick={() => setActive(d.id)}>
-            <span className="showcase__tab-name">{d.name}</span>
-            <span className="showcase__tab-brand">{d.brand}</span>
-          </button>
-        ))}
-      </div>
-      <div className="showcase__panel" id="showcase-panel" role="tabpanel">
-        <div className="devices">
-          <div className="device device--desktop">
-            <div className="device__bar"><i /><i /><i /><span>{demo.brand.toLowerCase().replace(/[^a-z]+/g, '')}.in</span></div>
-            <div className="device__screen">
-              <iframe key={`d-${demo.id}`} src={url} title={`${demo.name} demo, desktop preview`} loading="lazy" tabIndex={-1} />
-            </div>
-          </div>
-          <div className="device device--phone">
-            <div className="device__screen" ref={phoneRef}>
-              <iframe key={`m-${demo.id}`} src={url} title={`${demo.name} demo, phone preview`} loading="lazy" tabIndex={-1} />
-            </div>
-          </div>
-        </div>
-        <div className="showcase__info">
-          <h3 className="h-2">{demo.brand}</h3>
-          <p>{demo.note}</p>
-          <a className="btn btn--primary" href={url} target="_blank" rel="noopener">
-            Open the live demo <Icon name="arrow" size={16} /><span className="visually-hidden"> (opens in a new tab)</span>
-          </a>
-          <p className="showcase__fine">Fictional brand, real working website.</p>
-        </div>
-      </div>
-    </div>
+    <Reel label="Demo websites" items={DEMOS} speed={42} render={(d, copy) => (
+      <a key={d.id} className="tile" href={path(`/demos/${d.id}/`)} tabIndex={copy ? -1 : undefined} draggable={false}>
+        <span className="tile__pic">
+          <img className="tile__wide" src={path(`/demos/shots/${d.id}.webp`)} alt="" width="1200" height="750" loading="lazy" draggable={false} />
+          <img className="tile__phone" src={path(`/demos/shots/${d.id}-phone.webp`)} alt="" width="360" height="720" loading="lazy" draggable={false} />
+        </span>
+        <span className="tile__text">
+          <span className="tile__kind">{d.kind}</span>
+          <span className="tile__name">{d.brand}</span>
+          <span className="tile__note">{d.note}</span>
+          <span className="tile__open">Open the website</span>
+        </span>
+      </a>
+    )} />
   );
 }
 
@@ -148,8 +117,8 @@ export default function Digital() {
       </Section>
 
       <Section labelledBy="exp-title" id="experience" className="section--showcase">
-        <SectionHead id="exp-title" title="Six working templates"
-          lede="Pick a starting point and we make it yours, with your name, colours, photos and content. Try each one on a computer and a phone." />
+        <SectionHead id="exp-title" title="Six websites you can walk around in"
+          lede="Six made-up businesses, six real websites. Open any of them and use it, then tell us which is closest to yours." />
         <Showcase />
       </Section>
 

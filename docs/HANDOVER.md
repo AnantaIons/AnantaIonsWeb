@@ -33,7 +33,9 @@ Six divisions, one list in `src/content/divisions.js`. They are where we work to
 
 Research has two programmes: Chakra and Jeevan. The quantum computing language was removed on purpose, and display work lives only in Displays.
 
-Other pages: Home, Explore (`/explore/`), Projects, Learning (`/learn/`), About, Journal, Contact (`/start/`), board designer (`/displays/templates/`), research detail (`/research/explore/`). `/websites/` forwards to `/digital/`, `/universe/` to `/explore/`, and `/college-projects/` to `/learn/`.
+Other pages: Home, Explore (`/explore/`), Projects, Learning (`/learn/`), About, Journal, Contact (`/start/`), research detail (`/research/explore/`). `/websites/` forwards to `/digital/`, `/universe/` to `/explore/`, `/college-projects/` to `/learn/`, and `/displays/templates/` to the design studio on `/displays/#studio`.
+
+**Everything about LED boards is on `/displays/`:** the design studio, ready layouts, boards, prices, size calculator, display projects, LED parts and kits. Other pages do not show boards; Learning keeps two boards as things to build.
 
 Contact details, all real: phone and WhatsApp +91 78911 47275, ananta.ions@outlook.com.
 
@@ -45,7 +47,7 @@ Contact details, all real: phone and WhatsApp +91 78911 47275, ananta.ions@outlo
 4. **Do not describe the internal hardware of our own controller.** Generic teaching material, like the circuit explorer, is fine.
 5. **No personal details** of anyone behind the company.
 6. **Black, gold and copper** are the identity. Patina green is the third colour, used for Research and success states.
-7. **LED prices stay on Displays,** not on the home page.
+7. **LED prices stay on Displays,** not on the home page. One rule sets every price: `boardPrice()` in `src/content/pricing.js`. A size that matches a ready-made board costs the same as that board; any other size uses the per-sq-ft rate and never goes below the smallest board. The build writes the same rates into `public/display-designer.html`.
 8. **No sale talk.** No discounts, crossed-out prices, "you save" or referral offers. Prices are stated once, plainly.
 9. **Learning is mentorship, not sales.** Students build, we guide. Add every new project, small or large, to `src/content/learn.js` with its true stage.
 10. Show changes before publishing, and publish only when the owner says so. The audit must pass.
@@ -85,11 +87,15 @@ Without JavaScript, without WebGL, or with reduced motion, every page still work
 
 **Pictures of parts, night scenes, the open board, the Chakra bin and website mock-ups:** `scripts/world-3d/props.py` renders them, `scripts/props.py <render folder>` puts them on the site. `scripts/grade.py` gives a photo the same night look.
 
+**Demo websites** (`public/demos/`): six made-up businesses, one folder each, with `base.css` and `demo-bar.js` shared. Pictures come from `scripts/world-3d/demos.py`. After any change run `node scripts/demo-shots.mjs`, which takes the screenshots used in the moving tiles on Digital.
+
+**Moving tiles** (`Reel.jsx`): scroll by themselves, can be dragged or swiped, rest under the pointer and have a Pause button.
+
 **Share picture:** `node scripts/og-image.mjs`.
 
 ## 6. Design
 
-- Colours: black `#080808`, panels `#0E0D0C` and `#171513`, gold `#D4AF37`, copper `#B86B43` (small text `#D98F63`), white, warm grey `#B5ADA3`.
+- Colours: black `#080808`, panels `#0E0D0C` and `#171513`, gold `#CFA250`, copper `#B86B43` (small text `#D98F63`), white, warm grey `#B5ADA3`.
 - Type: Jost for headings, Manrope for reading, Noto Sans Devanagari for अनन्त. All self-hosted.
 - Buttons are pills. Panels and pictures have square corners. The stage ring is the brand mark filled as far as a project has got.
 - The gold line pattern above the footer is a kolam.

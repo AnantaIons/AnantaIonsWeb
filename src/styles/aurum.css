@@ -14,7 +14,7 @@
 :root {
   color-scheme: dark;
   --k: #080808; --k-2: #0E0D0C; --k-3: #171513; --line: #2A2622; --line-2: #554B41;
-  --gold: #D4AF37; --gold-hover: #E9CB6A; --copper: #B86B43; --copper-hi: #D98F63;
+  --gold: #CFA250; --gold-hover: #E6C27C; --copper: #B86B43; --copper-hi: #D98F63;
   --ink: #FFFFFF; --ink-2: #B5ADA3;
 
   /* Names used by parts.css */
@@ -299,7 +299,7 @@ input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 24p
 .is-on:not(.no-gl) .uni__still { display: none; }
 .is-on .uni__node { position: absolute; left: 0; top: 0; width: 0; height: 0; display: block; pointer-events: auto; will-change: transform; }
 .is-on .uni__node::before { content: ''; position: absolute; left: calc(var(--r, 30px) * -1 - 6px); top: calc(var(--r, 30px) * -1 - 6px); width: calc(var(--r, 30px) * 2 + 12px); height: calc(var(--r, 30px) * 2 + 12px); border-radius: 50%; border: 1px solid transparent; transition: border-color var(--transition-fast); }
-.is-on .uni__node:hover::before { border-color: rgba(212, 175, 55, .8); } .is-on .uni__node:focus-visible { outline: none; } .is-on .uni__node:focus-visible::before { border: 2px solid var(--gold); }
+.is-on .uni__node:hover::before { border-color: rgba(207, 162, 80, .8); } .is-on .uni__node:focus-visible { outline: none; } .is-on .uni__node:focus-visible::before { border: 2px solid var(--gold); }
 .is-on .uni__node span { position: absolute; top: calc(var(--pr, 30px) + 9px); left: 0; transform: translateX(-50%); white-space: nowrap; padding: 0 6px; font-size: clamp(17px, 1.45vw, 23px); text-shadow: 0 0 12px #000, 0 0 4px #000; } .is-on .uni__node:hover span { color: var(--gold); }
 .no-gl.is-on .uni__still { position: absolute; width: calc(var(--pr, 30px) * 2.3); max-width: none; left: calc(var(--pr, 30px) * -1.15); top: calc(var(--pr, 30px) * -1.15); }
 .is-on .uni__head { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; transition: opacity var(--transition-normal); } .has-planet .uni__head { opacity: 0; }

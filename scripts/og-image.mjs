@@ -13,7 +13,7 @@ div{position:absolute;left:64px;top:56px;display:flex;align-items:center;gap:14p
 h1{position:absolute;left:64px;bottom:118px;font-size:82px;line-height:.98;font-weight:400;letter-spacing:-.02em;width:600px}
 p{position:absolute;left:64px;bottom:58px;font-size:27px;color:#D8D0C6}</style>
 <img src="data:image/webp;base64,${img}"><i></i>
-<div><svg width="62" height="62" viewBox="18 18 64 64"><path d="M60.99 26.44 A26 26 0 1 0 73.56 39.01" fill="none" stroke="#B86B43" stroke-width="10"/><circle cx="68.38" cy="31.62" r="5.6" fill="#D4AF37"/></svg>Ananta Ions</div>
+<div><svg width="62" height="62" viewBox="18 18 64 64"><path d="M60.99 26.44 A26 26 0 1 0 73.56 39.01" fill="none" stroke="#B86B43" stroke-width="10"/><circle cx="68.38" cy="31.62" r="5.6" fill="#CFA250"/></svg>Ananta Ions</div>
 <h1>Engineering beyond the ordinary.</h1><p>Technology, engineering and innovation. Made in India.</p>`);
 await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
 await writeFile('public/og-image.jpg', await p.screenshot({ type: 'jpeg', quality: 86 })); await b.close(); console.log('og-image written');

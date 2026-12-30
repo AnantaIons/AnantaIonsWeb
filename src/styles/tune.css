@@ -34,7 +34,7 @@
 .prices { max-width: none; } .price-card--rgb .price-card__swatch { background: radial-gradient(circle, rgba(0, 0, 0, 0) 0 34%, #08080F 40%) 0 0 / 8px 8px, linear-gradient(90deg, #FF3B30, #FF9500, #FFCC00, #34C759, #0A84FF, #BF5AF2, #FF2D55); }
 .night-use { background: var(--k-3); border: 0; } .night-use__live { display: none; } .night-use figcaption span { color: var(--ink-2); }
 .work__strip img, .work__main { border-radius: 4px; }
-.pcb__label, .pcb__skill span, .calc__stats dt, .product-card__cat, .wizard__label { text-transform: none !important; letter-spacing: 0 !important; font-size: 14px; } .pcb__skill { border-left: 0; background: rgba(212, 175, 55, .08); }
+.pcb__label, .pcb__skill span, .calc__stats dt, .product-card__cat, .wizard__label { text-transform: none !important; letter-spacing: 0 !important; font-size: 14px; } .pcb__skill { border-left: 0; background: rgba(207, 162, 80, .08); }
 .phero--img::after { content: ''; position: absolute; inset: 0 0 auto; height: 150px; z-index: 1; background: linear-gradient(to bottom, rgba(8, 8, 8, .86), transparent); }
 .studio-frame { background: transparent; border-radius: 0; }
 
@@ -84,8 +84,8 @@ img.product-art { display: block; object-fit: cover; } .night-use__art img { dis
 .pcb { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: center; } @media (max-width: 960px) { .pcb { grid-template-columns: minmax(0, 1fr); } }
 .pcb__stage { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: #0B0A09; } .pcb__world { position: absolute; inset: 0; transform-origin: 50% 50%; transition: transform 1.5s cubic-bezier(.45, .05, .2, 1); } .pcb__world img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .pcb__spot { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: none; cursor: pointer; transition: transform 1.5s cubic-bezier(.45, .05, .2, 1); } .is-near .pcb__spot { transform: scale(.57); }
-.pcb__spot::after { content: ''; position: absolute; inset: 15px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 5px rgba(8, 8, 8, .55), 0 0 0 6.5px rgba(212, 175, 55, .75); transition: inset var(--transition-fast); } .pcb__spot:hover::after { inset: 13px; }
-.pcb__spot.is-active::after { background: #fff; box-shadow: 0 0 0 5px rgba(8, 8, 8, .55), 0 0 0 7px var(--gold), 0 0 26px 8px rgba(212, 175, 55, .55); } .pcb__spot:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; border-radius: 50%; }
+.pcb__spot::after { content: ''; position: absolute; inset: 15px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 5px rgba(8, 8, 8, .55), 0 0 0 6.5px rgba(207, 162, 80, .75); transition: inset var(--transition-fast); } .pcb__spot:hover::after { inset: 13px; }
+.pcb__spot.is-active::after { background: #fff; box-shadow: 0 0 0 5px rgba(8, 8, 8, .55), 0 0 0 7px var(--gold), 0 0 26px 8px rgba(207, 162, 80, .55); } .pcb__spot:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; border-radius: 50%; }
 .pcb__tools { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 8px; } .pcb__tools .demo__chip { background: rgba(8, 8, 8, .78); min-height: 40px; font-size: 14px; }
 .pcb__panel { background: none; border: 0; padding: 0; } .pcb__panel > p:first-of-type { min-height: 6.6em; }
 @media (prefers-reduced-motion: reduce) { .pcb__world, .pcb__spot { transition: none; } }
@@ -119,3 +119,18 @@ img.product-art { display: block; object-fit: cover; } .night-use__art img { dis
 .nm__sign { height: 96px; display: flex; align-items: center; font: 700 clamp(38px, 3.6vw, 56px)/1.4 'Noto Deva', sans-serif; color: #D98F63; white-space: nowrap; } .nm__sign--ion { font: 400 clamp(54px, 5vw, 76px)/1 var(--font-d); } .nm__sign--mark svg { margin-left: -30px; } .nm__sign sup { font-size: .5em; align-self: flex-start; margin-top: .1em; }
 @media (max-width: 860px) { .nm__parts { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .nm__pic img { animation: nm-in linear both; animation-timeline: view(); animation-range: entry 0% exit 60%; } @keyframes nm-in { from { transform: scale(1.1); } to { transform: scale(1); } } } }
+
+/* Demo websites as moving tiles, edge to edge. */
+.section--showcase { overflow-x: clip; } .section--showcase .reel { --reel-gap: clamp(20px, 2.4vw, 40px); margin-inline: calc(50% - 50vw); } .section--showcase .reel__view { padding: 8px 0 28px; } .section--showcase .reel__tools { margin-top: 0; padding-inline: calc(50vw - 50%); padding-left: max(var(--gutter), calc((100vw - 1320px) / 2)); }
+.tile { display: block; width: min(80vw, 660px); color: var(--ink); text-decoration: none; -webkit-user-drag: none; } .tile__pic { position: relative; display: block; padding: 0 9% 5% 0; }
+.tile__wide { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 30px 60px -24px #000; }
+.tile__phone { position: absolute; right: 0; bottom: 0; width: 23%; height: auto; border-radius: clamp(12px, 1.5vw, 22px); border: clamp(3px, .4vw, 6px) solid #0B0A09; box-shadow: 0 0 0 1px #57504a, 0 24px 44px -12px #000; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.tile__text { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; align-items: end; padding: 14px 9% 0 0; } .tile__text > * { grid-column: 1; } .tile__kind { color: var(--gold); font-size: 16px; } .tile__name { font: 400 clamp(26px, 2.5vw, 38px)/1.1 var(--font-d); } .tile__note { color: var(--ink-2); max-width: 36ch; }
+.tile .tile__open { grid-column: 2; grid-row: 2 / 4; display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 99px; border: 1px solid var(--line-2); font-weight: 600; transition: background-color var(--transition-fast), color var(--transition-fast); }
+.tile:hover .tile__open, .tile:focus-visible .tile__open { background: var(--gold); border-color: var(--gold); color: #14110A; } .tile:hover .tile__phone { transform: translateY(-10px); }
+@media (max-width: 640px) { .tile__text { grid-template-columns: 1fr; padding-right: 0; } .tile .tile__open { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 10px; } }
+
+/* Gold as metal, not as yellow: a warm sheen on everything you press. */
+:root { --gold-metal: linear-gradient(100deg, #B5822F 0%, #E3BE79 38%, #D0A34F 62%, #AE7B2C 100%); }
+.btn--primary, .btn--dark, .pcard__buy, #series-jyoti:checked ~ .pick__switch label[for="series-jyoti"], #series-rangoli:checked ~ .pick__switch label[for="series-rangoli"], .calc__kind button.is-on, .masthead .btn { background-color: #C99B47; background-image: var(--gold-metal); background-size: 180% 100%; background-position: 20% 0; transition: background-position .6s cubic-bezier(.2, .7, .2, 1), color var(--transition-fast); }
+.btn--primary:hover, .btn--dark:hover, .pcard__buy:hover, .masthead .btn:hover { background-color: #D7AC5E; background-image: var(--gold-metal); background-position: 90% 0; }
