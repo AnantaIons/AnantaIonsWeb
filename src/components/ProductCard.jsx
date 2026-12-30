@@ -19,7 +19,7 @@ export default function ProductCard({ p }) {
         <div className="product-card__foot">
           <span className="product-card__price">{priceLabel(p)}</span>
           <a className="text-link product-card__more" href={path(`/shop/${p.id}/`)}>
-            Details<span className="visually-hidden"> — {p.name}</span> <Icon name="arrow" size={14} />
+            Details<span className="visually-hidden">, {p.name}</span> <Icon name="arrow" size={14} />
           </a>
         </div>
         <AddToQuote id={p.id} name={p.name} />

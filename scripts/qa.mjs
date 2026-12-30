@@ -196,8 +196,8 @@ for (const page of pages) {
    pixels from their target. */
 say('\nDEEP LINKS');
 for (const [route, frag] of [['/displays/templates/', 'try'], ['/displays/templates/', 'studio'], ['/displays/', 'order'], ['/displays/', 'pricing'],
-                             ['/college-projects/', 'offer'], ['/shop/', 'catalogue'],
-                             ['/start/', 'contact'], ['/college-projects/', 'gsm-remote-controller'],
+                             ['/learn/', 'projects'], ['/shop/', 'catalogue'],
+                             ['/start/', 'contact'], ['/learn/', 'gsm-remote-controller'],
                              ['/', 'capabilities'], ['/', 'labs'], ['/projects/', 'gsm-sms-notice-board'], ['/research/', 'quantum'], ['/digital/', 'experience']]) {
   const p = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await p.goto(`${BASE}${route}#${frag}`, { waitUntil: 'networkidle' });

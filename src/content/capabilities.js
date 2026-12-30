@@ -10,7 +10,7 @@ export const capabilities = divisions.map((d) => ({
 }));
 
 /* ---------------------------------------------------------------------------
-   LED displays — what we make. Statuses are real; nothing here claims
+   LED displays, what we make. Statuses are real; nothing here claims
    installations or customers.
    ------------------------------------------------------------------------- */
 export const displayTypes = [
@@ -48,7 +48,7 @@ export const displayUses = [
    ------------------------------------------------------------------------- */
 export const websiteKinds = [
   { icon: 'chip', title: 'Shop & business websites', body: 'Your products, services, timings and location on one clean site, with a WhatsApp button so customers can message you directly.' },
-  { icon: 'book', title: 'School & coaching websites', body: 'Courses, faculty, notices, results and admissions enquiries — easy for parents to find on a phone.' },
+  { icon: 'book', title: 'School & coaching websites', body: 'Courses, faculty, notices, results and admissions enquiries, easy for parents to find on a phone.' },
   { icon: 'signal', title: 'Landing pages', body: 'A single focused page for a launch, an event or an ad campaign.' },
 ];
 
@@ -58,33 +58,5 @@ export const websiteIncludes = [
   'WhatsApp and call buttons on every page',
   'Set up for Google search and Google Maps',
   'Hosting and your own domain name set up for you',
-  'Simple to update later — or we update it for you',
+  'Simple to update later, or we update it for you',
 ];
-
-/* ---------------------------------------------------------------------------
-   College projects — a stated programme.
-   ------------------------------------------------------------------------- */
-export const studentProgram = {
-  title: 'Final-year and mini projects',
-  body:
-    'We help engineering and diploma students build projects that actually work. You get ' +
-    'working hardware, the source code and a clear explanation, so you can answer ' +
-    'questions confidently in your viva.',
-  areas: [
-    ['display', 'LED display projects', 'Scrolling notice boards, SMS boards, Wi-Fi boards'],
-    ['broadcast', 'GSM & IoT projects', 'Control and monitor devices by SMS, call or app'],
-    ['chip', 'Embedded projects', 'Arduino, ESP32 and microcontroller-based systems'],
-    ['power', 'Electronics projects', 'Sensors, power circuits and automation'],
-  ],
-  points: [
-    'Working project with source code',
-    'Circuit diagram and report support',
-    'Explanation so you can answer viva questions',
-    'Help with code and debugging if your project is already started',
-    'Guidance on writing your research paper',
-  ],
-  offers: [
-    ['10%', 'discount for students'],
-    ['10%', 'referral commission when you bring in a new client'],
-  ],
-};

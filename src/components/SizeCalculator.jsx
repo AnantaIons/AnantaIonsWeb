@@ -34,7 +34,6 @@ export default function SizeCalculator() {
   const P = PRICES[kind];
   const k = backup ? backupFactor(sqft) : 1;
   const estimate = Math.round((sqft * P.price * k) / 100) * 100 - 1;
-  const regular = Math.round((sqft * P.mrp * k) / 100) * 100 - 1;
   const shown = Math.min(across, 24);
   const shownDown = Math.min(down, 12);
 
@@ -43,7 +42,7 @@ export default function SizeCalculator() {
     `Space: ${w} × ${h} ${LABEL[unit]}\n` +
     `Board: ${across} × ${down} P10 panels (${total} total), ` +
     `${fmt(across * PANEL_W, unit)} × ${fmt(down * PANEL_H, unit)}\n` +
-    `Type: ${PRICES[kind].name}${backup ? ' with lithium battery backup' : ''} (about ${sqft.toFixed(1)} sq ft, from ${inr(estimate)} + GST, launch offer)\n` +
+    `Type: ${PRICES[kind].name}${backup ? ' with lithium battery backup' : ''} (about ${sqft.toFixed(1)} sq ft, from ${inr(estimate)} + GST)\n` +
     `Message to show: `;
 
   return (
@@ -96,8 +95,7 @@ export default function SizeCalculator() {
             <div><dt>Board size</dt><dd>{fmt(across * PANEL_W, unit)} × {fmt(down * PANEL_H, unit)}</dd></div>
             <div><dt>LEDs</dt><dd>{(across * 32).toLocaleString('en-IN')} × {down * 16} dots</dd></div>
           </dl>
-          <p className="calc__estimate">Starting estimate <s>{inr(regular)}</s> <strong>{inr(estimate)}</strong> <span>+ GST · about {sqft.toFixed(1)} sq ft</span></p>
-          <p className="calc__save">You save {inr(regular - estimate)} with the launch offer.</p>
+          <p className="calc__estimate">Starting estimate <strong>{inr(estimate)}</strong> <span>+ GST · about {sqft.toFixed(1)} sq ft</span></p>
           <a className="btn btn--whatsapp btn--lg" href={waLink(message)} target="_blank" rel="noopener noreferrer">
             <Icon name="whatsapp" size={18} /> Get a quote for this size
             <span className="visually-hidden"> (opens WhatsApp in a new tab)</span>

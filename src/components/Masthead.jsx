@@ -71,7 +71,7 @@ export default function Masthead({ current = '' }) {
             ))}
           </ul>
           <ul className="menu__more">
-            {[...nav, { label: 'College projects', href: '/college-projects/' }, { label: 'Journal', href: '/journal/' }, { label: 'Contact', href: '/start/' }].map((n) => (
+            {[...nav, { label: 'Journal', href: '/journal/' }, { label: 'Contact', href: '/start/' }].map((n) => (
               <li key={n.href}><a href={path(n.href)} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a></li>
             ))}
           </ul>

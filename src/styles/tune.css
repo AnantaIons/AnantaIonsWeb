@@ -67,3 +67,12 @@ img.product-art { display: block; object-fit: cover; } .night-use__art img { dis
 @media (max-width: 700px) { .beyond { grid-template-columns: minmax(0, 1fr); gap: 8px; } .beyond img { width: 190px; margin-left: -20px; } }
 @media (min-aspect-ratio: 9/10) { .uni__head .d-2 { max-width: 7ch; } }
 .is-on .uni__node--next span { color: var(--gold); } @media (max-aspect-ratio: 9/10) { .is-on .uni__node--next span { top: 0; left: calc(var(--pr, 30px) + 6px); transform: translateY(-50%); } }
+
+/* Ananta Learning: the project library. */
+.learn__promise { margin-top: 20px; max-width: 36ch; } .learn__safe { margin-top: 40px; color: var(--ink-2); }
+.lib__filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 clamp(24px, 3vw, 44px); }
+.lib { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) clamp(20px, 2vw, 32px); } @media (max-width: 1020px) { .lib { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 640px) { .lib { grid-template-columns: minmax(0, 1fr); } }
+.lib__card { display: flex; flex-direction: column; background: var(--k-3); scroll-margin-top: calc(var(--header-h) + 16px); } .lib__card > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.lib__body { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px 22px 18px; flex: 1; } .lib__body > p { color: #D5CEC5; } .lib__meta { display: flex; justify-content: space-between; align-self: stretch; gap: 12px; font-size: 15px; } .lib__meta span:first-child { color: var(--gold); } .lib__meta span:last-child { color: #D98F63; }
+.lib__body > .lib__label { margin-top: 8px; color: var(--ink-2); font-size: 15px; } .lib__learn { align-self: stretch; } .lib__learn li { padding: 8px 0; border-top: 1px solid var(--line-2); } .lib__body > .lib__parts { font-size: 15px; line-height: 1.7; color: var(--ink-2); } .lib__parts a { color: var(--ink); } .lib__body .link-more { margin-top: auto; }
+.lib__card--yours { background: none; box-shadow: inset 0 0 0 1px var(--line-2); } .lib__card--yours > img { width: 100%; object-fit: contain; }

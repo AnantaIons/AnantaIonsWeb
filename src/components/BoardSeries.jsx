@@ -26,7 +26,7 @@ export default function BoardSeries() {
               <div className="pcard__body">
                 <p className="pcard__name">{name}</p>
                 <p className="pcard__size">{z.size}</p>
-                <p className="pcard__price">{inr(m.price)} <s aria-label={`regular price ${inr(m.mrp)}`}>{inr(m.mrp)}</s></p>
+                <p className="pcard__price">{inr(m.price)}</p>
                 <a className="pcard__buy" href={waLink(`Hello Ananta Ions, I want the ${name} LED board (${z.size}).`)} target="_blank" rel="noopener noreferrer">
                   Order<span className="visually-hidden"> {name} on WhatsApp (opens in a new tab)</span>
                 </a>

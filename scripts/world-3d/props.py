@@ -38,7 +38,7 @@ def lights(k=1,back=520,side=300,top=190,front=170):
     area((0,1,6),(0,0,0),5,.8,top*k*.30,(1,.94,.86)); area((-3,-7,6),(0,0,0),5,5,front*k*.36,(.95,.95,1))
 def floor(m=FLOOR): box(0,0,-.3,60,60,.3,m,0,'floor')
 FNT=dict(I='111 010 010 010 010 010 111',O='01110 10001 10001 10001 10001 10001 01110',N='10001 11001 10101 10101 10011 10001 10001',S='01111 10000 10000 01110 00001 00001 11110',W='10001 10001 10001 10101 10101 11011 10001',
- E='11111 10000 10000 11110 10000 10000 11111',L='10000 10000 10000 10000 10000 10000 11111',C='01111 10000 10000 10000 10000 10000 01111',M='10001 11011 10101 10101 10001 10001 10001')
+ A='01110 10001 10001 11111 10001 10001 10001',R='11110 10001 10001 11110 10100 10010 10001',E='11111 10000 10000 11110 10000 10000 11111',L='10000 10000 10000 10000 10000 10000 11111',C='01111 10000 10000 10000 10000 10000 01111',M='10001 11011 10101 10101 10001 10001 10001')
 def leds(cols,rows,pit,z,word,sy=1):
     on=set(); x=0; g=[FNT[c].split() for c in word]; wd=sum(len(q[0])+1 for q in g)-1; x=(cols-wd)//2; y0=(rows-7*sy)//2
     for q in g:
@@ -239,9 +239,17 @@ def exploded():
     MARKS=[(0,(-1.7,-.72,.2),2),(1,(-1.4,.55,.2),1),(2,(.1,.55,.3),1),(3,(1.8,.8,.12),1),(4,(-1.45,-.35,.14),1),(5,(1.2,.75,.12),0),(6,(1.4,-.5,.3),1)]
     bpy.context.view_layer.update(); from bpy_extras.object_utils import world_to_camera_view as wv
     import json; json.dump([[n+1,round(q.x*1160),round((1-q.y)*760)] for n,p,g in MARKS for q in [wv(S,CO,G3[g].matrix_world@Vector(p))]],open(OUT+'anat.json','w'))
+def learn():
+    floor(); group(new(lambda:(box(0,0,.05,3.3,1.7,.16,EPOXY,.03),leds(32,16,.1,.215,'LEARN',1))),(-.1,1.0,.0),(math.radians(24),0,math.radians(-8))); group(new(esp),(.45,-1.25,0),(0,0,math.radians(62)))
+    for k in range(4):
+        pts=[]
+        for i in range(41): t=i/40; pts.append((-1.0-.09*k+(-.62)*math.sin(math.pi*t)+t*(.55),-1.25+.07*k+t*1.5,.17+.35*math.sin(math.pi*t)))
+        tube(pts,.026,(GOLD,WIRE,COPPER,EPOXY)[k],res=3)
+    cyl(2.35,-.6,0,.13,.05,GOLDP,.01); b=new(lambda:(cyl(0,0,0,.055,2.3,DARKM,.01,32),cyl(0,0,2.3,.032,.22,STEEL,.01,24),cyl(0,0,-.02,.057,.5,COPPER,.01,32))); group(b,(2.2,-1.5,.07),(math.radians(90),0,math.radians(-28)))
+    lights(2.0,front=330); aim((-.75,-.1,.2),-66,32,10.2,55,(0,0),5)
 PARTS={'p10-led-module':(p10,-66,42),'smps-5v':(smps,-62,36),'panel-cables':(cables,-70,38),'led-board-complete':(board,-72,9),'esp32-devkit':(esp,-38,38),'arduino-uno':(uno,-62,42),'arduino-mega':(mega,-66,42),'attiny85':(tiny,-58,30),'sim800-gsm':(gsm,-62,38),'relay-module':(relay,-60,34)}
-SC={'n_billboard':billboard,'n_shoes':shoes,'n_medical':medical,'n_hospital':hospital,'n_school':school,'n_restaurant':restaurant,'chakra':chakra,'devices':devices,'vilasta':lambda: devices('v_home.png','v_phone.png',.95),'anatomy':exploded}
-SZ={'chakra':(1500,1000),'devices':(1500,1000),'vilasta':(1500,1000),'anatomy':(1160,760)}
+SC={'n_billboard':billboard,'n_shoes':shoes,'n_medical':medical,'n_hospital':hospital,'n_school':school,'n_restaurant':restaurant,'chakra':chakra,'devices':devices,'vilasta':lambda: devices('v_home.png','v_phone.png',.95),'anatomy':exploded,'learn':learn}
+SZ={'learn':(1400,1050),'chakra':(1500,1000),'devices':(1500,1000),'vilasta':(1500,1000),'anatomy':(1160,760)}
 def clear():
     for o in list(bpy.data.objects):
         if o not in KEEP: bpy.data.objects.remove(o,do_unlink=True)

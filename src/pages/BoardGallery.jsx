@@ -52,7 +52,7 @@ export default function BoardGallery() {
 
       <Section labelledBy="studio-title" id="studio">
         <SectionHead eyebrow="Full colour" id="studio-title" title="Full-colour designer"
-          lede="Choose your business, set the board size in panels, type your text — and download a PNG or GIF for your controller. Your text is saved on this device only." />
+          lede="Choose your business, set the board size in panels, type your text, and download a PNG or GIF for your controller. Your text is saved on this device only." />
         <StudioFrame />
         <p className="studio-note">Prefer a bigger screen? <a href={path('/display-designer.html')}>Open the designer on its own page</a>.</p>
       </Section>
@@ -88,7 +88,7 @@ export default function BoardGallery() {
                 <a className="btn btn--whatsapp btn--sm" target="_blank" rel="noopener noreferrer"
                   href={waLink(`Hello Ananta Ions, I like the "${t.title}" board (${t.panels[0]} × ${t.panels[1]} panels, ${LED_COLOURS[t.colour].label.toLowerCase()}). My text: `)}>
                   <Icon name="whatsapp" size={16} /> I want this board
-                  <span className="visually-hidden"> — {t.title}, opens WhatsApp in a new tab</span>
+                  <span className="visually-hidden">, {t.title}, opens WhatsApp in a new tab</span>
                 </a>
               </div>
             </article>

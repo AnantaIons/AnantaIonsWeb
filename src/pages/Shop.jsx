@@ -41,7 +41,7 @@ function Kit({ k }) {
       <p className="kit__help"><Icon name="wrench" size={16} /> {k.help}</p>
       <button type="button" className="btn btn--primary card__foot" onClick={addAll}>
         <Icon name={added ? 'check' : 'plus'} size={16} /> {added ? 'Kit added' : 'Add whole kit to quote'}
-        <span className="visually-hidden"> — {k.title}</span>
+        <span className="visually-hidden">, {k.title}</span>
       </button>
     </article>
   );
@@ -87,7 +87,7 @@ export default function Shop() {
           <div className="shop-search">
             <Icon name="search" size={18} className="shop-search__icon" />
             <label htmlFor="shop-q" className="visually-hidden">Search components</label>
-            <input id="shop-q" type="search" placeholder="Search — e.g. ESP32, P10, relay"
+            <input id="shop-q" type="search" placeholder="Search, e.g. ESP32, P10, relay"
               value={q} onInput={(e) => setQ(e.target.value)} autoComplete="off" />
           </div>
           <div className="shop-tabs" role="group" aria-label="Filter by category">
@@ -102,7 +102,7 @@ export default function Shop() {
         {shown.length ? (
           <div className="product-grid">{shown.map((p) => <ProductCard key={p.id} p={p} />)}</div>
         ) : (
-          <p className="shop-empty">No match for “{q}”. Ask us on WhatsApp — we may still be able to get it.</p>
+          <p className="shop-empty">No match for “{q}”. Ask us on WhatsApp. We may still be able to get it.</p>
         )}
       </Section>
 
@@ -140,14 +140,14 @@ export default function Shop() {
           <div className="shop-ask">
             <div>
               <h2 className="h-2">Need it built, not just bought?</h2>
-              <p>Firmware, circuit design and complete projects — from the same team.</p>
+              <p>Firmware, circuit design and complete projects, from the same team.</p>
             </div>
             <Button href={path('/engineering/')} variant="outline" size="lg">Engineering services</Button>
           </div>
         </div>
       </Section>
 
-      <CtaStrip title="Buying for a college project? We can help build it too." cta={{ label: 'College projects', href: '/college-projects/' }} />
+      <CtaStrip title="Not sure what to build with these?" cta={{ label: 'See the project library', href: '/learn/#projects' }} />
     </Layout>
   );
 }

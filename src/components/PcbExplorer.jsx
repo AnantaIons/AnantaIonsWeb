@@ -6,13 +6,13 @@ import { useState } from 'react';
    explanation panel updates politely. */
 
 const PARTS = [
-  { id: 'mcu', x: 47, y: 44, title: 'Microcontroller', body: 'The brain. It runs the firmware we write: reading sensors, making decisions, driving outputs. Choosing the right one — pins, memory, power, price, availability — is the first engineering decision.', skill: 'Firmware in C / C++, RTOS where it helps' },
+  { id: 'mcu', x: 47, y: 44, title: 'Microcontroller', body: 'The brain. It runs the firmware we write: reading sensors, making decisions, driving outputs. Choosing the right one (pins, memory, power, price, availability) is the first engineering decision.', skill: 'Firmware in C / C++, RTOS where it helps' },
   { id: 'antenna', x: 80, y: 18, title: 'Wi-Fi / Bluetooth antenna', body: 'A printed antenna needs copper-free space around it. Put a ground plane or a metal box too close and the range drops sharply.', skill: 'RF-aware layout, connectivity firmware' },
   { id: 'regulator', x: 15, y: 30, title: 'Voltage regulator', body: 'Turns 12 V or 5 V input into the clean 3.3 V the chip needs. Under-sized regulators overheat; noisy ones cause random resets.', skill: 'Power design and thermal checks' },
   { id: 'crystal', x: 33, y: 66, title: 'Crystal', body: 'Sets the clock. Serial links, timers and radio all depend on it being accurate and laid out close to the chip.', skill: 'Clock and timing design' },
   { id: 'shifter', x: 64, y: 70, title: 'Level shifter', body: 'Lets a 3.3 V controller talk safely to 5 V parts such as LED panels. Skipping it is a common cause of flicker and damaged pins.', skill: 'Interface and signal-integrity design' },
   { id: 'gsm', x: 84, y: 56, title: 'GSM module', body: 'Sends and receives SMS and calls. It draws short bursts of high current, so its power supply needs its own capacitors.', skill: 'GSM / AT-command firmware' },
-  { id: 'connector', x: 92, y: 84, title: 'Output connector', body: 'Where the board meets the outside world — LED panels, relays, sensors. Connectors get protection against wrong wiring and static.', skill: 'Robust I/O and protection' },
+  { id: 'connector', x: 92, y: 84, title: 'Output connector', body: 'Where the board meets the outside world, LED panels, relays, sensors. Connectors get protection against wrong wiring and static.', skill: 'Robust I/O and protection' },
   { id: 'usb', x: 7, y: 70, title: 'USB / programming port', body: 'Used to load firmware and debug. Production boards also get a way to update firmware without opening the box.', skill: 'Bootloaders and over-the-air updates' },
 ];
 

@@ -1,5 +1,5 @@
 /* ============================================================================
-   BOARD GALLERY — example layouts on real P10 board sizes.
+   BOARD GALLERY, example layouts on real P10 board sizes.
 
    These are display TEMPLATES (what a board can show), not past customer
    installations. Each sits on a real panel count; font size 1–4 means each
@@ -74,7 +74,7 @@ export const templates = [
   },
   {
     id: 'jeweller', use: 'Shops', title: 'Rate board', colour: 'red', panels: [6, 2],
-    note: 'Two fixed rows for rates — updated whenever they change.',
+    note: 'Two fixed rows for rates, updated whenever they change.',
     items: [
       { text: 'GOLD 22K', size: 1, y: 4, align: 'left', x: 4 },
       { text: '₹ ----', size: 1, y: 4, align: 'right' },

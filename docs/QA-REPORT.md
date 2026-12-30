@@ -1,6 +1,6 @@
 # Ananta Ions — QA report
 
-Generated 2026-12-30T08:23:49.345Z by `npm run qa` against the production build in `dist/`.
+Generated 2026-12-30T08:29:54.904Z by `npm run qa` against the production build in `dist/`.
 
 ```
 ACCESSIBILITY, STRUCTURE & SEO
@@ -161,7 +161,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  every image has alt  0 missing
   PASS  skip link present
   PASS  html lang set
-  PASS  title present and <= 70 chars  60
+  PASS  title present and <= 70 chars  59
   PASS  meta description 70–200 chars  147
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/displays/templates/
   PASS  open graph complete
@@ -182,7 +182,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  every image has alt  0 missing
   PASS  skip link present
   PASS  html lang set
-  PASS  title present and <= 70 chars  63
+  PASS  title present and <= 70 chars  62
   PASS  meta description 70–200 chars  156
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/engineering/
   PASS  open graph complete
@@ -203,7 +203,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  every image has alt  0 missing
   PASS  skip link present
   PASS  html lang set
-  PASS  title present and <= 70 chars  69
+  PASS  title present and <= 70 chars  68
   PASS  meta description 70–200 chars  120
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/journal/
   PASS  open graph complete
@@ -236,7 +236,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  no illegible SVG type
   PASS  skip link is focusable
 
- /college-projects/
+ /learn/
   PASS  axe (desktop)
   PASS  axe (390px)
   PASS  exactly one h1  found 1
@@ -245,9 +245,9 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  every image has alt  0 missing
   PASS  skip link present
   PASS  html lang set
-  PASS  title present and <= 70 chars  63
-  PASS  meta description 70–200 chars  114
-  PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/college-projects/
+  PASS  title present and <= 70 chars  51
+  PASS  meta description 70–200 chars  148
+  PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/learn/
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  9
   PASS  every advertised URL resolves
@@ -266,7 +266,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  every image has alt  0 missing
   PASS  skip link present
   PASS  html lang set
-  PASS  title present and <= 70 chars  58
+  PASS  title present and <= 70 chars  57
   PASS  meta description 70–200 chars  117
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/shop/
   PASS  open graph complete
@@ -329,7 +329,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  every image has alt  0 missing
   PASS  skip link present
   PASS  html lang set
-  PASS  title present and <= 70 chars  50
+  PASS  title present and <= 70 chars  49
   PASS  meta description 70–200 chars  132
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/shop/p10-led-module/
   PASS  open graph complete
@@ -392,7 +392,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  every image has alt  0 missing
   PASS  skip link present
   PASS  html lang set
-  PASS  title present and <= 70 chars  60
+  PASS  title present and <= 70 chars  59
   PASS  meta description 70–200 chars  127
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/shop/led-board-complete/
   PASS  open graph complete
@@ -435,7 +435,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  skip link present
   PASS  html lang set
   PASS  title present and <= 70 chars  31
-  PASS  meta description 70–200 chars  129
+  PASS  meta description 70–200 chars  128
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/shop/arduino-uno/
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  9
@@ -540,7 +540,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  skip link present
   PASS  html lang set
   PASS  title present and <= 70 chars  57
-  PASS  meta description 70–200 chars  86
+  PASS  meta description 70–200 chars  85
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/journal/led-board-size-guide/
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  9
@@ -582,7 +582,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  skip link present
   PASS  html lang set
   PASS  title present and <= 70 chars  59
-  PASS  meta description 70–200 chars  86
+  PASS  meta description 70–200 chars  85
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/journal/small-business-website-checklist/
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  9
@@ -598,10 +598,10 @@ DEEP LINKS
   PASS  /displays/templates/#studio lands on target  top 88
   PASS  /displays/#order lands on target  top 88
   PASS  /displays/#pricing lands on target  top 88
-  PASS  /college-projects/#offer lands on target  top 88
+  PASS  /learn/#projects lands on target  top 88
   PASS  /shop/#catalogue lands on target  top 88
   PASS  /start/#contact lands on target  top 88
-  PASS  /college-projects/#gsm-remote-controller lands on target  top 88
+  PASS  /learn/#gsm-remote-controller lands on target  top 180
   PASS  /#capabilities lands on target  top 88
   PASS  /#labs lands on target  top 88
   PASS  /projects/#gsm-sms-notice-board lands on target  top 88
@@ -620,40 +620,40 @@ RESPONSIVE
   PASS  1920px
 
 WITHOUT JAVASCRIPT
-  PASS  / readable without JS  4567 chars (min 500), 0 hidden
+  PASS  / readable without JS  4584 chars (min 500), 0 hidden
   PASS  /explore/ readable without JS  2978 chars (min 500), 0 hidden
   PASS  /about/ readable without JS  1695 chars (min 500), 0 hidden
   PASS  /design-studio/ readable without JS  1561 chars (min 500), 0 hidden
   PASS  /research/ readable without JS  1803 chars (min 500), 0 hidden
   PASS  /projects/ readable without JS  4052 chars (min 500), 0 hidden
-  PASS  /displays/ readable without JS  5720 chars (min 500), 0 hidden
-  PASS  /displays/templates/ readable without JS  3247 chars (min 500), 0 hidden
-  PASS  /engineering/ readable without JS  2450 chars (min 500), 0 hidden
-  PASS  /journal/ readable without JS  746 chars (min 500), 0 hidden
-  PASS  /digital/ readable without JS  2835 chars (min 500), 0 hidden
-  PASS  /college-projects/ readable without JS  2584 chars (min 500), 0 hidden
-  PASS  /shop/ readable without JS  4046 chars (min 500), 0 hidden
-  PASS  /start/ readable without JS  854 chars (min 500), 0 hidden
+  PASS  /displays/ readable without JS  5563 chars (min 500), 0 hidden
+  PASS  /displays/templates/ readable without JS  3245 chars (min 500), 0 hidden
+  PASS  /engineering/ readable without JS  2448 chars (min 500), 0 hidden
+  PASS  /journal/ readable without JS  743 chars (min 500), 0 hidden
+  PASS  /digital/ readable without JS  2834 chars (min 500), 0 hidden
+  PASS  /learn/ readable without JS  5120 chars (min 500), 0 hidden
+  PASS  /shop/ readable without JS  4020 chars (min 500), 0 hidden
+  PASS  /start/ readable without JS  842 chars (min 500), 0 hidden
   PASS  /404.html readable without JS  602 chars (min 200), 0 hidden
-  PASS  /shop/p10-led-module/ readable without JS  1532 chars (min 500), 0 hidden
-  PASS  /shop/smps-5v/ readable without JS  1435 chars (min 500), 0 hidden
-  PASS  /shop/panel-cables/ readable without JS  1452 chars (min 500), 0 hidden
-  PASS  /shop/led-board-complete/ readable without JS  1242 chars (min 500), 0 hidden
-  PASS  /shop/esp32-devkit/ readable without JS  1214 chars (min 500), 0 hidden
-  PASS  /shop/arduino-uno/ readable without JS  883 chars (min 500), 0 hidden
+  PASS  /shop/p10-led-module/ readable without JS  1526 chars (min 500), 0 hidden
+  PASS  /shop/smps-5v/ readable without JS  1429 chars (min 500), 0 hidden
+  PASS  /shop/panel-cables/ readable without JS  1445 chars (min 500), 0 hidden
+  PASS  /shop/led-board-complete/ readable without JS  1235 chars (min 500), 0 hidden
+  PASS  /shop/esp32-devkit/ readable without JS  1212 chars (min 500), 0 hidden
+  PASS  /shop/arduino-uno/ readable without JS  882 chars (min 500), 0 hidden
   PASS  /shop/arduino-mega/ readable without JS  1046 chars (min 500), 0 hidden
   PASS  /shop/attiny85/ readable without JS  666 chars (min 500), 0 hidden
   PASS  /shop/sim800-gsm/ readable without JS  837 chars (min 500), 0 hidden
-  PASS  /shop/relay-module/ readable without JS  786 chars (min 500), 0 hidden
-  PASS  /journal/led-board-size-guide/ readable without JS  2121 chars (min 500), 0 hidden
-  PASS  /journal/esp32-or-arduino-uno/ readable without JS  1658 chars (min 500), 0 hidden
-  PASS  /journal/small-business-website-checklist/ readable without JS  1588 chars (min 500), 0 hidden
+  PASS  /shop/relay-module/ readable without JS  784 chars (min 500), 0 hidden
+  PASS  /journal/led-board-size-guide/ readable without JS  2117 chars (min 500), 0 hidden
+  PASS  /journal/esp32-or-arduino-uno/ readable without JS  1654 chars (min 500), 0 hidden
+  PASS  /journal/small-business-website-checklist/ readable without JS  1584 chars (min 500), 0 hidden
 
 WEIGHT
-  PASS  weight budget found assets to measure  11 files
-  PASS  both JS and CSS were measured  js 94733 B, css 82721 B
-  PASS  first-load JS under 120 kB  92.5 kB
-  PASS  CSS under 96 kB  80.8 kB
+  PASS  weight budget found assets to measure  10 files
+  PASS  both JS and CSS were measured  js 94588 B, css 84112 B
+  PASS  first-load JS under 120 kB  92.4 kB
+  PASS  CSS under 96 kB  82.1 kB
 
 CONTENT INTEGRITY  (reported, does not fail the build)
 

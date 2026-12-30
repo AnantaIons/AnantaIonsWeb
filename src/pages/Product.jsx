@@ -89,7 +89,7 @@ export default function Product({ id }) {
             <table className="spec-table">
               <tbody>{p.specs.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
             </table>
-          ) : <p className="muted-note">Specifications depend on the exact item — we confirm them on WhatsApp.</p>}
+          ) : <p className="muted-note">Specifications depend on the exact item. We confirm them on WhatsApp.</p>}
           {p.confirm.length ? <p className="muted-note">Confirmed for your order: {p.confirm.join(' · ')}.</p> : null}
         </div>
         <div role="tabpanel" id="panel-about" aria-labelledby="tab-about" hidden={tab !== 'about'} className="tabs__panel">

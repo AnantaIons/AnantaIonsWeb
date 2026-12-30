@@ -22,7 +22,7 @@ const WHY = [
 const PARTNERS = [
   ['Businesses', 'Bring a product idea or a process that needs fixing. We design it, build it and hand it over.', 'Start a project', '/start/'],
   ['Startups', 'Get from idea to a working prototype you can show to customers and investors.', 'Talk about a prototype', '/start/?service=engineering'],
-  ['Colleges and students', 'Final-year projects with working hardware and code. Students get 10% off.', 'College projects', '/college-projects/'],
+  ['Students and colleges', 'Study the projects on our bench, then build your own with an engineer as your mentor.', 'Go to Ananta Learning', '/learn/'],
   ['Researchers', 'Work with us on displays, waste sorting or a language for quantum computing.', 'See our research', '/research/'],
 ];
 

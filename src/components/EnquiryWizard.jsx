@@ -13,7 +13,7 @@ const SERVICES = [
   { id: 'display', icon: 'display', label: 'LED display', hint: 'Shop sign, notice board, custom display' },
   { id: 'design', icon: 'layers', label: 'Design', hint: 'Product, interface or brand' },
   { id: 'components', icon: 'chip', label: 'Components', hint: 'Parts or a complete project kit' },
-  { id: 'college', icon: 'book', label: 'College project', hint: 'Final-year, mini project, research help' },
+  { id: 'college', icon: 'book', label: 'Learning', hint: 'A mentor for your project or paper' },
   { id: 'research', icon: 'network', label: 'Research or partnership', hint: 'Work with us on a study or a pilot' },
   { id: 'new', icon: 'plus', label: 'Something new', hint: 'An idea outside all of these' },
 ];
@@ -22,16 +22,16 @@ const DETAILS = {
   display: [
     { id: 'where', label: 'Where will the board go?', type: 'select', options: ['Shop / showroom', 'School / college', 'Office / hospital', 'Temple / event', 'Other'] },
     { id: 'size', label: 'Rough size (if known)', type: 'text', placeholder: 'e.g. 4 ft × 2 ft' },
-    { id: 'update', label: 'How do you want to change the message?', type: 'select', options: ['Not sure — advise me', 'From my phone', 'By SMS', 'Fixed message'] },
+    { id: 'update', label: 'How do you want to change the message?', type: 'select', options: ['Not sure, advise me', 'From my phone', 'By SMS', 'Fixed message'] },
   ],
   website: [
     { id: 'biz', label: 'What is the business?', type: 'text', placeholder: 'e.g. coaching centre in your city' },
     { id: 'kind', label: 'Type of website', type: 'select', options: ['Business / services', 'Online shop', 'School / coaching', 'Portfolio', 'Web application', 'Not sure'] },
-    { id: 'existing', label: 'Do you have a website now?', type: 'select', options: ['No', 'Yes — needs a redesign', 'Yes — needs changes'] },
+    { id: 'existing', label: 'Do you have a website now?', type: 'select', options: ['No', 'Yes, needs a redesign', 'Yes, needs changes'] },
   ],
   engineering: [
     { id: 'product', label: 'What should the product do?', type: 'text', placeholder: 'e.g. monitor a water tank and send alerts' },
-    { id: 'stage', label: 'Where are you now?', type: 'select', options: ['Just an idea', 'Have a prototype', 'Have a product — needs fixes', 'Ready for production'] },
+    { id: 'stage', label: 'Where are you now?', type: 'select', options: ['Just an idea', 'Have a prototype', 'Have a product, needs fixes', 'Ready for production'] },
   ],
   design: [
     { id: 'what', label: 'What needs designing?', type: 'select', options: ['A product', 'A website or app', 'A brand or logo', 'Something else'] },
@@ -46,9 +46,9 @@ const DETAILS = {
     { id: 'why', label: 'What problem does it solve?', type: 'text', placeholder: 'Who has this problem today?' },
   ],
   college: [
-    { id: 'branch', label: 'Branch and year', type: 'text', placeholder: 'e.g. ECE, final year' },
+    { id: 'branch', label: 'Branch and year', type: 'text', placeholder: 'e.g. ECE, third year' },
     { id: 'idea', label: 'Project idea', type: 'text', placeholder: 'Your idea, or “need an idea”' },
-    { id: 'help', label: 'What do you need?', type: 'select', options: ['Complete project', 'Help with my project', 'Research paper guidance'] },
+    { id: 'help', label: 'What do you need?', type: 'select', options: ['A mentor for a new project', 'Help with one I have started', 'Research paper guidance'] },
   ],
   components: [
     { id: 'parts', label: 'Parts you need', type: 'text', placeholder: 'e.g. ESP32, 2 × P10 module, 5 V SMPS' },
@@ -86,7 +86,7 @@ export default function EnquiryWizard() {
   const next = () => {
     setErr('');
     if (step === 0 && !svc) return setErr('Choose what you need help with.');
-    if (step === 1 && !(d.note || '').trim() && !fields.some((f) => (d[f.id] || '').trim?.())) return setErr('Tell us a little about it — one line is enough.');
+    if (step === 1 && !(d.note || '').trim() && !fields.some((f) => (d[f.id] || '').trim?.())) return setErr('Tell us a little about it. One line is enough.');
     if (step === 3 && (!who.name.trim() || !who.reach.trim())) return setErr('Add your name and a phone number or email.');
     setStep((s) => Math.min(4, s + 1));
   };
@@ -109,7 +109,7 @@ export default function EnquiryWizard() {
   const send = (via) => {
     const url = via === 'wa'
       ? `https://wa.me/${contact.whatsapp.value}?text=${encodeURIComponent(brief)}`
-      : `mailto:${contact.email.value}?subject=${encodeURIComponent(`${service?.label} enquiry — ${who.name}`)}&body=${encodeURIComponent(brief)}`;
+      : `mailto:${contact.email.value}?subject=${encodeURIComponent(`${service?.label} enquiry: ${who.name}`)}&body=${encodeURIComponent(brief)}`;
     window.open(url, via === 'wa' ? '_blank' : '_self', 'noopener');
   };
 
@@ -189,7 +189,7 @@ export default function EnquiryWizard() {
                 ))}
               </div>
             </fieldset>
-            <p className="field__hint">Both optional — a rough idea helps us suggest the right option.</p>
+            <p className="field__hint">Both optional, a rough idea helps us suggest the right option.</p>
           </div>
         ) : null}
 
@@ -217,7 +217,7 @@ export default function EnquiryWizard() {
               <button type="submit" className="btn btn--whatsapp btn--lg"><Icon name="whatsapp" size={18} /> Send on WhatsApp</button>
               <button type="button" className="btn btn--outline btn--lg" onClick={() => send('mail')}><Icon name="mail" size={18} /> Send by email</button>
             </div>
-            <p className="form__note">Opens WhatsApp or your email app with this message ready — you press send.</p>
+            <p className="form__note">Opens WhatsApp or your email app with this message ready. You press send.</p>
           </div>
         ) : null}
 

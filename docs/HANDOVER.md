@@ -29,7 +29,7 @@ Six divisions, one list in `src/content/divisions.js`. They are where we work to
 | Ananta Components | `/shop/` | bronze world in a ring of parts |
 | Ananta Research | `/research/` | patina green with gold cracks |
 
-Other pages: Home, Explore (`/explore/`), Projects, About, College projects, Journal, Contact (`/start/`), board designer (`/displays/templates/`), research detail (`/research/explore/`). `/websites/` forwards to `/digital/`, and `/universe/` to `/explore/`.
+Other pages: Home, Explore (`/explore/`), Projects, Learning (`/learn/`), About, Journal, Contact (`/start/`), board designer (`/displays/templates/`), research detail (`/research/explore/`). `/websites/` forwards to `/digital/`, `/universe/` to `/explore/`, and `/college-projects/` to `/learn/`.
 
 Contact details, all real: phone and WhatsApp +91 78911 47275, ananta.ions@outlook.com.
 
@@ -42,7 +42,9 @@ Contact details, all real: phone and WhatsApp +91 78911 47275, ananta.ions@outlo
 5. **No personal details** of anyone behind the company.
 6. **Black, gold and copper** are the identity. Patina green is the third colour, used for Research and success states.
 7. **LED prices stay on Displays,** not on the home page.
-8. Show changes before publishing, and publish only when the owner says so. The audit must pass.
+8. **No sale talk.** No discounts, crossed-out prices, "you save" or referral offers. Prices are stated once, plainly.
+9. **Learning is mentorship, not sales.** Students build, we guide. Add every new project, small or large, to `src/content/learn.js` with its true stage.
+10. Show changes before publishing, and publish only when the owner says so. The audit must pass.
 
 ## 4. Commands
 

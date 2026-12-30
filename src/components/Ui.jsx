@@ -31,7 +31,7 @@ export function SectionHead({ title, id, lede, children, row }) {
 
 /* Page opening. With `img` it is a full-width picture of that division's
    object on the 3D board; without, a quiet type-only opening. */
-const PLANET = Object.fromEntries(divisions.map((d) => [d.name, d.id]));
+const PLANET = { ...Object.fromEntries(divisions.map((d) => [d.name, d.id])), 'Ananta Learning': 'next' };
 
 export function PageHero({ name, title, lede, img, alt = '', children }) {
   const planet = PLANET[name];

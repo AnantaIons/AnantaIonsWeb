@@ -93,12 +93,12 @@ function Showcase() {
           <div className="device device--desktop">
             <div className="device__bar"><i /><i /><i /><span>{demo.brand.toLowerCase().replace(/[^a-z]+/g, '')}.in</span></div>
             <div className="device__screen">
-              <iframe key={`d-${demo.id}`} src={url} title={`${demo.name} demo — desktop preview`} loading="lazy" tabIndex={-1} />
+              <iframe key={`d-${demo.id}`} src={url} title={`${demo.name} demo, desktop preview`} loading="lazy" tabIndex={-1} />
             </div>
           </div>
           <div className="device device--phone">
             <div className="device__screen" ref={phoneRef}>
-              <iframe key={`m-${demo.id}`} src={url} title={`${demo.name} demo — phone preview`} loading="lazy" tabIndex={-1} />
+              <iframe key={`m-${demo.id}`} src={url} title={`${demo.name} demo, phone preview`} loading="lazy" tabIndex={-1} />
             </div>
           </div>
         </div>

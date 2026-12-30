@@ -1,12 +1,12 @@
 /* ============================================================================
-   CATALOGUE — every shop product, its product page, and the project kits.
+   CATALOGUE, every shop product, its product page, and the project kits.
 
    Spec policy (owner-approved: "build now, fill later"):
      · `specs` holds only facts that are true for the standard part, checked
        against the manufacturer's datasheet or official board page.
      · Anything that depends on the exact item in stock (variant, rating,
        colour, original vs compatible board) is listed in `confirm` and shown
-       as "Confirm on WhatsApp" — never guessed.
+       as "Confirm on WhatsApp", never guessed.
      · `price` stays null until the owner supplies one; null shows
        "Ask price". `stock`: 'confirm' | 'in' | 'out'.
    ========================================================================= */
@@ -21,7 +21,7 @@ export const categories = [
 
 export const products = [
   {
-    id: 'p10-led-module', cat: 'led', name: 'P10 LED module — single colour',
+    id: 'p10-led-module', cat: 'led', name: 'P10 LED module, single colour',
     short: '32 × 16 LED panel, the building block of every outdoor text board.',
     tags: ['32 × 16 LEDs', '320 × 160 mm', '5 V'],
     specs: [
@@ -42,7 +42,7 @@ export const products = [
     tags: ['230 V AC in', '5 V DC out'],
     specs: [['Input', '230 V AC mains'], ['Output', '5 V DC']],
     confirm: ['Current rating (amps)', 'How many panels it can run'],
-    about: 'LED panels draw a lot of current at 5 V. The supply rating decides how many panels one unit can power — we help you choose the right size for your board.',
+    about: 'LED panels draw a lot of current at 5 V. The supply rating decides how many panels one unit can power. We help you choose the right size for your board.',
     uses: ['Powering P10 boards', 'Other 5 V electronics with high current'],
     docs: [],
     price: null, stock: 'confirm',
@@ -59,10 +59,10 @@ export const products = [
     price: null, stock: 'confirm',
   },
   {
-    id: 'led-board-complete', cat: 'led', name: 'Complete LED notice board — made to size',
+    id: 'led-board-complete', cat: 'led', name: 'Complete LED notice board, made to size',
     short: 'Panels, controller, power supply and frame, built and tested.',
     tags: ['Made to order', 'Any size'],
-    specs: [['Built from', 'P10 modules — any width × height in whole panels']],
+    specs: [['Built from', 'P10 modules, any width × height in whole panels']],
     confirm: ['Size', 'LED colour', 'How you want to update the text'],
     about: 'A ready-to-mount board built to your size. Use the size calculator to see how many panels your space needs, then send us the size.',
     uses: ['Schools, shops, offices, temples'],
@@ -74,7 +74,7 @@ export const products = [
     short: 'Dual-core microcontroller with built-in Wi-Fi and Bluetooth.',
     tags: ['Wi-Fi', 'Bluetooth', '3.3 V logic'],
     specs: [
-      ['Chip', 'ESP32 — dual-core 32-bit, up to 240 MHz'],
+      ['Chip', 'ESP32, dual-core 32-bit, up to 240 MHz'],
       ['Wireless', 'Wi-Fi 802.11 b/g/n (2.4 GHz), Bluetooth and Bluetooth LE'],
       ['Logic level', '3.3 V'],
       ['Programming', 'USB, with Arduino IDE or ESP-IDF'],
@@ -87,7 +87,7 @@ export const products = [
   },
   {
     id: 'arduino-uno', cat: 'boards', name: 'Arduino Uno',
-    short: 'The standard beginner board — huge community, endless examples.',
+    short: 'The standard beginner board, huge community, endless examples.',
     tags: ['ATmega328P', '5 V', '16 MHz'],
     specs: [
       ['Microcontroller', 'ATmega328P, 16 MHz'],
@@ -115,7 +115,7 @@ export const products = [
       ['Memory', '256 KB flash, 8 KB SRAM, 4 KB EEPROM'],
     ],
     confirm: ['Original or compatible board'],
-    about: 'Choose the Mega when the Uno runs out of pins or memory — for example a GSM module, an LED board and sensors on one controller.',
+    about: 'Choose the Mega when the Uno runs out of pins or memory, for example a GSM module, an LED board and sensors on one controller.',
     uses: ['SMS notice boards', 'Robotics', 'Projects with many sensors'],
     docs: [{ label: 'Arduino Mega 2560 docs', href: 'https://docs.arduino.cc/hardware/mega-2560/', ext: true }],
     price: null, stock: 'confirm',
@@ -130,7 +130,7 @@ export const products = [
       ['Pins', '8 (up to 6 usable as I/O)'],
     ],
     confirm: ['Package (DIP-8 or SMD)'],
-    about: 'Small enough for simple dedicated jobs — like our GSM remote switch, which fits its whole firmware in this chip.',
+    about: 'Small enough for simple dedicated jobs, like our GSM remote switch, which fits its whole firmware in this chip.',
     uses: ['Small controllers', 'GSM remote switches', 'Wearables and gadgets'],
     docs: [{ label: 'ATtiny25/45/85 datasheet summary (Microchip)', href: 'https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-2586-AVR-8-bit-Microcontroller-ATtiny25-ATtiny45-ATtiny85_Datasheet-Summary.pdf', ext: true }],
     price: null, stock: 'confirm',
@@ -155,7 +155,7 @@ export const products = [
     tags: ['5 V coil', 'Switching'],
     specs: [],
     confirm: ['Number of channels', 'Coil voltage', 'Contact rating'],
-    about: 'A relay lets a small control signal switch lights, pumps or motors. Wiring mains needs care — ask us if you are unsure.',
+    about: 'A relay lets a small control signal switch lights, pumps or motors. Wiring mains needs care. Ask us if you are unsure.',
     uses: ['Home automation', 'Pump and light control', 'GSM remote switches'],
     docs: [],
     price: null, stock: 'confirm',
@@ -180,17 +180,17 @@ export const kits = [
     id: 'gsm-remote-switch', title: 'GSM remote switch',
     body: 'Turn a pump or light on and off by calling or texting it. Based on our ATtiny85 remote switch.',
     items: [['attiny85', 1], ['sim800-gsm', 1], ['relay-module', 1]],
-    help: 'Firmware available — fits in the ATtiny85.',
+    help: 'Firmware available, fits in the ATtiny85.',
   },
   {
     id: 'wifi-led-board', title: 'Wi-Fi LED board',
     body: 'A small P10 board you update from your phone over Wi-Fi.',
     items: [['esp32-devkit', 1], ['p10-led-module', 2], ['smps-5v', 1], ['panel-cables', 1]],
-    help: 'Needs level shifting between the 3.3 V ESP32 and the 5 V panels — we will show you how.',
+    help: 'Needs level shifting between the 3.3 V ESP32 and the 5 V panels. We will show you how.',
   },
   {
     id: 'wifi-smart-switch', title: 'Wi-Fi smart switch',
-    body: 'Control an appliance from your phone — a good first IoT project.',
+    body: 'Control an appliance from your phone, a good first IoT project.',
     items: [['esp32-devkit', 1], ['relay-module', 1]],
     help: 'A common final-year starting point; we can extend it with sensors.',
   },

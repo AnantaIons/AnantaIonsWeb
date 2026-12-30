@@ -9,7 +9,7 @@ import About from '../pages/About.jsx';
 import DesignStudio from '../pages/DesignStudio.jsx';
 import Research from '../pages/Research.jsx';
 import Projects from '../pages/Projects.jsx';
-import CollegeProjects from '../pages/CollegeProjects.jsx';
+import Learn from '../pages/Learn.jsx';
 import Shop from '../pages/Shop.jsx';
 import BoardGallery from '../pages/BoardGallery.jsx';
 import Engineering from '../pages/Engineering.jsx';
@@ -32,7 +32,7 @@ const ROUTES = {
   '/design-studio/': DesignStudio,
   '/research/': Research,
   '/projects/': Projects,
-  '/college-projects/': CollegeProjects,
+  '/learn/': Learn,
   '/shop/': Shop,
   '/displays/templates/': BoardGallery,
   '/engineering/': Engineering,

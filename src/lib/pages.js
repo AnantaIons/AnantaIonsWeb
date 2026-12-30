@@ -8,7 +8,7 @@
 
    The host is lowercased. Hostnames are case-insensitive and every URL parser
    normalises them, so "https://AnantaIons.github.io" and the lowercase form are
-   the same address — but they are not the same *string*, and a canonical is
+   the same address: but they are not the same *string*, and a canonical is
    compared as a string. The GitHub Actions context hands back the account's
    display casing, so without this a canonical would be emitted mixed-case and
    read back lowercase from the DOM, which is both sloppy output and a false
@@ -85,7 +85,7 @@ export const pages = [
   },
   {
     key: 'led-templates', route: '/displays/templates/', file: 'displays/templates/index.html', component: 'BoardGallery',
-    title: 'LED design studio — designer and board layouts | Ananta Ions',
+    title: 'LED design studio: designer and board layouts | Ananta Ions',
     description:
       'Design your LED board: a full-colour designer for any board size, single-colour layouts ' +
       'for notices, offers and tokens, and a quick notice preview.',
@@ -93,7 +93,7 @@ export const pages = [
   },
   {
     key: 'engineering', route: '/engineering/', file: 'engineering/index.html', component: 'Engineering',
-    title: 'Embedded engineering — firmware, IoT, electronics | Ananta Ions',
+    title: 'Embedded engineering: firmware, IoT, electronics | Ananta Ions',
     description:
       'Embedded firmware, IoT connectivity, electronics and product development, made in India. ' +
       'Explore an interactive circuit board and the systems we have built.',
@@ -101,7 +101,7 @@ export const pages = [
   },
   {
     key: 'journal', route: '/journal/', file: 'journal/index.html', component: 'Journal',
-    title: 'Ananta Journal — LED displays, electronics and websites | Ananta Ions',
+    title: 'Ananta Journal: LED displays, electronics and websites | Ananta Ions',
     description:
       'Practical guides on LED board sizes, choosing between ESP32 and Arduino, and what a ' +
       'small-business website really needs.',
@@ -116,16 +116,16 @@ export const pages = [
     priority: '0.9',
   },
   {
-    key: 'college-projects', route: '/college-projects/', file: 'college-projects/index.html', component: 'CollegeProjects',
-    title: 'College projects — electronics, IoT, LED displays | Ananta Ions',
+    key: 'learn', route: '/learn/', file: 'learn/index.html', component: 'Learn',
+    title: 'Ananta Learning | Build real projects with a mentor',
     description:
-      'Final-year and mini projects that work: hardware, source code and viva support. ' +
-      '10% student discount. Ananta Ions.',
+      'Eleven electronics, IoT and software projects to study and build yourself, with an engineer ' +
+      'as your mentor. For college students and curious makers.',
     priority: '0.9',
   },
   {
     key: 'shop', route: '/shop/', file: 'shop/index.html', component: 'Shop',
-    title: 'Components — P10 LED modules, ESP32, Arduino | Ananta Ions',
+    title: 'Components: P10 LED modules, ESP32, Arduino | Ananta Ions',
     description:
       'P10 LED modules, LED power supplies, ESP32 and Arduino boards and GSM modules. ' +
       'Order on WhatsApp, pickup or delivery.',

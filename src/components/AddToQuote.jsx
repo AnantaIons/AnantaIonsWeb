@@ -26,7 +26,7 @@ export default function AddToQuote({ id, name, showQty = false, size = 'sm' }) {
       <button type="button" className={`btn btn--primary btn--${size}`} onClick={add}>
         <Icon name={added ? 'check' : 'plus'} size={16} />
         {added ? 'Added' : 'Add to quote'}
-        <span className="visually-hidden"> — {name}</span>
+        <span className="visually-hidden">, {name}</span>
       </button>
       <span className="visually-hidden" aria-live="polite">{added ? `${name} added to your quote list` : ''}</span>
       {added ? (

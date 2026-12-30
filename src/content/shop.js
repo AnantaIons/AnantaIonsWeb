@@ -1,5 +1,5 @@
 /* ============================================================================
-   SHOP CATALOGUE — ordered on WhatsApp, no online payment.
+   SHOP CATALOGUE, ordered on WhatsApp, no online payment.
 
    EDIT THIS LIST to match real stock. `price` is a number in rupees, or null
    to show "Ask price". Set `inStock: false` to show "Out of stock" while
@@ -20,10 +20,10 @@ export const categories = [
     id: 'led',
     title: 'LED display parts',
     items: [
-      { name: 'P10 LED module — single colour', price: null, inStock: true },
+      { name: 'P10 LED module, single colour', price: null, inStock: true },
       { name: '5 V power supply (SMPS) for LED panels', price: null, inStock: true },
       { name: 'Panel data cable (ribbon) and power cables', price: null, inStock: true },
-      { name: 'Complete LED notice board — made to size', price: null, inStock: true },
+      { name: 'Complete LED notice board, made to size', price: null, inStock: true },
     ],
   },
   {

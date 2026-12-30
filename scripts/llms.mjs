@@ -17,7 +17,7 @@ import TurndownService from 'turndown';
 import { parse } from 'node-html-parser';
 import { pages, ORIGIN } from '../src/lib/pages.js';
 import { site, contact } from '../src/content/site.js';
-import { PRICES, INCLUDED, FEATURES, PRICE_NOTE, OFFER_LABEL, inr, SERIES, SIZES } from '../src/content/pricing.js';
+import { PRICES, INCLUDED, FEATURES, PRICE_NOTE, inr, SERIES, SIZES } from '../src/content/pricing.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = resolve(ROOT, 'dist');
@@ -79,8 +79,8 @@ const link = (p) => `- [${p.title.split(' | ')[0]}](${at(mdPath(p.route))}): ${p
 const group = (test) => docs.filter(({ p }) => test(p)).map(({ p }) => link(p)).join('\n');
 
 const price = (x) =>
-  `- ${x.name}: ${inr(x.price)} per sq ft (regular ${inr(x.mrp)}). ` +
-  `With lithium battery backup: from ${inr(x.backupPrice)} per sq ft (regular ${inr(x.backupMrp)}). ${x.body}`;
+  `- ${x.name}: ${inr(x.price)} per sq ft. ` +
+  `With lithium battery backup: from ${inr(x.backupPrice)} per sq ft. ${x.body}`;
 
 const llms = `# ${site.name}
 
@@ -91,7 +91,7 @@ This file is for AI agents and assistants. Every page of the website is also ava
 ## Key facts
 
 - Business: ${site.name}, ${contact.location.value}
-- What we do: made-to-order LED display boards (single colour and full colour), websites for local businesses, embedded firmware and IoT engineering, college projects with a student discount, and electronic components
+- What we do: made-to-order LED display boards (single colour and full colour), websites for local businesses, embedded firmware and IoT engineering, electronic components, and mentorship for students who build their own projects
 - Phone: ${contact.phone.value}
 - WhatsApp: https://wa.me/${contact.whatsapp.value}
 - Email: ${contact.email.value}
@@ -100,9 +100,9 @@ This file is for AI agents and assistants. Every page of the website is also ava
 
 ## Ready-made boards (fixed price, before GST)
 
-${SERIES.map((se) => `${se.name} series — ${se.tag.toLowerCase()}:\n` + se.models.map((m) => `- ${se.name} ${SIZES[m.size].label}, ${SIZES[m.size].size} (${SIZES[m.size].exact}): ${inr(m.price)} (regular ${inr(m.mrp)})`).join('\n')).join('\n\n')}
+${SERIES.map((se) => `${se.name} series — ${se.tag.toLowerCase()}:\n` + se.models.map((m) => `- ${se.name} ${SIZES[m.size].label}, ${SIZES[m.size].size} (${SIZES[m.size].exact}): ${inr(m.price)}`).join('\n')).join('\n\n')}
 
-## Custom sizes — LED display prices (${OFFER_LABEL.toLowerCase()})
+## Custom sizes — LED display prices
 
 ${PRICES.single && price(PRICES.single)}
 ${PRICES.rgb && price(PRICES.rgb)}
