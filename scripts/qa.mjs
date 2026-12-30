@@ -198,7 +198,7 @@ say('\nDEEP LINKS');
 for (const [route, frag] of [['/displays/templates/', 'try'], ['/displays/templates/', 'studio'], ['/displays/', 'order'], ['/displays/', 'pricing'],
                              ['/learn/', 'projects'], ['/shop/', 'catalogue'],
                              ['/start/', 'contact'], ['/learn/', 'gsm-remote-controller'],
-                             ['/', 'capabilities'], ['/', 'labs'], ['/projects/', 'gsm-sms-notice-board'], ['/research/', 'quantum'], ['/digital/', 'experience']]) {
+                             ['/', 'capabilities'], ['/', 'labs'], ['/projects/', 'gsm-sms-notice-board'], ['/research/', 'jeevan'], ['/digital/', 'experience']]) {
   const p = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await p.goto(`${BASE}${route}#${frag}`, { waitUntil: 'networkidle' });
   await p.waitForTimeout(1400);

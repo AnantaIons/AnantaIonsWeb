@@ -72,7 +72,7 @@ const list = [
     line: 'Ideas we test before anyone asks for them.',
     sectors: [
       ['Advanced materials', 'What the next boards, displays and enclosures could be made of. An interest, not yet a running project.'],
-      ['Experimental technologies', 'A language for quantum computing, and doorstep waste sorting. Both are at concept stage.'],
+      ['Experimental technologies', 'Doorstep waste sorting, and how people recover as they age. Both are at concept stage.'],
       ['Future product development', 'One controller for single-colour and full-colour displays. In development now.'],
     ],
     alt: 'A crystal lattice of gold and copper spheres above a circuit board.',

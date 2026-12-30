@@ -61,10 +61,10 @@ export const pages = [
   },
   {
     key: 'research', route: '/research/', file: 'research/index.html', component: 'Research',
-    title: 'Ananta Research: displays, recycling, quantum | Ananta Ions',
+    title: 'Ananta Research: displays, recycling, longevity | Ananta Ions',
     description:
-      'Early research programmes at Ananta Ions: doorstep waste sorting, a language for quantum ' +
-      'computing, human longevity and display technology.',
+      'Early research programmes at Ananta Ions: doorstep waste sorting, healthy ageing and ' +
+      'advanced LED displays, each shown at its real stage.',
     priority: '0.8',
   },
   {

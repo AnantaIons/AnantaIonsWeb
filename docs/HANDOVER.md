@@ -31,6 +31,8 @@ Six divisions, one list in `src/content/divisions.js`. They are where we work to
 
 **Digital and Design Studio never share work.** Digital: everything that runs on a screen (websites, apps, UI and UX, automation), with Kota Quantum Valley and The Vilasta. Design Studio: everything you hold and recognise (product form, brands, 3D and motion, print). LED board layouts belong to Displays.
 
+Research has three programmes: Chakra, Jeevan and advanced displays. The quantum computing language was removed on purpose.
+
 Other pages: Home, Explore (`/explore/`), Projects, Learning (`/learn/`), About, Journal, Contact (`/start/`), board designer (`/displays/templates/`), research detail (`/research/explore/`). `/websites/` forwards to `/digital/`, `/universe/` to `/explore/`, and `/college-projects/` to `/learn/`.
 
 Contact details, all real: phone and WhatsApp +91 78911 47275, ananta.ions@outlook.com.
