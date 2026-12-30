@@ -35,7 +35,7 @@ Research has two programmes: Chakra and Jeevan. The quantum computing language w
 
 Other pages: Home, Explore (`/explore/`), Projects, Learning (`/learn/`), About, Journal, Contact (`/start/`), research detail (`/research/explore/`). `/websites/` forwards to `/digital/`, `/universe/` to `/explore/`, `/college-projects/` to `/learn/`, and `/displays/templates/` to the design studio on `/displays/#studio`.
 
-**Everything about LED boards is on `/displays/`:** the design studio (business, single or full colour, battery, size and the price, all in one place), the boards, the display solutions (`src/content/solutions.js`), display projects, LED parts and kits. There is no separate price table or size calculator any more. Other pages do not show boards; Learning keeps two boards as things to build.
+**Everything about LED boards is on `/displays/`,** in the order of a sales talk: use cases for shops (one shop front at four times of the day), a school and college day (periods, room changes, exam seating, buses, notices), painted sign against digital board, display solutions, the two board series, what comes in the box, display projects, parts and kits, how to order, and last the design studio, because the owner wants customers to meet it at the end. Sample messages live in `src/content/uses.js`; the build stops if a line does not fit its board. The scenes come from `scripts/world-3d/days.py` with empty boards, and `src/content/scenes.json` says where the live boards sit.
 
 Contact details, all real: phone and WhatsApp +91 78911 47275, ananta.ions@outlook.com.
 
@@ -47,7 +47,7 @@ Contact details, all real: phone and WhatsApp +91 78911 47275, ananta.ions@outlo
 4. **Do not describe the internal hardware of our own controller.** Generic teaching material, like the circuit explorer, is fine.
 5. **No personal details** of anyone behind the company.
 6. **Black, gold and copper** are the identity. Patina green is the third colour, used for Research and success states.
-7. **LED prices stay on Displays,** not on the home page. One rule sets every price: `boardPrice()` in `src/content/pricing.js`. Single colour is ₹1,800 per sq ft with a smallest order of ₹7,999; full colour is ₹3,600 per sq ft with a smallest order of ₹12,999; battery backup adds a share that is higher on small boards. The studio (`public/display-designer.html`) gets the same numbers at build time.
+7. **LED prices stay on Displays,** not on the home page. One rule sets every price: `boardPrice()` in `src/content/pricing.js`. A board is always whole panels, and one panel counts as 1 ft wide and 0.5 ft high, so sizes are written width × height in feet and there are no custom sizes (`sizeText()`). Single colour is ₹1,800 per sq ft with a smallest order of ₹7,999; full colour is ₹3,600 per sq ft with a smallest order of ₹12,999; battery backup adds a share that is higher on small boards. Show a price only with `BoardPrice.jsx`: `scripts/check-prices.mjs` recalculates every price on the finished page and stops the build if one differs. The studio gets the same numbers at build time.
 8. **No sale talk.** No discounts, crossed-out prices, "you save" or referral offers. Prices are stated once, plainly.
 9. **Learning is mentorship, not sales.** Students build, we guide. Add every new project, small or large, to `src/content/learn.js` with its true stage.
 10. Show changes before publishing, and publish only when the owner says so. The audit must pass.
@@ -99,6 +99,7 @@ Without JavaScript, without WebGL, or with reduced motion, every page still work
 - Type: Jost for headings, Manrope for reading, Noto Sans Devanagari for अनन्त. All self-hosted.
 - Buttons are pills. Panels and pictures have square corners. The stage ring is the brand mark filled as far as a project has got.
 - The line above the footer is a twisted pair, one gold strand and one copper (`Pair.jsx`, rendered by `scripts/world-3d/wire.py`), with a light running through it. No infinity symbol: the owner does not want it.
+- **LED colours:** single-colour boards come in amber, red, white and green, and a visitor can switch the colour of all of them (`LedPicker.jsx`). Rangoli boards are drawn in moving full colour (`RgbBoard.jsx`). Unlit LEDs stay dark; only lit ones glow.
 - The footer stays short. It never repeats links that the header shows.
 - On a wide screen the header moves to the left wall once you scroll (`Masthead.jsx`, `.is-rail` in `tune.css`). `--gutter` keeps that margin free from the start, so nothing shifts. Phones keep the top bar.
 - **Website work is shown without client names** (`Digital.jsx`, `TEMPLATES`), and only on Digital, not on Projects. Who we built for is listed at the end of that page (`BUILT_FOR`). A site still being built says so and gets its link when it is live. Our own site is called our own, not a client.

@@ -60,10 +60,11 @@ export const SERIES = [
       { size: 'max', demo: [{ text: 'TOKEN', size: 3, y: 12 }, { text: 'NO 27', size: 4, y: 42 }] },
     ] },
   { id: 'rangoli', kind: 'rgb', name: 'Rangoli', tag: 'Full colour series', body: 'Every colour, for your logo, pictures and offers that stand out.',
+    /* Moving colour pictures: components/RgbBoard.jsx. `demo` shows until it starts. */
     models: [
-      { size: 'mini', demo: [{ text: 'WELCOME · ', size: 2, y: 1, effect: 'scroll', speed: 18 }] },
-      { size: 'shop', demo: [{ text: 'STYLE HUB', size: 2, y: 1 }, { text: 'NEW ARRIVALS · FESTIVE COLLECTION · ', size: 2, y: 17, effect: 'scroll', speed: 24 }] },
-      { size: 'max', demo: [{ text: 'MEGA', size: 4, y: 10 }, { text: 'SALE', size: 4, y: 44 }] },
+      { size: 'mini', demo: [{ text: 'WELCOME', size: 2, y: 1, colour: 'a' }] },
+      { size: 'shop', demo: [{ text: 'STYLE HUB', size: 2, y: 1, colour: 'a' }, { text: 'NEW KURTAS', size: 1, y: 21, colour: 'g' }] },
+      { size: 'max', demo: [{ text: 'MEGA', size: 4, y: 10, colour: 'r' }, { text: 'SALE', size: 4, y: 44, colour: 'a' }] },
     ] },
 ];
 

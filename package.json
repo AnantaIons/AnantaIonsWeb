@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/pages.mjs && vite",
-    "build": "node scripts/pages.mjs && vite build && node scripts/prerender.mjs && node scripts/llms.mjs && node scripts/sitemap.mjs",
+    "build": "node scripts/check-uses.mjs && node scripts/pages.mjs && vite build && node scripts/prerender.mjs && node scripts/check-prices.mjs && node scripts/llms.mjs && node scripts/sitemap.mjs",
     "preview": "vite preview",
     "serve:dist": "node scripts/serve-dist.mjs",
     "qa": "node scripts/qa.mjs",

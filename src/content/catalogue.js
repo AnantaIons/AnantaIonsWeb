@@ -63,7 +63,7 @@ export const products = [
   {
     id: 'led-board-complete', cat: 'led', name: 'Complete LED notice board, made to size',
     short: 'Panels, controller, power supply and frame, built and tested.',
-    tags: ['Made to order', 'Any size'],
+    tags: ['Made to order', 'Steps of 1 × 0.5 ft'],
     specs: [['Built from', 'P10 modules, any width × height in whole panels']],
     confirm: ['Size', 'LED colour', 'How you want to update the text'],
     about: 'A ready-to-mount board built to your size. Enter your space in the design studio to see the size, the look and the price.',

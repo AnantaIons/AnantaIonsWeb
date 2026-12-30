@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import LedBoard from './LedBoard.jsx';
 import Reel from './Reel.jsx';
+import BoardPrice from './BoardPrice.jsx';
+import LedPicker, { useLed } from './LedPicker.jsx';
 import { path } from '../lib/paths.js';
 import { waLink } from '../lib/wa.js';
 import { templates } from '../content/templates.js';
@@ -28,6 +30,7 @@ function StudioFrame() {
 
 /* Designer first, then ready single-colour layouts with their prices. */
 export default function BoardStudio() {
+  const [led, setLed] = useLed();
   return (
     <>
       <StudioFrame />
@@ -35,27 +38,27 @@ export default function BoardStudio() {
       <div className="layouts" id="layouts">
         <div className="layouts__head">
           <h3 className="h-1">Ready single-colour layouts</h3>
-          <p>Drawn at true LED size. Swap in your own text.</p>
+          <p>Drawn at true LED size. Swap in your own text, and pick any LED colour.</p>
+          <LedPicker value={led} onPick={setLed} />
         </div>
         <Reel label="Ready single-colour layouts" items={templates} render={(t, copy) => {
           const { price } = boardPrice(t.panels, 'single');
           const size = sizeText(t.panels);
           return (
             <article className="layout" key={t.id}>
-              <div className="layout__stage"><LedBoard id={`${copy ? 'l2' : 'l'}-${t.id}`} panels={t.panels} items={t.items} colour={t.colour} /></div>
+              <div className="layout__stage"><LedBoard id={`${copy ? 'l2' : 'l'}-${t.id}`} panels={t.panels} items={t.items} colour={led || t.colour} /></div>
               <div className="layout__body">
                 <h4 className="pcard__name">{t.title}</h4>
                 <p className="pcard__size">{size}, {t.panels[0] * t.panels[1]} panels</p>
-                <p className="pcard__price">{inr(price)}</p>
+                <BoardPrice panels={t.panels} />
                 <a className="pcard__buy" target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : undefined}
-                  href={waLink(`Hello Ananta Ions, I like the "${t.title}" LED board (${size}, single colour, ${inr(price)} + GST). My text: `)}>
+                  href={waLink(`Hello Ananta Ions, I like the "${t.title}" LED board (${size}, single colour, ${led || t.colour}, ${inr(price)} + GST). My text: `)}>
                   Order<span className="visually-hidden"> {t.title} on WhatsApp (opens in a new tab)</span>
                 </a>
               </div>
             </article>
           );
         }} />
-        <p className="pick__fine">Prices + GST.</p>
       </div>
     </>
   );

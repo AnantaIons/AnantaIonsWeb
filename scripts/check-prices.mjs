@@ -1,0 +1,19 @@
+/* Reads the finished pages and works every board price out again. Any price
+   that is not what boardPrice() gives, or any rupee amount on the Displays page
+   that does not come from the price rule, stops the build. */
+import { readFile } from 'node:fs/promises';
+import { boardPrice, inr, PRICES, SERIES, SIZES } from '../src/content/pricing.js';
+import { templates } from '../src/content/templates.js';
+import { solutions } from '../src/content/solutions.js';
+const html = await readFile('dist/displays/index.html', 'utf8');
+const bad = []; const seen = new Set(); let n = 0;
+const rule = (key) => { const [size, kind, b] = key.split('|'); return inr(boardPrice(size.split('x').map(Number), kind, b === '1').price); };
+for (const [, key, shown] of html.matchAll(/data-board="([^"]+)"[^>]*>([^<]+)</g)) { n += 1; seen.add(key); if (shown !== rule(key)) bad.push(`${key} shows ${shown}, the rule says ${rule(key)}`); }
+const want = [...SERIES.flatMap((s) => s.models.map((m) => [SIZES[m.size].panels, s.kind, 0])), ...templates.map((t) => [t.panels, 'single', 0]), ...solutions.filter((s) => s.size).map((s) => [s.size, s.kind, s.battery ? 1 : 0])].map(([p, k, b]) => `${p.join('x')}|${k}|${b}`);
+want.filter((k) => !seen.has(k)).forEach((k) => bad.push(`${k} has no price on the page`));
+const fair = new Set([...want.map(rule), ...[...seen].map(rule), ...Object.values(PRICES).flatMap((p) => [inr(p.price), inr(p.smallest)])]);
+const text = decodeURIComponent(html.replace(/<[^>]*data-own[^>]*>[^<]*</g, '<').replace(/%(?![0-9A-Fa-f]{2})/g, '%25')); for (const [a] of text.matchAll(/₹[\d,]+\d/g)) if (!fair.has(a)) bad.push(`${a} on the page is not from the price rule`);
+const studio = await readFile('dist/display-designer.html', 'utf8'); const R = JSON.parse(studio.match(/const RATES = (?:\/\*RATES\*\/)?(\{.*?\})(?:\/\*END\*\/)?;/)[1]);
+for (const k of ['single', 'rgb']) if (R[k].rate !== PRICES[k].price || R[k].smallest !== PRICES[k].smallest) bad.push(`the studio uses other ${k} rates`);
+if (bad.length) { console.error('prices: ' + [...new Set(bad)].join('\nprices: ')); process.exit(1); }
+console.log(`prices: ${n} board prices on the Displays page match the rule`);

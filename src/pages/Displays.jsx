@@ -6,9 +6,12 @@ import BoardAnatomy, { ANATOMY } from '../components/BoardAnatomy.jsx';
 import Case from '../components/Case.jsx';
 import Kit from '../components/Kit.jsx';
 import ProductCard from '../components/ProductCard.jsx';
+import { Advantages, Payback, Questions } from '../components/WhyDigital.jsx';
+import { ShopDay, CampusDay, Compare } from '../components/UseCases.jsx';
 import Solutions from '../components/Solutions.jsx';
 import { Section, SectionHead, PageHero, Trace, CtaStrip } from '../components/Ui.jsx';
 import { path } from '../lib/paths.js';
+import { waLink } from '../lib/wa.js';
 import { divisionById } from '../content/divisions.js';
 import { displayProjects } from '../content/projects.js';
 import { products, kits } from '../content/catalogue.js';
@@ -16,7 +19,7 @@ import { FEATURES, PRICE_NOTE } from '../content/pricing.js';
 
 const PARTS = products.filter((p) => p.cat === 'led');
 const KITS = kits.filter((k) => k.display);
-const JUMP = [['Display solutions', '#solutions'], ['Boards', '#boards'], ['What you get', '#inside'], ['Demos', '#projects'], ['Parts and kits', '#parts'], ['How to order', '#order'], ['Design your board', '#studio']];
+const JUMP = [['Why digital', '#why'], ['For shops', '#uses'], ['For schools and colleges', '#campus'], ['Display solutions', '#solutions'], ['Boards', '#boards'], ['What you get', '#inside'], ['Parts and kits', '#parts'], ['How to order', '#order'], ['Design your board', '#studio']];
 
 const ORDER_STEPS = [
   ['Tell us', 'Where the board goes, roughly how big, and what it should show.'],
@@ -29,29 +32,55 @@ export default function Displays() {
   const d = divisionById.displays;
   return (
     <Layout current="/displays/">
-      <PageHero name={d.name} img="dis" alt={d.alt} title="Displays that say the right thing, right now."
-        lede="LED boards in steps of 1 × 0.5 ft, so they fit your shop front. Change the message from your phone or by SMS.">
+      <PageHero name={d.name} img="dis" alt={d.alt} title="The sign that brings people in."
+        lede="LED boards for shops, schools, colleges and roads. Seen after dark, and changed from your phone in a minute.">
         <div className="btn-row">
-          <Button href="#studio" size="lg">Design your board</Button>
-          <Button href="#solutions" variant="line" size="lg">See display solutions</Button>
+          <Button href={waLink('Hello Ananta Ions, I want an LED board. Where it will go: ')} size="lg">Ask for a price on WhatsApp</Button>
+          <Button href="#why" variant="line" size="lg">See what a board does</Button>
         </div>
       </PageHero>
 
       <nav className="jump" aria-label="In Displays"><div className="container">{JUMP.map(([t, h]) => <a key={t} href={h}>{t}</a>)}</div></nav>
 
-      <Section labelledBy="sol-title" id="solutions">
+      <Section soft labelledBy="why-title" id="why">
+        <SectionHead id="why-title" title="Why go digital"
+          lede="A sign has one job: to make somebody stop, read and walk in. Here is what a digital board does that a painted one cannot." />
+        <Advantages />
+      </Section>
+
+      <Section labelledBy="uses-title" id="uses">
+        <SectionHead id="uses-title" title="One board, a new message for every hour"
+          lede="A painted sign says the same thing for years. This is one shop front through a single day. Pick a business close to yours." />
+        <ShopDay />
+      </Section>
+
+      <Section soft labelledBy="campus-title" id="campus">
+        <SectionHead id="campus-title" title="A school day, run from the boards"
+          lede="Which class is where, which period is on, what changed, and who must know. Pick a moment, or let the day run." />
+        <CampusDay />
+        <p className="pick__fine">Sample messages. Single boards are made to order today. The network that updates a whole campus from one place is <a href="#p10-display-controller">in development, and you can try it here</a>.</p>
+      </Section>
+
+      <Section labelledBy="versus-title" id="compare">
+        <SectionHead id="versus-title" title="Painted sign or digital board?" />
+        <Compare />
+        <h3 className="d-3 payback__title">When does it pay for itself?</h3>
+        <Payback />
+      </Section>
+
+      <Section soft labelledBy="sol-title" id="solutions">
         <SectionHead id="sol-title" title="Display solutions"
           lede="Complete products built around a board: the screen, its controller, the frame and the software to change what it says." />
         <Solutions />
       </Section>
 
-      <Section soft labelledBy="boards-title" id="boards">
+      <Section labelledBy="boards-title" id="boards">
         <SectionHead id="boards-title" title="Two series, three sizes"
           lede="Jyoti is single colour, made for clear text. Rangoli is full colour, made for logos and pictures." />
         <BoardSeries />
       </Section>
 
-      <Section labelledBy="inside-title" id="inside">
+      <Section soft labelledBy="inside-title" id="inside">
         <div className="demo-grid">
           <div>
             <h2 className="h-1" id="inside-title">What comes in the box</h2>
@@ -80,7 +109,12 @@ export default function Displays() {
         <Trace steps={ORDER_STEPS} />
       </Section>
 
-      <Section labelledBy="studio-title" id="studio">
+      <Section labelledBy="q-title" id="questions">
+        <SectionHead id="q-title" title="Before you decide" />
+        <Questions />
+      </Section>
+
+      <Section soft labelledBy="studio-title" id="studio">
         <SectionHead id="studio-title" title="Now design yours"
           lede="The board design studio: choose single or full colour, set width and height, and type your text. The price changes as you go." />
         <span id="pricing" /><span id="size" />

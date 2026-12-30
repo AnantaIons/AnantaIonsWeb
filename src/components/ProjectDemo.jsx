@@ -1,37 +1,55 @@
 import { useState } from 'react';
 import LedBoard from './LedBoard.jsx';
+import LedPicker, { useLed } from './LedPicker.jsx';
+import { lay, wrap } from '../content/uses.js';
+import RECT from '../content/scenes.json';
+import { path } from '../lib/paths.js';
 
 /* Working demonstrations of the real projects. Each one follows the rules the
    real system follows; every one is labelled as a simulation. */
 
 const clean = (t, n) => t.toUpperCase().replace(/\s+/g, ' ').slice(0, n);
 
-/* Type once, every board changes. */
+/* Type once, every board changes. The campus picture has three empty boards
+   (scripts/world-3d/days.py); the notice is laid out to suit each of them. */
+const SITES = [['main', 'Main building', [6, 4], 'WELCOME'], ['left', 'Library', [3, 3], 'LIBRARY OPEN'], ['right', 'Hostel', [3, 3], 'MESS 7:30 PM']];
+const QUICK = ['Exam hall 3 opens at 10 AM', 'Bus 4 is late by 15 minutes', 'Exam forms, last date Friday', 'Tech fest today 5 PM', 'Holiday tomorrow'];
 function Campus() {
-  const [text, setText] = useState('Exam hall 3 opens at 10 AM');
+  const [text, setText] = useState(QUICK[0]);
   const [urgent, setUrgent] = useState(false);
-  const msg = urgent ? 'EMERGENCY · LEAVE BY THE NEAREST EXIT' : (clean(text.trim(), 40) || 'TYPE A NOTICE');
+  const [on, setOn] = useState({ main: true, left: true, right: true });
+  const [led, setLed] = useLed();
+  const msg = urgent ? 'LEAVE NOW USE NEAREST EXIT' : (clean(text.trim(), 40) || 'TYPE A NOTICE');
   return (
-    <div className="pdemo">
-      <div className="pdemo__boards">
-        {['Main gate', 'Library', 'Hostel'].map((n, i) => (
-          <figure key={n}>
-            <LedBoard id={`campus-${i}`} panels={[3, 1]} colour={urgent ? 'red' : 'amber'} items={[{ text: `${msg} · `, size: 2, y: 1, effect: 'scroll', speed: 22 }]} />
-            <figcaption>{n}</figcaption>
-          </figure>
-        ))}
+    <div className="net">
+      <div className="scene scene--quad" aria-hidden="true">
+        <div className="scene__in">
+          <img className="is-on" src={path('/work/day/quad.webp')} alt="" width="1600" height="800" loading="lazy" />
+          {SITES.map(([k, , panels, idle]) => {
+            const items = lay(wrap(urgent || on[k] ? msg : idle, panels), panels).map((i) => (urgent ? { ...i, effect: i.effect || 'blink' } : i));
+            return <div key={k} className={`scene__board${urgent || on[k] ? '' : ' is-idle'}`} style={{ left: `${RECT[k][0]}%`, top: `${RECT[k][1]}%`, width: `${RECT[k][2]}%`, height: `${RECT[k][3]}%` }}><LedBoard id={`net-${k}`} panels={panels} items={items} colour={led || 'amber'} framed={false} /></div>;
+          })}
+        </div>
       </div>
-      <div className="pdemo__controls">
-        <label htmlFor="campus-text">Notice for every board</label>
-        <input id="campus-text" value={text} maxLength={40} autoComplete="off" onInput={(e) => setText(e.target.value)} disabled={urgent} />
-        <button type="button" className="btn btn--line btn--sm" aria-pressed={urgent} onClick={() => setUrgent(!urgent)}>{urgent ? 'End the alert' : 'Send an emergency alert'}</button>
-        <p className="visually-hidden" aria-live="polite">All boards now show: {msg}</p>
+      <div className="net__desk">
+        <div className="net__write">
+          <label htmlFor="campus-text">Type a notice</label>
+          <input id="campus-text" value={text} maxLength={40} autoComplete="off" onInput={(e) => setText(e.target.value)} disabled={urgent} />
+          <div className="chips" role="group" aria-label="Ready notices">{QUICK.map((q) => <button key={q} type="button" className="chip-btn" aria-pressed={q === text && !urgent} disabled={urgent} onClick={() => setText(q)}>{q}</button>)}</div>
+        </div>
+        <div className="net__set">
+          <fieldset disabled={urgent}><legend>Show it on</legend>
+            {SITES.map(([k, n]) => <label key={k}><input type="checkbox" checked={urgent || on[k]} onChange={(e) => setOn({ ...on, [k]: e.currentTarget.checked })} />{n}</label>)}
+          </fieldset>
+          <LedPicker value={led || 'amber'} onPick={setLed} />
+          <button type="button" className="btn btn--line btn--sm" aria-pressed={urgent} onClick={() => setUrgent(!urgent)}>{urgent ? 'End the alert' : 'Send an emergency alert'}</button>
+        </div>
+        <p className="visually-hidden" aria-live="polite">{urgent ? 'All boards' : SITES.filter(([k]) => on[k]).map(([, n]) => n).join(', ') || 'No board'} now show: {msg}</p>
       </div>
     </div>
   );
 }
 
-/* Real thresholds: above 40 °C or 80% humidity. */
 function Climate() {
   const [t, setT] = useState(31);
   const [h, setH] = useState(58);
@@ -53,13 +71,15 @@ function Climate() {
 function Sms() {
   const [draft, setDraft] = useState('Water supply 6 to 8 PM today');
   const [sent, setSent] = useState('Library open till 9 PM');
+  const [led, setLed] = useLed();
   return (
     <div className="pdemo">
-      <LedBoard id="sms" panels={[4, 1]} colour="amber" items={[{ text: `${clean(sent, 44)} · `, size: 2, y: 1, effect: 'scroll', speed: 26 }]} />
+      <LedBoard id="sms" panels={[4, 1]} colour={led || 'amber'} items={[{ text: `${clean(sent, 44)} · `, size: 2, y: 1, effect: 'scroll', speed: 26 }]} />
       <form className="pdemo__controls" onSubmit={(e) => { e.preventDefault(); if (draft.trim()) setSent(draft); }}>
         <label htmlFor="sms-text">SMS to the board</label>
         <input id="sms-text" value={draft} maxLength={44} autoComplete="off" onInput={(e) => setDraft(e.target.value)} />
         <button type="submit" className="btn btn--line btn--sm">Send SMS</button>
+        <LedPicker value={led || 'amber'} onPick={setLed} />
         <p className="visually-hidden" aria-live="polite">Board now shows: {sent}</p>
       </form>
     </div>

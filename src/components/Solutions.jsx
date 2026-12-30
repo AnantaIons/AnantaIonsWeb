@@ -1,6 +1,7 @@
 import { path } from '../lib/paths.js';
 import { waLink } from '../lib/wa.js';
 import { solutions } from '../content/solutions.js';
+import BoardPrice from './BoardPrice.jsx';
 import { PRICES, boardPrice, inr, sizeText } from '../content/pricing.js';
 
 
@@ -21,7 +22,7 @@ export default function Solutions() {
               <p className="sol__text">{s.text}</p>
               <p className="sol__fit">{s.fit}</p>
               <div className="sol__foot">
-                {price ? <p><strong>{price}</strong><span>{size}, {type}, + GST</span></p> : <p><span>Quoted for your site</span></p>}
+                {price ? <p><BoardPrice as="strong" className="" note={false} panels={s.size} kind={s.kind} battery={s.battery} /><span>{size}, {type}, + GST</span></p> : <p><span>Quoted for your site</span></p>}
                 {s.demo ? <a className="link-more" href={s.demo[0] === '#' ? s.demo : path(s.demo)}>Try the demo<span className="visually-hidden"> of the {s.title}</span></a> : null}
                 <a className="link-more" target="_blank" rel="noopener noreferrer"
                   href={waLink(`Hello Ananta Ions, I am interested in the ${s.title}${size ? ` (${size}, ${type}, ${price} + GST)` : ''}. My place: `)}>

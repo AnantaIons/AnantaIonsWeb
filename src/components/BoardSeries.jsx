@@ -1,4 +1,7 @@
 import LedBoard from './LedBoard.jsx';
+import RgbBoard from './RgbBoard.jsx';
+import BoardPrice from './BoardPrice.jsx';
+import LedPicker, { useLed } from './LedPicker.jsx';
 import { SERIES, SIZES, boardPrice, inr, sizeText } from '../content/pricing.js';
 import { waLink } from '../lib/wa.js';
 
@@ -6,6 +9,7 @@ import { waLink } from '../lib/wa.js';
    The switch is a pair of radio buttons and CSS, so it works the moment the
    page appears, even if the script is slow or never arrives. */
 export default function BoardSeries() {
+  const [led, setLed] = useLed();
   return (
     <div className="pick">
       {SERIES.map((x, i) => <input key={x.id} className="pick__radio" type="radio" name="series" id={`series-${x.id}`} defaultChecked={i === 0} />)}
@@ -21,12 +25,12 @@ export default function BoardSeries() {
             const name = `${se.name} ${z.label}`;
             return (
               <li className="pcard" key={m.size}>
-                <div className="pcard__art"><LedBoard id={`${se.id}-${m.size}`} panels={z.panels} items={m.demo} colour={se.id === 'jyoti' ? 'amber' : 'white'} /></div>
+                <div className="pcard__art">{se.kind === 'rgb' ? <span className="board board--framed board--rgb"><LedBoard id={`${se.id}-${m.size}`} panels={z.panels} items={m.demo} full framed={false} /><RgbBoard panels={z.panels} scene={m.size} /></span> : <LedBoard id={`${se.id}-${m.size}`} panels={z.panels} items={m.demo} colour={led || 'amber'} />}</div>
                 <div className="pcard__body">
                   <p className="pcard__name">{name}</p>
                   <p className="pcard__size">{sizeText(z.panels)}</p>
-                  <p className="pcard__price">{inr(boardPrice(z.panels, se.kind).price)}</p>
-                  <a className="pcard__buy" href={waLink(`Hello Ananta Ions, I want the ${name} LED board (${sizeText(z.panels)}).`)} target="_blank" rel="noopener noreferrer">
+                  <BoardPrice panels={z.panels} kind={se.kind} />
+                  <a className="pcard__buy" href={waLink(`Hello Ananta Ions, I want the ${name} LED board (${sizeText(z.panels)}, ${inr(boardPrice(z.panels, se.kind).price)} + GST).${se.kind === 'single' && led ? ` LED colour: ${led}.` : ''}`)} target="_blank" rel="noopener noreferrer">
                     Order<span className="visually-hidden"> {name} on WhatsApp (opens in a new tab)</span>
                   </a>
                 </div>
@@ -35,7 +39,8 @@ export default function BoardSeries() {
           })}
         </ul>
       ))}
-      <p className="pick__fine">Prices + GST. Sample messages shown. Battery backup and other sizes available.</p>
+      <div className="pick__led"><LedPicker value={led || 'amber'} onPick={setLed} /></div>
+      <p className="pick__fine">Sample messages shown. Battery backup and other sizes are in the design studio at the end of this page.</p>
     </div>
   );
 }
