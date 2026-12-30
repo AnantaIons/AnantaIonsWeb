@@ -58,8 +58,9 @@ const html = (page) => {
 
 ${page.indexable === false ? '' : `<link rel="alternate" type="text/markdown" href="${asset(page.route)}index.md" title="This page as Markdown">\n`}<link rel="alternate" type="text/plain" href="${asset('/llms.txt')}" title="Ananta Ions for AI agents">
 
-<link rel="icon" href="${asset('/favicon.svg')}" type="image/svg+xml">
-<link rel="apple-touch-icon" href="${asset('/logo.png')}">
+<link rel="icon" href="${asset('/favicon-96.png')}?v=2" type="image/png" sizes="96x96">
+<link rel="icon" href="${asset('/favicon.svg')}?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${asset('/icon-180.png')}?v=2">
 
 <link rel="preload" href="${asset('/fonts/jost-latin-var.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${asset('/fonts/manrope-latin-var.woff2')}" as="font" type="font/woff2" crossorigin>${page.key === 'home' ? `

@@ -2,15 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import LedBoard from './LedBoard.jsx';
 import LedPicker from './LedPicker.jsx';
 import { path } from '../lib/paths.js';
-import { BOARDS, TIMES, SHOPS, CAMPUS, PLACES, COMPARE, lay, linesFor } from '../content/uses.js';
+import { BOARDS, TIMES, SHOPS, CAMPUS, PLACES, lay, linesFor } from '../content/uses.js';
 import { Ask } from './WhyDigital.jsx';
 import RECT from '../content/scenes.json';
 
 /* The pitch: what a digital board does through a working day.
    The pictures come from scripts/world-3d/days.py with empty boards; the
    messages are live LED drawings laid exactly over them (scenes.json says
-   where). Both scenes run by themselves while they are on screen, stop as soon
-   as the visitor picks something, and have a pause button. */
+   where). The scene runs by itself while it is on screen, stops as soon as the
+   visitor picks something, and has a pause button. Shops, schools and colleges
+   share the one place; a link to #campus opens it on the school. */
 
 function useDay(count, ms) {
   const root = useRef(null);
@@ -44,68 +45,56 @@ const Clock = ({ list, i, pick, play, setPlay, label }) => (
   </div>
 );
 
-export function ShopDay() {
-  const [who, setWho] = useState(0);
-  const [led, setLed] = useState('full');
-  const d = useDay(TIMES.length, 3600);
-  const s = SHOPS[who]; const t = TIMES[d.i];
-  return (
-    <div className="day" ref={d.root}>
-      <div className="chips" role="group" aria-label="Type of shop">
-        {SHOPS.map((x, k) => <button key={x.id} type="button" className="chip-btn" aria-pressed={k === who} onClick={() => { setWho(k); d.start(); }}>{x.name}</button>)}
-      </div>
-      <div className="scene scene--shop" aria-hidden="true">
-        <div className="scene__in">
-          {TIMES.map((x, k) => <img key={x.id} className={k === d.i ? 'is-on' : ''} src={path(`/work/day/${x.id}.webp`)} alt="" width="1800" height="900" loading="lazy" />)}
-          <div className="scene__board" style={at('shop')}><Board id="day-shop" kind="shop" lines={s.day[t.id]} led={led} /></div>
-        </div>
-      </div>
-      <Clock label="Time of day" list={TIMES.map((x) => ({ time: x.time, title: x.label }))} {...d} />
-      <p className="day__say">{s.why}</p>
-      <LedPicker full label="Board" value={led} onPick={setLed} />
-      <Ask label="Get this for my shop" say={`Hello Ananta Ions, I run a ${s.name.toLowerCase()} business and I want an LED board like the one on your website. My shop is in: `} />
-      <p className="visually-hidden">{TIMES.map((x) => `${x.time}: ${s.day[x.id].map((l) => l[0]).join(', ')}`).join('. ')}</p>
-    </div>
-  );
-}
+const KINDS = [
+  ...SHOPS.map((s) => ({ id: s.id, name: s.name, ask: 'shop', label: 'Time of day', shop: s,
+    list: TIMES.map((t) => ({ time: t.time, title: t.label, id: t.id, say: s.why })) })),
+  ...CAMPUS.map((c) => ({ id: c.id, name: c.name, ask: c.name.toLowerCase(), label: `Moments in a ${c.name.toLowerCase()} day`, list: c.moments })),
+];
+const SCHOOL = SHOPS.length;
 
-export function CampusDay() {
+export default function WorkDay() {
   const [who, setWho] = useState(0);
   const [led, setLed] = useState('full');
-  const c = CAMPUS[who];
-  const d = useDay(c.moments.length, 5200);
-  const m = c.moments[d.i];
+  const k = KINDS[who]; const s = k.shop;
+  const d = useDay(k.list.length, s ? 3600 : 5200);
+  const m = k.list[d.i];
+  useEffect(() => {
+    const to = () => { if (window.location.hash === '#campus') setWho(SCHOOL); };
+    to(); window.addEventListener('hashchange', to);
+    return () => window.removeEventListener('hashchange', to);
+  }, []);
   const show = (id, place, kind) => <Board id={`cd-${id}`} kind={kind} lines={linesFor(m, place, kind)} led={led} />;
+  const say = s ? `Hello Ananta Ions, I run a ${s.name.toLowerCase()} business and I want an LED board like the one on your website. My shop is in: `
+    : `Hello Ananta Ions, I want LED boards for my ${k.ask}. Places: main gate, corridor, classrooms. Name and city: `;
   return (
     <div className="day" ref={d.root}>
-      <div className="chips" role="group" aria-label="School or college">
-        {CAMPUS.map((x, k) => <button key={x.id} type="button" className="chip-btn" aria-pressed={k === who} onClick={() => { setWho(k); d.start(); }}>{x.name}</button>)}
+      <div className="chips" role="group" aria-label="Your kind of place">
+        {KINDS.map((x, i) => <button key={x.id} type="button" className="chip-btn" aria-pressed={i === who} onClick={() => { setWho(i); d.start(); }}>{x.name}</button>)}
       </div>
-      <Clock label={`Moments in a ${c.name.toLowerCase()} day`} list={c.moments} {...d} />
-      <p className="day__say">{m.say}</p>
-      <div className="scene scene--hall" aria-hidden="true">
+      <div className={`scene ${s ? 'scene--shop' : 'scene--hall'}`} aria-hidden="true">
         <div className="scene__in">
-          <img className="is-on" src={path('/work/day/corridor.webp')} alt="" width="1800" height="900" loading="lazy" />
-          <div className="scene__board" style={at('notice')}>{show('notice', 'notice', 'notice')}</div>
-          <div className="scene__board" style={at('a')}>{show('a', 'doorA', 'door')}</div>
-          <div className="scene__board" style={at('b')}>{show('b', 'doorB', 'door')}</div>
+          {s ? TIMES.map((x) => <img key={x.id} className={x.id === m.id ? 'is-on' : ''} src={path(`/work/day/${x.id}.webp`)} alt="" width="1800" height="900" loading="lazy" />)
+            : <img key="hall" className="is-on" src={path('/work/day/corridor.webp')} alt="" width="1800" height="900" loading="lazy" />}
+          {s ? <div className="scene__board" style={at('shop')}><Board id="day-shop" kind="shop" lines={s.day[m.id]} led={led} /></div> : <>
+            <div className="scene__board" style={at('notice')}>{show('notice', 'notice', 'notice')}</div>
+            <div className="scene__board" style={at('a')}>{show('a', 'doorA', 'door')}</div>
+            <div className="scene__board" style={at('b')}>{show('b', 'doorB', 'door')}</div>
+          </>}
         </div>
       </div>
-      <LedPicker full label="Boards" value={led} onPick={setLed} />
-      <ul className="spots" aria-hidden="true">
-        {PLACES.map(([k, name, kind]) => <li key={k} className={`spot spot--${kind}`}>{show(k, k, kind)}<span>{name}</span></li>)}
-      </ul>
-      <Ask label={`Get this for my ${c.name.toLowerCase()}`} say={`Hello Ananta Ions, I want LED boards for my ${c.name.toLowerCase()}. Places: main gate, corridor, classrooms. Name and city: `} />
-      <p className="visually-hidden">{m.urgent ? `Every board: ${m.all.join(', ')}` : [['notice', 'Notice board'], ...PLACES].map(([k, n]) => `${n}: ${m[k].map((l) => l[0].replace(/ +/g, ' ')).join(', ')}`).join('. ')}</p>
+      {s ? null : (
+        <ul className="spots" aria-hidden="true">
+          {PLACES.map(([p, name, kind]) => <li key={p} className={`spot spot--${kind}`}>{show(p, p, kind)}<span>{name}</span></li>)}
+        </ul>
+      )}
+      <Clock label={k.label} list={k.list} {...d} />
+      <div className="day__end">
+        <p className="day__say">{m.say}</p>
+        <LedPicker full label="Boards" value={led} onPick={setLed} />
+        <Ask label={`Get this for my ${k.ask}`} say={say} />
+      </div>
+      <p className="visually-hidden">{s ? TIMES.map((x) => `${x.time}: ${s.day[x.id].map((l) => l[0]).join(', ')}`).join('. ')
+        : m.urgent ? `Every board: ${m.all.join(', ')}` : [['notice', 'Notice board'], ...PLACES].map(([p, n]) => `${n}: ${m[p].map((l) => l[0].replace(/ +/g, ' ')).join(', ')}`).join('. ')}</p>
     </div>
-  );
-}
-
-export function Compare() {
-  return (
-    <table className="versus">
-      <thead><tr><td /><th scope="col">Painted or flex sign</th><th scope="col">Digital board</th></tr></thead>
-      <tbody>{COMPARE.map(([k, a, b]) => <tr key={k}><th scope="row">{k}</th><td data-l="Painted or flex sign">{a}</td><td data-l="Digital board">{b}</td></tr>)}</tbody>
-    </table>
   );
 }

@@ -1,9 +1,11 @@
 """The strip at the foot of every page: one product from the first idea to people using it.
-   Three kinds, seven stages each, all standing at the same places:
+   Five kinds, seven stages each, all standing at the same places:
      circuit   our own ring, from a spark to a finished device
      software  an online shop, from a plan on paper to people buying on their phones
      display   an LED board, from a drawing of the shop front to people reading it in the street
-   python3 cycle.py <out dir> [draft] [circuit|software|display]
+     research  a question that turns into something useful
+     parts     electronic parts, from the shelf to the buyer's bench
+   python3 cycle.py <out dir> [draft] [circuit|software|display|research|parts]
    writes cycle-<kind>.png and cycle.json (where each stage stands, in %)."""
 import sys,os
 HERE=os.path.dirname(os.path.abspath(__file__))+'/'
@@ -161,7 +163,87 @@ def ds7():
     up(lambda:led_board(32,11,.052,text('OPEN',32,11,LEDON)),x,.24,1.55,90,0); lamp(x,-.5,1.5,9,(1,.55,.20),.3); lamp(x,-.2,.5,5,(1,.66,.36),.2)
     person(x-.86,-.55,1.02,CLOTH[0],1,False); person(x-.44,-.62,.70,CLOTH[2],1,True); person(x+.70,-.55,1.10,CLOTH[1],-1,False)
 PLASTER=mat('plaster',(.34,.24,.17),0,.8); STONE_=mat('stone_',(.50,.42,.33),0,.75)
-KINDS={'circuit':(stage1,stage2,stage3,stage4,stage5,stage6,stage7),'software':(stage1,sw2,sw3,sw4,sw5,sw6,sw7),'display':(stage1,ds2,ds3,ds4,ds5,ds6,ds7)}
+# ---- research ----
+PAT=mat('pat',(.10,.34,.26),.55,.38); LEAF=mat('leaf',(.045,.12,.045),0,.6); SOIL=mat('soil',(.07,.04,.025),0,.85); LIQ=mat('liq',(.10,.55,.36),0,.2,emit=(.10,.62,.38),es=.55); LIQ2=mat('liq2',(.8,.42,.08),0,.2,emit=(1,.45,.08),es=.6); CLEAR=mat('clear',(.92,.95,.94),0,.05,trans=.92,ior=1.35)
+BK=[mat('bk%d'%i,c,0,.6) for i,c in enumerate([(.07,.20,.16),(.30,.09,.05),(.42,.27,.09)])]
+def lathe(prof,x,y,z,m,n=48): v=[(x+r_*math.cos(2*math.pi*i/n),y+r_*math.sin(2*math.pi*i/n),z+h) for r_,h in prof for i in range(n)]; f=[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(len(prof)-1) for i in range(n)]; return mesh('lathe',v,f,m,True)
+def glyph(ch,x,y,z,size,m,ex=.07):
+    c=bpy.data.curves.new('t','FONT'); c.body=ch; c.size=size; c.extrude=ex; c.bevel_depth=.012; c.align_x='CENTER'; c.align_y='CENTER'; c.materials.append(m); o=link(bpy.data.objects.new('t',c)); o.location=(x,y,z); o.rotation_euler=(R(90),0,0); return o
+def rs1():
+    x=X[0]; glyph('?',x,0,1.10,1.15,SPARK); lamp(x,-.5,1.12,16); cyl(x,0,0,.52,.05,PAT,.015,80); cyl(x,0,.05,.44,.012,GLASSB,.004,80)
+    for a,b,r_ in((74,18,.74),(68,-36,.88)): o=arc_band(r_-.012,r_+.012,.02,0,R(359.9),GOLDP,n=140); o.location=(x,0,1.12); o.rotation_euler=(R(a),R(b),0)
+def rs2():
+    x=X[1]; z=0
+    for i,(w,h,t,m) in enumerate(((1.36,.92,.17,0),(1.22,.86,.14,1),(1.28,.80,.15,2))): box(x+.02*(i%2),.25,z,w,h,t,BK[m],.015,rot=R((-4,5,-2)[i])); box(x+.02*(i%2),.25-h/2+.02,z+.025,w-.06,.05,t-.05,PAPER,0,rot=R((-4,5,-2)[i])); z+=t
+    def page(s_): box(s_*.40,0,0,.80,1.02,.035,PAPER,.01); [box(s_*.40-.03,.34-j*.105,.036,.56-.12*(j%3),.016,.002,INK,0) for j in range(7)]
+    a=group(new(lambda:page(-1)),(x,.05,z+.42),(R(52),R(9),0)); b=group(new(lambda:page(1)),(x,.05,z+.42),(R(52),R(-9),0))
+    def lens(): arc_band(.20,.25,.05,0,R(359.9),GOLD,n=80); cyl(0,0,.018,.20,.012,GLASS,.002,64); box(.40,0,.0,.34,.055,.05,WOOD,.02)
+    g=group(new(lens),(x+.46,-.36,z+.44),(R(66),0,R(12))); 
+def rs3():
+    x=X[2]; prof=[(0,.0),(.44,.0),(.47,.04),(.13,.74),(.13,.98),(.165,1.0)]; lathe(prof,x-.30,0,.10,CLEAR); lathe([(0,.012),(.42,.012),(.44,.05),(.27,.40),(0,.40)],x-.30,0,.10,LIQ); [ball(x-.30+.12*math.cos(i*2.2),-.02+.1*math.sin(i*2.2),.56+i*.15,.030+.008*(i%2),LIQ) for i in range(5)]; lamp(x-.30,-.5,.4,4,(.35,1,.62),.2)
+    box(x-.30,0,0,1.0,.70,.10,DARKM,.02); box(x+.60,.05,0,.86,.40,.05,WOOD,.01); box(x+.60,.05,.42,.86,.34,.035,WOOD,.01); [box(x+.60+q*.40,.05,0,.04,.34,.44,WOOD,0) for q in(-1,1)]
+    for i,(m,h) in enumerate(((LIQ2,.34),(LIQ,.22),(LIQ2,.16),(LIQ,.40))): q=x+.34+i*.175; lathe([(0,.0),(.05,.015),(.06,.05),(.06,.86),(.075,.87)],q,.05,.06,CLEAR,24); lathe([(0,.012),(.046,.02),(.052,.06),(.052,h),(0,h)],q,.05,.06,m,24)
+def rs4():
+    x=X[3]
+    def f():
+        box(0,0,0,1.90,1.26,.06,DARKM,.03); box(0,0,.055,1.82,1.18,.012,GLASSB,.004); z=.069
+        [box(-.82+.0*i,-.46+i*.19,z,1.60 if 0 else .02,.008,.002,GREY,0) for i in range(6)]; box(0,-.50,z,1.66,.010,.003,GREY,0)
+        for i,h in enumerate((.18,.26,.22,.40,.52,.66,.84)): box(-.66+i*.225,-.495+h/2,z,.13,h,.010,LIQ if i<5 else GOLDB,0)
+        pts=[(-.66+i*.225,-.495+h+.10) for i,h in enumerate((.18,.26,.22,.40,.52,.66,.84))]; tube([(a,b*.92+.02,z+.03) for a,b in pts],.014,CODE[0],res=6); [ball(a,b*.92+.02,z+.03,.030,CODE[1]) for a,b in pts]
+    up(f,x,.12,.90,78,5); box(x,.18,0,.16,.10,.30,DARKM,.01); box(x,.14,0,.72,.40,.035,DARKM,.01)
+def patbody(): body(rm=PAT)
+def rs5():
+    x=X[4]; box(x,0,0,2.0,1.15,.07,WOOD,.02); up(board_,x-.12,.18,.98,76,-8,.86); up(lambda:arc_band(.62,.90,.22,R(120),R(385),PAT,n=100),x-.12,.02,1.02,76,-8,.98)
+    for m,dx in((mat('w5r',(.55,.05,.03),0,.4),.0),(mat('w5y',(.75,.45,.05),0,.4),.12)): tube([(x+.45+dx,-.10,.62),(x+.80+dx*.6,-.40,.80-dx),(x+.86,-.45,.34),(x+.62+dx,-.42,.10)],.017,m,res=8)
+    box(x+.66,-.40,.07,.44,.26,.10,EPOXY,.01); box(x+.80,-.46,.17,.05,.05,.012,GRN,0)
+def bush(x,y,k,seed): rr=random.Random(seed); [sphere(x+rr.uniform(-.24,.24)*k,y+rr.uniform(-.2,.2)*k,rr.uniform(.12,.42)*k,rr.uniform(.16,.25)*k,LEAF,14) for i in range(12)]
+def rs6():
+    x=X[5]; cyl(x,.1,0,1.12,.06,SOIL,.03,80); bush(x-.80,.25,1.0,3); bush(x+.82,.20,.86,7); bush(x+.42,-.52,.5,9); up(patbody,x,.05,1.30,82,-8,.78)
+    for a in(90,210,330): tube([(x,.10,.66),(x+.42*math.cos(R(a)),.10+.42*math.sin(R(a)),.06)],.026,GOLD,res=4)
+    lamp(x+.4,-.8,1.7,7)
+def rs7():
+    x=X[6]; cyl(x,.35,0,.10,.86,DARKM,.02,32); cyl(x,.35,0,.34,.05,GOLD,.01,60); up(patbody,x,.22,1.42,84,0,.80); lamp(x+.2,-.9,2.0,16)
+    person(x-.88,-.05,1.44,CLOTH[2],1,True); person(x+.92,0,1.62,CLOTH[1],-1,False); person(x+.42,-.52,.98,CLOTH[0],-1,True); tube([(x-1.22,-.24,.72),(x-1.24,-.26,.0)],.022,WOOD,res=4); tube([(x-1.10,-.24,.74),(x-1.17,-.24,.78),(x-1.22,-.24,.72)],.022,WOOD,res=6)
+# ---- parts and shipping ----
+CARD=mat('card',(.42,.255,.13),0,.85); CARD2=mat('card2',(.33,.195,.10),0,.85); TAPE=mat('tape',(.86,.55,.16),.3,.35); BODY=mat('bodyw',(.62,.52,.40),0,.35,coat=.6); TYRE=mat('tyre',(.012,.012,.012),0,.7); HEAD=mat('headl',(1,.8,.5),0,.3,emit=(1,.72,.36),es=2.2)
+def carton(x,y,z,w=.9,d=.7,h=.66,rot=0,mark=True):
+    def f():
+        box(0,0,0,w,d,h,CARD,.012); box(0,0,h-.002,.13,d+.006,.006,TAPE,0); box(0,-d/2-.002,h*.62,.13,.006,h*.38,TAPE,0)
+        if mark: o=arc_band(.10,.145,.006,A0,A1,INK,n=60); o.location=(-w*.27,-d/2-.001,h*.36); o.rotation_euler=(R(90),0,0); [box(w*.24,-d/2-.003,h*.24+i*.07,.24-.06*i,.004,.022,INK,0) for i in range(3)]
+    return group(new(f),(x,y,z),(0,0,R(rot)))
+def sh1():
+    x=X[0]; box(x,.10,0,2.0,.80,.06,WOOD,.02); g=group(new(esp),(x-.42,.10,.92),(R(74),0,R(8))); g.scale=(.56,)*3; g=group(new(relay),(x+.48,.02,.10),(R(28),0,R(-14))); g.scale=(.42,)*3
+    g=group(new(uno),(x+.42,.30,.98),(R(74),0,R(-10))); g.scale=(.34,)*3
+def sh2():
+    x=X[1]
+    def f():
+        box(0,0,0,.98,1.92,.09,DARKM,.09); box(0,0,.088,.90,1.80,.006,GLASSB,.06); z=.096
+        def bub(cx,cy,w,h,m): box(cx,cy,z,w,h,.012,m,.03)
+        bub(-.10,.56,.56,.34,SCR); [box(-.12,.65-i*.09,z+.013,.40-.08*i,.026,.002,INK,0) for i in range(3)]; bub(.12,.14,.52,.26,LIQ); [box(.10,.19-i*.09,z+.013,.36-.10*i,.026,.002,PAPER,0) for i in range(2)]
+        bub(-.08,-.26,.60,.30,SCR); box(-.14,-.20,z+.013,.34,.050,.002,WINE,0); box(-.18,-.32,z+.013,.26,.026,.002,INK,0); box(0,-.70,z,.66,.16,.014,GOLDB,.05)
+    up(f,x,.05,.98,80,-8); tick(x+.62,-.25,1.72,.20); box(x,.15,0,.60,.30,.06,DARKM,.02)
+def sh3():          # an open box with parts going in
+    x=X[2]; w,d,h=1.16,.86,.62; box(x,.05,0,w,d,.03,CARD2,0); box(x,.05-d/2,0,w,.03,h,CARD,0); box(x,.05+d/2,0,w,.03,h,CARD2,0); [box(x+s_*w/2,.05,0,.03,d,h,CARD,0) for s_ in(-1,1)]
+    for s_,a in((-1,38),(1,-38)): g=group(new(lambda:box(s_*.20,0,0,.42,d,.02,CARD,0)),(x+s_*w/2,.05,h),(0,R(a),0))
+    g=group(new(lambda:box(0,-.17,0,w,.36,.02,CARD,0)),(x,.05-d/2,h),(R(52),0,0)); o=arc_band(.12,.17,.006,A0,A1,INK,n=60); o.location=(x-.30,.05-d/2-.016,.30); o.rotation_euler=(R(90),0,0); [box(x+.28,.05-d/2-.018,.18+i*.08,.30-.07*i,.004,.024,INK,0) for i in range(3)]
+    rr=random.Random(2); [sphere(x+rr.uniform(-.48,.48),.05+rr.uniform(-.3,.3),h-.08+rr.uniform(-.04,.05),.085,PAPER,12) for i in range(34)]; g=group(new(esp),(x-.06,.05,1.22),(R(76),R(10),R(-8))); g.scale=(.44,)*3
+def sh4(): x=X[3]; carton(x-.30,.12,0,1.12,.80,.74,6); carton(x-.36,.14,.745,.80,.62,.50,-7); carton(x+.70,-.26,0,.62,.52,.46,-12)
+def sh5():
+    x=X[4]
+    def f():
+        box(-.36,0,.30,1.50,.86,1.12,BODY,.04); box(-.36,-.433,.46,1.30,.008,.06,COPPER,0); box(-.36,-.433,.58,1.30,.008,.02,GOLD,0)
+        box(.76,0,.30,.66,.82,.52,COPPER,.05); v=[(.43,-.40,.80),(.96,-.40,.80),(.80,-.38,1.22),(.45,-.38,1.22),(.43,.40,.80),(.96,.40,.80),(.80,.38,1.22),(.45,.38,1.22)]; mesh('cab',v,[(0,1,2,3),(5,4,7,6),(1,5,6,2),(4,0,3,7),(3,2,6,7)],COPPER); mesh('win',[(.50,-.408,.84),(.86,-.408,.84),(.76,-.392,1.15),(.50,-.392,1.15)],[(0,1,2,3)],GLASSB)
+        box(-.02,0,.20,2.10,.70,.12,DARKM,.02); box(1.085,-.26,.46,.02,.16,.10,HEAD,0)
+        for a in(-.72,.70):
+            for s_ in(-1,1): o=cyl(0,0,-.07,.215,.14,TYRE,.02,48); o.location=(a,s_*.38,.215); o.rotation_euler=(R(90),0,0); o=cyl(0,0,-.075,.11,.15,STEEL,.01,32); o.location=(a,s_*.38,.215); o.rotation_euler=(R(90),0,0)
+    group(new(f),(x-.10,.05,0),(0,0,R(8))); lamp(x+1.35,-.45,.5,5,(1,.75,.42),.1); [box(x-1.42-i*.16,-.10,.46+i*.24,.30-.06*i,.02,.018,TRACE,0) for i in range(3)]
+def sh6():
+    x=X[5]; box(x+.34,.70,0,1.62,.60,1.98,PLASTER,.02); box(x+.34,.66,1.98,1.80,.80,.08,STONE_,.01); box(x+.34,.385,0,.62,.04,1.30,lit('door6',(1,.66,.36),1.0),0); [box(x+.34+q*.34,.37,0,.05,.06,1.34,WOOD,0) for q in(-1,1)]; box(x+.34,.37,1.32,.74,.06,.05,WOOD,0); box(x+.34,.10,0,.9,.5,.06,STONE_,.01); lamp(x+.34,-.1,1.6,5)
+    person(x+.36,.02,1.24,CLOTH[2],-1,True); person(x-.78,-.10,1.38,CLOTH[0],1,True); carton(x-.16,-.30,.78,.50,.38,.34,0)
+def sh7():
+    x=X[6]; box(x+.10,.10,.62,1.96,.84,.06,WOOD,.02); [box(x+.10+a,.10+b,0,.07,.07,.62,WOOD,0) for a in(-.90,.90) for b in(-.34,.34)]; g=group(new(esp),(x-.06,.12,1.10),(R(74),0,R(-6))); g.scale=(.38,)*3; g=group(new(lambda:led_board(26,9,.040,text('ION',26,9,LEDON))),(x+.78,.10,.96),(R(80),0,R(-10)))
+    tube([(x+.10,-.02,.86),(x+.28,-.24,.71),(x+.52,-.05,.80)],.014,mat('w7r',(.55,.05,.03),0,.4),res=8); tube([(x+.04,-.02,.84),(x+.24,-.30,.71),(x+.60,-.05,.78)],.014,mat('w7y',(.75,.45,.05),0,.4),res=8); person(x-.74,-.36,1.52,CLOTH[1],1,True); lamp(x+.3,-.6,1.8,7)
+KINDS={'circuit':(stage1,stage2,stage3,stage4,stage5,stage6,stage7),'software':(stage1,sw2,sw3,sw4,sw5,sw6,sw7),'display':(stage1,ds2,ds3,ds4,ds5,ds6,ds7),'research':(rs1,rs2,rs3,rs4,rs5,rs6,rs7),'parts':(sh1,sh2,sh3,sh4,sh5,sh6,sh7)}
 W,H=2400,420; k=.42 if DRAFT else 1
 def base():
     floor(mat('fl2',(.0030,.0028,.0026),0,.13))

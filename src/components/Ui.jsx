@@ -30,16 +30,18 @@ export function SectionHead({ title, id, lede, children, row }) {
 }
 
 /* Page opening. With `img` it is a full-width picture of that division's
-   object on the 3D board; without, a quiet type-only opening. */
+   object on the 3D board; with `src` it is any other wide picture; without
+   either, a quiet type-only opening. */
 const PLANET = { ...Object.fromEntries(divisions.map((d) => [d.name, d.id])), 'Ananta Learning': 'next' };
 
-export function PageHero({ name, title, lede, img, alt = '', children }) {
+export function PageHero({ name, title, lede, img, src, small, alt = '', children }) {
   const planet = PLANET[name];
   return (
-    <section className={`phero${img ? ' phero--img' : ''}`} aria-labelledby="page-title">
+    <section className={`phero${img || src ? ' phero--img' : ''}${src ? ' phero--wide' : ''}`} aria-labelledby="page-title">
       {img ? (
         <img className="phero__img" src={path(`/world/s_${img}.webp`)} alt={alt} width="1400" height="1050" fetchpriority="high" />
       ) : null}
+      {src ? <img className="phero__img" src={path(src)} srcSet={`${path(small)} 1000w, ${path(src)} 2000w`} sizes="(max-width: 899px) 190vw, 100vw" alt={alt} width="2000" height="1000" fetchpriority="high" /> : null}
       <div className="container phero__copy">
         {name ? <p className="phero__name">{planet ? <img src={path(`/world/p_${planet}.webp`)} alt="" width="72" height="72" /> : null}{name}</p> : null}
         <h1 className="d-1 d-1--page" id="page-title">{title}</h1>

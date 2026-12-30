@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Design your LED board | Ananta Ions</title>
-<link rel="icon" href="favicon.svg">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <script>/* ?show=1 : showcase mode used on the home page — one board, random layouts, no controls */
 if (/[?&]show=/.test(location.search)) document.documentElement.classList.add('show');
 if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('embed');</script>
@@ -27,13 +27,13 @@ if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('
   .sub { color:var(--muted); font-size:15px; margin:0 0 18px; }
   .lede { color:var(--muted); font-size:19px; max-width:640px; margin:0 auto 12px; text-align:center; }
   .fine { color:var(--muted); font-size:13px; text-align:center; margin:0 auto 40px; }
-  .panel { background:var(--card); border:0; border-radius:4px; padding:24px; margin-bottom:16px; }
-  .biz { display:flex; flex-wrap:wrap; gap:8px; }
+  .panel { background:var(--card); border:0; border-radius:4px; padding:20px 24px; margin-bottom:12px; }
+  .biz { display:flex; flex-wrap:wrap; gap:8px; } @media (max-width:760px) { .biz, .ready { flex-wrap:nowrap !important; overflow-x:auto; scrollbar-width:none; margin-inline:-24px; padding:3px 24px; } .biz button, .ready button { flex:none; } }
   .biz button { background:#1F1C19; color:var(--text); border:1px solid transparent; }
   .biz button.on { background:#CFA250; color:#14110A; }
   .size { display:grid; grid-template-columns:2fr 1fr 1fr; gap:12px; align-items:end; }
   @media (max-width:760px) { .size > :first-child { grid-column:1/-1; } } @media (max-width:560px) { .size--3 { grid-template-columns:1fr 1fr; } }
-  .dims { display:flex; align-items:flex-end; gap:16px; margin-top:22px; } .dim { flex:1; max-width:320px; } .dims__x { font-size:24px; line-height:52px; color:var(--muted); }
+  .dims { display:flex; align-items:flex-end; gap:16px; margin-top:20px; } .dim { flex:1; max-width:320px; } .dims__x { font-size:24px; line-height:52px; color:var(--muted); }
   .step { display:grid; grid-template-columns:52px 1fr 52px; border:1px solid #554B41; border-radius:6px; overflow:hidden; background:#080808; } .step:focus-within { border-color:#CFA250; }
   .step button { border-radius:0; background:#1F1C19; color:var(--text); font-size:22px; padding:0; min-height:52px; } .step button:hover { background:#2A2622; }
   .step input { border:0; border-radius:0; background:none; height:52px; padding:0; text-align:center; font-size:20px; font-weight:600; font-variant-numeric:tabular-nums; -moz-appearance:textfield; appearance:textfield; } .step input:focus, .step input:focus-visible { box-shadow:none; outline:none; } .step:focus-within { box-shadow:0 0 0 3px rgba(207,162,80,.25); } .step button:focus-visible { outline-offset:-3px; } .step input::-webkit-inner-spin-button, .step input::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
@@ -52,22 +52,25 @@ if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('
   .info b { color:var(--text); font-weight:600; }
   .price { display:flex; flex-wrap:wrap; align-items:center; gap:14px 28px; margin:20px 0 4px; padding:20px 0; border-block:1px solid #332E28; }
   .price strong { display:block; font-size:clamp(30px,4vw,40px); line-height:1.15; font-weight:600; color:var(--text); font-variant-numeric:tabular-nums; }
+  @media (min-width:900px) { .buy { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:40px; align-items:center; } .buy .price { flex-direction:column; align-items:flex-start; border:0; border-left:1px solid #332E28; padding:4px 0 4px 40px; margin:22px 0 0; } .buy .price__go { margin-left:0; } }
   .price__what, .price__gst { display:block; font-size:14px; color:var(--muted); }
   .price__go { margin-left:auto; display:inline-flex; align-items:center; min-height:48px; padding:0 24px; border-radius:980px; background:linear-gradient(100deg,#B5822F,#E3BE79 38%,#D0A34F 62%,#AE7B2C); color:#14110A; font-weight:600; text-decoration:none; }
   .price__go:hover { background:#E6C27C; }
   @media (max-width:560px) { .price__go { margin-left:0; width:100%; justify-content:center; } }
-  .form { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:32px; }
+  .form { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; } .form__wide { grid-column:1/-1; } @media (max-width:760px) { .form { grid-template-columns:1fr 1fr; } }
+  .more { margin-top:14px; } .more summary { display:inline-flex; align-items:center; gap:10px; min-height:44px; cursor:pointer; font-size:15px; color:var(--text); list-style:none; } .more summary::-webkit-details-marker { display:none; } .more summary::after { content:""; width:8px; height:8px; border:solid #CFA250; border-width:0 1.6px 1.6px 0; transform:rotate(45deg) translate(-2px,-2px); } .more[open] summary::after { transform:rotate(225deg) translate(-2px,-2px); } .more[open] summary { margin-bottom:10px; }
   label { font-size:13px; color:var(--muted); display:block; margin-bottom:6px; }
   input, select { width:100%; background:#080808; color:var(--text); border:1px solid #554B41; border-radius:6px; padding:11px 12px; font:inherit; font-size:16px; }
   input:focus, select:focus { outline:none; border-color:#CFA250; box-shadow:0 0 0 3px rgba(207,162,80,.25); }
   .size input, .size select { height:48px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:20px; }
-  .grid.wide { grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr)); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); gap:16px; }
+  .grid.wide { grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr)); }
+  @media (max-width:640px) { html.embed .grid, html.embed .grid.wide { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:88%; gap:12px; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:none; } html.embed .card { scroll-snap-align:start; min-width:0; } }
   .card { background:var(--card); border:0; border-radius:4px; padding:16px; }
   .frame { background:#1D1D1F; padding:8px; border-radius:10px; }
   canvas.led { width:100%; display:block; background:#050505; border-radius:2px; }
   .row { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:14px; flex-wrap:wrap; }
-  .name { font-size:16px; font-weight:600; }
+  .name { font-size:16px; font-weight:600; } .row button { background:none; color:var(--text); box-shadow:inset 0 0 0 1px #554B41; } .row button:hover { background:#2A2622; }
   button { background:linear-gradient(100deg,#B5822F,#E3BE79 38%,#D0A34F 62%,#AE7B2C); color:#14110A; border:0; border-radius:980px; padding:9px 16px; min-height:36px; font:inherit; font-size:14px; font-weight:500; cursor:pointer; }
   button:hover { background:#E6C27C; }
   .biz button:hover { background:#2A2622; } .biz button.on:hover { background:#E6C27C; }
@@ -76,7 +79,7 @@ if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('
   .png { display:none; margin-top:12px; }
   .png img { width:100%; image-rendering:pixelated; border-radius:8px; }
   .png p { font-size:13px; color:var(--muted); margin:6px 0 0; }
-  .note { color:var(--muted); font-size:14px; margin-top:40px; border-top:1px solid var(--line); padding-top:18px; }
+  .note { color:var(--muted); font-size:14px; margin-top:22px; border-top:1px solid var(--line); padding-top:18px; }
   .msg { font-size:13px; color:var(--muted); }
   :focus-visible { outline:2px solid #CFA250; outline-offset:2px; }
   /* embed mode (inside the site's Design studio page) */
@@ -101,7 +104,7 @@ if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('
 <main class="wrap">
   <p class="eyebrow">Display designer</p>
   <h1>Design your board.</h1>
-  <p class="lede">Pick a business and screen size, edit the details, and download any design as an exact-resolution PNG, or as an animated GIF with scrolling text, for your controller software. Built for P10 panels (32 × 16 px, 32 × 16 cm each).</p>
+  <p class="lede">Pick a business and screen size, edit the details, and save any design as an exact-resolution PNG, or as an animated GIF with scrolling text, for your controller software. Built for P10 panels (32 × 16 px, 32 × 16 cm each).</p>
   <p class="fine">Illustrative preview. Actual display appearance and controller compatibility may vary.</p>
 
   <div class="panel">
@@ -117,6 +120,7 @@ if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('
       <label class="opt"><span class="opt__t"><input type="checkbox" id="bat"><b>Lithium battery backup</b></span><strong id="batp"></strong><span>Keeps running in a power cut</span></label>
     </div>
     <div class="leds" id="leds" role="group" aria-label="LED colour"></div>
+    <div class="buy"><div>
     <div class="dims">
       <div class="dim"><label for="sw">Width, feet</label><div class="step"><button type="button" data-dim="w" data-by="-1" aria-label="1 foot narrower">−</button><input id="sw" type="number" inputmode="numeric" min="1" max="40" step="1"><button type="button" data-dim="w" data-by="1" aria-label="1 foot wider">+</button></div></div>
       <span class="dims__x" aria-hidden="true">×</span>
@@ -125,51 +129,59 @@ if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('
     </div>
     <div class="ready" id="ready" role="group" aria-label="Popular sizes, width by height"></div>
     <div class="info" id="info"></div>
+    </div>
     <div class="price" id="price" aria-live="polite">
       <div><span class="price__what" id="pwhat"></span><strong id="pnum"></strong><span class="price__gst" id="pgst"></span></div>
       <a class="price__go" id="pgo" target="_blank" rel="noopener noreferrer">Order this board</a>
     </div>
+    </div>
+  </div>
+
+  <div class="panel" id="form">
+    <div class="form">
+      <div><label for="name">Shop name</label><input id="name"></div>
+      <div><label for="hindi">Shop name (Hindi)</label><input id="hindi"></div>
+      <div><label for="offer">Offer</label><input id="offer"></div>
+      <div><label for="phone">Phone</label><input id="phone"></div>
+    </div>
+    <details class="more"><summary>More lines and motion</summary>
+    <div class="form">
+      <div><label for="tag">Tagline</label><input id="tag"></div>
+      <div><label for="timing">Timing</label><input id="timing"></div>
+      <div><label for="offer2">Offer line 2</label><input id="offer2"></div>
+      <div><label for="hline">Hindi line</label><input id="hline"></div>
+      <div><label for="big">Highlight (big text)</label><input id="big"></div>
+      <div><label for="bigsub">Highlight line 2</label><input id="bigsub"></div>
+      <div class="form__wide"><label for="services">Items or services (up to 4, with commas)</label><input id="services"></div>
+      <div class="form__wide"><label for="ticker">Scrolling text (leave blank to scroll name, tagline, timing and phone)</label><input id="ticker" placeholder="e.g. DIWALI OFFER - 20% OFF ON ALL ITEMS"></div>
+    </div>
     <div class="size size--3">
-      <div><label>Divider lines</label>
+      <div><label for="div">Divider lines</label>
         <select id="div">
           <option value="off">Off</option>
           <option value="lines" selected>Lines between text rows</option>
           <option value="frame">Lines + outer frame</option>
         </select></div>
-      <div><label>Motion</label>
+      <div><label for="motion">Motion</label>
         <select id="motion">
           <option value="off">Off (still)</option>
           <option value="ticker" selected>Scrolling ticker</option>
           <option value="shine">Ticker + shine</option>
         </select></div>
-      <div><label>Scroll speed</label>
+      <div><label for="speed">Scroll speed</label>
         <select id="speed">
           <option value="1">Slow</option>
           <option value="2" selected>Normal</option>
           <option value="3">Fast</option>
         </select></div>
     </div>
-  </div>
-
-  <div class="panel form" id="form">
-    <div><label>Shop name</label><input id="name"></div>
-    <div><label>Shop name (Hindi)</label><input id="hindi"></div>
-    <div><label>Tagline</label><input id="tag"></div>
-    <div><label>Timing</label><input id="timing"></div>
-    <div><label>Phone</label><input id="phone"></div>
-    <div><label>Offer (big text)</label><input id="offer"></div>
-    <div><label>Offer line 2</label><input id="offer2"></div>
-    <div><label>Hindi line</label><input id="hline"></div>
-    <div><label>Highlight (big text)</label><input id="big"></div>
-    <div><label>Highlight line 2</label><input id="bigsub"></div>
-    <div style="grid-column:1/-1"><label>Items / services (comma separated, up to 4)</label><input id="services"></div>
-    <div style="grid-column:1/-1"><label>Scrolling text (leave blank to scroll name, tagline, timing and phone)</label><input id="ticker" placeholder="e.g. DIWALI OFFER - 20% OFF ON ALL ITEMS"></div>
-    <div style="grid-column:1/-1"><button type="button" class="reset" id="reset">Reset to sample text</button></div>
+    <button type="button" class="reset" id="reset">Reset to sample text</button>
+    </details>
   </div>
 
   <div class="grid" id="grid"></div>
 
-  <p class="note">Tip: load the PNG into your controller's software (HD2020 / NovaLCT / LED Art) as an image program at the same resolution shown above, and add scrolling text or transitions there. On 1–2 row strips, put each design in its own program and let the controller rotate them.</p>
+  <p class="note">Save a design as a picture (PNG) or with movement (GIF). Load the PNG into your controller's software (HD2020 / NovaLCT / LED Art) as an image program at the same resolution shown above, and add scrolling text or transitions there. On 1–2 row strips, put each design in its own program and let the controller rotate them.</p>
 </main>
 
 <script>
@@ -855,7 +867,7 @@ const cards = templates.map(t => {
   const card = document.createElement('div'); card.className = 'card';
   card.innerHTML = `<div class="frame"><canvas class="led"></canvas></div>
     <div class="row"><span class="name">${t.title}</span>
-      <span style="display:flex;gap:6px"><button type="button" class="gif" style="display:none">Download GIF</button><button type="button" class="pngb">Download PNG</button></span></div>
+      <span style="display:flex;gap:6px"><button type="button" class="gif" style="display:none" aria-label="Download ${t.title} as a GIF">GIF</button><button type="button" class="pngb" aria-label="Download ${t.title} as a PNG">PNG</button></span></div>
     <div class="msg"></div>
     <div class="png"><img alt="${t.title} image"><p></p></div>`;
   grid.appendChild(card);

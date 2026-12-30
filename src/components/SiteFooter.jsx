@@ -31,6 +31,7 @@ export default function SiteFooter({ current }) {
         <div className="site-footer__end">
           <p>© {year} Ananta Ions. Made in India.</p>
           <ul>
+            <li><a href={path('/careers/')}>Careers</a></li>
             <li><a href={path('/journal/')}>Journal</a></li>
             <li><a href={contact.github.value} rel="noopener noreferrer me" target="_blank">GitHub<span className="visually-hidden"> (opens in a new tab)</span></a></li>
             <li><a href={path('/llms.txt')}>For AI agents</a></li>

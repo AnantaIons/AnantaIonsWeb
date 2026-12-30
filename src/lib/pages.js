@@ -52,6 +52,14 @@ export const pages = [
     priority: '0.8',
   },
   {
+    key: 'careers', route: '/careers/', file: 'careers/index.html', component: 'Careers',
+    title: 'Internships and careers | Ananta Ions',
+    description:
+      'We are looking for interns in software and electronics. Show us something you made: a board, ' +
+      'a website, an app or a college project.',
+    priority: '0.7',
+  },
+  {
     key: 'design-studio', route: '/design-studio/', file: 'design-studio/index.html', component: 'DesignStudio',
     title: 'Ananta Design Studio: products, brands, 3D and print',
     description:

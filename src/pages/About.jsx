@@ -1,7 +1,7 @@
 import Layout from '../components/Layout.jsx';
 import Button from '../components/Button.jsx';
 import Mark from '../components/Mark.jsx';
-import { Section, PageHero, CtaStrip } from '../components/Ui.jsx';
+import { Section, PageHero } from '../components/Ui.jsx';
 import { path } from '../lib/paths.js';
 import { divisions } from '../content/divisions.js';
 
@@ -21,6 +21,12 @@ const GOLD = [
   ['It does not rust', 'So we build things to last, and stay with them after they are switched on.'],
   ['It carries current cleanly', 'The contacts that matter most on a circuit are plated with it. An idea should reach the finished product the same way, with nothing lost.'],
   ['It is proved by fire', 'We cut the power, drop the network and wire it wrongly, until what is left is sound.'],
+];
+
+/* Roles only. The owner does not want names on the site. */
+const LEADS = [
+  ['Founder', 'Decides what we take on, agrees every price, and gives the last yes on quality before work reaches you.'],
+  ['Chief Technical Consultant', 'Guides the engineering: how the electronics, firmware and software are designed, built and tested.'],
 ];
 
 export default function About() {
@@ -87,7 +93,20 @@ export default function About() {
         <div className="btn-row"><Button href={path('/projects/')} variant="line">See our projects</Button></div>
       </Section>
 
-      <CtaStrip title="Come and build with us." />
+      <Section soft labelledBy="lead-title" id="people">
+        <h2 className="d-2" id="lead-title">Who leads the work</h2>
+        <dl className="leads">{LEADS.map(([t, b]) => <div key={t}><dt>{t}</dt><dd>{b}</dd></div>)}</dl>
+      </Section>
+
+      <section className="join" id="careers" aria-labelledby="join-title">
+        <img src={path('/work/careers.webp')} srcSet={`${path('/work/careers-small.webp')} 1000w, ${path('/work/careers.webp')} 2000w`} sizes="(max-width: 899px) 190vw, 100vw"
+          alt="People working around a copper bench shaped like our ring, with one place open" width="2000" height="1000" loading="lazy" />
+        <div className="container">
+          <h2 className="d-2" id="join-title">There is a place in the ring</h2>
+          <p className="lede">We are looking for interns in software and electronics.</p>
+          <div className="btn-row"><Button href={path('/careers/')} size="lg">See careers</Button></div>
+        </div>
+      </section>
     </Layout>
   );
 }

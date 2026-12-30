@@ -27,7 +27,7 @@ export const INCLUDED = [
 
 export const FEATURES = [
   ['Auto-brightness', 'Full brightness in sunlight, softer at night. Comfortable to read, and it saves power.'],
-  ['Set up your way', 'Wi-Fi, over the internet from anywhere, USB, Bluetooth (BLE) or SMS.'],
+  ['Set up your way', 'Wi-Fi, over the internet from anywhere, USB or Bluetooth (BLE).'],
   ['Software included', 'Change messages yourself. We keep the software updated and help when you need it.'],
   ['Warranty', 'Covers the panels, controller, power supply and battery.'],
   ['Battery option', 'Rechargeable lithium battery backup for places with power cuts, covered by warranty.'],

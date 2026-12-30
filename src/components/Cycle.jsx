@@ -3,17 +3,20 @@ import { path } from '../lib/paths.js';
 
 /* The strip at the foot of every page: one product from the first idea to
    people using it. The stages depend on what is being made, so a page about
-   one kind of product shows that kind, and a general page shows all three,
+   one kind of work shows that kind (Research shows how a question becomes
+   something useful, Components how parts travel to you). A general page shows three,
    one after the other, each time the light reaches the end of the line.
    Pictures and positions: scripts/world-3d/cycle.py. */
 const X = [10.22, 23.48, 36.74, 50.0, 63.26, 76.52, 89.78];
 const KINDS = {
   circuit: { what: 'How we make electronics', stages: ['Idea', 'Drawing', 'Circuit', 'Prototype', 'Testing', 'Product', 'In people\u2019s hands'] },
   software: { what: 'How we make websites and apps', stages: ['Idea', 'Plan', 'Design', 'Code', 'Testing', 'Live', 'In people\u2019s hands'] },
+  research: { what: 'How our research moves', stages: ['Question', 'Reading', 'Experiment', 'Results', 'Prototype', 'Field trial', 'Useful to people'] },
+  parts: { what: 'How parts reach you', stages: ['Pick your parts', 'You confirm', 'We pack', 'Ready to ship', 'On the road', 'At your door', 'On your bench'] },
   display: { what: 'How we make LED displays', stages: ['Idea', 'Measure', 'Panels', 'Assembly', 'Testing', 'Finished board', 'Read in the street'] },
 };
 const ALL = ['circuit', 'software', 'display'];
-const FOR = { '/engineering/': ['circuit'], '/shop/': ['circuit'], '/digital/': ['software'], '/displays/': ['display'] };
+const FOR = { '/engineering/': ['circuit'], '/shop/': ['parts'], '/research/': ['research'], '/digital/': ['software'], '/displays/': ['display'] };
 
 export default function Cycle({ current = '' }) {
   const kinds = FOR[current] || ALL;

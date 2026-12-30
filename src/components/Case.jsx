@@ -2,9 +2,24 @@ import StageRing from './StageRing.jsx';
 import ProjectDemo from './ProjectDemo.jsx';
 import { path } from '../lib/paths.js';
 
-/* One project in full: what it is, a demonstration or picture, and the facts. */
-export default function Case({ p, level = 2 }) {
+/* One project in full: what it is, a demonstration or picture, and the facts.
+   `compact` (Displays): smaller heading, and the facts open on request. */
+export default function Case({ p, level = 2, compact }) {
   const H = `h${level}`;
+  const facts = (
+    <dl className="case__facts">
+      <div><dt>Problem</dt><dd>{p.problem}</dd></div>
+      <div><dt>What we did</dt><dd>{p.approach}</dd></div>
+      <div><dt>Technology</dt><dd><ul>{p.tech.map((t) => <li key={t}>{t}</li>)}</ul></dd></div>
+    </dl>
+  );
+  if (compact) return (
+    <article className={`case-s case-s--${p.demo}`} id={p.id} aria-labelledby={`${p.id}-t`}>
+      <header><H className="d-3" id={`${p.id}-t`}>{p.title}</H><StageRing level={p.level} status={p.status} size={56} /><p>{p.summary}</p></header>
+      <ProjectDemo id={p.demo} />
+      <details className="more"><summary>How it works</summary>{facts}</details>
+    </article>
+  );
   return (
     <article className="case" id={p.id} aria-labelledby={`${p.id}-t`}>
       <div className="container">
@@ -21,11 +36,7 @@ export default function Case({ p, level = 2 }) {
             </figure>
           )}
         </div>
-        <dl className="case__facts">
-          <div><dt>Problem</dt><dd>{p.problem}</dd></div>
-          <div><dt>What we did</dt><dd>{p.approach}</dd></div>
-          <div><dt>Technology</dt><dd><ul>{p.tech.map((t) => <li key={t}>{t}</li>)}</ul></dd></div>
-        </dl>
+        {facts}
       </div>
     </article>
   );

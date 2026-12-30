@@ -132,18 +132,6 @@ export const CAMPUS = [
   ] },
 ];
 
-/* Painted or flex sign against a digital board, told straight: where the plain
-   sign wins, it says so. */
-export const COMPARE = [
-  ['A new message', 'New design, new print, someone on a ladder', 'Typed on a phone, up in a minute'],
-  ['Messages in a day', 'One', 'As many as you like, each at its own hour'],
-  ['Old offers', 'Stay up until they are replaced', 'Gone when you change them'],
-  ['After dark', 'Needs its own light', 'Lights itself, and dims so it is easy to read'],
-  ['Languages', 'Whatever was printed', 'Hindi and English, in turn'],
-  ['Electricity', 'Only for the light', 'Needs a plug point. Battery backup is an option'],
-  ['Cost', 'Less at first, then again for every change', 'More at first, then nothing to change the words'],
-];
-
 /* Lines to LedBoard items: centred as a block, evenly spaced. */
 export function lay(lines, panels) {
   const rows = panels[1] * 16; const tall = lines.reduce((n, l) => n + l[1] * 7, 0);

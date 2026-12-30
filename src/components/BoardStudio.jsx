@@ -12,7 +12,7 @@ import { boardPrice, inr, sizeText } from '../content/pricing.js';
    reports its height, so it reads as part of the page. */
 function StudioFrame() {
   const ref = useRef(null);
-  const [h, setH] = useState(1400);
+  const [h, setH] = useState(1200);
   useEffect(() => {
     const on = (e) => { if (e.data && e.data.ledEmbedH && e.source === ref.current?.contentWindow) setH(Math.ceil(e.data.ledEmbedH) + 4); };
     window.addEventListener('message', on);
@@ -28,16 +28,16 @@ function StudioFrame() {
 }
 
 
-/* Designer first, then ready single-colour layouts with their prices. */
+/* Designer first. The ready single-colour layouts open under it on request. */
 export default function BoardStudio() {
   const [led, setLed] = useLed();
   return (
     <>
       <StudioFrame />
       <p className="studio-note">Prefer more room? <a href={path('/display-designer.html')}>Open the designer on its own page</a>. Not sure about the size? <a href={path('/journal/led-board-size-guide/')}>Read the size guide</a>.</p>
-      <div className="layouts" id="layouts">
+      <details className="more more--big" id="layouts">
+        <summary>{templates.length} ready single-colour layouts, with prices</summary>
         <div className="layouts__head">
-          <h3 className="h-1">Ready single-colour layouts</h3>
           <p>Drawn at true LED size. Swap in your own text, and pick any LED colour.</p>
           <LedPicker value={led} onPick={setLed} />
         </div>
@@ -48,7 +48,7 @@ export default function BoardStudio() {
             <article className="layout" key={t.id}>
               <div className="layout__stage"><LedBoard id={`${copy ? 'l2' : 'l'}-${t.id}`} panels={t.panels} items={t.items} colour={led || t.colour} /></div>
               <div className="layout__body">
-                <h4 className="pcard__name">{t.title}</h4>
+                <h3 className="pcard__name">{t.title}</h3>
                 <p className="pcard__size">{size}, {t.panels[0] * t.panels[1]} panels</p>
                 <BoardPrice panels={t.panels} />
                 <a className="pcard__buy" target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : undefined}
@@ -59,7 +59,7 @@ export default function BoardStudio() {
             </article>
           );
         }} />
-      </div>
+      </details>
     </>
   );
 }
