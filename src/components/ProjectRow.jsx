@@ -1,0 +1,15 @@
+import StageRing from './StageRing.jsx';
+import { path } from '../lib/paths.js';
+
+/* One line of the Labs list on the home page. */
+export default function ProjectRow({ p }) {
+  return (
+    <li className="prow">
+      <a href={path(`/projects/#${p.id}`)}>
+        <StageRing level={p.level} status={p.status} size={64} showLabel={false} />
+        <span className="prow__main"><span className="prow__title">{p.title}</span><span className="prow__sum">{p.summary}</span></span>
+        <span className="prow__stage">{p.status}</span>
+      </a>
+    </li>
+  );
+}

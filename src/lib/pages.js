@@ -29,15 +29,55 @@ import { articles } from '../content/journal.js';
 export const pages = [
   {
     key: 'home', route: '/', file: 'index.html', component: 'Home',
-    title: 'ANANTA IONS | LED Displays, Websites & College Projects, Jaipur',
+    title: 'ANANTA IONS | Engineering beyond the ordinary',
     description:
-      'LED display boards made to order, websites for local businesses, college projects ' +
-      'and electronic components — from ANANTA IONS in Jaipur.',
+      'A technology and engineering company from India. Electronics, firmware, LED displays, ' +
+      'software, design and research under one roof.',
     priority: '1.0',
   },
   {
+    key: 'universe', route: '/universe/', file: 'universe/index.html', component: 'UniversePage',
+    title: 'Ananta Universe: six divisions, one company | ANANTA IONS',
+    description:
+      'Explore ANANTA IONS as a universe. Six planets for engineering, digital, displays, design, ' +
+      'components and research, each with its own sectors of work.',
+    priority: '0.9',
+  },
+  {
+    key: 'about', route: '/about/', file: 'about/index.html', component: 'About',
+    title: 'About ANANTA IONS | Vision, mission and philosophy',
+    description:
+      'ANANTA IONS is a technology and engineering company from India, building products, ' +
+      'systems and experiences for tomorrow. Our vision, mission and beliefs.',
+    priority: '0.8',
+  },
+  {
+    key: 'design-studio', route: '/design-studio/', file: 'design-studio/index.html', component: 'DesignStudio',
+    title: 'Ananta Design Studio: product, interface and brand design',
+    description:
+      'Product design, UI and UX, branding and creative work from ANANTA IONS, by ' +
+      'people who also build the products.',
+    priority: '0.8',
+  },
+  {
+    key: 'research', route: '/research/', file: 'research/index.html', component: 'Research',
+    title: 'Ananta Research: displays, recycling, quantum | ANANTA IONS',
+    description:
+      'Early research programmes at ANANTA IONS: doorstep waste sorting, a language for quantum ' +
+      'computing, human longevity and display technology.',
+    priority: '0.8',
+  },
+  {
+    key: 'projects', route: '/projects/', file: 'projects/index.html', component: 'Projects',
+    title: 'Projects: inside Ananta Labs | ANANTA IONS',
+    description:
+      'Real ANANTA IONS projects with working demonstrations: LED display networks, SMS notice ' +
+      'boards, a factory climate monitor and a GSM remote switch.',
+    priority: '0.9',
+  },
+  {
     key: 'displays', route: '/displays/', file: 'displays/index.html', component: 'Displays',
-    title: 'LED display boards in Jaipur — made to order | ANANTA IONS',
+    title: 'LED display boards, made in India | ANANTA IONS',
     description:
       'Custom LED notice boards and scrolling displays for schools, colleges, shops and ' +
       'offices, updated by SMS or Wi-Fi. Try the live demo.',
@@ -55,7 +95,7 @@ export const pages = [
     key: 'engineering', route: '/engineering/', file: 'engineering/index.html', component: 'Engineering',
     title: 'Embedded engineering — firmware, IoT, electronics | ANANTA IONS',
     description:
-      'Embedded firmware, IoT connectivity, electronics and product development from Jaipur. ' +
+      'Embedded firmware, IoT connectivity, electronics and product development, made in India. ' +
       'Explore an interactive circuit board and the systems we have built.',
     priority: '0.9',
   },
@@ -68,11 +108,11 @@ export const pages = [
     priority: '0.7',
   },
   {
-    key: 'websites', route: '/websites/', file: 'websites/index.html', component: 'Websites',
-    title: 'Websites for shops, schools and small businesses | ANANTA IONS',
+    key: 'digital', route: '/digital/', file: 'digital/index.html', component: 'Digital',
+    title: 'Ananta Digital: websites, web apps and automation | ANANTA IONS',
     description:
       'Fast, mobile-friendly websites with WhatsApp and call buttons, set up on your own ' +
-      'domain. Built in Jaipur by ANANTA IONS.',
+      'domain. Built by ANANTA IONS.',
     priority: '0.9',
   },
   {
@@ -80,7 +120,7 @@ export const pages = [
     title: 'College projects — electronics, IoT, LED displays | ANANTA IONS',
     description:
       'Final-year and mini projects that work: hardware, source code and viva support. ' +
-      '10% student discount. ANANTA IONS, Jaipur.',
+      '10% student discount. ANANTA IONS.',
     priority: '0.9',
   },
   {
@@ -88,14 +128,14 @@ export const pages = [
     title: 'Components — P10 LED modules, ESP32, Arduino | ANANTA IONS',
     description:
       'P10 LED modules, LED power supplies, ESP32 and Arduino boards and GSM modules. ' +
-      'Order on WhatsApp, pickup in Jaipur.',
+      'Order on WhatsApp, pickup or delivery.',
     priority: '0.9',
   },
   {
     key: 'start', route: '/start/', file: 'start/index.html', component: 'Start',
     title: 'Contact | ANANTA IONS',
     description:
-      'Contact ANANTA IONS in Jaipur by WhatsApp, phone or email about LED displays, ' +
+      'Contact ANANTA IONS by WhatsApp, phone or email about LED displays, ' +
       'websites, college projects or components.',
     priority: '0.8',
   },
@@ -113,7 +153,7 @@ export const pages = [
     key: `product-${p.id}`, entry: 'product', route: `/shop/${p.id}/`, file: `shop/${p.id}/index.html`,
     component: 'Product', props: { id: p.id },
     title: `${p.name} | Ananta Components`.slice(0, 70),
-    description: `${p.short} Specifications, documents and quote on WhatsApp — ANANTA IONS, Jaipur.`.slice(0, 160),
+    description: `${p.short} Specifications, documents and quote on WhatsApp from ANANTA IONS.`.slice(0, 160),
     priority: '0.6',
   })),
   ...articles.map((a) => ({

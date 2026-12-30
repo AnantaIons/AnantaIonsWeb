@@ -38,14 +38,14 @@ export const FEATURES = [
   ['Full software support', 'Easy app and software to change messages, plus updates and help from us.'],
   ['Warranty you can trust', 'Every board is covered by warranty — panels, controller, power supply and battery.'],
   ['Battery option', 'Rechargeable lithium battery backup for places with power cuts, covered by warranty.'],
-  ['Shipping across India', 'Packed safely and shipped anywhere in India. Installation available in Jaipur.'],
+  ['Shipping across India', 'Packed safely and shipped anywhere in India. Ask us about installation in your city.'],
 ];
 
 export const PRICE_NOTE = 'Starting prices per square foot of finished board, GST and shipping extra. The final price depends on size, mounting and location, and we confirm it in writing before we build.';
 
 export const PILLARS = [
   ['Quality you can see', 'Bright, even panels, a strong frame and neat wiring. Every board runs a full test before it leaves our workshop.'],
-  ['Fast, real service', 'Quick quotes on WhatsApp, quick installation in Jaipur, and a real person to call when you need help.'],
+  ['Fast, real service', 'Quick quotes on WhatsApp, clear dates, and a real person to call when you need help.'],
   ['One complete system', 'Board, controller, power, mounting, phone and SMS updates, ready layouts and spare parts — and a website if you need one.'],
   ['Made your way', 'Any size, single colour or full colour, your text and layout, and the way of updating that suits you.'],
 ];

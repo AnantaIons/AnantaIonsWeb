@@ -3,7 +3,12 @@ import { useEffect, useState } from 'preact/hooks';
 import '../styles/index.css';
 import Home from '../pages/Home.jsx';
 import Displays from '../pages/Displays.jsx';
-import Websites from '../pages/Websites.jsx';
+import Digital from '../pages/Digital.jsx';
+import UniversePage from '../pages/UniversePage.jsx';
+import About from '../pages/About.jsx';
+import DesignStudio from '../pages/DesignStudio.jsx';
+import Research from '../pages/Research.jsx';
+import Projects from '../pages/Projects.jsx';
 import CollegeProjects from '../pages/CollegeProjects.jsx';
 import Shop from '../pages/Shop.jsx';
 import BoardGallery from '../pages/BoardGallery.jsx';
@@ -21,7 +26,12 @@ import Start from '../pages/Start.jsx';
 const ROUTES = {
   '/': Home,
   '/displays/': Displays,
-  '/websites/': Websites,
+  '/digital/': Digital,
+  '/universe/': UniversePage,
+  '/about/': About,
+  '/design-studio/': DesignStudio,
+  '/research/': Research,
+  '/projects/': Projects,
   '/college-projects/': CollegeProjects,
   '/shop/': Shop,
   '/displays/templates/': BoardGallery,

@@ -9,16 +9,15 @@ export default function Start() {
   return (
     <Layout current="/start/">
       <PageHero
-        eyebrow="Contact"
-        title="Tell us what you want to build"
-        lede="Five quick steps — or skip the form and call or WhatsApp us directly."
+        title="Tell us what you want to build."
+        lede="Five quick steps. Or skip the form and message us directly."
       />
 
       <Section tight labelledBy="form-title">
         <div className="contact-grid">
           <EnquiryWizard />
 
-          <aside className="aside corner" id="contact" aria-labelledby="direct-title">
+          <aside className="aside" id="contact" aria-labelledby="direct-title">
             <h2 className="h-2" id="direct-title">Or reach us directly</h2>
             <ul className="contact-list">
               <li><Icon name="phone" size={20} /><a href={`tel:${tel}`}>{contact.phone.value}</a></li>

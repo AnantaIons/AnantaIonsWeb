@@ -1,43 +1,19 @@
-/* Renders the 1200x630 Open Graph card from the site's own tokens, so the
-   social preview cannot drift from the brand. Run: node scripts/og-image.mjs */
-
-import { launchBrowser } from './browser.mjs';
+/* Builds public/og-image.jpg, the picture shown when the site is shared on
+   WhatsApp, LinkedIn or Google. Run: node scripts/og-image.mjs */
 import { readFile, writeFile } from 'node:fs/promises';
-import { resolve, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const tokens = await readFile(resolve(ROOT, 'src/styles/tokens.css'), 'utf8');
-const font = await readFile(resolve(ROOT, 'public/fonts/inter-latin-var.woff2'));
-const logo = await readFile(resolve(ROOT, 'public/logo.png'));
-
-const html = `<!doctype html><meta charset="utf-8"><style>
-@font-face{font-family:'Inter var';src:url(data:font/woff2;base64,${font.toString('base64')}) format('woff2');font-weight:100 900}
-${tokens}
-*{box-sizing:border-box;margin:0}
-body{width:1200px;height:630px;background:
-  radial-gradient(900px 450px at 78% 10%, var(--hardware-wash), transparent 62%), var(--ai-black);
-  font-family:'Inter var';color:var(--ai-txt);display:flex;flex-direction:column;
-  justify-content:space-between;padding:64px 72px;overflow:hidden}
-.mark{display:flex;align-items:center;gap:14px}
-.mark img{width:42px;height:42px}
-.mark span{font-size:24px;font-weight:700;letter-spacing:.14em;color:#fff}
-.mark b{color:var(--ai-gold);font-weight:700}
-h1{font-size:82px;line-height:.98;letter-spacing:-.035em;font-weight:700;color:#fff;max-width:16ch}
-h1 em{font-style:normal;color:var(--ai-gold)}
-.foot{display:flex;align-items:center;gap:18px;font-size:19px;font-weight:700;
-  letter-spacing:.16em;text-transform:uppercase;color:var(--ai-copper-txt)}
-.node{width:12px;height:12px;background:var(--ai-gold)}
-.rail{flex:1;height:1px;background:linear-gradient(90deg,var(--ai-copper),var(--ai-gold))}
-</style>
-<div class="mark"><img src="data:image/png;base64,${logo.toString('base64')}"><span>ANANTA <b>IONS</b></span></div>
-<h1>Engineering <em>intelligence</em> between silicon and the real world.</h1>
-<div class="foot"><span class="node"></span>Electronics &amp; embedded product engineering<span class="rail"></span></div>`;
-
-const b = await launchBrowser();
-const p = await b.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
-await p.setContent(html, { waitUntil: 'load' });
-await p.waitForTimeout(400);
-await writeFile(resolve(ROOT, 'public/og-image.png'), await p.screenshot({ type: 'png' }));
-await b.close();
-console.log('og-image: public/og-image.png');
+import { launchBrowser } from './browser.mjs';
+const b64 = async (p) => (await readFile(p)).toString('base64');
+const img = await b64('public/world/hd0.webp'); const font = await b64('public/fonts/jost-latin-var.woff2');
+const b = await launchBrowser(); const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
+await p.setContent(`<style>@font-face{font-family:J;src:url(data:font/woff2;base64,${font});font-weight:100 900}
+*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#080808;font-family:J;color:#fff;position:relative;overflow:hidden}
+img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+i{position:absolute;inset:0;background:linear-gradient(to right,#080808 8%,rgba(8,8,8,.72) 40%,transparent 68%),linear-gradient(to top,#080808,transparent 30%)}
+div{position:absolute;left:64px;top:56px;display:flex;align-items:center;gap:14px;font-size:34px;font-weight:500;letter-spacing:.075em}
+h1{position:absolute;left:64px;bottom:118px;font-size:82px;line-height:.98;font-weight:400;letter-spacing:-.02em;width:600px}
+p{position:absolute;left:64px;bottom:58px;font-size:27px;color:#D8D0C6}</style>
+<img src="data:image/webp;base64,${img}"><i></i>
+<div><svg width="62" height="62" viewBox="18 18 64 64"><path d="M60.99 26.44 A26 26 0 1 0 73.56 39.01" fill="none" stroke="#B86B43" stroke-width="10"/><circle cx="68.38" cy="31.62" r="5.6" fill="#D4AF37"/></svg>ANANTA IONS</div>
+<h1>Engineering beyond the ordinary.</h1><p>Technology, engineering and innovation. Made in India.</p>`);
+await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
+await writeFile('public/og-image.jpg', await p.screenshot({ type: 'jpeg', quality: 86 })); await b.close(); console.log('og-image written');

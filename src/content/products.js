@@ -45,6 +45,6 @@ export const platform = [
 
 export const roadmap = [
   ['Now', 'Building and testing the first full-size board.'],
-  ['Next', 'Pilot installations at schools and colleges in Jaipur.'],
+  ['Next', 'Pilot installations at schools and colleges.'],
   ['Then', 'Wider rollout, with all boards on a campus showing content in sync.'],
 ];

@@ -1,36 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { path } from '../lib/paths.js';
-import ThemeToggle from './ThemeToggle.jsx';
 import Icon from './Icon.jsx';
 import Mark from './Mark.jsx';
 import Button from './Button.jsx';
 import QuoteBasket from './QuoteBasket.jsx';
-import { nav, primaryCta, site } from '../content/site.js';
+import { nav, primaryCta } from '../content/site.js';
+import { divisions } from '../content/divisions.js';
 
-function Wordmark() {
-  return (
-    <a className="wordmark" href={path('/')}>
-      <Mark size={30} className="wordmark__mark" />
-      <span className="wordmark__text">
-        ANANTA <span className="wordmark__accent">IONS</span>
-      </span>
-      <span className="visually-hidden">— {site.discipline}, home</span>
-    </a>
-  );
-}
-
-/* The nav item whose href is the longest prefix of the current route wins,
-   so /displays/templates/ lights up "Design studio", not "Displays". */
-const isActive = (current, href) => {
-  if (!current || href === '/' || !current.startsWith(href)) return current === href;
-  return !nav.some((n) => n.href !== href && n.href.length > href.length && current.startsWith(n.href));
-};
-
-export default function Masthead({ current }) {
+/* One menu for every width. On a wide screen the header also shows the main
+   links; "Divisions" opens a picture menu of the six. */
+export default function Masthead({ current = '' }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const toggleRef = useRef(null);
-  const panelRef = useRef(null);
+  const btn = useRef(null);
+  const from = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -39,85 +22,60 @@ export default function Masthead({ current }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Escape closes the panel and returns focus to the control that opened it —
-  // the disclosure pattern, so keyboard users are never stranded inside it.
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e) => {
-      if (e.key === 'Escape') { setOpen(false); toggleRef.current?.focus(); }
-    };
+    if (!open) return undefined;
+    document.documentElement.classList.add('has-menu');
+    const onKey = (e) => { if (e.key === 'Escape') { setOpen(false); from.current?.focus(); } };
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    return () => { document.documentElement.classList.remove('has-menu'); document.removeEventListener('keydown', onKey); };
   }, [open]);
 
+  const toggle = (e) => { from.current = e.currentTarget; setOpen((v) => !v); };
+  const inDivision = divisions.some((d) => current.startsWith(d.route) && !nav.some((n) => n.href === d.route));
+  const shop = current.startsWith('/shop/');
+
   return (
-    <header className={`masthead${scrolled ? ' is-scrolled' : ''}`}>
-      <div className="masthead__inner container">
-        <Wordmark />
-
-        <nav className="masthead__nav" aria-label="Primary">
-          <ul className="masthead__list">
-            {nav.map((item) => {
-              const active = isActive(current, item.href);
-              return (
-                <li key={item.href}>
-                  <a
-                    className={`masthead__link${active ? ' is-active' : ''}`}
-                    data-dept={item.dept}
-                    href={path(item.href)}
-                    aria-current={active ? 'page' : undefined}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-
-        <div className="masthead__tools">
-          <ThemeToggle />
-          <QuoteBasket />
-          <div className="masthead__cta">
-            <Button href={path(primaryCta.href)} size="sm">{primaryCta.label}</Button>
-          </div>
-        </div>
-
-        <button
-          ref={toggleRef}
-          className="masthead__toggle"
-          aria-expanded={open}
-          aria-controls="masthead-panel"
-          onClick={() => setOpen((v) => !v)}
-        >
-          <Icon name={open ? 'close' : 'menu'} size={22} />
-          <span className="visually-hidden">{open ? 'Close menu' : 'Open menu'}</span>
-        </button>
-      </div>
-
-      <div
-        id="masthead-panel"
-        ref={panelRef}
-        className="masthead__panel"
-        hidden={!open}
-      >
-        <ul className="masthead__panel-list container">
-          {nav.map((item) => (
-            <li key={item.href}>
-              <a
-                className="masthead__panel-link"
-                href={path(item.href)}
-                aria-current={isActive(current, item.href) ? 'page' : undefined}
-              >
-                <span>{item.label}</span>
-                <Icon name="arrow" size={18} />
-              </a>
-            </li>
+    <header className={`masthead${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}>
+      <div className="masthead__inner">
+        <a className="wordmark" href={path('/')} aria-label="ANANTA IONS, home">
+          <Mark size={34} />
+          <span>ANANTA IONS</span>
+        </a>
+        <nav className="masthead__nav" aria-label="Main">
+          <button type="button" className={`masthead__link${inDivision ? ' is-active' : ''}`} aria-expanded={open} aria-controls="site-menu" onClick={toggle}>
+            Divisions
+          </button>
+          {nav.map((n) => (
+            <a key={n.href} className={`masthead__link${current.startsWith(n.href) ? ' is-active' : ''}`} href={path(n.href)} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a>
           ))}
-          <li className="masthead__panel-cta">
-            <Button href={path(primaryCta.href)} size="lg">{primaryCta.label}</Button>
-          </li>
-        </ul>
+        </nav>
+        <div className="masthead__tools">
+          {shop ? <QuoteBasket /> : null}
+          <Button href={path(primaryCta.href)} size="sm" className="masthead__cta">{primaryCta.label}</Button>
+          <button type="button" ref={btn} className="masthead__toggle" aria-expanded={open} aria-controls="site-menu" onClick={toggle}>
+            <Icon name={open ? 'close' : 'menu'} size={24} />
+            <span className="visually-hidden">{open ? 'Close menu' : 'Open menu'}</span>
+          </button>
+        </div>
+      </div>
+      <div className="menu" id="site-menu" hidden={!open}>
+        <div className="menu__inner">
+          <ul className="menu__divisions">
+            {divisions.map((d) => (
+              <li key={d.id}>
+                <a href={path(d.route)} aria-current={current.startsWith(d.route) ? 'page' : undefined}>
+                  {open ? <img src={path(`/world/p_${d.id}.webp`)} alt="" width="360" height="360" /> : null}
+                  <span>{d.short}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <ul className="menu__more">
+            {[...nav, { label: 'College projects', href: '/college-projects/' }, { label: 'Journal', href: '/journal/' }, { label: 'Contact', href: '/start/' }].map((n) => (
+              <li key={n.href}><a href={path(n.href)} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a></li>
+            ))}
+          </ul>
+        </div>
       </div>
     </header>
   );

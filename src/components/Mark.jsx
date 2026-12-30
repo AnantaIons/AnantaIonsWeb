@@ -21,11 +21,11 @@ export default function Mark({ size = 28, className = '' }) {
       <path
         d="M60.99 26.44 A26 26 0 1 0 73.56 39.01"
         fill="none"
-        stroke="var(--ai-copper, #c66a25)"
+        stroke="var(--mark-ring, #B86B43)"
         strokeWidth="10"
         strokeLinecap="butt"
       />
-      <circle cx="68.38" cy="31.62" r="5.6" fill="var(--ai-ivory, #f3e1ad)" />
+      <circle cx="68.38" cy="31.62" r="5.6" fill="var(--mark-ion, #D4AF37)" />
     </svg>
   );
 }

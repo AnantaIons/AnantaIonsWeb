@@ -1,7 +1,7 @@
 /* What is inside an Ananta board — an exploded view, three layers pulled
    apart. Generic parts only. Numbers match the list beside the drawing. */
 const Dot = ({ x, y, n }) => (
-  <g className="anat__dot"><circle cx={x} cy={y} r="13" /><text x={x} y={y + 4.5} textAnchor="middle">{n}</text></g>
+  <g className="anat__dot"><circle cx={x} cy={y} r="13" /><text x={x} y={Number(y) + 4.5} textAnchor="middle">{n}</text></g>
 );
 
 export const ANATOMY = [
@@ -18,7 +18,7 @@ export default function BoardAnatomy() {
   const panels = [];
   for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) panels.push(<rect key={`${r}-${c}`} x={c * 64} y={r * 32} width="64" height="32" className="anat__panel" />);
   return (
-    <svg className="anat" viewBox="0 0 560 420" role="img" aria-label="Exploded view of an Ananta LED board: LED panels, controller and power, frame and back">
+    <svg className="anat" viewBox="0 0 580 446" role="img" aria-label="Exploded view of an Ananta LED board: LED panels, controller and power, frame and back">
       <defs>
         <pattern id="anat-led" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#3A1A00" /></pattern>
         <pattern id="anat-lit" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#FFA000" /></pattern>

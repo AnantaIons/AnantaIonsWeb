@@ -6,7 +6,7 @@
 
 import { ORIGIN } from './pages.js';
 import { path } from './paths.js';
-import { contact } from '../content/site.js';
+import { contact, site } from '../content/site.js';
 
 /* Absolute URL for an internal route, carrying the deploy prefix. Structured
    data is where a wrong URL travels furthest — it is what search engines and
@@ -23,13 +23,11 @@ export function organizationSchema() {
     name: 'ANANTA IONS',
     url: at('/'),
     logo: at('/logo.png'),
-    description:
-      'ANANTA IONS designs electronics and firmware for companies, startups and students in ' +
-      'Jaipur, and is building LED notice boards for campuses.',
-    slogan: 'Electronics, firmware and LED display systems, designed and built in Jaipur.',
+    description: site.description,
+    slogan: 'Engineering beyond the ordinary.',
     email: contact.email.value,
     telephone: contact.phone.value,
-    address: { '@type': 'PostalAddress', addressLocality: 'Jaipur', addressRegion: 'Rajasthan', addressCountry: 'IN' },
+    address: { '@type': 'PostalAddress', addressCountry: 'IN' },
     sameAs: [contact.github.value],
     contactPoint: {
       '@type': 'ContactPoint',
@@ -41,9 +39,9 @@ export function organizationSchema() {
     knowsAbout: [
       'Embedded systems engineering', 'Firmware development', 'Electronics design',
       'Printed circuit board bring-up', 'Real-time operating systems',
-      'Bluetooth Low Energy', 'LoRa', 'Wi-SUN', 'CAN bus', 'RS-485',
-      'Edge AI', 'TinyML', 'Digital signal processing', 'Energy metrology',
-      'Industrial IoT', 'Embedded displays',
+      'Bluetooth Low Energy', 'LoRa', 'CAN bus', 'RS-485',
+      'Industrial IoT', 'LED displays', 'Display controllers', 'Web development',
+      'Product design', 'Interface design',
     ],
   };
 }
@@ -81,7 +79,7 @@ export function servicesSchema(capabilities) {
     serviceType: c.label,
     description: c.what,
     provider: { '@id': ORG_ID },
-    areaServed: 'Jaipur, Rajasthan, India',
+    areaServed: 'India',
   }));
 }
 

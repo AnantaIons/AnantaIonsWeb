@@ -5,6 +5,7 @@ import Icon from '../components/Icon.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { Section, SectionHead, PageHero, CtaStrip } from '../components/Ui.jsx';
 import { path } from '../lib/paths.js';
+import { divisionById } from '../content/divisions.js';
 import { waLink } from '../lib/wa.js';
 import { addToBasket } from '../lib/basket.js';
 import { categories, products, kits, productById } from '../content/catalogue.js';
@@ -13,7 +14,7 @@ const ORDER_STEPS = [
   ['Build your list', 'Add parts or a whole project kit to your quote list.'],
   ['Send it on WhatsApp', 'One message with every part and quantity.'],
   ['Get price and stock', 'We reply with today’s prices and what is available.'],
-  ['Confirm and collect', 'Nothing is ordered until you confirm. Pick up in Jaipur, or ask about delivery.'],
+  ['Confirm and collect', 'Nothing is ordered until you confirm. Ask us about pickup or delivery.'],
 ];
 
 function Kit({ k }) {
@@ -58,11 +59,9 @@ export default function Shop() {
 
   return (
     <Layout current="/shop/">
-      <PageHero
-        eyebrow="Ananta Components"
-        title={<>Parts for what you build, <span className="hl">chosen by engineers</span></>}
-        lede="LED display parts, development boards, microcontrollers and modules. Build a quote list, send it on WhatsApp, and we reply with today’s prices — plus help choosing the right part."
-      >
+      <PageHero name={divisionById.components.name} img="com" alt={divisionById.components.alt}
+        title="Parts chosen by engineers."
+        lede="LED display parts, development boards and modules. Build a list, send it on WhatsApp, and we reply with today’s prices.">
         <div className="btn-row">
           <Button href="#catalogue" size="lg">Explore components</Button>
           <Button href="#kits" variant="on-dark" size="lg">Shop by project</Button>

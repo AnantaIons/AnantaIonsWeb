@@ -8,11 +8,13 @@ import { contact } from '../content/site.js';
    presses send in their own app. A ?service= query preselects the service. */
 
 const SERVICES = [
-  { id: 'display', icon: 'display', label: 'LED display board', hint: 'Notice boards, signs, scrolling displays' },
-  { id: 'website', icon: 'globe', label: 'Website', hint: 'Business, shop, school or portfolio site' },
   { id: 'engineering', icon: 'cpu', label: 'Engineering', hint: 'Firmware, IoT, electronics, product development' },
-  { id: 'college', icon: 'book', label: 'College project', hint: 'Final-year, mini project, research help' },
+  { id: 'website', icon: 'globe', label: 'Website or app', hint: 'Website, web application or automation' },
+  { id: 'display', icon: 'display', label: 'LED display', hint: 'Shop sign, notice board, custom display' },
+  { id: 'design', icon: 'layers', label: 'Design', hint: 'Product, interface or brand' },
   { id: 'components', icon: 'chip', label: 'Components', hint: 'Parts or a complete project kit' },
+  { id: 'college', icon: 'book', label: 'College project', hint: 'Final-year, mini project, research help' },
+  { id: 'research', icon: 'network', label: 'Research or partnership', hint: 'Work with us on something new' },
 ];
 
 const DETAILS = {
@@ -22,13 +24,21 @@ const DETAILS = {
     { id: 'update', label: 'How do you want to change the message?', type: 'select', options: ['Not sure — advise me', 'From my phone', 'By SMS', 'Fixed message'] },
   ],
   website: [
-    { id: 'biz', label: 'What is the business?', type: 'text', placeholder: 'e.g. coaching centre in Jaipur' },
-    { id: 'kind', label: 'Type of website', type: 'select', options: ['Business / services', 'Online shop', 'School / coaching', 'Portfolio', 'Not sure'] },
+    { id: 'biz', label: 'What is the business?', type: 'text', placeholder: 'e.g. coaching centre in your city' },
+    { id: 'kind', label: 'Type of website', type: 'select', options: ['Business / services', 'Online shop', 'School / coaching', 'Portfolio', 'Web application', 'Not sure'] },
     { id: 'existing', label: 'Do you have a website now?', type: 'select', options: ['No', 'Yes — needs a redesign', 'Yes — needs changes'] },
   ],
   engineering: [
     { id: 'product', label: 'What should the product do?', type: 'text', placeholder: 'e.g. monitor a water tank and send alerts' },
     { id: 'stage', label: 'Where are you now?', type: 'select', options: ['Just an idea', 'Have a prototype', 'Have a product — needs fixes', 'Ready for production'] },
+  ],
+  design: [
+    { id: 'what', label: 'What needs designing?', type: 'select', options: ['A product', 'A website or app', 'A brand or logo', 'Something else'] },
+    { id: 'now', label: 'What do you have today?', type: 'text', placeholder: 'e.g. a working board, no enclosure' },
+  ],
+  research: [
+    { id: 'org', label: 'Organisation (if any)', type: 'text', placeholder: 'e.g. college, lab or company' },
+    { id: 'topic', label: 'What would you like to work on?', type: 'text', placeholder: 'e.g. display technology' },
   ],
   college: [
     { id: 'branch', label: 'Branch and year', type: 'text', placeholder: 'e.g. ECE, final year' },
@@ -51,7 +61,7 @@ export default function EnquiryWizard() {
   const [d, setD] = useState({});
   const [budget, setBudget] = useState('');
   const [time, setTime] = useState('');
-  const [who, setWho] = useState({ name: '', reach: '', city: 'Jaipur' });
+  const [who, setWho] = useState({ name: '', reach: '', city: '' });
   const [err, setErr] = useState('');
   const headRef = useRef(null);
   const first = useRef(true);
@@ -99,7 +109,7 @@ export default function EnquiryWizard() {
   };
 
   return (
-    <form className="wizard corner" onSubmit={(e) => { e.preventDefault(); if (step < 4) next(); else send('wa'); }} noValidate aria-labelledby="wizard-title">
+    <form className="wizard" onSubmit={(e) => { e.preventDefault(); if (step < 4) next(); else send('wa'); }} noValidate aria-labelledby="wizard-title">
       <div className="wizard__top">
         <h2 className="h-2" id="wizard-title">Start a project</h2>
         <ol className="wizard__progress" aria-label="Progress">

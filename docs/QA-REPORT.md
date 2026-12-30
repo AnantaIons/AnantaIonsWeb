@@ -1,6 +1,6 @@
 # ANANTA IONS — QA report
 
-Generated 2026-11-18T12:05:22.367Z by `npm run qa` against the production build in `dist/`.
+Generated 2026-12-30T07:42:11.318Z by `npm run qa` against the production build in `dist/`.
 
 ```
 ACCESSIBILITY, STRUCTURE & SEO
@@ -14,11 +14,116 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  every image has alt  0 missing
   PASS  skip link present
   PASS  html lang set
-  PASS  title present and <= 70 chars  63
-  PASS  meta description 70–200 chars  137
+  PASS  title present and <= 70 chars  45
+  PASS  meta description 70–200 chars  131
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/
   PASS  open graph complete
-  PASS  page advertises absolute URLs to verify  18
+  PASS  page advertises absolute URLs to verify  20
+  PASS  every advertised URL resolves
+  PASS  JSON-LD graph present
+  PASS  no console errors
+  PASS  no duplicate ids
+  PASS  no illegible SVG type
+  PASS  skip link is focusable
+
+ /universe/
+  PASS  axe (desktop)
+  PASS  axe (390px)
+  PASS  exactly one h1  found 1
+  PASS  heading levels never skip
+  PASS  landmarks present
+  PASS  every image has alt  0 missing
+  PASS  skip link present
+  PASS  html lang set
+  PASS  title present and <= 70 chars  57
+  PASS  meta description 70–200 chars  150
+  PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/universe/
+  PASS  open graph complete
+  PASS  page advertises absolute URLs to verify  9
+  PASS  every advertised URL resolves
+  PASS  JSON-LD graph present
+  PASS  no console errors
+  PASS  no duplicate ids
+  PASS  no illegible SVG type
+  PASS  skip link is focusable
+
+ /about/
+  PASS  axe (desktop)
+  PASS  axe (390px)
+  PASS  exactly one h1  found 1
+  PASS  heading levels never skip
+  PASS  landmarks present
+  PASS  every image has alt  0 missing
+  PASS  skip link present
+  PASS  html lang set
+  PASS  title present and <= 70 chars  50
+  PASS  meta description 70–200 chars  153
+  PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/about/
+  PASS  open graph complete
+  PASS  page advertises absolute URLs to verify  9
+  PASS  every advertised URL resolves
+  PASS  JSON-LD graph present
+  PASS  no console errors
+  PASS  no duplicate ids
+  PASS  no illegible SVG type
+  PASS  skip link is focusable
+
+ /design-studio/
+  PASS  axe (desktop)
+  PASS  axe (390px)
+  PASS  exactly one h1  found 1
+  PASS  heading levels never skip
+  PASS  landmarks present
+  PASS  every image has alt  0 missing
+  PASS  skip link present
+  PASS  html lang set
+  PASS  title present and <= 70 chars  57
+  PASS  meta description 70–200 chars  110
+  PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/design-studio/
+  PASS  open graph complete
+  PASS  page advertises absolute URLs to verify  9
+  PASS  every advertised URL resolves
+  PASS  JSON-LD graph present
+  PASS  no console errors
+  PASS  no duplicate ids
+  PASS  no illegible SVG type
+  PASS  skip link is focusable
+
+ /research/
+  PASS  axe (desktop)
+  PASS  axe (390px)
+  PASS  exactly one h1  found 1
+  PASS  heading levels never skip
+  PASS  landmarks present
+  PASS  every image has alt  0 missing
+  PASS  skip link present
+  PASS  html lang set
+  PASS  title present and <= 70 chars  59
+  PASS  meta description 70–200 chars  139
+  PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/research/
+  PASS  open graph complete
+  PASS  page advertises absolute URLs to verify  9
+  PASS  every advertised URL resolves
+  PASS  JSON-LD graph present
+  PASS  no console errors
+  PASS  no duplicate ids
+  PASS  no illegible SVG type
+  PASS  skip link is focusable
+
+ /projects/
+  PASS  axe (desktop)
+  PASS  axe (390px)
+  PASS  exactly one h1  found 1
+  PASS  heading levels never skip
+  PASS  landmarks present
+  PASS  every image has alt  0 missing
+  PASS  skip link present
+  PASS  html lang set
+  PASS  title present and <= 70 chars  42
+  PASS  meta description 70–200 chars  146
+  PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/projects/
+  PASS  open graph complete
+  PASS  page advertises absolute URLs to verify  9
   PASS  every advertised URL resolves
   PASS  JSON-LD graph present
   PASS  no console errors
@@ -35,7 +140,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  every image has alt  0 missing
   PASS  skip link present
   PASS  html lang set
-  PASS  title present and <= 70 chars  58
+  PASS  title present and <= 70 chars  47
   PASS  meta description 70–200 chars  133
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/displays/
   PASS  open graph complete
@@ -78,7 +183,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  skip link present
   PASS  html lang set
   PASS  title present and <= 70 chars  63
-  PASS  meta description 70–200 chars  153
+  PASS  meta description 70–200 chars  156
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/engineering/
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  9
@@ -110,7 +215,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  no illegible SVG type
   PASS  skip link is focusable
 
- /websites/
+ /digital/
   PASS  axe (desktop)
   PASS  axe (390px)
   PASS  exactly one h1  found 1
@@ -119,9 +224,9 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  every image has alt  0 missing
   PASS  skip link present
   PASS  html lang set
-  PASS  title present and <= 70 chars  62
-  PASS  meta description 70–200 chars  121
-  PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/websites/
+  PASS  title present and <= 70 chars  63
+  PASS  meta description 70–200 chars  111
+  PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/digital/
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  9
   PASS  every advertised URL resolves
@@ -141,7 +246,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  skip link present
   PASS  html lang set
   PASS  title present and <= 70 chars  63
-  PASS  meta description 70–200 chars  122
+  PASS  meta description 70–200 chars  114
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/college-projects/
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  9
@@ -162,7 +267,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  skip link present
   PASS  html lang set
   PASS  title present and <= 70 chars  58
-  PASS  meta description 70–200 chars  115
+  PASS  meta description 70–200 chars  117
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/shop/
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  9
@@ -183,7 +288,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  skip link present
   PASS  html lang set
   PASS  title present and <= 70 chars  21
-  PASS  meta description 70–200 chars  119
+  PASS  meta description 70–200 chars  109
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/start/
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  8
@@ -225,7 +330,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  skip link present
   PASS  html lang set
   PASS  title present and <= 70 chars  50
-  PASS  meta description 70–200 chars  137
+  PASS  meta description 70–200 chars  132
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/shop/p10-led-module/
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  9
@@ -246,7 +351,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  skip link present
   PASS  html lang set
   PASS  title present and <= 70 chars  58
-  PASS  meta description 70–200 chars  121
+  PASS  meta description 70–200 chars  116
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/shop/smps-5v/
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  9
@@ -267,7 +372,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  skip link present
   PASS  html lang set
   PASS  title present and <= 70 chars  62
-  PASS  meta description 70–200 chars  123
+  PASS  meta description 70–200 chars  118
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/shop/panel-cables/
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  9
@@ -288,7 +393,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  skip link present
   PASS  html lang set
   PASS  title present and <= 70 chars  60
-  PASS  meta description 70–200 chars  132
+  PASS  meta description 70–200 chars  127
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/shop/led-board-complete/
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  9
@@ -309,7 +414,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  skip link present
   PASS  html lang set
   PASS  title present and <= 70 chars  43
-  PASS  meta description 70–200 chars  131
+  PASS  meta description 70–200 chars  126
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/shop/esp32-devkit/
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  9
@@ -330,7 +435,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  skip link present
   PASS  html lang set
   PASS  title present and <= 70 chars  31
-  PASS  meta description 70–200 chars  134
+  PASS  meta description 70–200 chars  129
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/shop/arduino-uno/
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  9
@@ -351,7 +456,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  skip link present
   PASS  html lang set
   PASS  title present and <= 70 chars  32
-  PASS  meta description 70–200 chars  136
+  PASS  meta description 70–200 chars  131
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/shop/arduino-mega/
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  9
@@ -372,7 +477,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  skip link present
   PASS  html lang set
   PASS  title present and <= 70 chars  28
-  PASS  meta description 70–200 chars  127
+  PASS  meta description 70–200 chars  122
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/shop/attiny85/
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  9
@@ -393,7 +498,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  skip link present
   PASS  html lang set
   PASS  title present and <= 70 chars  37
-  PASS  meta description 70–200 chars  125
+  PASS  meta description 70–200 chars  120
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/shop/sim800-gsm/
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  9
@@ -414,7 +519,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  skip link present
   PASS  html lang set
   PASS  title present and <= 70 chars  32
-  PASS  meta description 70–200 chars  129
+  PASS  meta description 70–200 chars  124
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/shop/relay-module/
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  9
@@ -489,15 +594,19 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  skip link is focusable
 
 DEEP LINKS
-  PASS  /displays/templates/#try lands on target  top 72
-  PASS  /displays/templates/#studio lands on target  top 72
-  PASS  /displays/#order lands on target  top 72
-  PASS  /displays/#pricing lands on target  top 72
-  PASS  /college-projects/#offer lands on target  top 72
-  PASS  /shop/#catalogue lands on target  top 72
-  PASS  /start/#contact lands on target  top 72
-  PASS  /college-projects/#gsm-remote-controller lands on target  top 72
-  PASS  /#studio lands on target  top 72
+  PASS  /displays/templates/#try lands on target  top 88
+  PASS  /displays/templates/#studio lands on target  top 88
+  PASS  /displays/#order lands on target  top 88
+  PASS  /displays/#pricing lands on target  top 88
+  PASS  /college-projects/#offer lands on target  top 88
+  PASS  /shop/#catalogue lands on target  top 88
+  PASS  /start/#contact lands on target  top 88
+  PASS  /college-projects/#gsm-remote-controller lands on target  top 88
+  PASS  /#capabilities lands on target  top 88
+  PASS  /#labs lands on target  top 88
+  PASS  /projects/#gsm-sms-notice-board lands on target  top 88
+  PASS  /research/#quantum lands on target  top 88
+  PASS  /digital/#experience lands on target  top 88
 
 RESPONSIVE
   PASS  360px
@@ -511,35 +620,40 @@ RESPONSIVE
   PASS  1920px
 
 WITHOUT JAVASCRIPT
-  PASS  / readable without JS  4504 chars (min 500), 0 hidden
-  PASS  /displays/ readable without JS  6967 chars (min 500), 0 hidden
-  PASS  /displays/templates/ readable without JS  3756 chars (min 500), 0 hidden
-  PASS  /engineering/ readable without JS  3290 chars (min 500), 0 hidden
-  PASS  /journal/ readable without JS  761 chars (min 500), 0 hidden
-  PASS  /websites/ readable without JS  3019 chars (min 500), 0 hidden
-  PASS  /college-projects/ readable without JS  2179 chars (min 500), 0 hidden
-  PASS  /shop/ readable without JS  4190 chars (min 500), 0 hidden
-  PASS  /start/ readable without JS  755 chars (min 500), 0 hidden
-  PASS  /404.html readable without JS  302 chars (min 200), 0 hidden
-  PASS  /shop/p10-led-module/ readable without JS  1564 chars (min 500), 0 hidden
-  PASS  /shop/smps-5v/ readable without JS  1467 chars (min 500), 0 hidden
-  PASS  /shop/panel-cables/ readable without JS  1484 chars (min 500), 0 hidden
-  PASS  /shop/led-board-complete/ readable without JS  1266 chars (min 500), 0 hidden
-  PASS  /shop/esp32-devkit/ readable without JS  1247 chars (min 500), 0 hidden
-  PASS  /shop/arduino-uno/ readable without JS  908 chars (min 500), 0 hidden
-  PASS  /shop/arduino-mega/ readable without JS  1079 chars (min 500), 0 hidden
-  PASS  /shop/attiny85/ readable without JS  689 chars (min 500), 0 hidden
-  PASS  /shop/sim800-gsm/ readable without JS  857 chars (min 500), 0 hidden
-  PASS  /shop/relay-module/ readable without JS  800 chars (min 500), 0 hidden
+  PASS  / readable without JS  4351 chars (min 500), 0 hidden
+  PASS  /universe/ readable without JS  2796 chars (min 500), 0 hidden
+  PASS  /about/ readable without JS  1599 chars (min 500), 0 hidden
+  PASS  /design-studio/ readable without JS  1478 chars (min 500), 0 hidden
+  PASS  /research/ readable without JS  1813 chars (min 500), 0 hidden
+  PASS  /projects/ readable without JS  3481 chars (min 500), 0 hidden
+  PASS  /displays/ readable without JS  5727 chars (min 500), 0 hidden
+  PASS  /displays/templates/ readable without JS  3247 chars (min 500), 0 hidden
+  PASS  /engineering/ readable without JS  2441 chars (min 500), 0 hidden
+  PASS  /journal/ readable without JS  746 chars (min 500), 0 hidden
+  PASS  /digital/ readable without JS  2428 chars (min 500), 0 hidden
+  PASS  /college-projects/ readable without JS  2584 chars (min 500), 0 hidden
+  PASS  /shop/ readable without JS  4046 chars (min 500), 0 hidden
+  PASS  /start/ readable without JS  806 chars (min 500), 0 hidden
+  PASS  /404.html readable without JS  602 chars (min 200), 0 hidden
+  PASS  /shop/p10-led-module/ readable without JS  1530 chars (min 500), 0 hidden
+  PASS  /shop/smps-5v/ readable without JS  1433 chars (min 500), 0 hidden
+  PASS  /shop/panel-cables/ readable without JS  1450 chars (min 500), 0 hidden
+  PASS  /shop/led-board-complete/ readable without JS  1240 chars (min 500), 0 hidden
+  PASS  /shop/esp32-devkit/ readable without JS  1212 chars (min 500), 0 hidden
+  PASS  /shop/arduino-uno/ readable without JS  881 chars (min 500), 0 hidden
+  PASS  /shop/arduino-mega/ readable without JS  1044 chars (min 500), 0 hidden
+  PASS  /shop/attiny85/ readable without JS  664 chars (min 500), 0 hidden
+  PASS  /shop/sim800-gsm/ readable without JS  835 chars (min 500), 0 hidden
+  PASS  /shop/relay-module/ readable without JS  784 chars (min 500), 0 hidden
   PASS  /journal/led-board-size-guide/ readable without JS  2121 chars (min 500), 0 hidden
   PASS  /journal/esp32-or-arduino-uno/ readable without JS  1658 chars (min 500), 0 hidden
   PASS  /journal/small-business-website-checklist/ readable without JS  1588 chars (min 500), 0 hidden
 
 WEIGHT
-  PASS  weight budget found assets to measure  7 files
-  PASS  both JS and CSS were measured  js 86018 B, css 89710 B
-  PASS  first-load JS under 120 kB  84.0 kB
-  PASS  CSS under 90 kB  87.6 kB
+  PASS  weight budget found assets to measure  11 files
+  PASS  both JS and CSS were measured  js 90850 B, css 79837 B
+  PASS  first-load JS under 120 kB  88.7 kB
+  PASS  CSS under 96 kB  78.0 kB
 
 CONTENT INTEGRITY  (reported, does not fail the build)
 

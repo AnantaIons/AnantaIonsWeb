@@ -96,7 +96,7 @@ This file is for AI agents and assistants. Every page of the website is also ava
 - WhatsApp: https://wa.me/${contact.whatsapp.value}
 - Email: ${contact.email.value}
 - Enquiry page: ${at('/start/')}
-- Shipping: across India. Installation available in Jaipur.
+- Shipping: across India. Ask about installation in your city.
 
 ## Ready-made boards (fixed price, before GST)
 

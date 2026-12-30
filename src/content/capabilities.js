@@ -1,35 +1,13 @@
+import { divisions } from './divisions.js';
 /* ============================================================================
-   What ANANTA IONS offers — four areas, LED displays first.
-   Each entry drives a home-page card, a nav item, and a schema.org Service.
+   What ANANTA IONS offers. The six divisions come from divisions.js; each one
+   is also a schema.org Service.
    ========================================================================= */
 
-export const capabilities = [
-  {
-    id: 'displays', route: '/displays/', icon: 'display', label: 'LED Display Systems',
-    short: 'LED displays',
-    what: 'Custom LED notice boards and scrolling displays for schools, colleges, shops and offices — updated over Wi-Fi or by SMS.',
-  },
-  {
-    id: 'websites', route: '/websites/', icon: 'layers', label: 'Websites',
-    short: 'Websites',
-    what: 'Fast, mobile-friendly websites for shops, schools, coaching centres and small businesses, with a WhatsApp button built in.',
-  },
-  {
-    id: 'engineering', route: '/engineering/', icon: 'cpu', label: 'Embedded Engineering',
-    short: 'Engineering',
-    what: 'Firmware, IoT connectivity, electronics and product development for businesses and startups.',
-  },
-  {
-    id: 'college-projects', route: '/college-projects/', icon: 'book', label: 'College Projects',
-    short: 'College projects',
-    what: 'Final-year and mini projects in electronics, embedded, IoT and LED displays — working hardware, code and viva support.',
-  },
-  {
-    id: 'shop', route: '/shop/', icon: 'chip', label: 'Electronic Components',
-    short: 'Components',
-    what: 'P10 LED modules, power supplies, microcontroller boards and modules. Order on WhatsApp, collect in Jaipur.',
-  },
-];
+export const capabilities = divisions.map((d) => ({
+  id: d.id, route: d.route, label: d.name, short: d.short,
+  what: `${d.line} ${d.items.join(', ')}.`,
+}));
 
 /* ---------------------------------------------------------------------------
    LED displays — what we make. Statuses are real; nothing here claims

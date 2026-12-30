@@ -1,77 +1,129 @@
 import Layout from '../components/Layout.jsx';
-import Icon from '../components/Icon.jsx';
-import HeroScenes from '../components/HeroScenes.jsx';
-import BoardSeries from '../components/BoardSeries.jsx';
-import BoardAnatomy, { ANATOMY } from '../components/BoardAnatomy.jsx';
-import { FROM_PRICE, inr } from '../content/pricing.js';
-import { contact } from '../content/site.js';
+import Opening from '../components/Opening.jsx';
+import LedDemo from '../components/LedDemo.jsx';
+import ProjectRow from '../components/ProjectRow.jsx';
+import StageRing from '../components/StageRing.jsx';
+import { Trace } from '../components/Ui.jsx';
 import { path } from '../lib/paths.js';
 import { waLink } from '../lib/wa.js';
+import { divisions } from '../content/divisions.js';
+import { projects } from '../content/projects.js';
+import { programmes } from '../content/research.js';
+import { contact } from '../content/site.js';
+import { APPROACH } from '../content/approach.js';
 
-const ASK = 'Hello ANANTA IONS, I want an LED display board for my shop.';
-const tel = `tel:${contact.phone.value.replace(/\s/g, '')}`;
+const WHY = [
+  ['One team for the whole product', 'The people who design the board also write its firmware, its app and its website. Nothing gets lost between suppliers.'],
+  ['You see the design before we build', 'You approve the design and the written price first. No surprises halfway through.'],
+  ['We test like it will be abused', 'Power cuts, weak networks and wrong wiring are part of our testing.'],
+  ['We build our own products too', 'What we learn on our own boards goes into yours.'],
+];
+
+const PARTNERS = [
+  ['Businesses', 'Bring a product idea or a process that needs fixing. We design it, build it and hand it over.', 'Start a project', '/start/'],
+  ['Startups', 'Get from idea to a working prototype you can show to customers and investors.', 'Talk about a prototype', '/start/?service=engineering'],
+  ['Colleges and students', 'Final-year projects with working hardware and code. Students get 10% off.', 'College projects', '/college-projects/'],
+  ['Researchers', 'Work with us on displays, waste sorting or a language for quantum computing.', 'See our research', '/research/'],
+];
 
 export default function Home() {
+  const lead = programmes[0];
   return (
     <Layout current="/">
-      <section className="p-hero" aria-labelledby="hero-title">
+      <Opening />
+
+      <section className="caps" id="capabilities" aria-labelledby="caps-title">
+        <div className="container"><h2 className="d-2" id="caps-title">What we can build for you</h2></div>
+        <ul className="plates">
+          {divisions.map((d) => (
+            <li key={d.id} className={`plate plate--${d.id}`}>
+              <a href={path(d.route)}>
+                <img src={path(`/world/s_${d.img}.webp`)} alt={d.alt} width="1400" height="1050" loading="lazy" />
+                <span className="plate__copy">
+                  <span className="plate__name">{d.name}</span>
+                  <span className="plate__line">{d.line}</span>
+                  <span className="plate__items">{d.items.map((i) => <span key={i}>{i}</span>)}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="section labs" id="labs" aria-labelledby="labs-title">
         <div className="container">
-          <h1 className="p-hero__title" id="hero-title">Light up your shop.</h1>
-          <p className="p-hero__sub">LED display boards from {inr(FROM_PRICE)}. Made in India.</p>
-          <div className="p-hero__cta">
-            <a className="p-btn p-btn--red" href="#boards">See boards</a>
-            <a className="p-btn p-btn--ghost" href={waLink(ASK)} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /> WhatsApp<span className="visually-hidden"> (opens in a new tab)</span></a>
+          <div className="labs__head">
+            <h2 className="d-2" id="labs-title">Inside Ananta Labs</h2>
+            <p className="lede">What we have built and what is on the bench now. The ring shows how far each one has really got.</p>
           </div>
-          <div className="p-hero__stage"><HeroScenes /></div>
+          <ul className="prows">{projects.map((p) => <ProjectRow key={p.id} p={p} />)}</ul>
+          <div className="labs__demo">
+            <div>
+              <h3 className="h-1">Type something. See it on a board.</h3>
+              <p className="lede">This is how our LED boards draw text: 32 by 16 lights on every panel, one column at a time.</p>
+            </div>
+            <LedDemo />
+          </div>
         </div>
       </section>
 
-      <section className="p-pitch" aria-labelledby="pitch-title">
-        <div className="container">
-          <h2 className="p-pitch__line" id="pitch-title">Printed boards disappear after 7 pm. <span>LED boards keep selling.</span></h2>
-          <p className="p-pitch__sub">Change today’s offer from your phone in a minute.</p>
-        </div>
-      </section>
-
-      <section className="p-sec" id="boards" aria-labelledby="boards-title">
-        <div className="container">
-          <h2 className="p-h2" id="boards-title">Pick your board.</h2>
-          <BoardSeries />
-        </div>
-      </section>
-
-      <section className="p-sec p-sec--soft" id="inside" aria-labelledby="inside-title">
-        <div className="container p-inside">
+      <section className="section section--soft res" aria-labelledby="res-title">
+        <div className="container res__grid">
+          <figure className="res__fig">
+            <img src={path(lead.img)} alt={lead.alt} width="1200" height="800" loading="lazy" />
+            <figcaption>Chakra Home. AI-generated concept image.</figcaption>
+          </figure>
           <div>
-            <h2 className="p-h2 p-h2--left" id="inside-title">Everything inside.</h2>
-            <ol className="p-parts">
-              {ANATOMY.map(([t]) => <li key={t}>{t}</li>)}
-            </ol>
-            <p className="p-made"><span className="p-made__flag" aria-hidden="true"><i /><i /><i /></span> Made in India. Built for quality.</p>
+            <h2 className="d-3" id="res-title">Research that may take years</h2>
+            <ul className="res__list">
+              {programmes.map((r) => (
+                <li key={r.id}>
+                  <StageRing level={r.level} status={r.status} size={44} showLabel={false} />
+                  <div><h3 className="h-3">{r.title}</h3><p>{r.line}</p><span className="res__stage">{r.status}</span></div>
+                </li>
+              ))}
+            </ul>
+            <a className="btn btn--line" href={path('/research/')}>Go to Ananta Research</a>
           </div>
-          <BoardAnatomy />
         </div>
       </section>
 
-      <section className="p-sec p-promise" aria-label="Our promise">
+      <section className="section" aria-labelledby="how-title">
         <div className="container">
-          <ul className="p-promise__list">
-            <li><strong>Free</strong><span>design preview</span></li>
-            <li><strong>50%</strong><span>paid after installation</span></li>
-            <li><strong>Warranty</strong><span>on every part</span></li>
-            <li><strong>Jaipur</strong><span>tested before delivery</span></li>
+          <h2 className="d-2" id="how-title">How we engineer</h2>
+          <Trace steps={APPROACH} />
+        </div>
+      </section>
+
+      <section className="section why" aria-labelledby="why-title">
+        <div className="container why__grid">
+          <h2 className="d-2" id="why-title">Why work with ANANTA IONS</h2>
+          <dl>{WHY.map(([t, b]) => <div key={t}><dt>{t}</dt><dd>{b}</dd></div>)}</dl>
+        </div>
+      </section>
+
+      <section className="section section--soft" id="partners" aria-labelledby="part-title">
+        <div className="container">
+          <h2 className="d-2" id="part-title">Build it with us</h2>
+          <ul className="partners">
+            {PARTNERS.map(([t, b, l, h]) => (
+              <li key={t}><h3 className="h-2">{t}</h3><p>{b}</p><a className="link-more" href={path(h)}>{l}</a></li>
+            ))}
           </ul>
         </div>
       </section>
 
-      <section className="p-sec p-final" aria-labelledby="ready-title">
+      <section className="cta cta--home" aria-labelledby="cta-title">
+        <picture>
+          <source media="(max-aspect-ratio: 9/10)" srcSet={path('/world/hm0.webp')} />
+          <img className="cta__img" src={path('/world/hd0.webp')} alt="" width="1920" height="1080" loading="lazy" />
+        </picture>
         <div className="container">
-          <h2 className="p-h2" id="ready-title">Ready to be seen?</h2>
-          <div className="p-hero__cta">
-            <a className="p-btn p-btn--red" href={waLink(ASK)} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /> Talk on WhatsApp<span className="visually-hidden"> (opens in a new tab)</span></a>
-            <a className="p-btn p-btn--ghost" href={tel}><Icon name="phone" size={18} /> Call</a>
+          <h2 className="d-1" id="cta-title">Tell us what you want to exist.</h2>
+          <div className="btn-row">
+            <a className="btn btn--primary btn--lg" href={path('/start/')}>Start a project</a>
+            <a className="btn btn--line btn--lg" href={waLink('Hello ANANTA IONS, ')} target="_blank" rel="noopener noreferrer">WhatsApp {contact.phone.value}<span className="visually-hidden"> (opens in a new tab)</span></a>
           </div>
-          <p className="p-also"><a href={path('/websites/')}>Websites</a><a href={path('/engineering/')}>Engineering</a><a href={path('/shop/')}>Components</a><a href={path('/college-projects/')}>College projects</a></p>
         </div>
       </section>
     </Layout>

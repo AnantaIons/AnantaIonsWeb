@@ -1,0 +1,49 @@
+/* Final adjustments to carried-over tools, so they sit in the new identity. */
+.scenes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 1000px) { .scenes { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) { .scenes { grid-template-columns: 1fr; } }
+.scene { margin: 0; border-radius: 4px; overflow: hidden; background: var(--bg-surface); }
+.scene__art { position: relative; aspect-ratio: 640 / 400; background: #0B0F1E; }
+.scene__art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.scene figcaption { display: grid; gap: 2px; padding: 16px 20px 20px; }
+.scene figcaption strong { font-size: 17px; font-weight: 600; }
+.scene figcaption span { font-size: 15px; color: var(--text-secondary); }
+.scene__art image { filter: brightness(1.7) saturate(1.3) contrast(1.05); }
+
+/* v7 — hero scenes carousel (auto + manual) */
+:root { --scn-top: #060A18; --scn-mid: #0E1430; --scn-low: #1C2448; --scn-wash: transparent; }
+.scn-sun { fill: #E8ECF8; opacity: .5; }
+
+/* LED boards: the frame hugs the panels, with no letterboxing. */
+.board { aspect-ratio: auto !important; } .board svg { width: 100%; height: auto; }
+
+.calc__kind button.is-on, .pick__switch button.is-on, .price-card__offer { background: var(--gold); color: #14110A; } .pick__switch button.is-on span, .calc__kind button.is-on span { color: #14110A; opacity: 1; }
+.pick__switch { background: var(--bg-surface); border-color: var(--line-2); } .pcard__buy { background: var(--gold); color: #14110A; } .pcard__buy:hover { background: var(--gold-hover); }
+.pcard, .price-card, .prices__included, .features { background: var(--k-3); border: 0; box-shadow: none; } .section--soft :is(.price-card, .prices__included, .features) { background: var(--k-3); }
+.pcard__name, .price-card h3, .prices__included h3, .features__title { font-family: var(--font-d); font-weight: 400; font-size: 27px; letter-spacing: 0; }
+.pcard__price, .price-card__amount, .price-card__backup-amount, .calc__estimate strong { font-family: var(--font-d); font-weight: 500; letter-spacing: -.01em; }
+.calc { background: var(--k-3); box-shadow: none; border: 0; } .calc__save { color: var(--patina); }
+.anat-list { counter-reset: a; margin-top: 24px; } .anat-list li { counter-increment: a; display: flex; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); font: 400 22px/1.3 var(--font-d); } .anat-list li::before { content: counter(a); color: var(--gold); min-width: 1em; }
+.anat__dot circle { fill: var(--gold); stroke: none; } .anat__dot text { fill: #14110A; }
+.cta--home { position: relative; min-height: min(100svh, 900px); display: flex; align-items: center; overflow: hidden; } .cta--home .container { position: relative; z-index: 2; } .cta__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cta--home::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, #080808, transparent 30%, transparent 70%, #0E0D0C), linear-gradient(to right, #080808 14%, rgba(8, 8, 8, .5) 60%, rgba(8, 8, 8, .15)); }
+@media (max-width: 899px) { .cta--home { align-items: flex-end; } .cta--home::before { background: linear-gradient(to top, #080808 34%, rgba(8, 8, 8, .5) 60%, transparent 80%, #0E0D0C); } .cta--home .container { padding-bottom: 24px; } }
+.menu__divisions a { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 18px; padding: 16px 20px; background: var(--k-2); } .menu__divisions img { width: 92px; height: 92px; aspect-ratio: 1; opacity: 1; } .menu__divisions span { position: static; text-shadow: none; }
+@media (max-width: 660px) { .menu__divisions a { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 8px; padding: 14px 8px; } .menu__divisions img { width: 84px; height: 84px; } .menu__divisions span { font-size: 20px; } }
+.contact-list { display: grid; gap: 2px; margin: 18px 0 32px; } .contact-list li { display: flex; align-items: center; gap: 14px; min-height: 52px; border-top: 1px solid var(--line); } .contact-list a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: none; font-weight: 600; overflow-wrap: anywhere; } .contact-list a:hover { color: var(--gold); } .contact-list svg { color: var(--gold); flex: none; } .aside .checks { margin-top: 14px; }
+.prices { max-width: none; } .price-card--rgb .price-card__swatch { background: radial-gradient(circle, rgba(0, 0, 0, 0) 0 34%, #08080F 40%) 0 0 / 8px 8px, linear-gradient(90deg, #FF3B30, #FF9500, #FFCC00, #34C759, #0A84FF, #BF5AF2, #FF2D55); }
+.night-use { background: var(--k-3); border: 0; } .night-use__live { display: none; } .night-use figcaption span { color: var(--ink-2); }
+.work__strip img, .work__main { border-radius: 4px; } .pcb__pulses path { stroke: var(--gold); filter: none; } .pcb__spot { background: rgba(212, 175, 55, .16); border-color: var(--gold); } .pcb__spot::after { background: var(--gold); }
+.pcb__label, .pcb__skill span, .calc__stats dt, .product-card__cat, .wizard__label { text-transform: none !important; letter-spacing: 0 !important; font-size: 14px; } .pcb__skill { border-left: 0; background: rgba(212, 175, 55, .08); }
+.phero--img::after { content: ''; position: absolute; inset: 0 0 auto; height: 150px; z-index: 1; background: linear-gradient(to bottom, rgba(8, 8, 8, .86), transparent); }
+.studio-frame { background: transparent; border-radius: 0; }
+
+/* Pages that open without a picture: clear the fixed header. */
+.hero--page { padding: calc(var(--header-h) + clamp(28px, 5vw, 72px)) 0 clamp(24px, 3vw, 48px); } .hero--page .lede { margin: 18px 0 14px; } .hero--page h1 { max-width: 18ch; } .hero--article + .section { padding-top: clamp(24px, 3vw, 48px); }
+.pdp { padding-top: calc(var(--header-h) + 28px); } .aside { border: 0; } .crumbs ol { margin-bottom: 22px; }
+.board--framed { padding: 1.5%; }
+.gallery-card--small { grid-column: span 2; } .gallery-card--mid { grid-column: span 3; } .gallery-card--wide { grid-column: span 6; } .gallery-card--small .gallery-card__stage .board { max-width: 260px; } .gallery-card--mid .gallery-card__stage .board { max-width: 520px; }
+@media (max-width: 1023px) { .gallery-card--small, .gallery-card--mid { grid-column: span 3; } } @media (max-width: 700px) { .gallery-card--small, .gallery-card--mid, .gallery-card--wide { grid-column: auto; } }
+.work__info .h-1 { margin: 0 0 12px; } .studio-jump { margin-left: 0; margin-right: 0; max-width: 1000px; }
+.article-tip { border-left: 0; border-radius: 4px; background: var(--k-3); } .article-tip svg { color: var(--gold); }
+@media (max-width: 760px) { .buy-bar { right: 0; padding: 10px var(--gutter); background: var(--k-3); border-top: 1px solid var(--line-2); box-shadow: none; } body:has(.buy-bar) .wa-fab { bottom: 88px; } body:has(.buy-bar) .site-footer { padding-bottom: 110px; } }

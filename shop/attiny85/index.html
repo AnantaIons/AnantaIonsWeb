@@ -4,31 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ATtiny85 | Ananta Components</title>
-<meta name="description" content="Tiny 8-pin microcontroller for small, low-cost products. Specifications, documents and quote on WhatsApp — ANANTA IONS, Jaipur.">
-<link rel="canonical" href="https://anantaions.com/AnantaIonsWeb/shop/attiny85/">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#000000">
-<meta name="color-scheme" content="light dark">
-<script>(function () { var SEASONS = { vasant:  { day: ['#F7FBF2', '#EAF2E1', '#DDF0CF', '#356B30'], night: ['#0B1426', '#121A33', '#22306A'] }, grishma: { day: ['#FFF8EC', '#F7ECD8', '#FFE0A3', '#A8480C'], night: ['#121A33', '#18213F', '#2A3570'] }, varsha:  { day: ['#F2F7F9', '#E3ECF0', '#CFDFE8', '#175F68'], night: ['#0D1A2A', '#14233A', '#1F3550'] }, sharad:  { day: ['#FFFAF2', '#F5EDE0', '#FBE3BE', '#8A5A0F'], night: ['#0B1426', '#121A33', '#22306A'] }, hemant:  { day: ['#F7F9FC', '#EDF0F6', '#DCE3F0', '#96491F'], night: ['#0A1222', '#101A2E', '#22306A'] }, shishir: { day: ['#F4F6FA', '#E9EDF3', '#D9E0EB', '#96491F'], night: ['#081020', '#0C1426', '#1C2A5C'] }, }; var NIGHT_ACCENT = '#E0915A'; var DAWN = ['#FFF6EE', '#FBEDE2', '#FFD3AE', '#96491F']; var DUSK = ['#FFF3EA', '#FADCD3', '#F9C9B4', '#8A3F1A']; var TWILIGHT = ['#1B2546', '#222D52', '#2E3468']; var STARTS = [[15, 'shishir'], [74, 'vasant'], [135, 'grishma'], [196, 'varsha'], [258, 'sharad'], [319, 'hemant']]; var SUN = [[435, 1075], [425, 1100], [400, 1115], [370, 1130], [345, 1145], [335, 1160], [345, 1160], [360, 1140], [370, 1110], [385, 1075], [405, 1055], [425, 1055]]; function rgb(c) { return [1, 3, 5].map(function (i) { return parseInt(c.substr(i, 2), 16); }); } function mix(a, b, t) { if (!b) b = a; if (!a) a = b; a = rgb(a); b = rgb(b); return '#' + a.map(function (v, i) { return ('0' + Math.round(v + (b[i] - v) * t).toString(16)).slice(-2); }).join(''); } function run() { var d = new Date(), q = new URLSearchParams(location.search); var minute = q.get('sky') ? (+q.get('sky') % 24) * 60 : d.getHours() * 60 + d.getMinutes(); var doy = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5); var season = 'hemant'; for (var i = 0; i < STARTS.length; i++) if (doy >= STARTS[i][0]) season = STARTS[i][1]; if (SEASONS[q.get('season')]) season = q.get('season'); var S = SEASONS[season]; var m = d.getMonth(), f = (d.getDate() - 1) / 31, n = SUN[(m + 1) % 12]; var rise = SUN[m][0] + (n[0] - SUN[m][0]) * f, set = SUN[m][1] + (n[1] - SUN[m][1]) * f; var noon = (rise + set) / 2; var K = [ [0, 'night', S.night, 'night'], [rise - 60, 'night', S.night, 'night'], [rise - 1, 'night', TWILIGHT, 'night'], [rise, 'day', DAWN, 'dawn'], [rise + 120, 'day', S.day, 'morning'], [noon - 90, 'day', S.day, 'noon'], [noon + 90, 'day', S.day, 'evening'], [set - 120, 'day', S.day, 'evening'], [set - 20, 'day', DUSK, 'dusk'], [set + 20, 'night', TWILIGHT, 'dusk'], [set + 140, 'night', S.night, 'night'], [1440, 'night', S.night, 'night'], ]; var root = document.documentElement; for (var k = 0; k < K.length - 1; k++) { var a = K[k], b = K[k + 1]; if (minute >= a[0] && minute < b[0]) { var t = a[1] === b[1] ? (minute - a[0]) / (b[0] - a[0]) : 0; var page = mix(a[2][0], b[2][0], t); root.dataset.sky = a[1]; root.dataset.season = season; root.dataset.phase = a[3]; root.style.setProperty('--sky-0', page); root.style.setProperty('--sky-1', mix(a[2][1], b[2][1], t)); root.style.setProperty('--sky-glow', mix(a[2][2], b[2][2], t)); root.style.setProperty('--sky-accent', a[1] === 'day' ? mix(a[2][3], b[2][3], t) : NIGHT_ACCENT); var tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = mix(a[2][2], b[2][2], t); return; } } } run(); setInterval(run, 300000); })();</script>
+<meta name="description" content="Tiny 8-pin microcontroller for small, low-cost products. Specifications, documents and quote on WhatsApp from ANANTA IONS.">
+<link rel="canonical" href="https://anantaions.github.io/AnantaIonsWeb/shop/attiny85/">
+<meta name="theme-color" content="#080808">
+<meta name="color-scheme" content="dark">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ANANTA IONS">
 <meta property="og:title" content="ATtiny85 | Ananta Components">
-<meta property="og:description" content="Tiny 8-pin microcontroller for small, low-cost products. Specifications, documents and quote on WhatsApp — ANANTA IONS, Jaipur.">
-<meta property="og:url" content="https://anantaions.com/AnantaIonsWeb/shop/attiny85/">
-<meta property="og:image" content="https://anantaions.com/AnantaIonsWeb/og-image.png">
+<meta property="og:description" content="Tiny 8-pin microcontroller for small, low-cost products. Specifications, documents and quote on WhatsApp from ANANTA IONS.">
+<meta property="og:url" content="https://anantaions.github.io/AnantaIonsWeb/shop/attiny85/">
+<meta property="og:image" content="https://anantaions.github.io/AnantaIonsWeb/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ANANTA IONS — electronics, firmware and LED display systems from Jaipur.">
+<meta property="og:image:alt" content="The ANANTA IONS copper ring on a black circuit board.">
 <meta property="og:locale" content="en">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ATtiny85 | Ananta Components">
-<meta name="twitter:description" content="Tiny 8-pin microcontroller for small, low-cost products. Specifications, documents and quote on WhatsApp — ANANTA IONS, Jaipur.">
-<meta name="twitter:image" content="https://anantaions.com/AnantaIonsWeb/og-image.png">
+<meta name="twitter:description" content="Tiny 8-pin microcontroller for small, low-cost products. Specifications, documents and quote on WhatsApp from ANANTA IONS.">
+<meta name="twitter:image" content="https://anantaions.github.io/AnantaIonsWeb/og-image.jpg">
+
+<link rel="alternate" type="text/markdown" href="/AnantaIonsWeb/shop/attiny85/index.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="/AnantaIonsWeb/llms.txt" title="ANANTA IONS for AI agents">
 
 <link rel="icon" href="/AnantaIonsWeb/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/AnantaIonsWeb/logo.png">
 
+<link rel="preload" href="/AnantaIonsWeb/fonts/jost-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/AnantaIonsWeb/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 
 <script type="application/ld+json">
@@ -37,18 +39,16 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://anantaions.com/AnantaIonsWeb/#organization",
+      "@id": "https://anantaions.github.io/AnantaIonsWeb/#organization",
       "name": "ANANTA IONS",
-      "url": "https://anantaions.com/AnantaIonsWeb/",
-      "logo": "https://anantaions.com/AnantaIonsWeb/logo.png",
-      "description": "ANANTA IONS designs electronics and firmware for companies, startups and students in Jaipur, and is building LED notice boards for campuses.",
-      "slogan": "Electronics, firmware and LED display systems, designed and built in Jaipur.",
+      "url": "https://anantaions.github.io/AnantaIonsWeb/",
+      "logo": "https://anantaions.github.io/AnantaIonsWeb/logo.png",
+      "description": "ANANTA IONS is a technology and engineering company from India. We design electronics, firmware, LED displays, software and new products.",
+      "slogan": "Engineering beyond the ordinary.",
       "email": "ananta.ions@outlook.com",
       "telephone": "+91 78911 47275",
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Jaipur",
-        "addressRegion": "Rajasthan",
         "addressCountry": "IN"
       },
       "sameAs": [
@@ -59,7 +59,7 @@
         "contactType": "sales",
         "email": "ananta.ions@outlook.com",
         "availableLanguage": "en",
-        "url": "https://anantaions.com/AnantaIonsWeb/start/"
+        "url": "https://anantaions.github.io/AnantaIonsWeb/start/"
       },
       "knowsAbout": [
         "Embedded systems engineering",
@@ -69,38 +69,37 @@
         "Real-time operating systems",
         "Bluetooth Low Energy",
         "LoRa",
-        "Wi-SUN",
         "CAN bus",
         "RS-485",
-        "Edge AI",
-        "TinyML",
-        "Digital signal processing",
-        "Energy metrology",
         "Industrial IoT",
-        "Embedded displays"
+        "LED displays",
+        "Display controllers",
+        "Web development",
+        "Product design",
+        "Interface design"
       ]
     },
     {
       "@type": "WebSite",
-      "@id": "https://anantaions.com/AnantaIonsWeb/#website",
-      "url": "https://anantaions.com/AnantaIonsWeb/",
+      "@id": "https://anantaions.github.io/AnantaIonsWeb/#website",
+      "url": "https://anantaions.github.io/AnantaIonsWeb/",
       "name": "ANANTA IONS",
       "publisher": {
-        "@id": "https://anantaions.com/AnantaIonsWeb/#organization"
+        "@id": "https://anantaions.github.io/AnantaIonsWeb/#organization"
       },
       "inLanguage": "en"
     },
     {
       "@type": "WebPage",
-      "@id": "https://anantaions.com/AnantaIonsWeb/shop/attiny85/#webpage",
-      "url": "https://anantaions.com/AnantaIonsWeb/shop/attiny85/",
+      "@id": "https://anantaions.github.io/AnantaIonsWeb/shop/attiny85/#webpage",
+      "url": "https://anantaions.github.io/AnantaIonsWeb/shop/attiny85/",
       "name": "ATtiny85 | Ananta Components",
-      "description": "Tiny 8-pin microcontroller for small, low-cost products. Specifications, documents and quote on WhatsApp — ANANTA IONS, Jaipur.",
+      "description": "Tiny 8-pin microcontroller for small, low-cost products. Specifications, documents and quote on WhatsApp from ANANTA IONS.",
       "isPartOf": {
-        "@id": "https://anantaions.com/AnantaIonsWeb/#website"
+        "@id": "https://anantaions.github.io/AnantaIonsWeb/#website"
       },
       "about": {
-        "@id": "https://anantaions.com/AnantaIonsWeb/#organization"
+        "@id": "https://anantaions.github.io/AnantaIonsWeb/#organization"
       },
       "inLanguage": "en"
     },
@@ -111,13 +110,13 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://anantaions.com/AnantaIonsWeb/"
+          "item": "https://anantaions.github.io/AnantaIonsWeb/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "ATtiny85",
-          "item": "https://anantaions.com/AnantaIonsWeb/shop/attiny85/"
+          "item": "https://anantaions.github.io/AnantaIonsWeb/shop/attiny85/"
         }
       ]
     }

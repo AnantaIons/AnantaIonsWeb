@@ -1,11 +1,15 @@
 import Layout from '../components/Layout.jsx';
 import Button from '../components/Button.jsx';
-import LedBoard from '../components/LedBoard.jsx';
+import LedDemo from '../components/LedDemo.jsx';
 import NightUses from '../components/NightUses.jsx';
 import SizeCalculator from '../components/SizeCalculator.jsx';
-import { PriceCards, Pillars } from '../components/DisplayPricing.jsx';
-import { Section, SectionHead, CtaStrip } from '../components/Ui.jsx';
+import BoardSeries from '../components/BoardSeries.jsx';
+import BoardAnatomy, { ANATOMY } from '../components/BoardAnatomy.jsx';
+import ProjectRow from '../components/ProjectRow.jsx';
+import { PriceCards } from '../components/DisplayPricing.jsx';
+import { Section, SectionHead, PageHero, Services, Trace, CtaStrip } from '../components/Ui.jsx';
 import { path } from '../lib/paths.js';
+import { divisionById } from '../content/divisions.js';
 import { projects } from '../content/projects.js';
 
 const ORDER_STEPS = [
@@ -16,108 +20,83 @@ const ORDER_STEPS = [
 ];
 
 export default function Displays() {
+  const d = divisionById.displays;
   const built = projects.filter((p) => p.id !== 'gsm-remote-controller');
   return (
     <Layout current="/displays/">
-      <section className="hero dark" aria-labelledby="page-title">
-        <div className="container hero__grid">
-          <div className="hero__copy">
-            <span className="eyebrow">LED display systems · Jaipur</span>
-            <h1 className="h-display" id="page-title">LED boards that are <span className="hl">easy to update</span></h1>
-            <p className="lede">
-              Notice boards and scrolling displays made to the size you need. Change the message
-              by SMS or from your phone — no USB stick, no ladder.
-            </p>
-            <div className="btn-row">
-              <Button href={path('/start/')} size="lg">Get a quote</Button>
-              <Button href="#pricing" variant="on-dark" size="lg">See prices</Button>
-            </div>
-          </div>
-          <LedBoard id="hero" panels={[4, 2]} colour="red" items={[
-            { text: 'OPEN 24X7', size: 2, y: 1 },
-            { text: 'SALE 30% OFF · HOME DELIVERY · NEW STOCK · ', size: 2, y: 17, effect: 'scroll' },
-          ]} />
+      <PageHero name={d.name} img="dis" alt={d.alt} title="Displays that say the right thing, right now."
+        lede="LED boards made to the size you need. Change the message from your phone or by SMS.">
+        <div className="btn-row">
+          <Button href={path('/start/?service=display')} size="lg">Get a quote</Button>
+          <Button href="#boards" variant="line" size="lg">See boards and prices</Button>
         </div>
-      </section>
+      </PageHero>
+
+      <Section labelledBy="svc-title">
+        <SectionHead id="svc-title" title="What we build" />
+        <Services items={d.sectors} />
+      </Section>
+
+      <Section soft labelledBy="try-title" id="demo">
+        <div className="demo-grid">
+          <div>
+            <h2 className="h-1" id="try-title">Try your message</h2>
+            <p className="lede">Type a notice, pick a colour and watch it run. For full layouts, open the board designer.</p>
+            <div className="btn-row"><Button href={path('/displays/templates/')} variant="line">Open the board designer</Button></div>
+          </div>
+          <LedDemo />
+        </div>
+      </Section>
+
+      <Section labelledBy="boards-title" id="boards">
+        <SectionHead id="boards-title" title="Two series, three sizes"
+          lede="Jyoti is single colour, made for clear text. Rangoli is full colour, made for logos and pictures." />
+        <BoardSeries />
+      </Section>
 
       <Section soft labelledBy="price-title" id="pricing">
-        <SectionHead eyebrow="Clear pricing" id="price-title" title="Starting prices"
-          lede="Single colour or full colour, made to your size. The final price is confirmed in writing before we build." />
+        <SectionHead id="price-title" title="Made to your size"
+          lede="Starting prices per square foot. The final price is confirmed in writing before we build." />
         <PriceCards calcHref="#size" />
       </Section>
 
-      <Section labelledBy="why-title" id="why">
-        <SectionHead eyebrow="Why Ananta Displays" id="why-title" title="Quality product. Fast service. One complete system." />
-        <Pillars />
-      </Section>
-
-      <Section dark labelledBy="studio-title" id="studio">
-        <div className="studio-promo studio-promo--solo">
-          <div>
-            <span className="eyebrow">Design studio</span>
-            <h2 className="h-1" id="studio-title">See your board before we build it</h2>
-            <p className="lede" style={{ marginTop: '16px' }}>Full-colour designs for big boards, ready single-colour layouts and a quick notice preview — all in one place.</p>
-            <div className="btn-row" style={{ marginTop: '24px' }}>
-              <a className="btn--on-dark-pill" href={path('/displays/templates/')}>Open the design studio</a>
-              <a className="link-more" href={path('/displays/templates/#try')}>Quick notice preview</a>
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      <Section soft labelledBy="calc-title" id="size">
+      <Section labelledBy="calc-title" id="size">
         <div className="demo-grid">
           <div>
-            <span className="eyebrow">Size calculator</span>
             <h2 className="h-1" id="calc-title">How big a board do you need?</h2>
-            <p className="lede" style={{ marginTop: '16px' }}>
-              Enter the space you have. We work out how many P10 panels fit, and you can send the
-              size straight to us for a quote.
-            </p>
+            <p className="lede">Enter the space you have. We work out how many panels fit, and you can send us the size for a quote.</p>
           </div>
           <SizeCalculator />
         </div>
       </Section>
 
-      <Section dark labelledBy="uses-title" className="after-dark">
-        <SectionHead eyebrow="Where they work" id="uses-title" title="Real places, after dark"
-          lede="LED boards do most of their work in the evening, when printed signs disappear. These are the places we make them for." />
+      <Section soft labelledBy="inside-title" id="inside">
+        <div className="demo-grid">
+          <div>
+            <h2 className="h-1" id="inside-title">What comes in the box</h2>
+            <ol className="anat-list">{ANATOMY.map(([t]) => <li key={t}>{t}</li>)}</ol>
+          </div>
+          <BoardAnatomy />
+        </div>
+      </Section>
+
+      <Section labelledBy="uses-title">
+        <SectionHead id="uses-title" title="Made for after dark"
+          lede="LED boards do most of their work in the evening, when printed signs disappear." />
         <NightUses pre="dn-" />
       </Section>
 
-      <Section labelledBy="built-title" id="built">
-        <SectionHead eyebrow="Our work" id="built-title" title="Display systems we have built" />
-        {built.map((p) => (
-          <article className="project corner" key={p.id} id={p.id} aria-labelledby={`${p.id}-t`}>
-            <div className="project__head">
-              <div className="project__meta">
-                <span className={`badge ${p.status === 'In development' ? 'badge--gold badge--live' : 'badge--ok'}`}>{p.status}</span>
-              </div>
-              <h3 className="h-1" id={`${p.id}-t`}>{p.title}</h3>
-              <p className="lede">{p.summary}</p>
-            </div>
-            <dl>
-              <div><dt>Problem</dt><dd>{p.problem}</dd></div>
-              <div><dt>Solution</dt><dd>{p.approach}</dd></div>
-            </dl>
-          </article>
-        ))}
+      <Section soft labelledBy="built-title" id="built">
+        <SectionHead id="built-title" title="Display systems we have built" />
+        <ul className="prows">{built.map((p) => <ProjectRow key={p.id} p={p} />)}</ul>
       </Section>
 
       <Section labelledBy="order-title" id="order">
-        <SectionHead eyebrow="How to order" id="order-title" title="From message to working board" />
-        <ol className="steps">
-          {ORDER_STEPS.map(([t, b], i) => (
-            <li className="step" key={t}>
-              <span className="step__no">{String(i + 1).padStart(2, '0')}</span>
-              <h3 className="h-3">{t}</h3>
-              <p>{b}</p>
-            </li>
-          ))}
-        </ol>
+        <SectionHead id="order-title" title="From message to working board" />
+        <Trace steps={ORDER_STEPS} />
       </Section>
 
-      <CtaStrip title="Tell us where your board will go" cta={{ label: 'Get a quote', href: '/start/' }} />
+      <CtaStrip title="Where will your board go?" cta={{ label: 'Get a quote', href: '/start/?service=display' }} />
     </Layout>
   );
 }

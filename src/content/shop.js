@@ -12,8 +12,8 @@
    ========================================================================= */
 
 export const shopNote =
-  'Prices change with stock, so ask on WhatsApp for today’s price. Pickup in Jaipur — ' +
-  'ask us about delivery.';
+  'Prices change with stock, so ask on WhatsApp for today’s price, and about ' +
+  'pickup or delivery.';
 
 export const categories = [
   {

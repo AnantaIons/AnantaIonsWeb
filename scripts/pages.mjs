@@ -3,7 +3,6 @@
    Runs before `vite build`. */
 
 import { mkdir, writeFile } from 'node:fs/promises';
-import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pages, ORIGIN } from '../src/lib/pages.js';
@@ -20,9 +19,6 @@ const BASE = process.env.BASE_PATH || '/';
    robots.txt disallows everything. Flip it for the real launch, once the
    placeholder projects are replaced and the intake form submits. */
 const INDEXABLE = process.env.INDEXABLE === 'true';
-/* Time-of-day and season colour script, inlined so it runs before first paint. */
-const SKY = readFileSync(resolve(ROOT, 'scripts/sky.js'), 'utf8')
-  .replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '').replace(/\n\s*/g, ' ').trim();
 const asset = (p) => `${BASE.replace(/\/$/, '')}${p}`;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
   .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -42,31 +38,33 @@ const html = (page) => {
 <title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
 <link rel="canonical" href="${url}">${!INDEXABLE || page.indexable === false ? '\n<meta name="robots" content="noindex, nofollow">' : ''}
-<meta name="theme-color" content="#000000">
-<meta name="color-scheme" content="light dark">
-<script>${SKY}</script>
+<meta name="theme-color" content="#080808">
+<meta name="color-scheme" content="dark">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ANANTA IONS">
 <meta property="og:title" content="${esc(page.title)}">
 <meta property="og:description" content="${esc(page.description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${ORIGIN}${asset('/og-image.png')}">
+<meta property="og:image" content="${ORIGIN}${asset('/og-image.jpg')}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ANANTA IONS — electronics, firmware and LED display systems from Jaipur.">
+<meta property="og:image:alt" content="The ANANTA IONS copper ring on a black circuit board.">
 <meta property="og:locale" content="en">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(page.title)}">
 <meta name="twitter:description" content="${esc(page.description)}">
-<meta name="twitter:image" content="${ORIGIN}${asset('/og-image.png')}">
+<meta name="twitter:image" content="${ORIGIN}${asset('/og-image.jpg')}">
 
 ${page.indexable === false ? '' : `<link rel="alternate" type="text/markdown" href="${asset(page.route)}index.md" title="This page as Markdown">\n`}<link rel="alternate" type="text/plain" href="${asset('/llms.txt')}" title="ANANTA IONS for AI agents">
 
 <link rel="icon" href="${asset('/favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${asset('/logo.png')}">
 
-<link rel="preload" href="${asset('/fonts/manrope-latin-var.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${asset('/fonts/jost-latin-var.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${asset('/fonts/manrope-latin-var.woff2')}" as="font" type="font/woff2" crossorigin>${page.key === 'home' ? `
+<link rel="preload" as="image" href="${asset('/world/hd0.webp')}" media="(min-aspect-ratio: 9/10)">
+<link rel="preload" as="image" href="${asset('/world/hm0.webp')}" media="(max-aspect-ratio: 9/10)">` : ''}
 
 <script type="application/ld+json">
 ${graph}

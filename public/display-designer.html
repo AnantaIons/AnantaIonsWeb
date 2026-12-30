@@ -13,13 +13,13 @@ if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('
   @font-face { font-family:"Noto Sans Devanagari"; src:url("fonts/noto-sans-devanagari-700.woff2") format("woff2"); font-weight:700; font-display:swap; unicode-range:U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
   @font-face { font-family:"Noto Sans Devanagari"; src:url("fonts/noto-sans-devanagari-latin-700.woff2") format("woff2"); font-weight:700; font-display:swap; unicode-range:U+0000-00FF; }
   @font-face { font-family:"Inter var"; src:url("fonts/inter-latin-var.woff2") format("woff2"); font-weight:100 900; font-display:swap; }
-  :root { --bg:#F5F5F7; --card:#FFFFFF; --line:#D2D2D7; --text:#1D1D1F; --muted:#6E6E73; --acc:#1D1D1F; --copper:#A0522D; }
+  :root { color-scheme:dark; --bg:#080808; --card:#171513; --line:#2A2622; --text:#FFFFFF; --muted:#B5ADA3; --acc:#D4AF37; --copper:#D98F63; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--text); font-family:"Inter var", Inter, -apple-system, system-ui, sans-serif; line-height:1.5; -webkit-font-smoothing:antialiased; }
-  .top { position:sticky; top:0; z-index:5; background:rgba(255,255,255,.8); backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid rgba(0,0,0,.08); }
+  .top { position:sticky; top:0; z-index:5; background:rgba(8,8,8,.86); backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid #2A2622; }
   .top__in { max-width:1100px; margin:0 auto; padding:0 20px; height:52px; display:flex; align-items:center; justify-content:space-between; }
   .top a { color:var(--text); text-decoration:none; font-size:14px; font-weight:600; letter-spacing:.02em; }
-  .top a.cta { font-weight:500; color:#fff; background:#1D1D1F; padding:7px 16px; border-radius:980px; font-size:13px; }
+  .top a.cta { font-weight:500; color:#14110A; background:#D4AF37; padding:7px 16px; border-radius:980px; font-size:13px; }
   .wrap { max-width:1100px; margin:0 auto; padding:56px 20px 72px; }
   .eyebrow { color:var(--copper); font-size:15px; font-weight:600; margin:0 0 8px; text-align:center; }
   h1 { font-size:clamp(34px,5vw,56px); font-weight:700; letter-spacing:-0.035em; line-height:1.05; margin:0 0 14px; text-align:center; }
@@ -27,28 +27,28 @@ if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('
   .sub { color:var(--muted); font-size:15px; margin:0 0 18px; }
   .lede { color:var(--muted); font-size:19px; max-width:640px; margin:0 auto 12px; text-align:center; }
   .fine { color:var(--muted); font-size:13px; text-align:center; margin:0 auto 40px; }
-  .panel { background:var(--card); border:0; border-radius:22px; padding:24px; margin-bottom:16px; }
+  .panel { background:var(--card); border:0; border-radius:4px; padding:24px; margin-bottom:16px; }
   .biz { display:flex; flex-wrap:wrap; gap:8px; }
-  .biz button { background:#F5F5F7; color:var(--text); border:1px solid transparent; }
-  .biz button.on { background:#1D1D1F; color:#fff; }
+  .biz button { background:#1F1C19; color:var(--text); border:1px solid transparent; }
+  .biz button.on { background:#D4AF37; color:#14110A; }
   .size { display:grid; grid-template-columns:2fr 1fr 1fr; gap:12px; align-items:end; }
   @media (max-width:560px) { .size { grid-template-columns:1fr 1fr; } .size > :first-child { grid-column:1/-1; } }
   .info { margin-top:12px; font-size:13px; color:var(--muted); }
   .info b { color:var(--text); font-weight:600; }
   .form { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:32px; }
   label { font-size:13px; color:var(--muted); display:block; margin-bottom:6px; }
-  input, select { width:100%; background:#F5F5F7; color:var(--text); border:1px solid transparent; border-radius:12px; padding:11px 12px; font:inherit; font-size:16px; }
-  input:focus, select:focus { outline:none; border-color:#0071E3; background:#fff; box-shadow:0 0 0 4px rgba(0,113,227,.15); }
+  input, select { width:100%; background:#080808; color:var(--text); border:1px solid #554B41; border-radius:6px; padding:11px 12px; font:inherit; font-size:16px; }
+  input:focus, select:focus { outline:none; border-color:#D4AF37; box-shadow:0 0 0 3px rgba(212,175,55,.25); }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:20px; }
   .grid.wide { grid-template-columns:1fr; }
-  .card { background:var(--card); border:0; border-radius:22px; padding:16px; }
+  .card { background:var(--card); border:0; border-radius:4px; padding:16px; }
   .frame { background:#1D1D1F; padding:8px; border-radius:10px; }
   canvas.led { width:100%; display:block; background:#050505; border-radius:2px; }
   .row { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:14px; flex-wrap:wrap; }
   .name { font-size:16px; font-weight:600; }
-  button { background:#1D1D1F; color:#fff; border:0; border-radius:980px; padding:9px 16px; min-height:36px; font:inherit; font-size:14px; font-weight:500; cursor:pointer; }
-  button:hover { background:#3A3A3C; }
-  .biz button:hover { background:#E8E8ED; } .biz button.on:hover { background:#1D1D1F; }
+  button { background:#D4AF37; color:#14110A; border:0; border-radius:980px; padding:9px 16px; min-height:36px; font:inherit; font-size:14px; font-weight:500; cursor:pointer; }
+  button:hover { background:#E9CB6A; }
+  .biz button:hover { background:#2A2622; } .biz button.on:hover { background:#E9CB6A; }
   .reset { background:transparent; color:var(--copper); border:0; padding-left:0; }
   .reset:hover { background:transparent; text-decoration:underline; }
   .png { display:none; margin-top:12px; }
@@ -56,7 +56,7 @@ if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('
   .png p { font-size:13px; color:var(--muted); margin:6px 0 0; }
   .note { color:var(--muted); font-size:14px; margin-top:40px; border-top:1px solid var(--line); padding-top:18px; }
   .msg { font-size:13px; color:var(--muted); }
-  :focus-visible { outline:2px solid #0071E3; outline-offset:2px; }
+  :focus-visible { outline:2px solid #D4AF37; outline-offset:2px; }
   /* embed mode (inside the site's Design studio page) */
   html.embed body { background:transparent; }
   html.embed .top, html.embed .eyebrow, html.embed h1, html.embed .lede, html.embed .fine { display:none !important; }

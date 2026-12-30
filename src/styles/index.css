@@ -1,1 +1,3 @@
-@import './site.css';
+@import './parts.css';
+@import './aurum.css';
+@import './tune.css';

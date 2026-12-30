@@ -1,52 +1,47 @@
 import Mark from './Mark.jsx';
-import Icon from './Icon.jsx';
+import Kolam from './Kolam.jsx';
 import WhatsAppFab from './WhatsAppFab.jsx';
 import { path } from '../lib/paths.js';
-import { site, contact } from '../content/site.js';
+import { contact } from '../content/site.js';
+import { divisions } from '../content/divisions.js';
 
-const COLS = [
-  { heading: 'What we do', links: [['LED Displays', '/displays/'], ['Design studio', '/displays/templates/'], ['Engineering', '/engineering/'], ['Websites', '/websites/'], ['College Projects', '/college-projects/'], ['Shop', '/shop/']] },
-  { heading: 'Quick links', links: [['Try the LED demo', '/displays/templates/#try'], ['LED prices', '/displays/#pricing'], ['Journal', '/journal/'], ['Student discount', '/college-projects/#offer'], ['Component list', '/shop/#catalogue'], ['For AI agents', '/llms.txt'], ['Contact', '/start/']] },
-];
+const COMPANY = [['Universe', '/universe/'], ['About', '/about/'], ['Projects', '/projects/'], ['Research', '/research/'], ['College projects', '/college-projects/'], ['Journal', '/journal/'], ['Contact', '/start/']];
+const DIRECT = [['LED board prices', '/displays/#pricing'], ['Design your own board', '/displays/templates/'], ['Website templates', '/digital/#experience'], ['Component list', '/shop/#catalogue'], ['For AI agents', '/llms.txt']];
+
+const Col = ({ title, links }) => (
+  <div>
+    <h2>{title}</h2>
+    <ul>{links.map(([l, h]) => <li key={h}><a href={path(h)}>{l}</a></li>)}</ul>
+  </div>
+);
 
 export default function SiteFooter() {
   const year = new Date().getFullYear();
+  const tel = contact.phone.value.replace(/\s/g, '');
   return (
     <footer className="site-footer">
+      <Kolam />
       <div className="container">
+        <div className="site-footer__top">
+          <Mark size={76} />
+          <p className="site-footer__line">Engineering beyond the ordinary.</p>
+          <p className="site-footer__place">Made in India. Building for the world.</p>
+        </div>
         <div className="site-footer__grid">
-          <div className="site-footer__brand">
-            <a className="wordmark" href={path('/')}>
-              <Mark size={30} />
-              <span>ANANTA <span className="wordmark__accent">IONS</span></span>
-              <span className="visually-hidden">— home</span>
-            </a>
-            <p>{site.proposition}</p>
-          </div>
-          {COLS.map((c) => (
-            <div key={c.heading}>
-              <h2>{c.heading}</h2>
-              <ul>
-                {c.links.map(([label, href]) => (
-                  <li key={href}><a href={path(href)}>{label}</a></li>
-                ))}
-              </ul>
-            </div>
-          ))}
-          <div className="contact-col">
+          <Col title="Divisions" links={divisions.map((d) => [d.name, d.route])} />
+          <Col title="Company" links={COMPANY} />
+          <Col title="Go straight to" links={DIRECT} />
+          <div>
             <h2>Contact</h2>
             <ul>
-              <li><a href={`tel:${contact.phone.value.replace(/\s/g, '')}`}><Icon name="phone" size={18} />{contact.phone.value}</a></li>
-              <li><a href={`https://wa.me/${contact.whatsapp.value}`} rel="noopener noreferrer" target="_blank"><Icon name="whatsapp" size={18} />WhatsApp<span className="visually-hidden"> (opens in a new tab)</span></a></li>
-              <li><a href={`mailto:${contact.email.value}`}><Icon name="mail" size={18} />{contact.email.value}</a></li>
-              <li><a href={contact.github.value} rel="noopener noreferrer me" target="_blank"><Icon name="github" size={16} />GitHub<span className="visually-hidden"> (opens in a new tab)</span></a></li>
+              <li><a href={`tel:${tel}`}>{contact.phone.value}</a></li>
+              <li><a href={`https://wa.me/${contact.whatsapp.value}`} rel="noopener noreferrer" target="_blank">WhatsApp<span className="visually-hidden"> (opens in a new tab)</span></a></li>
+              <li><a href={`mailto:${contact.email.value}`}>{contact.email.value}</a></li>
+              <li><a href={contact.github.value} rel="noopener noreferrer me" target="_blank">GitHub<span className="visually-hidden"> (opens in a new tab)</span></a></li>
             </ul>
           </div>
         </div>
-        <div className="site-footer__legal">
-          <span>© {year} ANANTA IONS · {contact.location.value}</span>
-          <span>{site.discipline}</span>
-        </div>
+        <p className="site-footer__legal">© {year} ANANTA IONS</p>
       </div>
       <WhatsAppFab />
     </footer>
