@@ -98,7 +98,7 @@ Without JavaScript, without WebGL, or with reduced motion, every page still work
 - Colours: black `#080808`, panels `#0E0D0C` and `#171513`, gold `#CFA250`, copper `#B86B43` (small text `#D98F63`), white, warm grey `#B5ADA3`.
 - Type: Jost for headings, Manrope for reading, Noto Sans Devanagari for अनन्त. All self-hosted.
 - Buttons are pills. Panels and pictures have square corners. The stage ring is the brand mark filled as far as a project has got.
-- The strip above the footer shows one product from idea to people using it: idea, drawing, circuit, prototype, testing, product, in people's hands (`Cycle.jsx`, rendered by `scripts/world-3d/cycle.py`). It replaced the gold and copper cable. The owner turned down an infinity symbol there.
+- The strip above the footer shows one product from idea to people using it, and the stages follow the kind of product (`Cycle.jsx`): electronics on Engineering and the shop, websites and apps on Digital, LED boards on Displays. General pages show all three in turn. Pictures come from `scripts/world-3d/cycle.py`. It replaced the gold and copper cable. The owner turned down an infinity symbol there.
 - **LED colours:** single-colour boards come in amber, red, white and green, and a visitor can switch the colour of all of them (`LedPicker.jsx`). Rangoli boards are drawn in moving full colour (`RgbBoard.jsx`). Unlit LEDs stay dark; only lit ones glow.
 - The footer stays short. It never repeats links that the header shows.
 - On a wide screen the header moves to the left wall once you scroll (`Masthead.jsx`, `.is-rail` in `tune.css`). `--gutter` keeps that margin free from the start, so nothing shifts. Phones keep the top bar.

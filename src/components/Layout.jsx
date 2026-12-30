@@ -8,7 +8,7 @@ export default function Layout({ current, children }) {
       <a className="skip-link" href="#main">Skip to content</a>
       <Masthead current={current} />
       <main id="main" tabIndex={-1}>{children}</main>
-      <SiteFooter />
+      <SiteFooter current={current} />
     </>
   );
 }

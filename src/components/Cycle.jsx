@@ -1,20 +1,40 @@
+import { useEffect, useState } from 'react';
 import { path } from '../lib/paths.js';
 
 /* The strip at the foot of every page: one product from the first idea to
-   people using it. The same ring grows up from left to right, and a light runs
-   along the line and wakes each stage as it passes.
-   Picture and positions: scripts/world-3d/cycle.py. */
-const STAGES = [['Idea', 10.22], ['Drawing', 23.48], ['Circuit', 36.74], ['Prototype', 50.0], ['Testing', 63.26], ['Product', 76.52], ['In people\u2019s hands', 89.78]];
+   people using it. The stages depend on what is being made, so a page about
+   one kind of product shows that kind, and a general page shows all three,
+   one after the other, each time the light reaches the end of the line.
+   Pictures and positions: scripts/world-3d/cycle.py. */
+const X = [10.22, 23.48, 36.74, 50.0, 63.26, 76.52, 89.78];
+const KINDS = {
+  circuit: { what: 'How we make electronics', stages: ['Idea', 'Drawing', 'Circuit', 'Prototype', 'Testing', 'Product', 'In people\u2019s hands'] },
+  software: { what: 'How we make websites and apps', stages: ['Idea', 'Plan', 'Design', 'Code', 'Testing', 'Live', 'In people\u2019s hands'] },
+  display: { what: 'How we make LED displays', stages: ['Idea', 'Measure', 'Panels', 'Assembly', 'Testing', 'Finished board', 'Read in the street'] },
+};
+const ALL = ['circuit', 'software', 'display'];
+const FOR = { '/engineering/': ['circuit'], '/shop/': ['circuit'], '/digital/': ['software'], '/displays/': ['display'] };
 
-export default function Cycle() {
+export default function Cycle({ current = '' }) {
+  const kinds = FOR[current] || ALL;
+  const [k, setK] = useState(0);
+  const [near, setNear] = useState(false);           // load the other pictures only once the strip has played
+  useEffect(() => { setK(0); }, [current]);
+  const next = (e) => { if (e.animationName !== 'travel' || kinds.length < 2) return; setNear(true); setK((v) => (v + 1) % kinds.length); };
+  const now = KINDS[kinds[k]];
   return (
     <div className="cycle">
-      <div className="cycle__in">
-        <img src={path('/world/cycle.webp')} alt="" width="2400" height="420" loading="lazy" />
-        <i className="cycle__light" aria-hidden="true" />
-        <ol aria-label="How a product is made">
-          {STAGES.map(([name, x], i) => <li key={name} style={{ left: `${x}%`, '--i': i }}>{name}</li>)}
-        </ol>
+      <p className="cycle__what">{now.what}</p>
+      <div className="cycle__view">
+        <div className="cycle__in" onAnimationIteration={next}>
+          <div className="cycle__pics">
+            {kinds.map((id, i) => (i === 0 || near ? <img key={id} className={i === k ? 'is-on' : undefined} src={path(`/world/cycle-${id}.webp`)} alt="" width="2400" height="420" loading="lazy" /> : null))}
+          </div>
+          <i className="cycle__light" aria-hidden="true" />
+          <ol aria-label={now.what}>
+            {now.stages.map((name, i) => <li key={i} style={{ left: `${X[i]}%`, '--i': i }}>{name}</li>)}
+          </ol>
+        </div>
       </div>
     </div>
   );

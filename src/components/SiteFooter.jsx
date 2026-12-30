@@ -8,12 +8,12 @@ import { divisions } from '../content/divisions.js';
 /* Kept short on purpose: how to reach us, and the few pages the header does
    not already show. The header stays with the visitor all the way down, so its
    links are not repeated here. */
-export default function SiteFooter() {
+export default function SiteFooter({ current }) {
   const year = new Date().getFullYear();
   const tel = contact.phone.value.replace(/\s/g, '');
   return (
     <footer className="site-footer">
-      <Cycle />
+      <Cycle current={current} />
       <div className="container">
         <div className="site-footer__top">
           <Mark size={56} />
