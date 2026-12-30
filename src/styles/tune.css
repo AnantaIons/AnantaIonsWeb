@@ -76,3 +76,6 @@ img.product-art { display: block; object-fit: cover; } .night-use__art img { dis
 .lib__body { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px 22px 18px; flex: 1; } .lib__body > p { color: #D5CEC5; } .lib__meta { display: flex; justify-content: space-between; align-self: stretch; gap: 12px; font-size: 15px; } .lib__meta span:first-child { color: var(--gold); } .lib__meta span:last-child { color: #D98F63; }
 .lib__body > .lib__label { margin-top: 8px; color: var(--ink-2); font-size: 15px; } .lib__learn { align-self: stretch; } .lib__learn li { padding: 8px 0; border-top: 1px solid var(--line-2); } .lib__body > .lib__parts { font-size: 15px; line-height: 1.7; color: var(--ink-2); } .lib__parts a { color: var(--ink); } .lib__body .link-more { margin-top: auto; }
 .lib__card--yours { background: none; box-shadow: inset 0 0 0 1px var(--line-2); } .lib__card--yours > img { width: 100%; object-fit: contain; }
+
+/* Pointer to the division that does the neighbouring work. */
+.elsewhere { margin-top: 28px; color: var(--ink-2); } .elsewhere a { color: var(--gold); }

@@ -9,14 +9,14 @@ const STEPS = [
   ['Listen', 'Who will use it, where, and what they do today.'],
   ['Sketch', 'Several directions, drawn quickly, so the weak ones fail early.'],
   ['Refine', 'One direction, worked out in detail with you.'],
-  ['Deliver', 'Files ready for the factory, the printer or the developer.'],
+  ['Deliver', 'Files ready for the factory or the printer.'],
 ];
 
 const WORK = [
   ['world/s_des', 'The Ananta world', 'One circuit board, six divisions. Modelled and rendered for this site.'],
-  ['work/kqv-devices', 'Kota Quantum Valley', 'Identity and interface for a learning website, in English and Hindi.'],
-  ['work/vilasta-devices', 'The Vilasta Realty', 'Interface design for a property website, on laptop and phone.'],
-  ['work/night/restaurant', 'LED board layouts', 'Ready designs for shops, schools and clinics.'],
+  ['work/chakra', 'Chakra Home', 'Product concept: a doorstep bin that should look at home beside the front door.'],
+  ['world/hd0', 'The Ananta Ions identity', 'One ring and one ion, carried from a line drawing to copper and gold.'],
+  ['parts/esp32-devkit', 'Part portraits', 'Every part in our shop, modelled and lit in 3D as one family.'],
 ];
 
 export default function DesignStudio() {
@@ -24,7 +24,7 @@ export default function DesignStudio() {
   return (
     <Layout current="/design-studio/">
       <PageHero name={d.name} img="des" alt={d.alt} title="Designed by people who also build it."
-        lede="We design products, screens and brands knowing exactly how they will be made.">
+        lede="We shape products, brands and pictures, knowing exactly how they will be made.">
         <div className="btn-row">
           <Button href={path('/start/?service=design')} size="lg">Start a design project</Button>
           <Button href="#work" variant="line" size="lg">See the work</Button>
@@ -34,6 +34,7 @@ export default function DesignStudio() {
       <Section labelledBy="svc-title">
         <SectionHead id="svc-title" title="What the studio does" />
         <Services items={d.sectors} />
+        <p className="elsewhere">Need a website, an app or its screens? <a href={path('/digital/')}>Ananta Digital</a> does that.</p>
       </Section>
 
       <Section soft labelledBy="mark-title" id="mark">
@@ -50,8 +51,7 @@ export default function DesignStudio() {
           ))}
         </ul>
         <div className="btn-row works__more">
-          <Button href={path('/displays/templates/')} variant="line">Open the LED board designer</Button>
-          <Button href={path('/digital/#experience')} variant="line">Try our website designs</Button>
+          <Button href={path('/research/#chakra')} variant="line">See the Chakra Home concept</Button>
         </div>
       </Section>
 

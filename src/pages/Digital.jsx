@@ -127,7 +127,7 @@ export default function Digital() {
   return (
     <Layout current="/digital/">
       <PageHero name={d.name} img="dig" alt={d.alt} title="Software with the same care as hardware."
-        lede="Websites, web apps and automation, designed and written by the team that also builds the electronics.">
+        lede="Websites, apps and automation, from the first screen we draw to the code that runs it.">
         <div className="btn-row">
           <Button href={path('/start/?service=website')} size="lg">Get a quote</Button>
           <Button href="#work" variant="line" size="lg">See our work</Button>
@@ -137,6 +137,7 @@ export default function Digital() {
       <Section labelledBy="svc-title">
         <SectionHead id="svc-title" title="What we make" />
         <Services items={d.sectors} />
+        <p className="elsewhere">Need a logo, a product body or 3D pictures? <a href={path('/design-studio/')}>Ananta Design Studio</a> does that.</p>
       </Section>
 
       <Section soft labelledBy="work-title" id="work">

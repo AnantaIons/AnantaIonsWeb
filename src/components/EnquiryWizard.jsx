@@ -9,9 +9,9 @@ import { contact } from '../content/site.js';
 
 const SERVICES = [
   { id: 'engineering', icon: 'cpu', label: 'Engineering', hint: 'Firmware, IoT, electronics, product development' },
-  { id: 'website', icon: 'globe', label: 'Website or app', hint: 'Website, web application or automation' },
+  { id: 'website', icon: 'globe', label: 'Website or app', hint: 'Website, app, its screens or automation' },
   { id: 'display', icon: 'display', label: 'LED display', hint: 'Shop sign, notice board, custom display' },
-  { id: 'design', icon: 'layers', label: 'Design', hint: 'Product, interface or brand' },
+  { id: 'design', icon: 'layers', label: 'Design', hint: 'Product, brand, 3D or print' },
   { id: 'components', icon: 'chip', label: 'Components', hint: 'Parts or a complete project kit' },
   { id: 'college', icon: 'book', label: 'Learning', hint: 'A mentor for your project or paper' },
   { id: 'research', icon: 'network', label: 'Research or partnership', hint: 'Work with us on a study or a pilot' },
@@ -26,7 +26,7 @@ const DETAILS = {
   ],
   website: [
     { id: 'biz', label: 'What is the business?', type: 'text', placeholder: 'e.g. coaching centre in your city' },
-    { id: 'kind', label: 'Type of website', type: 'select', options: ['Business / services', 'Online shop', 'School / coaching', 'Portfolio', 'Web application', 'Not sure'] },
+    { id: 'kind', label: 'Type of website', type: 'select', options: ['Business / services', 'Online shop', 'School / coaching', 'Portfolio', 'Web application', 'Screen design only', 'Not sure'] },
     { id: 'existing', label: 'Do you have a website now?', type: 'select', options: ['No', 'Yes, needs a redesign', 'Yes, needs changes'] },
   ],
   engineering: [
@@ -34,7 +34,7 @@ const DETAILS = {
     { id: 'stage', label: 'Where are you now?', type: 'select', options: ['Just an idea', 'Have a prototype', 'Have a product, needs fixes', 'Ready for production'] },
   ],
   design: [
-    { id: 'what', label: 'What needs designing?', type: 'select', options: ['A product', 'A website or app', 'A brand or logo', 'Something else'] },
+    { id: 'what', label: 'What needs designing?', type: 'select', options: ['A product', 'A brand or logo', '3D pictures or a film', 'Posters or print', 'Something else'] },
     { id: 'now', label: 'What do you have today?', type: 'text', placeholder: 'e.g. a working board, no enclosure' },
   ],
   research: [

@@ -1,6 +1,6 @@
 # Ananta Ions — QA report
 
-Generated 2026-12-30T08:29:54.904Z by `npm run qa` against the production build in `dist/`.
+Generated 2026-12-30T09:00:42.855Z by `npm run qa` against the production build in `dist/`.
 
 ```
 ACCESSIBILITY, STRUCTURE & SEO
@@ -77,8 +77,8 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  every image has alt  0 missing
   PASS  skip link present
   PASS  html lang set
-  PASS  title present and <= 70 chars  57
-  PASS  meta description 70–200 chars  110
+  PASS  title present and <= 70 chars  52
+  PASS  meta description 70–200 chars  107
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/design-studio/
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  9
@@ -161,7 +161,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  every image has alt  0 missing
   PASS  skip link present
   PASS  html lang set
-  PASS  title present and <= 70 chars  59
+  PASS  title present and <= 70 chars  50
   PASS  meta description 70–200 chars  147
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/displays/templates/
   PASS  open graph complete
@@ -288,7 +288,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  skip link present
   PASS  html lang set
   PASS  title present and <= 70 chars  21
-  PASS  meta description 70–200 chars  109
+  PASS  meta description 70–200 chars  118
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/start/
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  8
@@ -309,7 +309,7 @@ ACCESSIBILITY, STRUCTURE & SEO
   PASS  skip link present
   PASS  html lang set
   PASS  title present and <= 70 chars  28
-  PASS  meta description 70–200 chars  118
+  PASS  meta description 70–200 chars  111
   PASS  canonical correct  https://anantaions.com/AnantaIonsWeb/404.html
   PASS  open graph complete
   PASS  page advertises absolute URLs to verify  9
@@ -620,21 +620,21 @@ RESPONSIVE
   PASS  1920px
 
 WITHOUT JAVASCRIPT
-  PASS  / readable without JS  4584 chars (min 500), 0 hidden
-  PASS  /explore/ readable without JS  2978 chars (min 500), 0 hidden
-  PASS  /about/ readable without JS  1695 chars (min 500), 0 hidden
-  PASS  /design-studio/ readable without JS  1561 chars (min 500), 0 hidden
+  PASS  / readable without JS  4564 chars (min 500), 0 hidden
+  PASS  /explore/ readable without JS  2993 chars (min 500), 0 hidden
+  PASS  /about/ readable without JS  1681 chars (min 500), 0 hidden
+  PASS  /design-studio/ readable without JS  1589 chars (min 500), 0 hidden
   PASS  /research/ readable without JS  1803 chars (min 500), 0 hidden
   PASS  /projects/ readable without JS  4052 chars (min 500), 0 hidden
   PASS  /displays/ readable without JS  5563 chars (min 500), 0 hidden
   PASS  /displays/templates/ readable without JS  3245 chars (min 500), 0 hidden
   PASS  /engineering/ readable without JS  2448 chars (min 500), 0 hidden
   PASS  /journal/ readable without JS  743 chars (min 500), 0 hidden
-  PASS  /digital/ readable without JS  2834 chars (min 500), 0 hidden
+  PASS  /digital/ readable without JS  2943 chars (min 500), 0 hidden
   PASS  /learn/ readable without JS  5120 chars (min 500), 0 hidden
   PASS  /shop/ readable without JS  4020 chars (min 500), 0 hidden
-  PASS  /start/ readable without JS  842 chars (min 500), 0 hidden
-  PASS  /404.html readable without JS  602 chars (min 200), 0 hidden
+  PASS  /start/ readable without JS  843 chars (min 500), 0 hidden
+  PASS  /404.html readable without JS  588 chars (min 200), 0 hidden
   PASS  /shop/p10-led-module/ readable without JS  1526 chars (min 500), 0 hidden
   PASS  /shop/smps-5v/ readable without JS  1429 chars (min 500), 0 hidden
   PASS  /shop/panel-cables/ readable without JS  1445 chars (min 500), 0 hidden
@@ -651,9 +651,9 @@ WITHOUT JAVASCRIPT
 
 WEIGHT
   PASS  weight budget found assets to measure  10 files
-  PASS  both JS and CSS were measured  js 94588 B, css 84112 B
+  PASS  both JS and CSS were measured  js 94590 B, css 84189 B
   PASS  first-load JS under 120 kB  92.4 kB
-  PASS  CSS under 96 kB  82.1 kB
+  PASS  CSS under 96 kB  82.2 kB
 
 CONTENT INTEGRITY  (reported, does not fail the build)
 

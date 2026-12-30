@@ -22,11 +22,11 @@ const list = [
   {
     id: 'digital', img: 'dig', route: '/digital/', deg: 30, planet: 1,
     name: 'Ananta Digital', short: 'Digital',
-    line: 'Websites, web apps and automation that carry the daily work of a business.',
+    line: 'Everything that runs on a screen: websites, apps and automation.',
     sectors: [
-      ['Website development', 'Sites for companies, shops, schools and clinics. Fast on slow mobile data, readable by everyone, and set up so Google can find them.'],
+      ['Website development', 'Sites for companies, shops, schools and clinics. Fast on slow mobile data, readable by everyone, and set up so Google can find them. Interactive when it helps, like the planets on this site.'],
       ['Web applications', 'Tools your team or customers log in to: listings, bookings, orders, records and dashboards.'],
-      ['Digital experiences', 'Interactive pages people remember, like the board designer, the quantum lab and the planets on this site.'],
+      ['UI and UX', 'How each screen looks, reads and responds. We draw it, build a working version and watch people use it.'],
       ['Business automation', 'Enquiries, reminders, reports and data entry that run without someone doing them by hand.'],
     ],
     alt: 'A web page pulled apart into floating glass layers above a circuit board.',
@@ -46,12 +46,12 @@ const list = [
   {
     id: 'design', img: 'des', route: '/design-studio/', deg: -90, planet: 3,
     name: 'Ananta Design Studio', short: 'Design Studio',
-    line: 'How a product looks, how it feels in the hand, and how its screens behave.',
+    line: 'Everything you hold and recognise: product form, brands, 3D and print.',
     sectors: [
       ['Product design', 'Enclosures, controls and materials for electronic products, designed around the board inside.'],
-      ['UI and UX', 'Screens for websites, apps and devices. We draw them, build a working version and watch people use it.'],
-      ['Branding', 'A name, a mark, colours and type that hold together on a sign, a phone and a product.'],
-      ['Creative solutions', 'LED board layouts, posters, 3D visuals and motion. The 3D world on this site was made here.'],
+      ['Branding', 'A name, a mark, colours and type that hold together on a product, a sign and a box.'],
+      ['3D and motion', 'Pictures and films that show a product before it exists. The 3D world on this site was made here.'],
+      ['Graphics and print', 'Posters, labels, cards and brochures, prepared for the printer.'],
     ],
     alt: 'A copper ribbon curling upward in a spiral on a white plinth.',
   },

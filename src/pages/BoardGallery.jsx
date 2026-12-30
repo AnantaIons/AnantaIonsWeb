@@ -39,7 +39,7 @@ export default function BoardGallery() {
   return (
     <Layout current="/displays/templates/">
       <PageHero
-        eyebrow="Design studio"
+        eyebrow="Board designer"
         title={<>Design your LED board <span className="hl">in minutes</span></>}
         lede="Everything in one place: a full-colour designer for big boards, ready single-colour layouts, and a quick notice preview. Pick what fits, then send it to us on WhatsApp."
       >

@@ -53,9 +53,9 @@ export const pages = [
   },
   {
     key: 'design-studio', route: '/design-studio/', file: 'design-studio/index.html', component: 'DesignStudio',
-    title: 'Ananta Design Studio: product, interface and brand design',
+    title: 'Ananta Design Studio: products, brands, 3D and print',
     description:
-      'Product design, UI and UX, branding and creative work from Ananta Ions, by ' +
+      'Product design, branding, 3D and motion, and print from Ananta Ions, by ' +
       'people who also build the products.',
     priority: '0.8',
   },
@@ -85,7 +85,7 @@ export const pages = [
   },
   {
     key: 'led-templates', route: '/displays/templates/', file: 'displays/templates/index.html', component: 'BoardGallery',
-    title: 'LED design studio: designer and board layouts | Ananta Ions',
+    title: 'LED board designer and ready layouts | Ananta Ions',
     description:
       'Design your LED board: a full-colour designer for any board size, single-colour layouts ' +
       'for notices, offers and tokens, and a quick notice preview.',
