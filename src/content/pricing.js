@@ -38,12 +38,19 @@ export const PRICE_NOTE = 'Starting prices, GST and shipping extra. The final pr
 
 export const inr = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`;
 
-/* Two series, three sizes each. P10 panels are 320 × 160 mm.
+/* SIZES: every board is made of whole panels, and one panel counts as 1 ft wide
+   and 0.5 ft high. So a board is always a multiple of 1 × 0.5 ft, written width
+   first, and there are no in-between sizes. (The panel itself is 320 × 160 mm.) */
+export const PANEL_FT = [1, 0.5];
+export const feet = ([across, down]) => [across * PANEL_FT[0], down * PANEL_FT[1]];
+export const sizeText = (panels) => `${feet(panels).join(' × ')} ft`;
+
+/* Two series, three sizes each.
    Jyoti (light) = single colour. Rangoli = full colour. */
 export const SIZES = {
-  mini:  { label: 'Mini',  size: '3 × ½ ft',   exact: '0.96 × 0.16 m · 3 panels',  panels: [3, 1], use: 'Counter, door or reception.' },
-  shop:  { label: 'Shop',  size: '6 × 1 ft',   exact: '1.92 × 0.32 m · 12 panels', panels: [6, 2], use: 'Above the shop front.' },
-  max:   { label: 'Max',   size: '5 × 2.5 ft', exact: '1.6 × 0.8 m · 25 panels',   panels: [5, 5], use: 'Seen from across the road.' },
+  mini:  { label: 'Mini',  panels: [3, 1], use: 'Counter, door or reception.' },
+  shop:  { label: 'Shop',  panels: [6, 2], use: 'Above the shop front.' },
+  max:   { label: 'Max',   panels: [5, 5], use: 'Seen from across the road.' },
 };
 export const SERIES = [
   { id: 'jyoti', kind: 'single', name: 'Jyoti', tag: 'Single colour series', body: 'Amber, red, white or green. Sharp, bright text for offers, timings and notices.',
@@ -68,7 +75,7 @@ export const readyMade = (kind) => {
 };
 export function boardPrice([across, down], kind = 'single', backup = false) {
   const P = PRICES[kind];
-  const sqft = (across * 320 * down * 160) / (304.8 * 304.8);
+  const [w, h] = feet([across, down]); const sqft = w * h;
   const name = readyMade(kind).find((r) => r.panels[0] === across && r.panels[1] === down)?.name || null;
   if (across * down > MAX_PANELS) return { sqft, price: null, name, smallest: false };
   const area = sqft * P.price;

@@ -1,16 +1,15 @@
 import { path } from '../lib/paths.js';
 import { waLink } from '../lib/wa.js';
 import { solutions } from '../content/solutions.js';
-import { PRICES, boardPrice, inr } from '../content/pricing.js';
+import { PRICES, boardPrice, inr, sizeText } from '../content/pricing.js';
 
-const ft = (mm) => (mm / 304.8).toFixed(1).replace(/\.0$/, '');
 
 /* What a board can become: each one a complete product, with its real stage. */
 export default function Solutions() {
   return (
     <ul className="sols">
       {solutions.map((s) => {
-        const size = s.size && `${ft(s.size[0] * 320)} × ${ft(s.size[1] * 160)} ft`;
+        const size = s.size && sizeText(s.size);
         const type = s.size && `${PRICES[s.kind].name.toLowerCase()}${s.battery ? ', with battery' : ''}`;
         const price = s.size && inr(boardPrice(s.size, s.kind, s.battery).price);
         return (

@@ -16,7 +16,7 @@ import { FEATURES, PRICE_NOTE } from '../content/pricing.js';
 
 const PARTS = products.filter((p) => p.cat === 'led');
 const KITS = kits.filter((k) => k.display);
-const JUMP = [['Design your board', '#studio'], ['Boards', '#boards'], ['Display solutions', '#solutions'], ['What you get', '#inside'], ['Demos', '#projects'], ['Parts and kits', '#parts']];
+const JUMP = [['Display solutions', '#solutions'], ['Boards', '#boards'], ['What you get', '#inside'], ['Demos', '#projects'], ['Parts and kits', '#parts'], ['How to order', '#order'], ['Design your board', '#studio']];
 
 const ORDER_STEPS = [
   ['Tell us', 'Where the board goes, roughly how big, and what it should show.'],
@@ -30,7 +30,7 @@ export default function Displays() {
   return (
     <Layout current="/displays/">
       <PageHero name={d.name} img="dis" alt={d.alt} title="Displays that say the right thing, right now."
-        lede="LED boards made to the size you need. Change the message from your phone or by SMS.">
+        lede="LED boards in steps of 1 × 0.5 ft, so they fit your shop front. Change the message from your phone or by SMS.">
         <div className="btn-row">
           <Button href="#studio" size="lg">Design your board</Button>
           <Button href="#solutions" variant="line" size="lg">See display solutions</Button>
@@ -39,11 +39,10 @@ export default function Displays() {
 
       <nav className="jump" aria-label="In Displays"><div className="container">{JUMP.map(([t, h]) => <a key={t} href={h}>{t}</a>)}</div></nav>
 
-      <Section labelledBy="studio-title" id="studio">
-        <SectionHead id="studio-title" title="Board design studio"
-          lede="Choose single or full colour, set your size and type your text. The price changes as you go." />
-        <span id="pricing" /><span id="size" />
-        <BoardStudio />
+      <Section labelledBy="sol-title" id="solutions">
+        <SectionHead id="sol-title" title="Display solutions"
+          lede="Complete products built around a board: the screen, its controller, the frame and the software to change what it says." />
+        <Solutions />
       </Section>
 
       <Section soft labelledBy="boards-title" id="boards">
@@ -52,13 +51,7 @@ export default function Displays() {
         <BoardSeries />
       </Section>
 
-      <Section labelledBy="sol-title" id="solutions">
-        <SectionHead id="sol-title" title="Display solutions"
-          lede="Complete products built around a board: the screen, its controller, the frame and the software to change what it says." />
-        <Solutions />
-      </Section>
-
-      <Section soft labelledBy="inside-title" id="inside">
+      <Section labelledBy="inside-title" id="inside">
         <div className="demo-grid">
           <div>
             <h2 className="h-1" id="inside-title">What comes in the box</h2>
@@ -85,6 +78,13 @@ export default function Displays() {
       <Section soft labelledBy="order-title" id="order">
         <SectionHead id="order-title" title="From message to working board" />
         <Trace steps={ORDER_STEPS} />
+      </Section>
+
+      <Section labelledBy="studio-title" id="studio">
+        <SectionHead id="studio-title" title="Now design yours"
+          lede="The board design studio: choose single or full colour, set width and height, and type your text. The price changes as you go." />
+        <span id="pricing" /><span id="size" />
+        <BoardStudio />
       </Section>
 
       <CtaStrip title="Where will your board go?" cta={{ label: 'Get a quote', href: '/start/?service=display' }} />

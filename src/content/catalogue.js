@@ -33,7 +33,7 @@ export const products = [
       ['Supply', '5 V DC'],
     ],
     confirm: ['LED colour', 'Indoor or outdoor', 'Scan type and data connector'],
-    about: 'P10 modules are tiled side by side to make a board of any size. A controller sends the text, and a 5 V power supply feeds the panels.',
+    about: 'P10 modules are tiled side by side to make a board. Each one adds 1 ft of width or 0.5 ft of height. A controller sends the text, and a 5 V power supply feeds the panels.',
     uses: ['Shop and school notice boards', 'Scrolling signs', 'Token and counter displays'],
     docs: [],
     price: null, stock: 'confirm',

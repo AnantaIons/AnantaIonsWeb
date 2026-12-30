@@ -33,7 +33,13 @@ if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('
   .biz button.on { background:#CFA250; color:#14110A; }
   .size { display:grid; grid-template-columns:2fr 1fr 1fr; gap:12px; align-items:end; }
   @media (max-width:760px) { .size > :first-child { grid-column:1/-1; } } @media (max-width:560px) { .size--3 { grid-template-columns:1fr 1fr; } }
-  .size--4 { grid-template-columns:1.7fr 1fr 1fr 1fr; margin-top:22px; } .size--3 { grid-template-columns:1fr 1fr 1fr; margin-top:20px; }
+  .dims { display:flex; align-items:flex-end; gap:16px; margin-top:22px; } .dim { flex:1; max-width:320px; } .dims__x { font-size:24px; line-height:52px; color:var(--muted); }
+  .step { display:grid; grid-template-columns:52px 1fr 52px; border:1px solid #554B41; border-radius:6px; overflow:hidden; background:#080808; } .step:focus-within { border-color:#CFA250; }
+  .step button { border-radius:0; background:#1F1C19; color:var(--text); font-size:22px; padding:0; min-height:52px; } .step button:hover { background:#2A2622; }
+  .step input { border:0; border-radius:0; background:none; height:52px; padding:0; text-align:center; font-size:20px; font-weight:600; font-variant-numeric:tabular-nums; -moz-appearance:textfield; appearance:textfield; } .step input:focus, .step input:focus-visible { box-shadow:none; outline:none; } .step:focus-within { box-shadow:0 0 0 3px rgba(207,162,80,.25); } .step button:focus-visible { outline-offset:-3px; } .step input::-webkit-inner-spin-button, .step input::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+  .ready { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; } .ready button { min-height:40px; background:#1F1C19; color:var(--text); } .ready button:hover { background:#2A2622; } .ready button.on { box-shadow:inset 0 0 0 2px #CFA250; }
+  @media (max-width:560px) { .dims { gap:8px; } .step { grid-template-columns:42px 1fr 42px; } }
+  .size--3 { grid-template-columns:1fr 1fr 1fr; margin-top:20px; }
   .opts { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px; }
   .opts > button, .opts > .opt { display:grid; gap:3px; align-content:start; text-align:left; margin:0; padding:16px 18px; border-radius:6px; background:#0E0D0C; color:var(--text); box-shadow:inset 0 0 0 1px #3A342D; cursor:pointer; font-weight:400; }
   .opts > button:hover, .opts > .opt:hover { background:#14110E; box-shadow:inset 0 0 0 1px #6b5c43; } .opts > .on, .opts > .on:hover { background:#1C1710; box-shadow:inset 0 0 0 2px #CFA250; }
@@ -41,7 +47,7 @@ if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('
   .opts .opt__t { display:flex; align-items:center; gap:10px; color:var(--text); } .opts input { width:20px; height:20px; padding:0; margin:0; accent-color:#CFA250; flex:none; }
   .leds { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; } .leds[hidden] { display:none; }
   .leds button { display:inline-flex; align-items:center; gap:9px; min-height:44px; background:#1F1C19; color:var(--text); } .leds button:hover { background:#2A2622; } .leds button.on { box-shadow:inset 0 0 0 2px #CFA250; } .leds i { width:16px; height:16px; border-radius:50%; background:var(--c); box-shadow:0 0 10px var(--c); }
-  @media (max-width:760px) { .opts { grid-template-columns:1fr 1fr; } .opts > .opt { grid-column:1/-1; } .size--4 { grid-template-columns:1fr 1fr 1fr; } .opts > button, .opts > .opt { padding:14px; } .opts strong { font-size:21px; } }
+  @media (max-width:760px) { .opts { grid-template-columns:1fr 1fr; } .opts > .opt { grid-column:1/-1; } .opts > button, .opts > .opt { padding:14px; } .opts strong { font-size:21px; } }
   .info { margin-top:12px; font-size:13px; color:var(--muted); }
   .info b { color:var(--text); font-weight:600; }
   .price { display:flex; flex-wrap:wrap; align-items:center; gap:14px 28px; margin:20px 0 4px; padding:20px 0; border-block:1px solid #332E28; }
@@ -111,29 +117,13 @@ if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('
       <label class="opt"><span class="opt__t"><input type="checkbox" id="bat"><b>Lithium battery backup</b></span><strong id="batp"></strong><span>Keeps running in a power cut</span></label>
     </div>
     <div class="leds" id="leds" role="group" aria-label="LED colour"></div>
-    <div class="size size--4">
-      <div><label for="preset">Ready sizes</label>
-        <select id="preset">
-          <option value="3x1">Mini, 3 × ½ ft</option>
-          <option value="6x2">Shop, 6 × 1 ft</option>
-          <option value="5x5">Max, 5 × 2.5 ft</option>
-          <option value="4x1">4 × ½ ft strip</option>
-          <option value="6x1">6 × ½ ft strip</option>
-          <option value="4x2">4 × 1 ft</option>
-          <option value="6x3">6 × 1.5 ft</option>
-          <option value="8x4">8.5 × 2 ft</option>
-          <option value="10x6">10.5 × 3 ft</option>
-          <option value="6x10">6.3 × 5.2 ft, tall</option>
-          <option value="10x10">10.5 × 5.2 ft</option>
-          <option value="10x19">10 × 10 ft, square</option>
-          <option value="custom">Your own size</option>
-        </select>
-      </div>
-      <div><label for="sw">Width</label><input id="sw" type="number" inputmode="decimal" min="0" step="any"></div>
-      <div><label for="sh">Height</label><input id="sh" type="number" inputmode="decimal" min="0" step="any"></div>
-      <div><label for="unit">Measured in</label><select id="unit"><option value="ft">feet</option><option value="in">inches</option><option value="m">metres</option><option value="p">panels</option></select></div>
+    <div class="dims">
+      <div class="dim"><label for="sw">Width, feet</label><div class="step"><button type="button" data-dim="w" data-by="-1" aria-label="1 foot narrower">−</button><input id="sw" type="number" inputmode="numeric" min="1" max="40" step="1"><button type="button" data-dim="w" data-by="1" aria-label="1 foot wider">+</button></div></div>
+      <span class="dims__x" aria-hidden="true">×</span>
+      <div class="dim"><label for="sh">Height, feet</label><div class="step"><button type="button" data-dim="h" data-by="-1" aria-label="Half a foot shorter">−</button><input id="sh" type="number" inputmode="decimal" min="0.5" max="20" step="0.5"><button type="button" data-dim="h" data-by="1" aria-label="Half a foot taller">+</button></div></div>
       <input id="pw" type="hidden" value="6"><input id="ph" type="hidden" value="2">
     </div>
+    <div class="ready" id="ready" role="group" aria-label="Popular sizes, width by height"></div>
     <div class="info" id="info"></div>
     <div class="price" id="price" aria-live="polite">
       <div><span class="price__what" id="pwhat"></span><strong id="pnum"></strong><span class="price__gst" id="pgst"></span></div>
@@ -748,9 +738,12 @@ function drawStrip(g, t, d, b, anim) {
   return loop;
 }
 
-function ft(m) { return (m / 0.3048).toFixed(1).replace(/\.0$/, ''); }
+/* Boards are whole panels, and one panel counts as 1 ft wide and 0.5 ft high.
+   Same rule as sizeText() in src/content/pricing.js. */
+const sizeOf = (pw, ph) => `${pw} \u00D7 ${ph / 2} ft`, areaOf = (pw, ph) => pw * ph / 2;
+const READY = [[3, 1, 'Mini'], [6, 2, 'Shop'], [5, 5, 'Max'], [4, 2], [6, 3], [8, 4], [10, 6], [10, 10]];
 
-const presetEl = document.getElementById('preset'), pwEl = document.getElementById('pw'), phEl = document.getElementById('ph');
+const pwEl = document.getElementById('pw'), phEl = document.getElementById('ph');
 let MASK = null;
 
 function ledPitch() { return Math.max(2, Math.min(12, Math.floor(Math.min(1400 / W, 1400 / H)))); }
@@ -777,7 +770,7 @@ function buildMask() {
 const RATES = /*RATES*/{"single":{"rate":1800,"smallest":7999,"ready":[]},"rgb":{"rate":3600,"smallest":12999,"ready":[]},"battery":{"small":1.8,"large":1.4,"from":4,"to":40},"max":400,"wa":"917891147275"}/*END*/;
 const rs = n => '\u20B9' + n.toLocaleString('en-IN'), KINDS = { single: 'Single colour', rgb: 'Full colour' };
 function priceOf(pw, ph, kind, bat) {
-  const R = RATES[kind], B = RATES.battery, sqft = pw * 320 * ph * 160 / (304.8 * 304.8), area = sqft * R.rate;
+  const R = RATES[kind], B = RATES.battery, sqft = areaOf(pw, ph), area = sqft * R.rate;
   if (pw * ph > RATES.max) return null;
   const share = B.small - (B.small - B.large) * Math.min(1, Math.max(0, (sqft - B.from) / (B.to - B.from)));
   return Math.round((Math.max(area, R.smallest) + (bat ? area * share : 0)) / 100) * 100 - 1;
@@ -785,7 +778,7 @@ function priceOf(pw, ph, kind, bat) {
 window.priceOf = priceOf;
 const $ = id => document.getElementById(id);
 function showPrice(pw, ph) {
-  const bat = $('bat').checked, sqft = pw * 320 * ph * 160 / (304.8 * 304.8), R = RATES[KIND], price = priceOf(pw, ph, KIND, bat);
+  const bat = $('bat').checked, sqft = areaOf(pw, ph), R = RATES[KIND], price = priceOf(pw, ph, KIND, bat);
   document.querySelectorAll('#opts button').forEach(b => {
     const p = priceOf(pw, ph, b.dataset.kind, false), on = b.dataset.kind === KIND;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
@@ -795,10 +788,10 @@ function showPrice(pw, ph) {
   $('batp').textContent = price ? '+ ' + rs(priceOf(pw, ph, KIND, true) - priceOf(pw, ph, KIND, false)) : 'Ask us';
   $('leds').hidden = KIND !== 'single';
   [...$('leds').children].forEach(b => { b.classList.toggle('on', b.dataset.led === LED); b.setAttribute('aria-pressed', b.dataset.led === LED); });
-  const same = R.ready.find(r => r.panels[0] === pw && r.panels[1] === ph), size = ft(pw * 0.32) + ' × ' + ft(ph * 0.16) + ' ft';
+  const same = R.ready.find(r => r.panels[0] === pw && r.panels[1] === ph), size = sizeOf(pw, ph);
   $('pwhat').textContent = (same ? same.name + ', ' + KINDS[KIND].toLowerCase() : KINDS[KIND]) + (bat ? ' with battery' : '');
   $('pnum').textContent = price ? rs(price) : 'Ask us';
-  $('pgst').textContent = !price ? 'We quote a board this big for your site.' : '+ GST. ' + (sqft * R.rate < R.smallest ? 'This is our smallest order.' : 'Starting price for ' + sqft.toFixed(1) + ' sq ft.');
+  $('pgst').textContent = !price ? 'We quote a board this big for your site.' : '+ GST. ' + (sqft * R.rate < R.smallest ? 'This is our smallest order.' : 'Starting price for ' + size + ', ' + sqft + ' sq ft.');
   const name = $('name').value || '';
   $('pgo').href = 'https://wa.me/' + RATES.wa + '?text=' + encodeURIComponent(
     'Hello Ananta Ions, I designed an LED board on your website.\nType: ' + KINDS[KIND] + (KIND === 'single' ? ', ' + LEDS[LED][0].toLowerCase() : '') + (bat ? ', with battery backup' : '') +
@@ -816,9 +809,8 @@ function applySize(save = true) {
   const ph = Math.max(1, Math.min(40, parseInt(phEl.value) || 1));
   W = pw * 32; H = ph * 16;
   mode = pickMode();
-  const match = [...presetEl.options].find(o => o.value === `${pw}x${ph}`);
-  presetEl.value = match ? match.value : 'custom';
-  document.getElementById('info').innerHTML = `<b>${ft(pw * 0.32)} × ${ft(ph * 0.16)} ft</b>, made of ${pw * ph} ${pw * ph === 1 ? 'panel' : 'panels'} (${pw} across, ${ph} down), ${W} × ${H} LEDs`;
+  [...$('ready').children].forEach(b => { const on = b.dataset.size === `${pw}x${ph}`; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  document.getElementById('info').innerHTML = `<b>${sizeOf(pw, ph)}</b>, width × height. ${pw * ph} ${pw * ph === 1 ? 'panel' : 'panels'} of 1 × 0.5 ft (320 × 160 mm), ${W} × ${H} LEDs.`;
   showPrice(pw, ph);
   document.getElementById('grid').classList.toggle('wide', W / H >= 3);
   const P = ledPitch();
@@ -832,21 +824,17 @@ function applySize(save = true) {
   renderAll();
 }
 
-presetEl.addEventListener('change', () => {
-  if (presetEl.value === 'custom') return;
-  const [a, b] = presetEl.value.split('x');
-  pwEl.value = a; phEl.value = b; applySize(); fillSize();
-});
-/* Width and height in the visitor's own unit, rounded up to whole panels. */
-const MM = { ft: 304.8, in: 25.4, m: 1000 }, unitEl = $('unit');
-function fillSize() {
-  const u = unitEl.value, show = (n, mm) => u === 'p' ? n : +(n * mm / MM[u]).toFixed(u === 'in' ? 0 : u === 'm' ? 2 : 1);
-  $('sw').value = show(+pwEl.value, 320); $('sh').value = show(+phEl.value, 160);
-}
-const panelsIn = (v, mm) => Math.max(1, Math.min(40, Math.ceil((unitEl.value === 'p' ? v : v * MM[unitEl.value] / mm) - 0.06)));
-$('sw').addEventListener('input', e => { const v = parseFloat(e.target.value); if (v > 0) { pwEl.value = panelsIn(v, 320); applySize(); } });
-$('sh').addEventListener('input', e => { const v = parseFloat(e.target.value); if (v > 0) { phEl.value = panelsIn(v, 160); applySize(); } });
-unitEl.addEventListener('change', fillSize);
+/* Width moves in steps of 1 ft, height in steps of 0.5 ft. Anything typed in
+   between goes to the nearest real size. */
+const cap = n => Math.max(1, Math.min(40, n));
+function fillSize() { $('sw').value = +pwEl.value; $('sh').value = phEl.value / 2; }
+function setSize(pw, ph) { pwEl.value = cap(pw); phEl.value = cap(ph); applySize(); fillSize(); }
+$('sw').addEventListener('input', e => { const v = parseFloat(e.target.value); if (v > 0) { pwEl.value = cap(Math.round(v)); applySize(); } });
+$('sh').addEventListener('input', e => { const v = parseFloat(e.target.value); if (v > 0) { phEl.value = cap(Math.round(v * 2)); applySize(); } });
+$('sw').addEventListener('change', fillSize); $('sh').addEventListener('change', fillSize);
+document.querySelector('.dims').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const by = +b.dataset.by; b.dataset.dim === 'w' ? setSize(+pwEl.value + by, +phEl.value) : setSize(+pwEl.value, +phEl.value + by); });
+$('ready').innerHTML = READY.map(([a, b, n]) => `<button type="button" data-size="${a}x${b}">${n ? n + ', ' : ''}${sizeOf(a, b)}</button>`).join('');
+$('ready').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setSize(...b.dataset.size.split('x').map(Number)); });
 $('leds').innerHTML = Object.entries(LEDS).map(([k, v]) => `<button type="button" data-led="${k}" style="--c:${v[1]}"><i></i>${v[0]}</button>`).join('');
 $('opts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { setKind(b.dataset.kind); repaintPrice(); renderAll(); } });
 $('leds').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { setKind('single', b.dataset.led); repaintPrice(); renderAll(); } });

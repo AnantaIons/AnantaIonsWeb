@@ -4,7 +4,7 @@ import Reel from './Reel.jsx';
 import { path } from '../lib/paths.js';
 import { waLink } from '../lib/wa.js';
 import { templates } from '../content/templates.js';
-import { boardPrice, inr } from '../content/pricing.js';
+import { boardPrice, inr, sizeText } from '../content/pricing.js';
 
 /* The board designer (public/display-designer.html) runs inside the page and
    reports its height, so it reads as part of the page. */
@@ -25,7 +25,6 @@ function StudioFrame() {
   );
 }
 
-const ft = (n) => (n / 304.8).toFixed(1).replace(/\.0$/, '');
 
 /* Designer first, then ready single-colour layouts with their prices. */
 export default function BoardStudio() {
@@ -40,7 +39,7 @@ export default function BoardStudio() {
         </div>
         <Reel label="Ready single-colour layouts" items={templates} render={(t, copy) => {
           const { price } = boardPrice(t.panels, 'single');
-          const size = `${ft(t.panels[0] * 320)} × ${ft(t.panels[1] * 160)} ft`;
+          const size = sizeText(t.panels);
           return (
             <article className="layout" key={t.id}>
               <div className="layout__stage"><LedBoard id={`${copy ? 'l2' : 'l'}-${t.id}`} panels={t.panels} items={t.items} colour={t.colour} /></div>
