@@ -95,7 +95,7 @@ img.product-art { display: block; object-fit: cover; } .night-use__art img { dis
 .cases__head { padding-top: clamp(56px, 7vw, 112px); padding-bottom: clamp(20px, 3vw, 48px); } .cases .case { padding: clamp(40px, 4.5vw, 72px) 0; } .kits-row { margin-top: clamp(28px, 3vw, 48px); }
 
 /* Board series switch: two radio buttons, no script needed. */
-.pick { position: relative; } .pick__radio { position: absolute; left: 50%; top: 4px; width: 48px; height: 48px; margin: 0; opacity: 0; pointer-events: none; } .pick__grid--rangoli, #series-rangoli:checked ~ .pick__grid--jyoti { display: none; } #series-rangoli:checked ~ .pick__grid--rangoli { display: grid; }
+.pick { position: relative; } .pick__radio { position: absolute; left: 50%; top: 4px; width: 48px; height: 48px; margin: 0; appearance: none; background: none; border: 0; outline: 0; pointer-events: none; } .pick__grid--rangoli, #series-rangoli:checked ~ .pick__grid--jyoti { display: none; } #series-rangoli:checked ~ .pick__grid--rangoli { display: grid; }
 .pick__switch label { user-select: none; transition: background-color var(--transition-fast), color var(--transition-fast); } .pick__switch label:hover { color: var(--gold); }
 #series-jyoti:checked ~ .pick__switch label[for="series-jyoti"], #series-rangoli:checked ~ .pick__switch label[for="series-rangoli"] { background: var(--gold); color: #14110A; }
 #series-jyoti:checked ~ .pick__switch label[for="series-jyoti"] span, #series-rangoli:checked ~ .pick__switch label[for="series-rangoli"] span { color: #14110A; }
