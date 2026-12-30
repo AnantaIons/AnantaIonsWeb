@@ -198,7 +198,7 @@ say('\nDEEP LINKS');
 for (const [route, frag] of [['/displays/', 'studio'], ['/displays/', 'layouts'], ['/displays/', 'solutions'], ['/displays/', 'why'], ['/displays/', 'uses'], ['/displays/', 'boards'], ['/displays/', 'questions'], ['/displays/', 'p10-display-controller'], ['/careers/', 'apply'], ['/about/', 'people'], ['/about/', 'careers'], ['/displays/', 'campus'], ['/displays/', 'size'], ['/displays/', 'order'], ['/displays/', 'pricing'],
                              ['/learn/', 'projects'], ['/shop/', 'catalogue'],
                              ['/start/', 'contact'], ['/learn/', 'gsm-remote-controller'],
-                             ['/', 'capabilities'], ['/', 'labs'], ['/projects/', 'gsm-water-guard'], ['/displays/', 'gsm-sms-notice-board'], ['/displays/', 'parts'], ['/displays/', 'projects'], ['/research/', 'jeevan'], ['/digital/', 'experience']]) {
+                             ['/', 'capabilities'], ['/', 'labs'], ['/projects/', 'gsm-water-guard'], ['/displays/', 'gsm-sms-notice-board'], ['/displays/', 'parts'], ['/displays/', 'projects'], ['/research/', 'body-parts'], ['/research/', 'medicine'], ['/digital/', 'experience']]) {
   const p = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await p.goto(`${BASE}${route}#${frag}`, { waitUntil: 'networkidle' });
   await p.waitForTimeout(1400);

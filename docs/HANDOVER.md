@@ -31,7 +31,7 @@ Six divisions, one list in `src/content/divisions.js`. They are where we work to
 
 **Digital and Design Studio never share work.** Digital: everything that runs on a screen (websites, apps, UI and UX, automation), with our own website designs shown as templates. Design Studio: everything you hold and recognise (product form, brands, 3D and motion, print). LED board layouts belong to Displays.
 
-Research has two programmes: Chakra and Jeevan. The quantum computing language was removed on purpose, and display work lives only in Displays.
+Research has four programmes, all at concept stage: artificial body parts, a personal AI assistant, new medicine and Chakra (`src/content/research.js`). They replaced Ananta Jeevan (longevity) on 30 Dec 2026 at the owner's request. The health ones never promise a cure, a treatment or a date, and say what has to be proven. The quantum computing language was removed on purpose, and display work lives only in Displays.
 
 Other pages: Home, Explore (`/explore/`), Projects, Learning (`/learn/`), About, Careers (`/careers/`), Journal, Contact (`/start/`), research detail (`/research/explore/`). `/websites/` forwards to `/digital/`, `/universe/` to `/explore/`, `/college-projects/` to `/learn/`, and `/displays/templates/` to the design studio on `/displays/#studio`.
 

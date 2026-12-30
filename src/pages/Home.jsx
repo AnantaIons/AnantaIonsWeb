@@ -20,7 +20,7 @@ const PARTNERS = [
   ['Businesses', 'Bring a product idea or a process that needs fixing. We design it, build it and hand it over.', 'Start a project', '/start/'],
   ['Startups', 'Get from idea to a working prototype you can show to customers and investors.', 'Talk about a prototype', '/start/?service=engineering'],
   ['Students and colleges', 'Study the projects on our bench, then build your own with an engineer as your mentor.', 'Go to Ananta Learning', '/learn/'],
-  ['Researchers', 'Work with us on waste sorting, healthy ageing or a question of your own.', 'See our research', '/research/'],
+  ['Researchers', 'Work with us on artificial body parts, personal AI, new medicine or a question of your own.', 'See our research', '/research/'],
 ];
 
 export default function Home() {

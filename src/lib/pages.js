@@ -69,10 +69,10 @@ export const pages = [
   },
   {
     key: 'research', route: '/research/', file: 'research/index.html', component: 'Research',
-    title: 'Ananta Research: recycling and longevity | Ananta Ions',
+    title: 'Ananta Research: body parts, AI, medicine | Ananta Ions',
     description:
-      'Early research programmes at Ananta Ions: doorstep waste sorting and healthy ' +
-      'ageing, each shown at its real stage.',
+      'Early research at Ananta Ions: artificial body parts, a personal AI assistant, new medicine ' +
+      'and doorstep waste sorting, each shown at its real stage.',
     priority: '0.8',
   },
   {

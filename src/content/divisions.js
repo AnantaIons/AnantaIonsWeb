@@ -71,9 +71,11 @@ const list = [
     name: 'Ananta Research', short: 'Research',
     line: 'Ideas we test before anyone asks for them.',
     sectors: [
+      ['Artificial body parts', 'A hand that can feel what it holds. At concept stage.'],
+      ['Personal AI assistant', 'Help that knows your day and keeps your secrets at home. At concept stage.'],
+      ['New medicine', 'Asking computers which medicine to test next, with doctors and laboratories. At concept stage.'],
+      ['Waste to resource', 'A doorstep bin that sorts waste at home. At concept stage.'],
       ['Advanced materials', 'What the next boards, displays and enclosures could be made of. An interest, not yet a running project.'],
-      ['Experimental technologies', 'Doorstep waste sorting, and how people recover as they age. Both are at concept stage.'],
-      ['Future product development', 'What Ananta Ions could make next, tried on the bench before we promise it.'],
     ],
     alt: 'A crystal lattice of gold and copper spheres above a circuit board.',
   },

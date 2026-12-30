@@ -11,7 +11,7 @@ export default function Research() {
   return (
     <Layout current="/research/">
       <PageHero name={d.name} img="res" alt={d.alt} title="We start before the answer is known."
-        lede="Two programmes: waste that sorts itself at the doorstep, and why people age so differently. Both are early, and we say so.">
+        lede="Artificial body parts, a personal AI assistant, new medicine, and waste that sorts itself. All of it is early, and we say so.">
         <div className="btn-row"><Button href="#programmes" size="lg">See the programmes</Button></div>
       </PageHero>
 
@@ -19,21 +19,20 @@ export default function Research() {
         <SectionHead id="prog-title" title="Research programmes" />
         <div className="progs">
           {programmes.map((r) => (
-            <article key={r.id} id={r.id} className={`prog${r.img ? ' prog--img' : ''}`} aria-labelledby={`${r.id}-t`}>
+            <article key={r.id} id={r.id} className="prog" aria-labelledby={`${r.id}-t`}>
+              <img src={path(r.img)} alt={r.alt} width="1500" height="1000" loading="lazy" />
               <div className="prog__head">
-                <StageRing level={r.level} status={r.status} />
-                <h3 className="h-1" id={`${r.id}-t`}>{r.title}</h3>
-                <p className="prog__field">{r.field}</p>
+                <div><h3 className="h-1" id={`${r.id}-t`}>{r.title}</h3><p className="prog__field">{r.field}</p></div>
+                <StageRing level={r.level} status={r.status} size={56} />
               </div>
-              <div className="prog__body">
-                <p className="prog__line">{r.line}</p>
-                <p>{r.body}</p>
-                <a className="link-more" href={path(r.link[1])}>{r.link[0]}</a>
-              </div>
-              {r.img ? <figure><img src={path(r.img)} alt={r.alt} width="1500" height="1000" loading="lazy" /><figcaption>3D concept image</figcaption></figure> : null}
+              <p className="prog__line">{r.line}</p>
+              <p>{r.body}</p>
+              <p><strong>To be proven:</strong> {r.prove[0].toLowerCase() + r.prove.slice(1)}</p>
+              {r.link ? <a className="link-more" href={path(r.link[1])}>{r.link[0]}</a> : null}
             </article>
           ))}
         </div>
+        <p className="price-note prog__note">All pictures are 3D concept images. None of these programmes is running yet.</p>
       </Section>
 
       <Section soft labelledBy="next-title">
