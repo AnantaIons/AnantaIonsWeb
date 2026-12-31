@@ -112,7 +112,7 @@ img.product-art { display: block; object-fit: cover; } .anat { width: 100%; heig
 .tpls { display: grid; gap: clamp(56px, 7vw, 112px); } .tpls .btn { margin-top: 6px; }
 .built-for { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 8px clamp(28px, 5vw, 88px); } .built-for li { padding: 20px 0; border-top: 1px solid var(--line-2); display: grid; gap: 4px; align-content: start; } .built-for a, .built-for strong { font: 400 clamp(24px, 2.2vw, 32px)/1.2 var(--font-d); color: var(--ink); justify-self: start; } .built-for a { text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 7px; } .built-for a:hover { color: var(--gold); } .built-for span:not(.visually-hidden) { color: var(--ink-2); }
 
-/* The glow behind the last call fades out before the footer begins. */ .cta { position: relative; } .cta > .container { position: relative; z-index: 1; }
+.cta { position: relative; } .cta > .container { position: relative; z-index: 1; }
 
 /* Use cases: a board through the day (UseCases.jsx). */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }

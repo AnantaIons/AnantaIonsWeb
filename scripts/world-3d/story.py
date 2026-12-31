@@ -29,6 +29,19 @@ IRON=rough_metal('iron',(.055,.052,.050),.34,.72,.55,6); DARKG=rough_metal('dark
 def ring(m,bv=.022):
     o=arc_band(R0,R1,DEP,A0,A1,m,z=-DEP/2,n=220,bv=bv); return [o]
 RING=bpy.data.collections.new('ring')
+FONT=os.environ.get('ENGRAVE','')                       # a .ttf (without overlapping outlines): the name lies in the face of the finished ring, in silver
+def engrave(text='Ananta Ions',size=.315,mid=133,r=1.0):
+    f=bpy.data.fonts.load(FONT); silver=mat('silver',(.88,.91,.95),1,.20); groove=mat('groove',(.10,.035,.015),1,.5); out=[]; X=[]
+    def glyph(ch,m,ex=0,off=0,bev=0):
+        c=bpy.data.curves.new('g','FONT'); c.body=ch; c.font=f; c.size=size; c.extrude=ex; c.offset=off; c.bevel_depth=bev; c.resolution_u=12; c.materials.append(m); q=bpy.data.objects.new('g',c); bpy.context.scene.collection.objects.link(q); return q
+    def wide(t): q=glyph(t,silver); bpy.context.view_layer.update(); w=q.dimensions.x; bpy.data.objects.remove(q,do_unlink=True); return w
+    bar=wide('||'); X=[wide('|'+text[:i]+'|')-bar for i in range(len(text)+1)]; base=r-size*.35
+    for i,ch in enumerate(text):
+        if ch==' ': continue
+        w=X[i+1]-X[i]; a=R(mid)-((X[i]+X[i+1])/2-X[-1]/2)/r
+        for m,z,ex,off,bev in((groove,.0012,.0004,.0065,0),(silver,.0016,.0012,-.0015,.0015)):
+            q=glyph(ch,m,ex,off,bev); q.rotation_euler=(0,0,a-R(90)); t=Vector((-w/2,0,0)); t.rotate(q.rotation_euler); q.location=Vector((base*math.cos(a),base*math.sin(a),DEP/2+z))+t; out.append(q)
+    return out
 def stand(objs):
     for o in objs: RING.objects.link(o)
     return group(objs,(0,0,ZC),(R(90),0,YAW))
@@ -93,7 +106,7 @@ def s3():
         o.append(tube(pts,rr.uniform(.0018,.0052)*(1.25-t0*.6),SP if t0<.55 else SP2,res=1))
     stand(o); point(at(R(45),1.0),170,(1,.50,.16),.16); spot((2.4,3.2,6.6),(1.4,6.2,2.2),620,(1,.42,.10),R(76)); rim((-4,3,4),(0,0,1.2),.5,4,90,(1,.45,.16)); rim((-6,-7,3.5),(0,0,1.2),2.4,5,60,(1,.62,.40))
 def s4():
-    B=(.20,.52,1); world((.2,.45,1),.004); room('4',(.020,.060,.150),0,.20); L=lit('bl',(.10,.40,1),5); L2=lit('bl2',(.10,.38,1),2.4); W=lit('wh',(.75,.88,1),16); stand(ring(COPB,.02)); rr=random.Random(3)
+    B=(.20,.52,1); world((.2,.45,1),.004); room('4',(.020,.060,.150),0,.20); L=lit('bl',(.10,.40,1),5); L2=lit('bl2',(.10,.38,1),2.4); W=lit('wh',(.75,.88,1),16); stand(ring(COPB,.02)+(engrave() if FONT else [])); rr=random.Random(3)
     for i,r in enumerate((1.75,2.35,3.1,4.0,5.1,6.4)):
         w=math.acos(max(-1,-2.3/r)) if not TALL else math.pi; c=arc_band(r-.006-.001*i,r+.006+.001*i,.004,-w,w,L if i<3 else L2,n=220); c.location=(0,0,.004)   # the words stand on the left
     for i in range(46):
@@ -102,7 +115,7 @@ def s4():
         h=rr.uniform(.05,.30); cyl(x,y,0,.012,h,L2,0,10); sphere(x,y,h+.02,.026,W,16)
     spot((2.6,4,7),(1.1,6.4,2.6),900,(.36,.60,1),R(74)); rim((-4,3,4),(0,0,1.2),.6,4,240,(.45,.66,1)); rim((3.4,2.4,4.2),(0,0,1.2),.6,4,220,(.62,.78,1)); rim((-5,-7,4.4),(0,0,1.2),4,5,260,(1,.90,.80))
 def s5():
-    world((1,.96,.90),.55); room('5',(.80,.755,.69),0,.55); o=ring(COPD,.022); stand(o); p=at(R(45),1.0); sphere(p.x,p.y,p.z,.185,mat('ion5',(.95,.63,.20),1,.12,emit=(1,.55,.12),es=.10),64)
+    world((1,.96,.90),.55); room('5',(.80,.755,.69),0,.55); o=ring(COPD,.022); o=o+(engrave() if FONT else []); stand(o); p=at(R(45),1.0); sphere(p.x,p.y,p.z,.185,mat('ion5',(.95,.63,.20),1,.12,emit=(1,.55,.12),es=.10),64)
     area((-5,-6,8),(0,0,1.0),4,4,900,(1,.95,.88)); area((5,3,6),(0,0,1.2),1.2,5,420,(1,.90,.78)); area((-4.5,3.5,4),(0,0,1.2),1,4,200,(1,.97,.93)); point((p.x+.05,p.y-.5,p.z+.1),6,(1,.7,.35),.2)
 def view():
     cam.type='PERSP'; cam.sensor_fit='HORIZONTAL' if not TALL else 'VERTICAL'
