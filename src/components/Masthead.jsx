@@ -4,6 +4,7 @@ import Icon from './Icon.jsx';
 import Mark from './Mark.jsx';
 import Button from './Button.jsx';
 import QuoteBasket from './QuoteBasket.jsx';
+import ThemeToggle from './ThemeToggle.jsx';
 import { nav, primaryCta } from '../content/site.js';
 import { divisions } from '../content/divisions.js';
 
@@ -60,6 +61,7 @@ export default function Masthead({ current = '' }) {
           ))}
         </nav>
         <div className="masthead__tools">
+          <ThemeToggle />
           {shop ? <QuoteBasket /> : null}
           <Button href={path(primaryCta.href)} size="sm" className="masthead__cta">{primaryCta.label}</Button>
           <button type="button" ref={btn} className="masthead__toggle" aria-expanded={open} aria-controls="site-menu" onClick={toggle}>

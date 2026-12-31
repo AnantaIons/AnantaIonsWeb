@@ -7,13 +7,15 @@ import { path } from '../lib/paths.js';
 import { divisionById } from '../content/divisions.js';
 import { labProjects } from '../content/projects.js';
 import { APPROACH } from '../content/approach.js';
+import { stories } from '../content/notebook.js';
+import { Story } from '../components/Hand.jsx';
 
 export default function Engineering() {
   const d = divisionById.engineering;
   return (
     <Layout current="/engineering/">
-      <PageHero name={d.name} img="eng" alt={d.alt} title="Electronics and firmware that keep working."
-        lede="We design the board, write the firmware and test the two together until the product can be left alone in the field.">
+      <PageHero name={d.name} img="eng" alt={d.alt} title="We write firmware and design circuits."
+        lede="Mostly for things that stand alone somewhere: a pump in a field, a board on a wall, a sensor on a factory floor." note={['72 gold pads. not one of them round', 'left']}>
         <div className="btn-row">
           <Button href={path('/start/?service=engineering')} size="lg">Discuss your product</Button>
           <Button href="#board" variant="line" size="lg">Explore a circuit board</Button>
@@ -21,27 +23,34 @@ export default function Engineering() {
       </PageHero>
 
       <Section labelledBy="svc-title">
-        <SectionHead id="svc-title" title="What we engineer" />
+        <SectionHead id="svc-title" title="What we can take on" />
         <Services items={d.sectors} />
       </Section>
 
       <Section soft labelledBy="board-title" id="board">
-        <SectionHead id="board-title" title="Take a connected controller apart"
-          lede="Tap any part of the board to see what it does, and which decisions separate a demo from a product." />
+        <SectionHead id="board-title" title="Take a controller apart"
+          lede="Tap a part. We tell you what it does and where people usually get it wrong." />
         <PcbExplorer />
       </Section>
 
+      <section className="section notebook" id="notebook" aria-labelledby="nb-title">
+        <div className="container">
+          <div className="notebook__head"><h2 className="d-2" id="nb-title">From the notebook</h2><p className="lede">What went wrong, and what we did. If you want to know how somebody works, ask them this.</p></div>
+          <div className="notebook__grid"><Story s={stories.clockwave} /><Story s={stories.ringing} /><Story s={stories.chip} /><Story s={stories.gate} /></div>
+        </div>
+      </section>
+
       <Section labelledBy="work-title" id="work">
-        <SectionHead id="work-title" title="Systems from our lab" />
+        <SectionHead id="work-title" title="On our own bench" />
         <ul className="prows">{labProjects.map((p) => <ProjectRow key={p.id} p={p} />)}</ul>
       </Section>
 
       <Section soft labelledBy="steps-title">
-        <SectionHead id="steps-title" title="How a project runs" />
+        <SectionHead id="steps-title" title="How it goes" />
         <Trace steps={APPROACH} />
       </Section>
 
-      <CtaStrip title="Have a product idea that needs to work?" cta={{ label: 'Discuss your product', href: '/start/?service=engineering' }} />
+      <CtaStrip title="What should yours do?" cta={{ label: 'Discuss your product', href: '/start/?service=engineering' }} />
     </Layout>
   );
 }

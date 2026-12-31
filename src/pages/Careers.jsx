@@ -4,6 +4,7 @@ import Mark from '../components/Mark.jsx';
 import { Section, SectionHead, PageHero } from '../components/Ui.jsx';
 import Button from '../components/Button.jsx';
 import { path } from '../lib/paths.js';
+import { Ink } from '../components/Hand.jsx';
 import { contact } from '../content/site.js';
 import { waLink } from '../lib/wa.js';
 import { FIELDS, LOOK_FOR } from '../content/careers.js';
@@ -25,15 +26,15 @@ export default function Careers() {
   const mail = `mailto:${contact.email.value}?subject=${encodeURIComponent(`Careers: ${title}`)}&body=${encodeURIComponent(text)}`;
   return (
     <Layout current="/careers/">
-      <PageHero src="/work/careers.webp" small="/work/careers-small.webp" name="Careers" title="There is a place in the ring."
-        lede="We are looking for interns in software and electronics, and for two subject matter experts."
+      <PageHero work="careers" name="Careers" title="Interns, and two experts."
+        lede="Interns in software and electronics. And two people who know one subject so well that they can argue with us about it."
         alt="People working around a copper bench shaped like our ring. In the gap a gold ion glows above an empty place.">
         <div className="btn-row"><Button href="#apply" size="lg">See the open places</Button></div>
       </PageHero>
 
       <div className="tight">
         <Section labelledBy="field-title" id="fields">
-          <SectionHead id="field-title" title="Where would you fit?" lede="Show us something you made or solved. A college project counts." />
+          <SectionHead id="field-title" title="Where would you fit?" lede="Do not send a list of skills. Show us one thing you made, and tell us what was hard about it. A college project counts." />
           <div className="apply" id="apply">
             <div className="apply__fields" role="radiogroup" aria-label="Where you would fit">
               {GROUPS.map(([g, list]) => (
@@ -42,7 +43,7 @@ export default function Careers() {
                   {list.map((o) => (
                     <label key={o.id} className="apply__field">
                       <input type="radio" name="field" checked={o.id === id} onChange={() => setId(o.id)} />
-                      {o.expert ? <Mark size={58} /> : <img src={path(`/world/p_${o.id}.webp`)} alt="" width="64" height="64" loading="lazy" />}
+                      {o.expert ? <Mark size={58} /> : o.id === 'next' ? <Ink name="next" /> : <img src={path(`/world/p_${o.id}.webp`)} alt="" width="64" height="64" loading="lazy" />}
                       <span>{o.open ? <em>{o.open}</em> : null}<strong>{o.name}</strong><span>{o.text}</span></span>
                     </label>
                   ))}

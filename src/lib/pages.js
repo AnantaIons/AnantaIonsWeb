@@ -29,26 +29,26 @@ import { articles } from '../content/journal.js';
 export const pages = [
   {
     key: 'home', route: '/', file: 'index.html', component: 'Home',
-    title: 'Ananta Ions | Engineering beyond the ordinary',
+    title: 'Ananta Ions | LED boards, firmware and websites, made in India',
     description:
-      'A technology and engineering company from India. Electronics, firmware, LED displays, ' +
-      'software, design and research under one roof.',
+      'We build LED signboards for shops and schools, write firmware for small machines and make websites. ' +
+      'Prices on the page, projects at their real stage.',
     priority: '1.0',
   },
   {
     key: 'explore', route: '/explore/', file: 'explore/index.html', component: 'UniversePage',
-    title: 'Explore our worlds | Ananta Ions',
+    title: 'Everything we do | Ananta Ions',
     description:
-      'Six worlds, and growing: engineering, digital, displays, design, ' +
-      'components and research, each with its own sectors of work.',
+      'Six kinds of work on one map: engineering, websites, LED displays, design, ' +
+      'components and research, and what is in each.',
     priority: '0.9',
   },
   {
     key: 'about', route: '/about/', file: 'about/index.html', component: 'About',
-    title: 'About Ananta Ions | Vision, mission and philosophy',
+    title: 'About Ananta Ions | What we do and what we stand by',
     description:
-      'Ananta Ions is a technology and engineering company from India, building products, ' +
-      'systems and experiences for tomorrow. Our vision, mission and beliefs.',
+      'An electronics and software company in India. What we make, what we refuse to do, ' +
+      'why our ion is gold, and who leads the work.',
     priority: '0.8',
   },
   {
@@ -63,8 +63,8 @@ export const pages = [
     key: 'design-studio', route: '/design-studio/', file: 'design-studio/index.html', component: 'DesignStudio',
     title: 'Ananta Design Studio: products, brands, 3D and print',
     description:
-      'Product design, branding, 3D and motion, and print from Ananta Ions, by ' +
-      'people who also build the products.',
+      'Products, logos, 3D pictures and print. Every picture and drawing on this site ' +
+      'was made here.',
     priority: '0.8',
   },
   {
@@ -77,26 +77,26 @@ export const pages = [
   },
   {
     key: 'projects', route: '/projects/', file: 'projects/index.html', component: 'Projects',
-    title: 'Projects: inside Ananta Labs | Ananta Ions',
+    title: 'Projects on our bench | Ananta Ions',
     description:
-      'Real Ananta Ions projects with working demonstrations: a factory climate monitor, ' +
-      'a GSM remote switch, a water guard and the websites we have built.',
+      'A missed-call switch, a GPS school bell, a water guard, a factory monitor, a pump controller and a radio messenger, ' +
+      'each at its real stage. Some run in your browser.',
     priority: '0.9',
   },
   {
     key: 'displays', route: '/displays/', file: 'displays/index.html', component: 'Displays',
     title: 'LED display boards, made in India | Ananta Ions',
     description:
-      'Custom LED notice boards and scrolling displays for schools, colleges, shops and ' +
-      'offices. Design yours, see the price, and browse billboards, campus networks and token displays.',
+      'LED notice boards and signs for shops, schools and colleges, with the price of every size ' +
+      'on the page. Type the words on your phone and the board shows them.',
     priority: '1.0',
   },
   {
     key: 'engineering', route: '/engineering/', file: 'engineering/index.html', component: 'Engineering',
     title: 'Embedded engineering: firmware, IoT, electronics | Ananta Ions',
     description:
-      'Embedded firmware, IoT connectivity, electronics and product development, made in India. ' +
-      'Explore an interactive circuit board and the systems we have built.',
+      'Firmware and circuits for machines that work alone. Take a controller apart, and read ' +
+      'what went wrong on our own bench and how we fixed it.',
     priority: '0.9',
   },
   {
@@ -111,23 +111,23 @@ export const pages = [
     key: 'digital', route: '/digital/', file: 'digital/index.html', component: 'Digital',
     title: 'Ananta Digital: websites, web apps and automation | Ananta Ions',
     description:
-      'Fast, mobile-friendly websites with WhatsApp and call buttons, set up on your own ' +
-      'domain. Built by Ananta Ions.',
+      'Eight websites you can open and use before you talk to us. Yours comes with its code, ' +
+      'on a domain in your own name.',
     priority: '0.9',
   },
   {
     key: 'learn', route: '/learn/', file: 'learn/index.html', component: 'Learn',
     title: 'Ananta Learning | Build real projects with a mentor',
     description:
-      'Eleven electronics, IoT and software projects to study and build yourself, with an engineer ' +
-      'as your mentor. For college students and curious makers.',
+      'Eleven electronics, IoT and software projects to build yourself, with an engineer to ask ' +
+      'when you are stuck. For college students and curious makers.',
     priority: '0.9',
   },
   {
     key: 'shop', route: '/shop/', file: 'shop/index.html', component: 'Shop',
     title: 'Components: ESP32, Arduino, GSM modules | Ananta Ions',
     description:
-      'ESP32 and Arduino boards, microcontrollers, GSM and relay modules, chosen by engineers. ' +
+      'ESP32 and Arduino boards, microcontrollers, GSM and relay modules, the ones we build with. ' +
       'Order on WhatsApp, pickup or delivery.',
     priority: '0.9',
   },

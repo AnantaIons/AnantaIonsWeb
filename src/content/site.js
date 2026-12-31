@@ -10,8 +10,8 @@ export const site = {
   proposition: 'Engineering beyond the ordinary.',
   discipline: 'Technology, engineering and innovation',
   description:
-    'Ananta Ions is a technology and engineering company from India. We design electronics, ' +
-    'firmware, LED displays, software and new products.',
+    'Ananta Ions is an electronics and software company in India. We build LED signboards, write firmware ' +
+    'and make websites.',
   origin: 'https://anantaions.com',
 };
 
@@ -19,6 +19,7 @@ export const site = {
 export const contact = {
   email:    { value: 'ananta.ions@outlook.com',        verified: true },
   github:   { value: 'https://github.com/AnantaIons',  verified: true },
+  instagram: { value: 'https://www.instagram.com/anantaions/', handle: '@anantaions', verified: true },
   phone:    { value: '+91 78911 47275',                verified: true },
   whatsapp: { value: '917891147275',                   verified: true },
   location: { value: 'India',      verified: true },

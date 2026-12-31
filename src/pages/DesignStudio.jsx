@@ -6,10 +6,10 @@ import { path } from '../lib/paths.js';
 import { divisionById } from '../content/divisions.js';
 
 const STEPS = [
-  ['Listen', 'Who will use it, where, and what they do today.'],
-  ['Sketch', 'Several directions, drawn quickly, so the weak ones fail early.'],
-  ['Refine', 'One direction, worked out in detail with you.'],
-  ['Deliver', 'Files ready for the factory or the printer.'],
+  ['We ask', 'Who will use it, where, and what they do today.'],
+  ['We draw badly', 'Several ideas, fast, so the weak ones die early.'],
+  ['You choose', 'One idea, worked out in detail with you.'],
+  ['You get the files', 'Ready for the factory or the printer. They are yours.'],
 ];
 
 const WORK = [
@@ -23,8 +23,8 @@ export default function DesignStudio() {
   const d = divisionById.design;
   return (
     <Layout current="/design-studio/">
-      <PageHero name={d.name} img="des" alt={d.alt} title="Designed by people who also build it."
-        lede="We shape products, brands and pictures, knowing exactly how they will be made.">
+      <PageHero name={d.name} img="des" alt={d.alt} title="Everything you see here was made here."
+        lede="The ring, the 3D pictures, even the pencil notes. We can do the same for your product, your shop or your brand." note={['one strip of copper, 2.15 turns', 'left']}>
         <div className="btn-row">
           <Button href={path('/start/?service=design')} size="lg">Start a design project</Button>
           <Button href="#work" variant="line" size="lg">See the work</Button>
@@ -38,8 +38,8 @@ export default function DesignStudio() {
       </Section>
 
       <Section soft labelledBy="mark-title" id="mark">
-        <SectionHead id="mark-title" title="A mark built from one measurement"
-          lede="Every part of our logo comes from the radius of the ring. Move the sliders and see how little it takes to break it." />
+        <SectionHead id="mark-title" title="Go on, break our logo"
+          lede="Every part of it comes from one measurement, the radius of the ring. Move a slider a little and see what happens." />
         <MarkConstruction />
       </Section>
 

@@ -53,7 +53,7 @@ const toMarkdown = (html) => {
   const main = root.querySelector('main');
   if (!main) return '';
   /* Decorative and interactive-only parts carry no information for an agent. */
-  for (const sel of ['[aria-hidden="true"]', '.visually-hidden', '.circuit-spotlight', '[data-agent-skip]']) {
+  for (const sel of ['[aria-hidden="true"]', '.visually-hidden', '.only-light', '.circuit-spotlight', '[data-agent-skip]']) {
     main.querySelectorAll(sel).forEach((n) => n.remove());
   }
   return td.turndown(main.innerHTML)
@@ -93,6 +93,7 @@ This file is for AI agents and assistants. Every page of the website is also ava
 - What we do: made-to-order LED display boards (single colour and full colour), websites for local businesses, embedded firmware and IoT engineering, electronic components, and mentorship for students who build their own projects
 - Phone: ${contact.phone.value}
 - WhatsApp: https://wa.me/${contact.whatsapp.value}
+- Instagram: ${contact.instagram.value}
 - Email: ${contact.email.value}
 - Enquiry page: ${at('/start/')}
 - Shipping: across India. Ask about installation in your city.

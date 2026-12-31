@@ -1,6 +1,6 @@
 # Ananta Ions website: handover
 
-Last updated: 30 Dec 2026, after the full rebuild. Read this before changing anything.
+Last updated: 31 Dec 2026, after the hand-drawn redesign with two themes. Read this before changing anything.
 
 ## 1. Where things are
 
@@ -37,13 +37,13 @@ Other pages: Home, Explore (`/explore/`), Projects, Learning (`/learn/`), About,
 
 **Everything about LED boards is on `/displays/`,** and each fact is said once (the page was cut to half its length on 30 Dec 2026 because it repeated itself; keep it short). Order: why go digital (six short reasons), one board through a day with shops, school and college in the same place (`#campus` opens the school), the picture beside its controls so the whole thing fits a laptop screen, boards and prices with the payback calculator, display solutions as one moving row, what comes in the box, two running demos (one line each, a plus sign opens them), how to order beside the common questions, parts and kits (folded), and last the design studio with the ready layouts (folded). A link to `#parts`, `#layouts` or a project unfolds it. Sample messages live in `src/content/uses.js`; the build stops if a line does not fit its board. The scenes come from `scripts/world-3d/days.py` with empty boards, and `src/content/scenes.json` says where the live boards sit.
 
-Contact details, all real: phone and WhatsApp +91 78911 47275, ananta.ions@outlook.com.
+Contact details, all real: phone and WhatsApp +91 78911 47275, ananta.ions@outlook.com, Instagram @anantaions (`src/content/site.js`).
 
 ## 3. Rules
 
 1. **No fake content.** No invented customers, testimonials, numbers, prices or installations. Demos are labelled as fictional, simulations as simulations, AI images as AI images.
 2. **True stages only.** Every project and research programme shows its real stage: concept, in development, prototype or complete. "Advanced materials" is an interest, not a running project, and the site says so.
-3. **Plain, human copy.** Short, concrete sentences.
+3. **Plain, human copy.** Short, concrete sentences. The owner found the earlier text too generic (31 Dec 2026): say a fact that could only be about us, and where we would say no. No slogans in place of facts.
 4. **Do not describe the internal hardware of our own controller.** Generic teaching material, like the circuit explorer, is fine.
 5. **No personal details** of anyone behind the company.
 6. **Black, gold and copper** are the identity. Patina green is the third colour, used for Research and success states.
@@ -74,12 +74,13 @@ src/lib/pages.js  every route, title and description
 src/pages/        one file per page        src/entries/  one client entry per page
 src/components/   Opening, Universe, planets, StageRing, ProjectDemo, MarkConstruction, Cycle, Masthead, Ui ...
 src/styles/       aurum.css (identity and layout), parts.css (shop, LED and form tools), tune.css (last adjustments)
-public/world/     rendered 3D pictures and the camera move
+public/world/     rendered 3D pictures, dark and light (packed by scripts/world.py)
+public/ink/       sketches, block diagrams and paper, written by scripts/ink.py
 ```
 
 **Add a page:** an entry in `lib/pages.js`, a page component, an entry file, and the component name in `entry-server.jsx`.
 
-**The opening** (`Opening.jsx`): one still picture, then the planets. Until 31 Dec 2026 a camera flew over the board while the visitor scrolled; it dropped frames on ordinary office computers, so it was taken out. Do not tie drawing to the scroll again.
+**The opening** (`Opening.jsx`): one still picture, then the planets. The headline is a slogan crossed out by hand, with true things we make written under it (`MADE`). Until 31 Dec 2026 a camera flew over the board while the visitor scrolled; it dropped frames on ordinary office computers, so it was taken out. Do not tie drawing to the scroll again.
 
 **Scrolling comes first** (`src/lib/rest.js`): while the page moves, no loop draws anything (`moving()`), and it goes on once the page rests (`rested(fn)`). Animations that never end may use only `transform` and `opacity`, and run only while they are on screen. No `mix-blend-mode`, `backdrop-filter` or `filter` on anything that moves.
 
@@ -99,8 +100,14 @@ Without JavaScript, without WebGL, or with reduced motion, every page still work
 
 - Colours: black `#080808`, panels `#0E0D0C` and `#171513`, gold `#CFA250`, copper `#B86B43` (small text `#D98F63`), white, warm grey `#B5ADA3`.
 - Type: Jost for headings, Manrope for reading, Noto Sans Devanagari for अनन्त. All self-hosted.
-- Buttons are pills. Panels and pictures have square corners. The stage ring is the brand mark filled as far as a project has got.
-- The strip above the footer (`Cycle.jsx`, pictures from `scripts/world-3d/cycle.py`) follows the page: electronics on Engineering, how parts are packed and shipped on the shop, websites and apps on Digital, LED boards on Displays, and a question growing into something useful on Research. General pages show electronics, websites and displays in turn. The owner turned down an infinity symbol there.
+- **Two themes.** Black is the default. The switch in the header writes `data-theme="light"` on `<html>` and remembers it (`ThemeToggle.jsx`; an inline script in `scripts/pages.mjs` sets it before the first paint). Colours are tokens at the top of `aurum.css`; write new CSS only with tokens, and put `.night` on a part that must stay dark. 3D pictures exist twice, in `public/world/` and `public/world/light/` (`public/work/` the same way); use `Shot.jsx`. The audit checks contrast in both themes.
+- **By hand** (`hand.css`): a gold pencil over the printed page. Notes in the margin, crossed-out words, sketches, paper grain, squared paper, and layouts that are off balance on purpose. The drawings come from `scripts/ink.py` (`ink-drawings.py` for sketches, `ink-blocks.py` for block diagrams), the lettering from `scripts/hand-font.py`. `Hand.jsx` has `Ink`, `Note`, `Story` and `Diagram`.
+- **Every project has a block diagram** (owner, 31 Dec 2026), drawn from its real code and wiring notes: one function in `ink-blocks.py`, its description in `src/content/diagrams.js`. Our own display controller is shown from outside only.
+- **Pencil colours** (owner, 31 Dec 2026: a few more colours where they come naturally). Gold is the main pencil. Each division writes its notes in its own Indian pigment, set by `data-tone` (`Layout.jsx`, home tiles): Engineering turmeric gold, Digital indigo, Displays vermilion, Design Studio rose, Components copper, Research neem green. In drawings red is power, stop and mistakes, blue is water, green is radio and "it works". Stage words: green works, blue is being tested, gold is being made, grey is planned (`stageOf` in `projects.js`). Large areas stay black or white with gold and copper.
+- **Matte and gloss** are balanced: board, paper, buttons and copper are matte; gloss is for the gold ball, lit LEDs and a button under the pointer.
+- **From the notebook** (`src/content/notebook.js`): true stories of what went wrong and what we did. Add one whenever something goes wrong on the bench; this is what makes strangers trust us.
+- Buttons are pills, cut by hand. Panels and pictures have square corners. The stage ring is the brand mark filled as far as a project has got.
+- The making-of strip (`Cycle.jsx`, pictures from `scripts/world-3d/cycle.py`) belongs to its own page only: electronics on Engineering, websites and apps on Digital, LED boards on Displays, a question growing into something useful on Research, how parts travel on Components. No other page shows one (owner, 31 Dec 2026).
 - **Careers** (`Careers.jsx`, `src/content/careers.js`): the gap in our ring is the open place. It leads with the open places the owner asked for on 30 Dec 2026: interns in software and electronics, and two subject matter experts (`open` on a line). Pay, length, place and the experts' subjects are not given, so the page does not state them. Never invent an open place. The form only writes a WhatsApp message or an email that the visitor sends. Picture: `scripts/world-3d/careers.py`.
 - **Who leads** (About, `#people`): Founder and Chief Technical Consultant, by title only. Never add names.
 - **Tab icon:** `public/favicon.svg` is the real mark drawn heavier for 16 px. After changing it, make `favicon-96.png` and `icon-180.png` again and raise `?v=` in `scripts/pages.mjs`.
@@ -112,7 +119,8 @@ Without JavaScript, without WebGL, or with reduced motion, every page still work
 
 ## 7. Open items
 
-1. Real photos and videos of the boards, for Projects and Displays.
+1. Real photos and videos of the boards, for Projects and Displays. The clock picture on Projects (`public/work/board-clock.webp`) is a small crop from our Instagram page; replace it with the original video.
+   The true stage of the LoRa Messaging Terminal: it is listed as a concept until the owner says otherwise.
 2. Shop data: exact variants, prices and stock. "Ask price" shows until then.
 3. The Vilasta: add the link in `BUILT_FOR` (`src/pages/Digital.jsx`) when the site launches on its own address.
 4. Confirm which single LED colours are supplied (the site says amber, red, white and green).

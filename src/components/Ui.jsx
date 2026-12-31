@@ -1,4 +1,6 @@
 import Button from './Button.jsx';
+import Shot from './Shot.jsx';
+import { Note } from './Hand.jsx';
 import { path } from '../lib/paths.js';
 import { primaryCta } from '../content/site.js';
 import { divisions } from '../content/divisions.js';
@@ -34,20 +36,20 @@ export function SectionHead({ title, id, lede, children, row }) {
    either, a quiet type-only opening. */
 const PLANET = { ...Object.fromEntries(divisions.map((d) => [d.name, d.id])), 'Ananta Learning': 'next' };
 
-export function PageHero({ name, title, lede, img, src, small, alt = '', children }) {
+export function PageHero({ name, title, lede, img, work, alt = '', note, children }) {
   const planet = PLANET[name];
   return (
-    <section className={`phero${img || src ? ' phero--img' : ''}${src ? ' phero--wide' : ''}`} aria-labelledby="page-title">
-      {img ? (
-        <img className="phero__img" src={path(`/world/s_${img}.webp`)} alt={alt} width="1400" height="1050" fetchpriority="high" />
-      ) : null}
-      {src ? <img className="phero__img" src={path(src)} srcSet={`${path(small)} 1000w, ${path(src)} 2000w`} sizes="(max-width: 899px) 190vw, 100vw" alt={alt} width="2000" height="1000" fetchpriority="high" /> : null}
+    <section className={`phero${img || work ? ' phero--img' : ''}${work ? ' phero--wide' : ''}${img === 'learn' ? ' night' : ''}`} aria-labelledby="page-title">
+      {img === 'learn' ? <img className="phero__img" src={path('/world/s_learn.webp')} alt={alt} width="1400" height="1050" fetchpriority="high" /> : null}
+      {img && img !== 'learn' ? <Shot name={`s_${img}`} className="phero__img" alt={alt} first /> : null}
+      {work ? <Shot dir="/work" name={work} small sizes="(max-width: 899px) 190vw, 100vw" w={2000} h={1000} className="phero__img" alt={alt} first /> : null}
       <div className="container phero__copy">
         {name ? <p className="phero__name">{planet ? <img src={path(`/world/p_${planet}.webp`)} alt="" width="72" height="72" /> : null}{name}</p> : null}
         <h1 className="d-1 d-1--page" id="page-title">{title}</h1>
         {lede ? <p className="lede">{lede}</p> : null}
         {children}
       </div>
+      {note ? <Note arrow={note[1]} className="phero__note">{note[0]}</Note> : null}
     </section>
   );
 }

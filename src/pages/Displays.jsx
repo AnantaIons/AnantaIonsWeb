@@ -16,7 +16,11 @@ import { waLink } from '../lib/wa.js';
 import { divisionById } from '../content/divisions.js';
 import { displayProjects } from '../content/projects.js';
 import { products, kits } from '../content/catalogue.js';
-import { PRICE_NOTE } from '../content/pricing.js';
+import { PRICE_NOTE, boardPrice, inr } from '../content/pricing.js';
+import { stories } from '../content/notebook.js';
+import { Story } from '../components/Hand.jsx';
+
+const FROM = inr(boardPrice([3, 1]).price);
 
 /* Everything about LED boards, kept short: each fact is said once.
    Why, see it at work, boards and prices, solutions, what is in the box and
@@ -51,8 +55,8 @@ export default function Displays() {
   useUnfold();
   return (
     <Layout current="/displays/">
-      <PageHero name={d.name} img="dis" alt={d.alt} title="The sign that brings people in."
-        lede="LED boards for shops, schools, colleges and roads. Seen after dark, and changed from your phone in a minute.">
+      <PageHero name={d.name} img="dis" alt={d.alt} title={`LED boards from ${FROM}.`}
+        lede="Plus GST, for a 3 × 0.5 ft board, complete and ready to hang. You type the words on your phone and a minute later the street can read them." note={['324 LEDs. a real board has more', 'left']}>
         <div className="btn-row">
           <Button href={waLink('Hello Ananta Ions, I want an LED board. Where it will go: ')} size="lg">Ask for a price on WhatsApp</Button>
           <Button href="#uses" variant="line" size="lg">See a board at work</Button>
@@ -63,7 +67,7 @@ export default function Displays() {
 
       <div className="tight">
         <Section soft labelledBy="why-title" id="why">
-          <SectionHead id="why-title" title="Why go digital" />
+          <SectionHead id="why-title" title="Why shops change over" />
           <Advantages />
         </Section>
 
@@ -100,8 +104,9 @@ export default function Displays() {
         </Section>
 
         <Section labelledBy="built-title" id="projects">
-          <SectionHead id="built-title" title="Two of our boards, running here" />
+          <SectionHead id="built-title" title="Two of ours, running right here" />
           <div className="case-pair">{displayProjects.map((p) => <Case key={p.id} p={p} level={3} compact />)}</div>
+          <div className="notebook__one notebook__one--in"><Story s={stories.powercut} /></div>
         </Section>
 
         <Section soft labelledBy="order-title" id="order">
@@ -123,8 +128,8 @@ export default function Displays() {
         </Section>
 
         <Section labelledBy="studio-title" id="studio">
-          <SectionHead id="studio-title" title="Now design yours"
-            lede="Choose the colour, the size and your words. The price changes as you go." />
+          <SectionHead id="studio-title" title="Now make yours"
+            lede="Choose the colour, the size and your words. The price changes while you do it." />
           <span id="pricing" /><span id="size" />
           <BoardStudio />
         </Section>

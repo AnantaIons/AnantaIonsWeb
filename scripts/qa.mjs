@@ -35,7 +35,7 @@ const BASE_ROOT = process.env.QA_BASE || 'http://localhost:8125';
 const BASE = BASE_ROOT + PREFIX;
 const WIDTHS = [360, 375, 390, 430, 768, 1024, 1280, 1440, 1920];
 const JS_BUDGET_KB = 120;   // gzip-equivalent raw budget for first-load JS
-const CSS_BUDGET_KB = 96; // raised 2026-11-22 for night theme + colour sections (gzipped it is ~18 kB)
+const CSS_BUDGET_KB = 104; // raised 2026-12-31 for the white theme and the pencil layer (gzipped it is ~22 kB)
 
 const out = [];
 const fail = [];
@@ -79,6 +79,14 @@ for (const page of pages) {
   check(mobileRes.violations.length === 0, 'axe (390px)',
     mobileRes.violations.map((v) => `${v.id}×${v.nodes.length}`).join(', '));
   await p.setViewportSize({ width: 1440, height: 900 });
+
+  // The same words on the white theme.
+  const white = await p.evaluate(async () => {
+    document.documentElement.dataset.theme = 'light'; await new Promise((r) => { setTimeout(r, 450); });
+    const r = await window.axe.run(document, { runOnly: { type: 'rule', values: ['color-contrast'] } });
+    delete document.documentElement.dataset.theme; return r.violations.flatMap((v) => v.nodes.map((n) => n.target.join(' ')));
+  });
+  check(white.length === 0, 'contrast (light theme)', white.slice(0, 3).join(', '));
 
   const meta = await p.evaluate(() => {
     const headings = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')]

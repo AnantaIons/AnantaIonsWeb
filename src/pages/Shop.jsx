@@ -33,8 +33,8 @@ export default function Shop() {
   return (
     <Layout current="/shop/">
       <PageHero name={divisionById.components.name} img="com" alt={divisionById.components.alt}
-        title="Parts chosen by engineers."
-        lede="Development boards, microcontrollers and modules. Build a list, send it on WhatsApp, and we reply with today’s prices.">
+        title="The parts we build with."
+        lede="Boards, chips and modules. Make a list, send it on WhatsApp, and we reply with today’s price." note={['30 turns of wire on this coil', 'left']}>
         <div className="btn-row">
           <Button href="#catalogue" size="lg">Explore components</Button>
           <Button href="#kits" variant="on-dark" size="lg">Shop by project</Button>
@@ -81,8 +81,8 @@ export default function Shop() {
       </Section>
 
       <Section labelledBy="kits-title" id="kits">
-        <SectionHead eyebrow="Shop by project" id="kits-title" title="Complete parts lists for real builds"
-          lede="Each kit is a system we have built ourselves, so the parts work together. Add the whole list in one tap." />
+        <SectionHead eyebrow="Shop by project" id="kits-title" title="Everything for one project"
+          lede="Things we have built ourselves, so we know these parts work together. Add the whole list in one tap." />
         <div className="grid grid--2">{kits.filter((k) => !k.display).map((k) => <Kit key={k.id} k={k} />)}</div>
       </Section>
 
@@ -113,8 +113,8 @@ export default function Shop() {
           </div>
           <div className="shop-ask">
             <div>
-              <h2 className="h-2">Need it built, not just bought?</h2>
-              <p>Firmware, circuit design and complete projects, from the same team.</p>
+              <h2 className="h-2">Rather have it built?</h2>
+              <p>The people who pack your parts also write the firmware.</p>
             </div>
             <Button href={path('/engineering/')} variant="outline" size="lg">Engineering services</Button>
           </div>

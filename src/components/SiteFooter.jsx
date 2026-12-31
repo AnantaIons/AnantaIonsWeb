@@ -42,10 +42,11 @@ export default function SiteFooter({ current }) {
       <Cycle current={current} />
       <div className="container">
         <div className="site-footer__top">
-          <Mark size={56} />
-          <p className="site-footer__line">Engineering beyond the ordinary.</p>
+          <Mark size={40} />
+          <p className="site-footer__line">Still reading? <span className="hand">say hello!</span></p>
           <ul className="site-footer__reach">
             <li><a href={`https://wa.me/${contact.whatsapp.value}`} rel="noopener noreferrer" target="_blank">WhatsApp<span className="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a href={contact.instagram.value} rel="noopener noreferrer me" target="_blank">Instagram {contact.instagram.handle}<span className="visually-hidden"> (opens in a new tab)</span></a></li>
             <li><a href={`tel:${tel}`}>{contact.phone.value}</a></li>
             <li><a href={`mailto:${contact.email.value}`}>{contact.email.value}</a></li>
           </ul>

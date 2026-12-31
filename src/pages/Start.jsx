@@ -9,8 +9,8 @@ export default function Start() {
   return (
     <Layout current="/start/">
       <PageHero
-        title="Tell us what you want to build."
-        lede="Five quick steps. Or skip the form and message us directly."
+        title="What do you need?"
+        lede="Five short questions. Or skip them and send us a message, in Hindi or English."
       />
 
       <Section tight labelledBy="form-title">
@@ -27,14 +27,18 @@ export default function Start() {
                   WhatsApp {contact.phone.value}<span className="visually-hidden"> (opens in a new tab)</span>
                 </a>
               </li>
+              <li>
+                <Icon name="camera" size={20} />
+                <a href={contact.instagram.value} rel="noopener noreferrer" target="_blank">Instagram {contact.instagram.handle}<span className="visually-hidden"> (opens in a new tab)</span></a>
+              </li>
               <li><Icon name="mail" size={20} /><a href={`mailto:${contact.email.value}`}>{contact.email.value}</a></li>
               <li><Icon name="pin" size={20} /><span>{contact.location.value}</span></li>
             </ul>
             <h3 className="h-3">What happens next</h3>
             <ol className="checks" style={{ marginTop: '12px' }}>
-              <li>We read your message and reply.</li>
-              <li>We ask any questions and suggest how to approach it.</li>
-              <li>If it is not something we can do well, we tell you.</li>
+              <li>An engineer reads it. There is no call centre and no bot.</li>
+              <li>We ask what we do not understand, and suggest a way to do it.</li>
+              <li>You get the price in writing, or an honest no.</li>
             </ol>
           </aside>
         </div>

@@ -1,11 +1,20 @@
 import StageRing from './StageRing.jsx';
 import ProjectDemo from './ProjectDemo.jsx';
+import Diagram from './Diagram.jsx';
+import { contact } from '../content/site.js';
 import { path } from '../lib/paths.js';
 
 /* One project in full: what it is, a demonstration or picture, and the facts.
    `compact` (Displays): one line with a plus sign that opens the rest. */
 export default function Case({ p, level = 2, compact }) {
   const H = `h${level}`;
+  const nums = p.facts ? <dl className="nums">{p.facts.map(([n, t]) => <div key={t}><dt>{t}</dt><dd>{n}</dd></div>)}</dl> : null;
+  const plan = <figure className="sheet"><Diagram id={p.id} /></figure>;
+  const snap = p.photo ? (
+    <a className="snap" href={contact.instagram.value} target="_blank" rel="noopener noreferrer">
+      <img src={path(p.photo[0])} alt={p.photo[1]} width="708" height="576" loading="lazy" /><span>{p.photo[2]}<span className="visually-hidden"> (opens Instagram in a new tab)</span></span>
+    </a>
+  ) : null;
   const facts = (
     <dl className="case__facts">
       <div><dt>Problem</dt><dd>{p.problem}</dd></div>
@@ -20,6 +29,7 @@ export default function Case({ p, level = 2, compact }) {
         <StageRing level={p.level} status={p.status} size={48} />
       </summary>
       <ProjectDemo id={p.demo} />
+      {plan}
       {facts}
     </details>
   );
@@ -31,14 +41,8 @@ export default function Case({ p, level = 2, compact }) {
           <StageRing level={p.level} status={p.status} size={84} />
         </header>
         <p className="case__sum">{p.summary}</p>
-        <div className="case__demo">
-          {p.demo ? <ProjectDemo id={p.demo} /> : (
-            <figure className="case__shot">
-              <img src={path(p.img)} alt={p.alt} width="1500" height="1000" loading="lazy" />
-              {p.href || p.note ? <figcaption>{p.href ? <a className="link-more" href={p.href} target="_blank" rel="noopener">Visit the website<span className="visually-hidden"> (opens in a new tab)</span></a> : p.note}</figcaption> : null}
-            </figure>
-          )}
-        </div>
+        {p.demo ? <div className="case__demo"><ProjectDemo id={p.demo} /></div> : null}
+        <div className="case__plan">{plan}<div className="case__side">{nums}{snap}</div></div>
         {facts}
       </div>
     </article>

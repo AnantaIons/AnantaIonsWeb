@@ -28,7 +28,7 @@ export function organizationSchema() {
     email: contact.email.value,
     telephone: contact.phone.value,
     address: { '@type': 'PostalAddress', addressCountry: 'IN' },
-    sameAs: [contact.github.value],
+    sameAs: [contact.github.value, contact.instagram.value],
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'sales',

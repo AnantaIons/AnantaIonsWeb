@@ -4,6 +4,7 @@ import { divisions } from '../content/divisions.js';
 import { FONT } from './LedMatrix.jsx';
 import { createPlanets } from './planets.js';
 import Icon from './Icon.jsx';
+import { Ink } from './Hand.jsx';
 import { moving, rested } from '../lib/rest.js';
 
 /* The planets. The ring is the sun; each of the six divisions is a planet on
@@ -25,6 +26,18 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => t * t * (3 - 2 * t);
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const wrapTo = (from, to) => from + Math.atan2(Math.sin(to - from), Math.cos(to - from));
+
+/* Orbits as a hand draws them, and as planets really have them: each one a
+   little off centre, a little tilted, and not quite closed. x and y are the
+   offset in planet units, t the tilt, p the wobble. */
+const ORBITS = [[0.06, -0.04, -0.05, 0.4], [-0.1, 0.05, 0.07, 2.1], [0.12, 0.08, -0.035, 3.9], [-0.06, -0.12, 0.06, 5.2], [0.16, 0.03, 0.03, 1.2], [-0.12, 0.1, -0.055, 4.5]];
+const wob = (a, p) => 1 + 0.007 * Math.sin(2 * a + p) + 0.0035 * Math.sin(5 * a + p * 2);
+const LOOP = 118;                          // steps in one drawn orbit; it runs a little past its start
+const orbit = (i, a, rx, ry, U) => {
+  const [ex, ey, t, p] = ORBITS[i]; const w = wob(a, p); const x = Math.cos(a) * rx * w; const y = Math.sin(a) * ry * w; const c = Math.cos(t); const q = Math.sin(t);
+  return [ex * U + x * c - y * q, ey * U + x * q + y * c];
+};
+const INK = { dark: { star: ['#F0C987', '#EDE7DE', 1], line: [207, 162, 80, 0.34], grow: [217, 143, 99, 0.17] }, light: { star: ['#A9741D', '#8F8678', 0.75], line: [104, 76, 24, 0.5], grow: [150, 84, 50, 0.2] } };
 
 const STARS = Array.from({ length: 190 }, (_, i) => {
   const h = (n) => { const x = Math.sin((i + 1) * n) * 43758.5453; return x - Math.floor(x); };
@@ -63,12 +76,15 @@ export default function Universe({ heading: H = 'h2', head = true }) {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cx = sky.current.getContext('2d');
     let planets = null; let ready = 0; setMode(' is-on');
+    let ink = INK[document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'];
     let W = 0; let H = 0; let dpr = 1; let raf = 0; let on = false; let dead = false; let prev = 0; let skyAt = 0; let off = () => {};
     let q = 1; let slow = 0; let seen = 0;                 // drops planet resolution on slower phones
 
+    const lean = []; let half = [];                                         // half the width of each name, so it can stay on the page
     const size = () => {
       W = el.clientWidth; H = el.clientHeight; dpr = Math.min(window.devicePixelRatio || 1, W < 900 ? 2 : 1.25);
       sky.current.width = Math.round(W * dpr); sky.current.height = Math.round(H * dpr);
+      half = nodes.current.map((n) => (n?.querySelector('span')?.offsetWidth || 0) / 2);
       skyAt = 0; kick();
     };
 
@@ -88,7 +104,7 @@ export default function Universe({ heading: H = 'h2', head = true }) {
       if (Math.abs(zTo - s.z) < 0.002) s.z = zTo;
       const z = ease(clamp(s.z));
 
-      const best = tall ? Math.min(W / 7.15, H / 11.6) : Math.min(W / (W < 1200 ? 13.8 : 12.4), (H - 60) / 8.7);
+      const best = tall ? Math.min(W / 7.7, H / 11.6) : Math.min(W / (W < 1200 ? 13.8 : 12.4), (H - 60) / 8.7);
       const U = best;
       const lanes = tall ? [1.62, 1.9, 2.18, 2.46, 2.74, 3.02] : [1.85, 2.2, 2.55, 2.9, 3.25, 3.6];
       const mx = W / 2 + (tall ? 0 : W * 0.075 * k); const my = H / 2 + (tall ? 0.035 * H * k : 18 * k);
@@ -103,20 +119,25 @@ export default function Universe({ heading: H = 'h2', head = true }) {
       cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
       STARS.forEach(([x, y, r, ph, warm], i) => {              // the sky drifts outward, so space keeps opening up
         const g = (i * 0.618 + t / 150) % 1; const p = (0.1 + 1.25 * g ** 0.75) * (1 + z * (0.12 + r * 0.1)); const tw = 0.55 + 0.45 * Math.sin(t * 0.9 + ph);
-        cx.globalAlpha = (0.16 + 0.42 * tw) * Math.min(1, r) * Math.min(1, g * 6, (1 - g) * 8) * k; cx.fillStyle = warm > 0.7 ? '#F0C987' : '#EDE7DE';
+        cx.globalAlpha = (0.16 + 0.42 * tw) * Math.min(1, r) * Math.min(1, g * 6, (1 - g) * 8) * ink.star[2]; cx.fillStyle = ink.star[warm > 0.7 ? 0 : 1];
         cx.beginPath(); cx.arc(mx + (x * W * p) / 2, H / 2 + (y * H * p) / 2, r * 0.8, 0, 6.29); cx.fill();
       });
       cx.globalAlpha = 1;
-      lanes.forEach((ln) => {
-        const rr = lerp(3.05, ln, k) * U * spread;
-        cx.beginPath(); cx.ellipse(mx, my, rr * sx, rr * sy, 0, 0, 6.29);
-        cx.strokeStyle = `rgba(207,162,80,${0.24 * k * (1 - z)})`; cx.lineWidth = 1; cx.stroke();
+      const [lr, lg, lb, la] = ink.line;
+      lanes.forEach((ln, i) => {                                // one pencil stroke each, pressed harder on one side
+        const rr = ln * U * spread; const a0 = ORBITS[i][3];
+        for (let part = 0; part < 3; part += 1) {
+          cx.beginPath();
+          for (let j = part * 41; j <= (part + 1) * 41; j += 1) { const a = a0 + (j / LOOP) * 6.283; const [x, y] = orbit(i, a, rr * sx * (1 + j * 0.00007), rr * sy * (1 + j * 0.00007), U * spread); if (j === part * 41) cx.moveTo(mx + x, my + y); else cx.lineTo(mx + x, my + y); }
+          cx.strokeStyle = `rgba(${lr},${lg},${lb},${la * [1, 0.62, 0.82][part] * (1 - z)})`; cx.lineWidth = [1.5, 0.9, 1.2][part]; cx.lineCap = 'round'; cx.stroke();
+        }
       });
+      cx.lineWidth = 1;
 
       for (let i = 0; i < 3; i += 1) {                         // rings leave the last orbit and keep growing
         const g = (t / 26 + i / 3) % 1; const rr = (lanes[5] + 0.1 + g * 3.2) * U * spread;
         cx.beginPath(); cx.ellipse(mx, my, rr * sx, rr * sy, 0, 0, 6.29);
-        cx.strokeStyle = `rgba(217,143,99,${0.17 * Math.min(1, g * 7) * (1 - g) ** 1.3 * k * (1 - z)})`; cx.stroke();
+        cx.strokeStyle = `rgba(${ink.grow[0]},${ink.grow[1]},${ink.grow[2]},${ink.grow[3] * Math.min(1, g * 7) * (1 - g) ** 1.3 * k * (1 - z)})`; cx.stroke();
       }
       }
 
@@ -130,7 +151,7 @@ export default function Universe({ heading: H = 'h2', head = true }) {
       divisions.forEach((d, i) => {
         const a = ((d.deg + (still ? 0 : (Math.max(0, t - 1.6) * 360) / PERIOD) * k) * Math.PI) / 180;
         const rr = lerp(3.05, lanes[i], k) * U;
-        const ox = Math.cos(a) * rr * sx; const oy = -Math.sin(a) * rr * sy;
+        const [ox, oy] = orbit(i, -a, rr * sx, rr * sy, U);
         const isSel = s.last === i && (s.sel === i || z > 0);
         const f = isSel ? z : 0;
         let x = mx + ox * (isSel ? 1 : spread); let y = my + oy * (isSel ? 1 : spread);
@@ -152,6 +173,7 @@ export default function Universe({ heading: H = 'h2', head = true }) {
         if (node) {
           const hit = Math.max(26, r);
           node.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+          const lx = Math.max(0, half[i] + 6 - x) - Math.max(0, x + half[i] + 6 - W); if (lx !== lean[i]) { lean[i] = lx; node.style.setProperty('--lx', `${lx.toFixed(1)}px`); }
           node.style.setProperty('--r', `${hit.toFixed(1)}px`); node.style.setProperty('--pr', `${r.toFixed(1)}px`);
           node.style.opacity = (clamp(1 - z * 3) * 1).toFixed(3);
           node.style.visibility = z > 0.4 ? 'hidden' : 'visible';
@@ -160,7 +182,6 @@ export default function Universe({ heading: H = 'h2', head = true }) {
       /* the next world, still forming, outside the last orbit */
       const nx = Math.min(W - 104, mx + (tall ? -1.75 : 5) * U) + Math.sin(t * 0.11) * U * 0.08; const ny = (tall ? Math.min(H - 48, my + 4.95 * U) : my - 3.1 * U) + Math.cos(t * 0.13) * U * 0.06;
       const na = clamp(1 - z * 1.5) * k; const nr = 0.4 * U;
-      if (planets) planets.draw({ x: nx * gs, y: ny * gs, r: nr * gs, kind: 6, light: [0, 0, 1], t, spin: 0, alpha: na });
       const nn = nodes.current[divisions.length];
       if (nn) {
         nn.style.transform = `translate3d(${nx.toFixed(1)}px, ${ny.toFixed(1)}px, 0)`;
@@ -188,10 +209,11 @@ export default function Universe({ heading: H = 'h2', head = true }) {
     const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) kick(); else if (s.sel !== null) setSel(null); }, { rootMargin: '40px' });
     io.observe(el);
     const ro = new ResizeObserver(size); ro.observe(el);
+    const theme = () => { ink = INK[document.documentElement.dataset.theme === 'light' ? 'light' : 'dark']; skyAt = 0; kick(); }; window.addEventListener('ai-theme', theme);
     size();
     const h = divisions.findIndex((d) => `#${d.id}` === window.location.hash);
     if (h >= 0) { setSel(h); s.last = h; }
-    return () => { dead = true; off(); cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); };
+    return () => { dead = true; off(); window.removeEventListener('ai-theme', theme); cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); };
   }, []);
 
   const d = sel === null ? null : divisions[sel];
@@ -204,8 +226,8 @@ export default function Universe({ heading: H = 'h2', head = true }) {
       <canvas className="uni__layer" ref={glc} aria-hidden="true" />
       {head ? (
         <div className="uni__head" aria-hidden={d ? 'true' : undefined}>
-          <H className="d-2">Six worlds, and growing</H>
-          <p>Tap a planet. The next one is forming.</p>
+          <H className="d-2">Six kinds of work</H>
+          <p>Tap a planet.</p>
         </div>
       ) : null}
       <ul className="uni__map">
@@ -219,7 +241,7 @@ export default function Universe({ heading: H = 'h2', head = true }) {
         ))}
         <li>
           <a ref={(n) => { nodes.current[divisions.length] = n; }} className="uni__node uni__node--next" href={path('/start/?service=new')}>
-            <img className="uni__still" src={path('/world/p_next.webp')} alt="" width="360" height="360" loading="lazy" />
+            <Ink name="next" className="uni__sketch" />
             <span>What comes next?</span>
           </a>
         </li>

@@ -5,6 +5,8 @@ import Reel from '../components/Reel.jsx';
 import { path } from '../lib/paths.js';
 import { websiteIncludes } from '../content/capabilities.js';
 import { divisionById } from '../content/divisions.js';
+import { stories } from '../content/notebook.js';
+import { Story } from '../components/Hand.jsx';
 
 const DEMOS = [
   { id: 'commerce', brand: 'Kesar & Clay', kind: 'Online shop', note: 'Filters, a working bag and pictures that do the selling.' },
@@ -95,18 +97,18 @@ function Showcase() {
 }
 
 const STEPS = [
-  ['Talk', 'You tell us about the business and what the website must do.'],
-  ['Design', 'You see the pages before we build them, and we refine them together.'],
-  ['Build', 'We build it, fill in your content and photos, and test it on real phones.'],
-  ['Launch', 'We put it live on your own domain and show you how to update it.'],
+  ['You tell us', 'What you sell, who comes, and what they should do on the page.'],
+  ['You see it first', 'The pages, before we build them. Say what you do not like.'],
+  ['We build it', 'With your words and photos, tried out on real phones.'],
+  ['It goes live', 'On your own domain, in your name. We show you how to change it.'],
 ];
 
 export default function Digital() {
   const d = divisionById.digital;
   return (
     <Layout current="/digital/">
-      <PageHero name={d.name} img="dig" alt={d.alt} title="Software with the same care as hardware."
-        lede="Websites, apps and automation, from the first screen we draw to the code that runs it.">
+      <PageHero name={d.name} img="dig" alt={d.alt} title="Eight websites you can open right now."
+        lede="Ours, our free learning site, and six demos for made-up businesses. Use them the way your customers would, then tell us which is closest to yours." note={['a web page, taken apart', 'left']}>
         <div className="btn-row">
           <Button href={path('/start/?service=website')} size="lg">Get a quote</Button>
           <Button href="#work" variant="line" size="lg">See our work</Button>
@@ -120,29 +122,33 @@ export default function Digital() {
       </Section>
 
       <Section soft labelledBy="work-title" id="work">
-        <SectionHead id="work-title" title="Templates from our real work"
-          lede="Designed for real websites and shown here without names. Yours gets your own name, colours and content." />
+        <SectionHead id="work-title" title="Three that are not demos"
+          lede="Shown without their names. Yours gets your own name, colours and words." />
         <div className="tpls">{TEMPLATES.map((t, i) => <Template key={t.id} t={t} flip={i % 2 === 1} />)}</div>
       </Section>
 
       <Section labelledBy="exp-title" id="experience" className="section--showcase">
-        <SectionHead id="exp-title" title="Six websites you can walk around in"
-          lede="Six made-up businesses, six real websites. Open any of them and use it, then tell us which is closest to yours." />
+        <SectionHead id="exp-title" title="Six to walk around in"
+          lede="The businesses are made up. The websites are real: open one, fill its bag, book its table, try to break it." />
         <Showcase />
       </Section>
 
+      <section className="section notebook" id="notebook" aria-label="From the notebook">
+        <div className="container notebook__one"><Story s={stories.frames} level={2} /></div>
+      </section>
+
       <Section soft labelledBy="inc-title">
-        <SectionHead id="inc-title" title="Every website includes" />
+        <SectionHead id="inc-title" title="What comes with every website" />
         <ul className="checks checks--cols">{websiteIncludes.map((w) => <li key={w}>{w}</li>)}</ul>
       </Section>
 
       <Section labelledBy="steps-title">
-        <SectionHead id="steps-title" title="Four steps to a live website" />
+        <SectionHead id="steps-title" title="How it goes" />
         <Trace steps={STEPS} />
       </Section>
 
       <Section soft labelledBy="for-title" id="clients">
-        <SectionHead id="for-title" title="Happy to build for" />
+        <SectionHead id="for-title" title="Who we build for" />
         <ul className="built-for">
           {BUILT_FOR.map((c) => (
             <li key={c.name}>

@@ -2,18 +2,18 @@
    our boards really do (see FEATURES and INCLUDED in pricing.js). No invented
    numbers, studies or customers. */
 export const ADVANTAGES = [
-  { id: 'dark', colour: 'white', items: [{ text: 'OPEN NOW', size: 2, y: 1 }], title: 'Your shop is seen after sunset',
-    text: 'It makes its own light, so people read it from across the road when painted signs disappear.' },
-  { id: 'move', colour: 'red', items: [{ text: 'TODAY ONLY · BUY 2 GET 1 · ', size: 2, y: 1, effect: 'scroll', speed: 34 }], title: 'Movement makes people look',
-    text: 'A running line gets read by people who stopped noticing the sign beside it.' },
-  { id: 'many', colour: 'amber', items: [{ text: '8 AM POHA · 1 PM THALI · 8 PM DINNER · ', size: 2, y: 1, effect: 'scroll', speed: 30 }], title: 'One board does the work of ten signs',
-    text: 'Name, timings, offers and today’s special take turns in the same space.' },
-  { id: 'now', colour: 'green', items: [{ text: 'NEW RATES', size: 2, y: 1 }], title: 'Change it in a minute, from your phone',
-    text: 'Type it and it is up. No designer, no printer and nobody on a ladder.' },
-  { id: 'hindi', scene: 'hindi', colour: 'amber', items: [{ text: 'NAMASTE', size: 2, y: 1 }], title: 'Speak the language of the street',
-    text: 'Hindi, English or both in turn, so everyone who passes can read you.' },
-  { id: 'save', colour: 'amber', items: [{ text: 'NO REPRINT', size: 2, y: 1 }], title: 'Pay once, not every time',
-    text: 'After the board is up, a new message costs nothing.' },
+  { id: 'dark', colour: 'white', items: [{ text: 'OPEN NOW', size: 2, y: 1 }], title: 'Your shop does not vanish at seven',
+    text: 'A painted board disappears when the sun does. This one makes its own light.' },
+  { id: 'move', colour: 'red', items: [{ text: 'TODAY ONLY · BUY 2 GET 1 · ', size: 2, y: 1, effect: 'scroll', speed: 34 }], title: 'People read what moves',
+    text: 'They stopped seeing your old sign years ago. A running line, they read.' },
+  { id: 'many', colour: 'amber', items: [{ text: '8 AM POHA · 1 PM THALI · 8 PM DINNER · ', size: 2, y: 1, effect: 'scroll', speed: 30 }], title: 'Poha at 8, thali at 1',
+    text: 'Name, timings, offers and today’s special take turns on the same board.' },
+  { id: 'now', colour: 'green', items: [{ text: 'NEW RATES', size: 2, y: 1 }], title: 'New rates, no ladder',
+    text: 'Type it on your phone and it is up. No designer, no printer.' },
+  { id: 'hindi', scene: 'hindi', colour: 'amber', items: [{ text: 'NAMASTE', size: 2, y: 1 }], title: 'In Hindi, in English, in turn',
+    text: 'Whoever walks past can read you.' },
+  { id: 'save', colour: 'amber', items: [{ text: 'NO REPRINT', size: 2, y: 1 }], title: 'You pay for it once',
+    text: 'After that, a new message costs nothing. Not even a trip to the printer.' },
 ];
 
 export const QUESTIONS = [

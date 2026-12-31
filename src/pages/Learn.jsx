@@ -1,7 +1,10 @@
+import { stageOf } from '../content/projects.js';
 import { useState } from 'react';
 import Layout from '../components/Layout.jsx';
 import Button from '../components/Button.jsx';
 import { Section, SectionHead, PageHero, Trace, CtaStrip } from '../components/Ui.jsx';
+import { Ink } from '../components/Hand.jsx';
+import Diagram from '../components/Diagram.jsx';
 import { path } from '../lib/paths.js';
 import { library, LEVELS, ideas, mentor, steps, more } from '../content/learn.js';
 
@@ -20,8 +23,8 @@ export default function Learn() {
   return (
     <Layout current="/learn/">
       <PageHero name="Ananta Learning" img="learn" alt="An ESP32 board wired to an LED panel that spells LEARN, beside a copper screwdriver"
-        title="Learn by building the real thing."
-        lede="Every project from our bench, small and large, open to study. Build your own version, with an engineer to guide you.">
+        title="Eleven projects to build, and someone to ask."
+        lede="From a Wi-Fi switch you can finish in a weekend to a pump controller we are still working out ourselves.">
         <div className="btn-row">
           <Button href="#projects" size="lg">See the projects</Button>
           <Button href={path('/start/?service=college')} variant="line" size="lg">Ask for a mentor</Button>
@@ -31,16 +34,16 @@ export default function Learn() {
       <Section labelledBy="mentor-title" id="mentorship">
         <div className="why__grid">
           <div>
-            <h2 className="d-2" id="mentor-title">You build. We mentor.</h2>
-            <p className="lede learn__promise">We do not hand over finished projects. We help you finish your own, so the work, the code and the credit are yours.</p>
+            <h2 className="d-2" id="mentor-title">We will not do it for you.</h2>
+            <p className="lede learn__promise">We do not hand over finished projects. You build yours and we sit beside you, so in the viva you know every wire.</p>
           </div>
           <dl>{mentor.map(([t, b]) => <div key={t}><dt>{t}</dt><dd>{b}</dd></div>)}</dl>
         </div>
       </Section>
 
       <Section soft labelledBy="lib-title" id="projects">
-        <SectionHead id="lib-title" title="The project library"
-          lede="Start where you are comfortable and move up. Each one shows its real stage, including the ones we are still working out." />
+        <SectionHead id="lib-title" title="Pick one"
+          lede="Every project comes with its block diagram. The word at the top right says how far we really got with it ourselves." />
         <div className="lib__filter" role="group" aria-label="Filter by level">
           {['All projects', ...LEVELS].map((l, i) => (
             <button key={l} type="button" className={`demo__chip${level === i - 1 ? ' is-active' : ''}`} aria-pressed={level === i - 1} onClick={() => setLevel(i - 1)}>{l}</button>
@@ -49,9 +52,9 @@ export default function Learn() {
         <ul className="lib">
           {shown.map((p) => (
             <li key={p.id} id={p.id} className="lib__card">
-              <img src={path(p.img)} alt="" width="900" height="562" loading="lazy" />
+              <a className="lib__plan" href={path(`/ink/light/block-${p.id}.svg`)} aria-label={`Block diagram of the ${p.title}, full size`}><Diagram id={p.id} /></a>
               <div className="lib__body">
-                <p className="lib__meta"><span>{LEVELS[p.level]}</span><span>{p.stage}</span></p>
+                <p className="lib__meta"><span>{LEVELS[p.level]}</span><span data-stage={stageOf(p.stage)}>{p.stage}</span></p>
                 <h3 className="h-2">{p.title}</h3>
                 <p>{p.text}</p>
                 <p className="lib__label">You will learn</p>
@@ -63,7 +66,7 @@ export default function Learn() {
           ))}
           {level < 0 ? (
             <li className="lib__card lib__card--yours">
-              <img src={path('/world/p_next.webp')} alt="" width="360" height="360" loading="lazy" />
+              <span className="lib__plan"><Ink name="next" /></span>
               <div className="lib__body">
                 <h3 className="h-2">Your project</h3>
                 <p>The next one here could be yours. Bring an idea that is not on this page.</p>
@@ -81,7 +84,7 @@ export default function Learn() {
       </Section>
 
       <Section soft labelledBy="ideas-title" id="ideas">
-        <SectionHead id="ideas-title" title="Ideas waiting for a builder" lede="We have not built these. Take one and make it yours." />
+        <SectionHead id="ideas-title" title="Ideas nobody has built yet" lede="Not us either. Take one." />
         <dl className="svc-list">{ideas.map(([t, b]) => <div key={t}><dt>{t}</dt><dd>{b}</dd></div>)}</dl>
       </Section>
 

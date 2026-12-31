@@ -1,103 +1,111 @@
 import Layout from '../components/Layout.jsx';
 import Opening from '../components/Opening.jsx';
 import ProjectRow from '../components/ProjectRow.jsx';
-import { Trace } from '../components/Ui.jsx';
+import Shot from '../components/Shot.jsx';
+import { Ink, Note, Story } from '../components/Hand.jsx';
 import { path } from '../lib/paths.js';
 import { waLink } from '../lib/wa.js';
-import { divisions } from '../content/divisions.js';
 import { labProjects } from '../content/projects.js';
 import { contact } from '../content/site.js';
-import { APPROACH } from '../content/approach.js';
+import { stories } from '../content/notebook.js';
+import { boardPrice, inr } from '../content/pricing.js';
 
-const WHY = [
-  ['One team for the whole product', 'The people who design the board also write its firmware, its app and its website. Nothing gets lost between suppliers.'],
-  ['You see the design before we build', 'You approve the design and the written price first. No surprises halfway through.'],
-  ['We test like it will be abused', 'Power cuts, weak networks and wrong wiring are part of our testing.'],
-  ['We build our own products too', 'What we learn on our own boards goes into yours.'],
-];
+/* The home page, off balance on purpose: tiles of different sizes that overlap,
+   notes in the margin, true stories instead of claims. If another company
+   could paste a sentence from this page onto its own site, take it out. */
+const FROM = inr(boardPrice([3, 1]).price);
 
-const PARTNERS = [
-  ['Businesses', 'Bring a product idea or a process that needs fixing. We design it, build it and hand it over.', 'Start a project', '/start/'],
-  ['Startups', 'Get from idea to a working prototype you can show to customers and investors.', 'Talk about a prototype', '/start/?service=engineering'],
-  ['Students and colleges', 'Study the projects on our bench, then build your own with an engineer as your mentor.', 'Go to Ananta Learning', '/learn/'],
-  ['Researchers', 'Work with us on artificial body parts, personal AI, new medicine or a question of your own.', 'See our research', '/research/'],
+const GET = [
+  ['The price, in writing, before we start.'],
+  ['The design, before we build it.'],
+  ['The code, the files and the passwords when we finish. Your domain is in your name, not ours.'],
+  ['An honest no, if it is something we cannot do well.'],
 ];
+const CHECK = [
+  ['Open a website we built.', '50 lessons in English and Hindi, and a quantum computer you can play with.', 'Kota Quantum Valley', 'https://kotaquantumvalley.in'],
+  ['Work out the price of any board.', 'Pick a size and a colour. The price is right there, no call needed.', 'Design a board', '/displays/#studio'],
+  ['Send an SMS to a board.', 'It runs in your browser by the same rules as the one we built.', 'Try the notice board', '/displays/#gsm-sms-notice-board'],
+  ['Read our code.', 'This whole website is public, with its notes and tests.', 'On GitHub', 'https://github.com/AnantaIons/AnantaIonsWeb'],
+];
+const out = (h) => /^https/.test(h);
 
 export default function Home() {
   return (
     <Layout current="/">
       <Opening />
 
-      <section className="caps" id="capabilities" aria-labelledby="caps-title">
-        <div className="container"><h2 className="d-2" id="caps-title">What we can build for you</h2></div>
-        <ul className="plates">
-          {divisions.map((d) => (
-            <li key={d.id} className={`plate plate--${d.id}`}>
-              <a href={path(d.route)}>
-                <img src={path(`/world/s_${d.img}.webp`)} alt={d.alt} width="1400" height="1050" loading="lazy" />
-                <span className="plate__copy">
-                  <span className="plate__name">{d.name}</span>
-                  <span className="plate__line">{d.line}</span>
-                  <span className="plate__items">{d.items.map((i) => <span key={i}>{i}</span>)}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div className="container beyond">
-          <img src={path('/world/p_next.webp')} alt="" width="360" height="360" loading="lazy" />
-          <div>
-            <h3 className="d-3">Not on this list? Ask us anyway.</h3>
-            <p className="lede">These are the fields we work in today, not a limit. If your idea needs something new, we will study it and tell you honestly if we can build it.</p>
-            <a className="btn btn--line" href={path('/start/?service=new')}>Bring us something new</a>
+      <section className="make" id="capabilities" aria-labelledby="caps-title">
+        <div className="container make__head"><h2 className="d-2" id="caps-title">What we make</h2></div>
+        <div className="make__grid">
+          <a className="tile-a" data-tone="displays" href={path('/displays/')}>
+            <Shot name="s_dis" alt="A matte black LED panel with the Ananta Ions ring lit in amber" />
+            <span className="make__copy"><span className="d-3" role="heading" aria-level="3">LED boards for shops and schools</span><span>From {FROM} + GST for a 3 × 0.5 ft board. Every other size has its price on the page too.</span></span>
+          </a>
+          <Note arrow="left" className="make__n1">324 LEDs in this one. <br />yes, we counted.</Note>
+          <a className="tile-b" data-tone="digital" href={path('/digital/')}>
+            <img src={path('/work/web-saree.webp')} alt="An online saree shop we built, on a laptop and a phone" width="1500" height="1000" loading="lazy" />
+            <span className="make__copy"><span className="d-3" role="heading" aria-level="3">Websites</span><span>In this saree shop the owner adds a saree, sets its price and uploads the photos. Nobody has to call us.</span></span>
+          </a>
+          <a className="tile-c" data-tone="engineering" href={path('/engineering/')}>
+            <Ink name="bell" />
+            <span className="make__copy"><span className="d-3" role="heading" aria-level="3">Firmware and circuits</span><span>This is on the bench now: a school bell that takes its time from GPS satellites, so nobody has to set the clock.</span></span>
+          </a>
+          <a className="tile-d" data-tone="design" href={path('/design-studio/')}>
+            <Ink name="mark" />
+            <span className="make__copy"><span className="d-3" role="heading" aria-level="3">Products, logos, 3D</span><span>The ring, the pictures and these pencil notes were all made here.</span></span>
+          </a>
+          <a className="tile-e" data-tone="components" href={path('/shop/')}>
+            <Shot name="s_com" alt="A coil wound with copper wire, capacitors, resistors and a chip" />
+            <span className="make__copy"><span className="d-3" role="heading" aria-level="3">Parts</span><span>ESP32, Arduino, GSM modules, LED panels. The ones we build with.</span></span>
+          </a>
+          <a className="tile-f" data-tone="research" href={path('/research/')}>
+            <span className="make__copy"><span className="d-3" role="heading" aria-level="3">And four ideas at the very start</span><span>A hand that can feel. A home assistant that keeps your secrets. A search for medicines. A bin that sorts. None of them works yet, and we say so.</span></span>
+          </a>
+        </div>
+        <div className="container"><p className="make__else">Need something that is not here? <a className="text-link" href={path('/start/?service=new')}>Ask us</a>. If we cannot do it, we will tell you.</p></div>
+      </section>
+
+      <section className="section notebook" aria-labelledby="nb-title">
+        <div className="container">
+          <div className="notebook__head"><h2 className="d-2" id="nb-title">From the notebook</h2><p className="lede">Things that went wrong on our own bench, and what we did about them.</p></div>
+          <div className="notebook__grid">
+            <Story s={stories.ringing} /><Story s={stories.chip} /><Story s={stories.gate} />
           </div>
+          <p className="notebook__more"><a className="link-more" href={path('/engineering/#notebook')}>More from the notebook</a></p>
         </div>
       </section>
 
-      <section className="section labs" id="labs" aria-labelledby="labs-title">
+      <section className="section section--soft bench" id="labs" aria-labelledby="labs-title">
         <div className="container">
-          <div className="labs__head">
-            <h2 className="d-2" id="labs-title">Inside Ananta Labs</h2>
-            <p className="lede">What we have built and what is on the bench now. The ring shows how far each one has really got.</p>
-          </div>
+          <h2 className="d-2" id="labs-title">On the bench now</h2>
+          <Note className="bench__note">the ring shows how far each one <em>really</em> is</Note>
           <ul className="prows">{labProjects.map((p) => <ProjectRow key={p.id} p={p} />)}</ul>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="how-title">
-        <div className="container">
-          <h2 className="d-2" id="how-title">How we engineer</h2>
-          <Trace steps={APPROACH} />
+      <section className="section deal" aria-labelledby="deal-title">
+        <div className="container deal__grid">
+          <div className="deal__get">
+            <h2 className="d-2" id="deal-title">What you get from us</h2>
+            <ul>{GET.map(([t]) => <li key={t}><Ink name="tick" />{t}</li>)}</ul>
+          </div>
+          <div className="deal__check">
+            <h3 className="d-3">Do not take our word for it.</h3>
+            <ul>
+              {CHECK.map(([t, b, l, h]) => (
+                <li key={t}><strong>{t}</strong> {b} <a className="link-more" href={out(h) ? h : path(h)} {...(out(h) ? { target: '_blank', rel: 'noopener' } : {})}>{l}{out(h) ? <span className="visually-hidden"> (opens in a new tab)</span> : null}</a></li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
-      <section className="section why" aria-labelledby="why-title">
-        <div className="container why__grid">
-          <h2 className="d-2" id="why-title">Why work with Ananta Ions</h2>
-          <dl>{WHY.map(([t, b]) => <div key={t}><dt>{t}</dt><dd>{b}</dd></div>)}</dl>
-        </div>
-      </section>
-
-      <section className="section section--soft" id="partners" aria-labelledby="part-title">
+      <section className="last" aria-labelledby="cta-title">
         <div className="container">
-          <h2 className="d-2" id="part-title">Build it with us</h2>
-          <ul className="partners">
-            {PARTNERS.map(([t, b, l, h]) => (
-              <li key={t}><h3 className="h-2">{t}</h3><p>{b}</p><a className="link-more" href={path(h)}>{l}</a></li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="cta cta--home" aria-labelledby="cta-title">
-        <picture>
-          <source media="(max-aspect-ratio: 9/10)" srcSet={path('/world/hm0.webp')} />
-          <img className="cta__img" src={path('/world/hd0.webp')} alt="" width="1920" height="1080" loading="lazy" />
-        </picture>
-        <div className="container">
-          <h2 className="d-1" id="cta-title">Tell us what you want to exist.</h2>
+          <h2 className="d-1" id="cta-title">What do you need built?</h2>
+          <Note className="last__note">an engineer reads these, not a call centre.</Note>
           <div className="btn-row">
-            <a className="btn btn--primary btn--lg" href={path('/start/')}>Start a project</a>
+            <a className="btn btn--primary btn--lg" href={path('/start/')}>Tell us about it</a>
             <a className="btn btn--line btn--lg" href={waLink('Hello Ananta Ions, ')} target="_blank" rel="noopener noreferrer">WhatsApp {contact.phone.value}<span className="visually-hidden"> (opens in a new tab)</span></a>
           </div>
         </div>

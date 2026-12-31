@@ -53,10 +53,10 @@ export const websiteKinds = [
 ];
 
 export const websiteIncludes = [
-  'Works on every phone, tablet and computer',
-  'Loads fast, even on slow mobile data',
-  'WhatsApp and call buttons on every page',
-  'Set up for Google search and Google Maps',
-  'Hosting and your own domain name set up for you',
-  'Simple to update later, or we update it for you',
+  'Made for a phone first, then for the computer',
+  'WhatsApp and call buttons that open with the message already written',
+  'Your own domain, in your name and not in ours',
+  'Set up so that Google Search and Maps can find you',
+  'The code. If you ever leave us, you take the website with you',
+  'You change the words and prices yourself, or we do it for you',
 ];
