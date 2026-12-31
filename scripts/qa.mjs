@@ -24,6 +24,7 @@ import { createRequire } from 'node:module';
 import { pages, ORIGIN } from '../src/lib/pages.js';
 import { projects } from '../src/content/projects.js';
 import { contact } from '../src/content/site.js';
+import { owner } from '../src/content/owner.js';
 
 const require = createRequire(import.meta.url);
 const AXE = require.resolve('axe-core/axe.min.js');
@@ -203,7 +204,7 @@ for (const page of pages) {
    moves the page in response — which used to land fragment links hundreds of
    pixels from their target. */
 say('\nDEEP LINKS');
-for (const [route, frag] of [['/displays/', 'studio'], ['/displays/', 'layouts'], ['/displays/', 'solutions'], ['/displays/', 'why'], ['/displays/', 'uses'], ['/displays/', 'boards'], ['/displays/', 'questions'], ['/displays/', 'p10-display-controller'], ['/careers/', 'apply'], ['/about/', 'people'], ['/about/', 'careers'], ['/displays/', 'campus'], ['/displays/', 'size'], ['/displays/', 'order'], ['/displays/', 'pricing'],
+for (const [route, frag] of [['/displays/', 'studio'], ['/displays/', 'layouts'], ['/displays/', 'solutions'], ['/displays/', 'why'], ['/displays/', 'uses'], ['/displays/', 'boards'], ['/displays/', 'questions'], ['/displays/', 'p10-display-controller'], ['/careers/', 'apply'], ...(owner.team.length ? [['/about/', 'people']] : []), ['/about/', 'name'], ['/about/', 'careers'], ['/displays/', 'campus'], ['/displays/', 'size'], ['/displays/', 'order'], ['/displays/', 'pricing'],
                              ['/learn/', 'projects'], ['/shop/', 'catalogue'],
                              ['/start/', 'contact'], ['/learn/', 'gsm-remote-controller'],
                              ['/', 'capabilities'], ['/', 'labs'], ['/projects/', 'gsm-water-guard'], ['/displays/', 'gsm-sms-notice-board'], ['/displays/', 'parts'], ['/displays/', 'projects'], ['/research/', 'body-parts'], ['/research/', 'medicine'], ['/digital/', 'experience']]) {

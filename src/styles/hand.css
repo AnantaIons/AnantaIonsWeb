@@ -116,8 +116,7 @@ body, .section, .section--soft, .hero, .make, .last, .site-footer, .phero { back
 .lib__plan { display: grid; place-items: center; aspect-ratio: 68 / 46; padding: 16px 18px; background: linear-gradient(var(--grid) 1px, transparent 1px) 0 -1px / 20px 20px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) -1px 0 / 20px 20px; } .lib__plan .plan { max-height: 100%; object-fit: contain; } .lib__plan .ink { width: 46%; }
 .notebook__one .story { display: grid; gap: 0 clamp(28px, 5vw, 80px); } .notebook__one--in { margin-top: clamp(40px, 5vw, 80px); }
 .hand { font-family: var(--font-h); color: var(--pen); }
-.campus figcaption { left: auto; right: clamp(20px, 6vw, 110px); bottom: 26px; } .campus .note .ink { width: 80px; margin: 0 0 0 -50px; } [data-theme='light'] .campus::before { opacity: .12; }
-@media (max-width: 640px) { .campus .note .ink { display: none; } .campus figcaption { position: relative; right: auto; bottom: auto; padding: 8px var(--gutter) 0; text-align: right; } .chat { min-height: 104px; } .sheet { margin-inline: calc(var(--gutter) * -1); padding: 14px 6px; } .case-s .sheet { margin: 22px calc(var(--gutter) * -1) 28px; } .lib__plan { padding: 12px 8px; } }
+@media (max-width: 640px) { .chat { min-height: 104px; } .sheet { margin-inline: calc(var(--gutter) * -1); padding: 14px 6px; } .case-s .sheet { margin: 22px calc(var(--gutter) * -1) 28px; } .lib__plan { padding: 12px 8px; } }
 @media (min-width: 900px) {
   .notebook__one .story { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: start; } .notebook__one .ink { grid-row: 1 / 5; } .notebook__one .story .d-3 { margin-top: 6px; font-size: clamp(30px, 3.4vw, 52px); } .notebook__one--in { margin-left: 12%; }
   /* Headings and lists wander a little, always the same way, so a page never reads as a grid. */

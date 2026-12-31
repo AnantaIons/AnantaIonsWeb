@@ -2,7 +2,7 @@
    true stage. `size` is an example in panels [across, down], priced by the one
    rule in pricing.js. Pictures are 3D artwork from scripts/world-3d/props.py. */
 export const solutions = [
-  { id: 'campus', big: true, img: '/work/night/campus.webp', title: 'College and campus network', stage: 'In development',
+  { id: 'campus', big: true, img: '/work/night/college.webp', title: 'College and campus network', stage: 'In development',
     text: 'One person types a notice and every board on the campus shows it. An urgent message can take over all of them at once.',
     fit: 'Colleges, universities, schools, large offices', demo: '#p10-display-controller' },
   { id: 'shop', img: '/work/night/shoes.webp', title: 'Shop-front sign', stage: 'Made to order',

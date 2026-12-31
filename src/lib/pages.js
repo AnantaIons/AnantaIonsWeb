@@ -48,7 +48,7 @@ export const pages = [
     title: 'About Ananta Ions | What we do and what we stand by',
     description:
       'An electronics and software company in India. What we make, what we refuse to do, ' +
-      'why our ion is gold, and who leads the work.',
+      'and what the name Ananta means.',
     priority: '0.8',
   },
   {

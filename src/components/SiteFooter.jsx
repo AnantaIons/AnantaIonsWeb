@@ -4,6 +4,7 @@ import WhatsAppFab from './WhatsAppFab.jsx';
 import { path } from '../lib/paths.js';
 import { contact } from '../content/site.js';
 import { divisions } from '../content/divisions.js';
+import { owner } from '../content/owner.js';
 
 /* A clear map of the site: from the end of any page a visitor can go anywhere. */
 const groups = [
@@ -27,7 +28,7 @@ const groups = [
   ['Company', [
     ['Home', '/'],
     ['About us', '/about/'],
-    ['Who leads the work', '/about/#people'],
+    ...(owner.team.length ? [['Who does the work', '/about/#people']] : []),
     ['Careers', '/careers/'],
     ['Start a project', '/start/'],
     ['Contact', '/start/#contact'],
