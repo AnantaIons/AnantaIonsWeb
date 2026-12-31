@@ -25,13 +25,13 @@ function Slogan() {
   const [i, setI] = useState(0);
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const id = setInterval(() => { if (!document.hidden && !moving() && window.scrollY < 300) setI((k) => (k + 1) % REAL.length); }, 5400);
+    const id = setInterval(() => { if (!document.hidden && !moving() && window.scrollY < 300) setI((k) => k + 1); }, 5400);
     return () => clearInterval(id);
   }, []);
   return (
     <h1 className="slogan">
       <span>Engineering</span>{' '}<del>the possibilities of tomorrow.</del>{' '}
-      <ins key={i}>{REAL[i]}</ins>
+      <ins key={i} data-first={i ? undefined : ''}>{REAL[i % REAL.length]}</ins>
     </h1>
   );
 }
