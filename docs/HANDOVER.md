@@ -11,7 +11,7 @@ Last updated: 31 Dec 2026. Read this and `DESIGN.md` (colours, type, pictures, m
 | Live branch | `main`. Every push builds, runs the audit, and publishes only if the audit passes (about 4 minutes) |
 | Last version before the rebuild | commit `3206c36` |
 | Search engines | Indexing is on (`INDEXABLE: 'true'` in `.github/workflows/deploy.yml`) |
-| Review stage | The owner's team reads the live link. Dummy names and a dummy address show with the words "Sample names" and "Sample address" (`SAMPLES: '1'` in the workflow, `src/content/sample.js`). Fill in `src/content/owner.js` and set `SAMPLES` to `''` before customers get the link |
+| Review stage | The owner's team reads the live link. Dummy names and a dummy address show with the words "Sample profiles" and "Sample address" (`SAMPLES: '1'` in the workflow, `src/content/sample.js`). Fill in `src/content/owner.js` and set `SAMPLES` to `''` before customers get the link |
 
 ## 2. What the site says
 
@@ -56,7 +56,7 @@ Contact details, all real: phone and WhatsApp +91 78911 47275, ananta.ions@outlo
 8. **One price, stated once.** No discounts, no crossed-out or earlier prices, no "launch price", "you save" or referral offers (owner, 31 Dec 2026). `scripts/check-prices.mjs` stops the build if one comes back, or if one of the six ready boards leaves the price the owner fixed. A board with battery is always shown as board + battery = total.
 9. **Learning is mentorship, not sales.** Students build, we guide. Add every new project, small or large, to `src/content/learn.js` with its true stage.
 10. Show changes before publishing, and publish only when the owner says so. The audit must pass.
-11. **No label that explains what everybody can see** (owner, 31 Dec 2026): no "3D picture", no counting in headings. "Sample names" and "Sample address" stay, because those people and that address are invented.
+11. **No label that explains what everybody can see** (owner, 31 Dec 2026): no "3D picture", no counting in headings. "Sample profiles" and "Sample address" stay, because those people and that address are invented.
 12. Do not make pictures of people, workshops or installed boards. Real photos and videos go to `public/real/` with `python3 scripts/real.py`; an empty slot shows nothing (`Real.jsx`).
 
 ## 4. Commands

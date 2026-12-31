@@ -7,14 +7,15 @@
    To end the review: fill in owner.js, then set SAMPLES to '' in the workflow. */
 export default {
   team: [
-    { name: 'Abhinav Tiwari', role: 'Founder and CEO' },
-    { name: 'Aditya Gotecha', role: 'Head of electronics' },
-    { name: 'Abhijeet Singh Chouhan', role: 'Firmware lead' },
-    { name: 'Praval Gaur', role: 'Website lead' },
-    { name: 'Aviral Raj', role: 'LED board production' },
-    { name: 'Meera Kulkarni', role: 'Product and graphic design' },
-    { name: 'Ananya Iyer', role: 'Orders and accounts' },
-    { name: 'Sam Oberoi', role: 'Installation and service' },
+    { name: 'Abhinav Tiwari', role: 'Founder and CEO', study: 'B.Tech in Electronics and Communication', line: 'Decides which problems we take on, and answers for the result.' },
+    { name: 'Aditya Gotecha', role: 'Head of electronics', study: 'M.Tech in Power Electronics', line: 'Draws the circuits and chooses parts that can still be bought next year.' },
+    { name: 'Abhijeet Singh Chouhan', role: 'Firmware lead', study: 'B.Tech in Computer Science', line: 'Writes the code inside the machine, and the notes that explain it.' },
+    { name: 'Karan Yadav', role: 'Projects and clients', line: 'Talks to the customer first and brings the real problem back to the bench.' },
+    { name: 'Praval Gaur', role: 'Website lead', study: 'BCA, then MCA', line: 'Builds websites that open fast on slow data.' },
+    { name: 'Aviral Raj', role: 'LED board production', study: 'Diploma in Electrical Engineering', line: 'Plans how a board is wired, closed and hung.' },
+    { name: 'Meera Kulkarni', role: 'Product and graphic design', study: 'B.Des in Product Design', line: 'Gives a circuit board a case that people want to touch.' },
+    { name: 'Ananya Iyer', role: 'Orders and accounts', study: 'B.Com and M.Com', line: 'Keeps every quote, bill and date in order.' },
+    { name: 'Sam Oberoi', role: 'Installation and service', study: 'ITI in Electronics', line: 'Goes to the site, and goes back when something is wrong.' },
   ],
   city: 'Jhalawar, Rajasthan',
   address: 'Plot 00, Sample Road, Jhalawar, Rajasthan 326001',

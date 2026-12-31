@@ -6,7 +6,7 @@
    on About. Never guess here. Dummy names for the team review are in sample.js,
    and are always marked "Sample" on the page. */
 const real = {
-  /* People. [{ name, role, line, photo: 'team-name.webp' }], photo in
+  /* People. [{ name, role, study, line, photo: 'team-name.webp' }], photo in
      public/real/ (scripts/real.py team-name photo.jpg). Only people who really
      do this work and have said yes to being shown. */
   team: [],
