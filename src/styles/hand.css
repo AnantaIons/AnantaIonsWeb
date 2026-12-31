@@ -27,7 +27,7 @@
 .about-ideas .idea:nth-child(2) h3 { color: var(--neel); } .about-ideas .idea:nth-child(3) h3 { color: var(--neem); }
 .site-footer__map > div { --gold: var(--haldi); } .site-footer__map > div:nth-child(2) { --gold: var(--neem); } .site-footer__map > div:nth-child(3) { --gold: var(--neel); } .site-footer__map > div:nth-child(4) { --gold: var(--sindoor); } .site-footer__map > div:nth-child(6) { --gold: var(--tamba); }
 .lib__meta [data-level='0'] { color: var(--neem); } .lib__meta [data-level='1'] { color: var(--haldi); } .lib__meta [data-level='2'] { color: var(--sindoor); }
-[data-stage='done'] { color: var(--neem) !important; } [data-stage='test'] { color: var(--neel) !important; } [data-stage='make'] { color: var(--gold) !important; } [data-stage='plan'] { color: var(--ink-2) !important; }
+[data-stage] { color: var(--gold) !important; } [data-stage='plan'] { color: var(--ink-2) !important; }
 
 
 /* Fine rules, all of one kind. */

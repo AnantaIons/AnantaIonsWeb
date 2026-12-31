@@ -55,7 +55,7 @@ export const projects = [
 projects.push(
   {
     id: 'gsm-water-guard', tone: 'neel', verified: true, title: 'GSM Water Guard', domain: 'Smart electronic systems',
-    status: 'Being tested', level: 3,
+    status: 'Prototype', level: 3,
     facts: [['20 s', 'without water, and the pump is off'], ['1', 'SMS to tell you'], ['0', 'pins left on the chip']],
     summary: 'No water for 20 seconds, and the pump is off and you have an SMS.',
     problem: 'A pump that keeps running without water can burn out, and nobody is standing beside it.',
@@ -74,7 +74,7 @@ projects.push(
 );
 projects.push({
   id: 'gps-bell-timer', tone: 'haldi', verified: true, title: 'GPS Bell Timer', domain: 'Smart electronic systems',
-  status: 'Being built', level: 2,
+  status: 'In development', level: 2,
   facts: [['15', 'bells a day'], ['2', 'bells, each on its own'], ['0', 'times you set its clock']],
   summary: 'Rings the school bell on time, every time. It takes the time from GPS satellites, so nobody sets its clock.',
   problem: 'A school bell depends on a clock that drifts, or on a person who has to remember.',
