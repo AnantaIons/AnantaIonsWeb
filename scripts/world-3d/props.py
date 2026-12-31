@@ -177,13 +177,6 @@ def restaurant():
         box(0,.05,0,.85,.04,1.4,DIM,0)
         for i in range(27): x=-2.5+i*5/26; sphere(x,-.78,1.44-.10*abs(math.sin(i*math.pi/6.5)),.035,GLOW,12)
     shop('restaurant',8,e)
-def billboard():
-    floor(ROAD); city(9,11,2)
-    for i in range(7): box(-1.6,-5+i*2.2,.001,.07,1.1,.004,LINE,0)
-    for x in(-3.3,.15): box(x,4,.001,.04,24,.004,LINE,0)
-    for i in range(9): o=tube([(-3.05+(.02*i),-6,.35+.04*i),(-2.9+.01*i,9,.35)],.006,GLOW,res=2); p=tube([(-1.0+.04*i,-6,.3+.03*i),(-1.3,9,.33)],.006,LEDC,res=2)
-    for x in(1.35,3.05): cyl(x,1.6,0,.07,1.7,DARKM,0,24)
-    box(2.2,1.62,1.62,3.6,.35,.05,DARKM,0); sign('billboard',3.7,2.2,1.4,2.62,3.6); ncam((.45,0,1.55),-93,5,8.6,36); nlight()
 def hospital():
     floor(ROAD); city(5,9,6); box(0,2.2,0,6.6,2.6,4.6,FACE,.02); windows(-3.0,.88,3.75,13,1,.5,.5,.3,.42,.75,4); windows(-3.0,.88,1.75,3,4,.42,.5,.28,.34,.7,7); windows(2.2,.88,1.75,3,4,.42,.5,.28,.34,.7,9)
     sign('hospital',3.3,0,.84,2.7); box(0,.45,1.28,2.4,1.1,.08,COPPER,.01); [cyl(s*1.05,0,0,.05,1.3,DARKM,0,20) for s in(-1,1)]; box(0,.87,0,1.9,.03,1.2,WARM,0); [box(-.95+i*.475,.84,0,.025,.03,1.2,EPOXY,0) for i in range(5)]
@@ -414,7 +407,7 @@ def nameword():      # the word Ananta in Devanagari, cut from solid copper, wit
     e=link(bpy.data.objects.new('il',bpy.data.lights.new('il','POINT'))); e.data.energy=14; e.data.color=(1,.62,.25); e.data.shadow_soft_size=.2; bpy.context.view_layer.update(); e.location=[q for q in b if q.name.startswith('sph')][0].matrix_world.translation+Vector((0,-.32,.1))
     aim((0,0,.05+H*.44),-94,11,16.6,60,(0,0),4,(0,-.3,H*.5))
 PARTS={'p10-led-module':(p10,-66,42),'smps-5v':(smps,-62,36),'panel-cables':(cables,-70,38),'led-board-complete':(board,-72,9),'esp32-devkit':(esp,-38,38),'arduino-uno':(uno,-62,42),'arduino-mega':(mega,-66,42),'attiny85':(tiny,-58,30),'sim800-gsm':(gsm,-62,38),'relay-module':(relay,-60,34)}
-SC={'n_billboard':billboard,'n_shoes':shoes,'n_medical':medical,'n_hospital':hospital,'n_school':school,'n_restaurant':restaurant,'n_campus':campus,'n_token':token,'n_temple':temple,'n_rates':rates,'n_factory':factory,'n_sms':smsb,'chakra':chakra,'devices':lambda: devices('t_home.png','t_phone.png'),'saree':lambda: devices('s_home.png','s_item.png',.60),'vilasta':lambda: devices('tv_home.png','tv_phone.png',.95),'anatomy':exploded,'learn':learn,'controller':controller,'name':nameword}
+SC={'n_shoes':shoes,'n_medical':medical,'n_hospital':hospital,'n_school':school,'n_restaurant':restaurant,'n_campus':campus,'n_token':token,'n_temple':temple,'n_rates':rates,'n_factory':factory,'n_sms':smsb,'chakra':chakra,'devices':lambda: devices('t_home.png','t_phone.png'),'saree':lambda: devices('s_home.png','s_item.png',.60),'vilasta':lambda: devices('tv_home.png','tv_phone.png',.95),'anatomy':exploded,'learn':learn,'controller':controller,'name':nameword}
 SZ={'n_campus':(1400,875),'name':(2000,1000),'controller':(1800,1125),'learn':(1400,1050),'chakra':(1500,1000),'devices':(1500,1000),'vilasta':(1500,1000),'saree':(1500,1000),'anatomy':(1160,760)}
 def clear():
     for o in list(bpy.data.objects):
