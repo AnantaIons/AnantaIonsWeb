@@ -8,6 +8,7 @@
 export default {
   team: [
     { name: 'Abhinav Tiwari', role: 'Founder and CEO', study: 'B.Tech in Electronics and Communication', line: 'Decides which problems we take on, and answers for the result.' },
+    { name: 'Agent Black Wolf', role: 'Chief Advisor, an AI', line: 'Asks the uncomfortable question before a customer does. Never sleeps, and never signs a cheque.' },
     { name: 'Aditya Gotecha', role: 'Head of electronics', study: 'M.Tech in Power Electronics', line: 'Draws the circuits and chooses parts that can still be bought next year.' },
     { name: 'Abhijeet Singh Chouhan', role: 'Firmware lead', study: 'B.Tech in Computer Science', line: 'Writes the code inside the machine, and the notes that explain it.' },
     { name: 'Karan Yadav', role: 'Projects and clients', line: 'Talks to the customer first and brings the real problem back to the bench.' },
