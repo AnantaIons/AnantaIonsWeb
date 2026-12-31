@@ -42,7 +42,7 @@ export default function Engineering() {
 
       <Section labelledBy="work-title" id="work" className="bench">
         <h2 className="d-2" id="work-title">On our bench now</h2>
-        <Note className="bench__note">the ring shows how far each one <em>really</em> is</Note>
+        <p className="bench__note">The ring shows how far each one really is.</p>
         <ul className="prows">{labProjects.map((p) => <ProjectRow key={p.id} p={p} />)}</ul>
         <p className="notebook__more"><a className="link-more" href={path('/projects/')}>All projects, with their block diagrams</a></p>
       </Section>

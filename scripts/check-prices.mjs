@@ -3,13 +3,12 @@
    that does not come from the price rule, stops the build. */
 import { readFile, readdir } from 'node:fs/promises';
 import { boardPrice, inr, withBattery, PRICES, SERIES, SIZES } from '../src/content/pricing.js';
-import { templates } from '../src/content/templates.js';
 import { solutions } from '../src/content/solutions.js';
 const html = await readFile('dist/displays/index.html', 'utf8');
 const bad = []; const seen = new Set(); let n = 0;
 const rule = (key) => { const [size, kind, b] = key.split('|'); return inr(boardPrice(size.split('x').map(Number), kind, b === '1').price); };
 for (const [, key, shown] of html.matchAll(/data-board="([^"]+)"[^>]*>([^<]+)</g)) { n += 1; seen.add(key); if (shown !== rule(key)) bad.push(`${key} shows ${shown}, the rule says ${rule(key)}`); }
-const want = [...SERIES.flatMap((s) => s.models.map((m) => [SIZES[m.size].panels, s.kind, 0])), ...templates.map((t) => [t.panels, 'single', 0]), ...solutions.filter((s) => s.size).map((s) => [s.size, s.kind, s.battery ? 1 : 0])].map(([p, k, b]) => `${p.join('x')}|${k}|${b}`);
+const want = [...SERIES.flatMap((s) => s.models.map((m) => [SIZES[m.size].panels, s.kind, 0])), ...solutions.filter((s) => s.size).map((s) => [s.size, s.kind, s.battery ? 1 : 0])].map(([p, k, b]) => `${p.join('x')}|${k}|${b}`);
 want.filter((k) => !seen.has(k)).forEach((k) => bad.push(`${k} has no price on the page`));
 const fair = new Set([...want.map(rule), ...[...seen].map(rule), ...[...seen].map((k) => { const [z, kind, b] = k.split('|'); return inr(boardPrice(z.split('x').map(Number), kind, b === '1').perSqft); }), ...Object.values(PRICES).flatMap((p) => [inr(p.price), inr(p.base), inr(p.smallest)])]);
 for (const [, k, shown] of html.matchAll(/data-battery="([^"]+)"[^>]*>([^<]+)</g)) { const [z, kind] = k.split('|'); const s = withBattery(z.split('x').map(Number), kind); if (shown !== inr(s.battery) || s.board + s.battery !== s.total) bad.push(`battery price of ${k} shows ${shown}, the rule says ${inr(s.battery)}`); fair.add(inr(s.battery)); }

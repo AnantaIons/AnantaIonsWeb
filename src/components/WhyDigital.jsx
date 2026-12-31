@@ -1,34 +1,12 @@
 import { useState } from 'react';
-import LedBoard from './LedBoard.jsx';
-import RgbBoard from './RgbBoard.jsx';
 import { path } from '../lib/paths.js';
 import { waLink } from '../lib/wa.js';
 import { PRICES, SIZES, boardPrice, inr, sizeText } from '../content/pricing.js';
 import { ADVANTAGES, QUESTIONS } from '../content/why.js';
 
-/* Reasons to buy, each one shown on a small board of its own. */
+/* Three reasons to buy, in words. The boards above them are the proof. */
 export function Advantages() {
-  return (
-    <ul className="gains">
-      {ADVANTAGES.map((a) => (
-        <li key={a.id}>
-          <span className="gain__board" aria-hidden="true">{a.scene ? <span className="board board--rgb"><LedBoard id={`g-${a.id}`} panels={[4, 1]} items={a.items} colour={a.colour} framed={false} /><RgbBoard panels={[4, 1]} scene={a.scene} /></span> : <LedBoard id={`g-${a.id}`} panels={[4, 1]} items={a.items} colour={a.colour} framed={false} />}</span>
-          <h3 className="h-2">{a.title}</h3>
-          <p>{a.text}</p>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/* One line that turns interest into a message. */
-export function Ask({ say, label, second = ['Design your board', '#studio'] }) {
-  return (
-    <div className="btn-row ask">
-      <a className="btn btn--primary btn--lg" href={waLink(say)} target="_blank" rel="noopener noreferrer">{label}<span className="visually-hidden"> (opens WhatsApp in a new tab)</span></a>
-      <a className="btn btn--line btn--lg" href={second[1]}>{second[0]}</a>
-    </div>
-  );
+  return <ul className="reasons" id="why">{ADVANTAGES.map(([t, b]) => <li key={t}><h3 className="h-2">{t}</h3><p>{b}</p></li>)}</ul>;
 }
 
 /* What the visitor already spends on printed signs against one board. Only
@@ -63,9 +41,10 @@ export function Payback() {
   );
 }
 
-export function Questions() {
+export function Questions({ first }) {
   return (
     <div className="asked">
+      {first ? <details><summary>{first[0]}</summary>{first[1]}</details> : null}
       {QUESTIONS.map(([q, a, link]) => (
         <details key={q}><summary>{q}</summary><p>{a}{link ? <> <a href={path(link[1])}>{link[0]}</a>.</> : null}</p></details>
       ))}

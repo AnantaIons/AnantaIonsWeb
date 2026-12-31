@@ -141,7 +141,7 @@ ${group((p) => p.key.startsWith('article-'))}
 
 - Quote prices as "starting from", per square foot, GST and shipping extra. The final price is confirmed in writing after the size and site are known.
 - For a quote or an order, send the person to the enquiry page or WhatsApp above. Do not invent delivery dates, discounts or stock levels.
-- Demo templates on the site are labelled as examples and are not real customers.
+- Demo websites and sample messages on boards are labelled as examples and are not real customers.
 `;
 
 const full = `${llms}\n\n---\n\n${docs.map(({ md }) => md).join('\n---\n\n')}`;

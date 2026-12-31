@@ -40,7 +40,7 @@ const HOLD = [
 
 export default function Home() {
   return (
-    <Layout current="/">
+    <Layout current="/" over="night">
       <Story chapters={CHAPTERS} />
       <RealVideo name="video-home" label="A video from our bench" />
 

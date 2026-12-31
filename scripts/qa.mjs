@@ -204,7 +204,7 @@ for (const page of pages) {
    moves the page in response — which used to land fragment links hundreds of
    pixels from their target. */
 say('\nDEEP LINKS');
-for (const [route, frag] of [['/displays/', 'studio'], ['/displays/', 'layouts'], ['/displays/', 'solutions'], ['/displays/', 'why'], ['/displays/', 'uses'], ['/displays/', 'boards'], ['/displays/', 'questions'], ['/displays/', 'p10-display-controller'], ['/careers/', 'apply'], ...(owner.team.length ? [['/about/', 'people']] : []), ['/about/', 'name'], ['/about/', 'careers'], ['/displays/', 'campus'], ['/displays/', 'size'], ['/displays/', 'order'], ['/displays/', 'pricing'],
+for (const [route, frag] of [['/displays/', 'studio'], ['/displays/', 'solutions'], ['/displays/', 'why'], ['/displays/', 'uses'], ['/displays/', 'boards'], ['/displays/', 'questions'], ['/displays/', 'p10-display-controller'], ['/careers/', 'apply'], ...(owner.team.length ? [['/about/', 'people']] : []), ['/about/', 'name'], ['/about/', 'careers'], ['/displays/', 'campus'], ['/displays/', 'size'], ['/displays/', 'order'], ['/displays/', 'pricing'],
                              ['/learn/', 'projects'], ['/shop/', 'catalogue'],
                              ['/start/', 'contact'], ['/learn/', 'gsm-remote-controller'],
                              ['/', 'work'], ['/engineering/', 'work'], ['/engineering/', 'how'], ['/digital/', 'get'], ['/shop/', 'how'], ['/learn/', 'mentorship'], ['/projects/', 'gsm-water-guard'], ['/displays/', 'gsm-sms-notice-board'], ['/displays/', 'parts'], ['/displays/', 'projects'], ['/research/', 'body-parts'], ['/research/', 'medicine'], ['/digital/', 'experience']]) {

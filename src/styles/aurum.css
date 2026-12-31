@@ -31,8 +31,8 @@
   --ink: #16130F; --ink-1: #3B352D; --ink-2: #5E574D; --bg-raised: #EFECE6; --bg-hover: #E5E0D7;
   --copper-soft: rgba(176, 98, 58, .12); --patina: #2C6A4B; --success: #2C6A4B; --warning: #8A5A0A; --error: #A8322A;
   --glow: rgba(196, 140, 74, .22); --glow-2: rgba(60, 130, 96, .08); --strike: url('../ink/strike-l.svg'); --lit: #7E5712;
-  --haldi: #94630F; --neel: #2F5F9E; --sindoor: #B23E25; --gulal: #A63A62; --tamba: #93492A; --neem: #2C7554;
-  --haldi-t: #F5EDDA; --neel-t: #E3EBF5; --sindoor-t: #F9E8E2; --gulal-t: #F8E7ED; --tamba-t: #F5E9E0; --neem-t: #E3F0E8; --squares: rgb(47 95 158 / .14); --margin-line: rgb(178 62 37 / .42);
+  --haldi: #85570B; --neel: #2F5F9E; --sindoor: #B23E25; --gulal: #A63A62; --tamba: #93492A; --neem: #2C7554;
+  --haldi-t: #F3EEE1; --neel-t: #E9EEF4; --sindoor-t: #F4ECE8; --gulal-t: #F4ECEF; --tamba-t: #F3ECE6; --neem-t: #E8EFEA; --squares: rgb(47 95 158 / .14); --margin-line: rgb(178 62 37 / .42);
 }
 :root {
   /* Names used by parts.css */

@@ -39,7 +39,7 @@ const list = [
   },
   {
     id: 'displays', img: 'dis', route: '/displays/', tone: 'sindoor', deg: -30, planet: 2,
-    links: [['See it at work', '/displays/#uses'], ['Boards and prices', '/displays/#boards'], ['Solutions', '/displays/#solutions'], ['What you get', '/displays/#inside'], ['Try a demo', '/displays/#projects'], ['How to order', '/displays/#order'], ['Design your board', '/displays/#studio']],
+    links: [['Boards and prices', '/displays/#boards'], ['See it at work', '/displays/#uses'], ['Solutions', '/displays/#solutions'], ['How to order', '/displays/#order'], ['Design your board', '/displays/#studio']],
     name: 'Ananta Displays', short: 'Displays',
     line: 'LED boards for shops and schools, with the price on the page.',
     sectors: [

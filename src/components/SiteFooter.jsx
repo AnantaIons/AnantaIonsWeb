@@ -1,5 +1,4 @@
 import Mark from './Mark.jsx';
-import Cycle from './Cycle.jsx';
 import WhatsAppFab from './WhatsAppFab.jsx';
 import { path } from '../lib/paths.js';
 import { contact, site } from '../content/site.js';
@@ -58,7 +57,6 @@ export default function SiteFooter({ current }) {
   const legal = owner.policiesApproved ? [['Privacy', '/privacy/'], ['Warranty and returns', '/warranty/']] : [];
   return (
     <footer className="site-footer">
-      <Cycle current={current} />
       <div className="container">
         <div className="site-footer__top">
           <div className="site-footer__brand">

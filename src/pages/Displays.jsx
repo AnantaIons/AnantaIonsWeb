@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import Layout from '../components/Layout.jsx';
-import Button from '../components/Button.jsx';
+import BoardHero from '../components/BoardHero.jsx';
+import BoardDay from '../components/BoardDay.jsx';
 import BoardStudio from '../components/BoardStudio.jsx';
 import BoardSeries from '../components/BoardSeries.jsx';
 import BoardAnatomy, { ANATOMY } from '../components/BoardAnatomy.jsx';
@@ -8,33 +9,31 @@ import Case from '../components/Case.jsx';
 import Kit from '../components/Kit.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { Advantages, Payback, Questions } from '../components/WhyDigital.jsx';
-import WorkDay from '../components/UseCases.jsx';
 import Solutions from '../components/Solutions.jsx';
 import Terms from '../components/Terms.jsx';
-import { Section, SectionHead, PageHero, CtaStrip } from '../components/Ui.jsx';
+import { Section, SectionHead } from '../components/Ui.jsx';
 import { RealVideo } from '../components/Real.jsx';
 import { path } from '../lib/paths.js';
 import { contact } from '../content/site.js';
-import { waLink } from '../lib/wa.js';
-import { divisionById } from '../content/divisions.js';
 import { displayProjects } from '../content/projects.js';
 import { products, kits } from '../content/catalogue.js';
 import { PRICE_NOTE, boardPrice, inr } from '../content/pricing.js';
-import { stories } from '../content/notebook.js';
-import { Note, Story } from '../components/Hand.jsx';
 
 const FROM = inr(boardPrice([3, 1]).price);
 
-/* Everything about LED boards, kept short: each fact is said once.
-   Why, see it at work, boards and prices, solutions, what is in the box and
-   demos, how to order with questions, parts, and the design studio last. */
+/* Everything about LED boards (owner, 31 Dec 2026: "more tight and
+   impactful", "short", "no need of redundant"). The product opens the page,
+   the price comes second, and each board and each fact appears once: your name
+   on a board, boards and prices, a day in four messages, four products no ready
+   board can be, what comes and how to order. The demos and the designer stay
+   folded until somebody asks for them. */
 const PARTS = products.filter((p) => p.cat === 'led');
 const KITS = kits.filter((k) => k.display);
 
 const ORDER_STEPS = [
   ['Tell us', 'Where the board goes and what it should show.'],
-  ['Get a quote', 'We suggest a size and confirm the price in writing.'],
-  ['We build it', 'We build the board and test it before it leaves.'],
+  ['Get the price in writing', 'We suggest a size and confirm it.'],
+  ['We build and test it', 'Before it leaves our workshop.'],
   ['You use it', 'We show you how to change the message.'],
 ];
 
@@ -53,83 +52,54 @@ function useUnfold() {
 }
 
 export default function Displays() {
-  const d = divisionById.displays;
   useUnfold();
   return (
-    <Layout current="/displays/">
-      <PageHero img="dis" alt={d.alt} title={`LED boards from ${FROM}.`}
-        lede="Plus GST, for a 3 × 0.5 ft board, complete and ready to hang. You type the words on your phone and a minute later the street can read them."
-        note={<Note arrow="left" className="phero__note">324 LEDs in this one. <br />yes, we counted.</Note>}>
-        <div className="btn-row">
-          <Button href={waLink('Hello Ananta Ions, I want an LED board. Where it will go: ')} size="lg">Ask for a price on WhatsApp</Button>
-          <Button href="#uses" variant="line" size="lg">See a board at work</Button>
-        </div>
-      </PageHero>
-
+    <Layout current="/displays/" over="night">
+      <BoardHero title={`LED boards from ${FROM}`} lede="Plus GST. Complete, tested and ready to hang." />
       <RealVideo name="video-displays" label="A video of one of our LED boards" />
 
       <div className="tight">
-        <Section labelledBy="photo-title" id="photo" className="photo">
-          <img src={path('/work/board-clock.webp')} alt="Our red LED board in its frame. It shows the time, 04:35:55, and the date" width="708" height="576" loading="lazy" />
-          <div>
-            <h2 className="h-1" id="photo-title">This one is a photo.</h2>
-            <p className="lede">One of our own boards, showing the time and the date. Pictures drawn in 3D say so in the corner.</p>
-            <p><a className="link-more" href={contact.instagram.value} target="_blank" rel="noopener noreferrer">Videos on Instagram<span className="visually-hidden"> (opens in a new tab)</span></a></p>
-          </div>
+        <Section labelledBy="boards-title" id="boards">
+          <SectionHead id="boards-title" title="Boards and prices"
+            lede="Jyoti is single colour, for clear text. Rangoli is full colour, for logos and pictures." />
+          <BoardSeries />
+          <Terms />
         </Section>
 
-        <Section soft labelledBy="why-title" id="why">
-          <SectionHead id="why-title" title="Why shops change over" />
+        <Section className="night" labelledBy="uses-title" id="uses">
+          <span id="campus" />
+          <SectionHead id="uses-title" title="One board, a new message for every hour" />
+          <BoardDay />
           <Advantages />
         </Section>
 
-        <Section labelledBy="uses-title" id="uses">
-          <span id="campus" />
-          <SectionHead id="uses-title" title="One board, a new message for every hour"
-            lede="Pick a place close to yours and watch its day." />
-          <WorkDay />
-        </Section>
-
-        <Section soft labelledBy="boards-title" id="boards">
-          <SectionHead id="boards-title" title="Boards and prices"
-            lede="Jyoti is single colour, for clear text. Rangoli is full colour, for logos and pictures. Every price includes the panels, controller, power supply, frame, testing and set-up, and a bigger board costs less per sq ft." />
-          <BoardSeries />
-          <Terms />
-          <h3 className="d-3 payback__title">When does it pay for itself?</h3>
-          <Payback />
-        </Section>
-
-        <Section className="section--showcase" labelledBy="sol-title" id="solutions">
-          <SectionHead id="sol-title" title="Display solutions" />
+        <Section labelledBy="sol-title" id="solutions">
+          <SectionHead id="sol-title" title="When a board has to do more" />
           <Solutions />
-        </Section>
-
-        <Section soft labelledBy="inside-title" id="inside">
-          <div className="demo-grid">
-            <div>
-              <h2 className="h-1" id="inside-title">What comes in the box</h2>
-              <ol className="anat-list">{ANATOMY.map(([t]) => <li key={t}>{t}</li>)}</ol>
-              <p className="price-note">{PRICE_NOTE}</p>
-            </div>
-            <BoardAnatomy />
-          </div>
-        </Section>
-
-        <Section labelledBy="built-title" id="projects">
-          <SectionHead id="built-title" title="Two of ours, running right here" />
-          <div className="case-pair">{displayProjects.map((p) => <Case key={p.id} p={p} level={3} compact />)}</div>
-          <div className="notebook__one notebook__one--in"><Story s={stories.powercut} /></div>
+          <div className="case-pair" id="projects">{displayProjects.map((p) => <Case key={p.id} p={p} level={3} compact />)}</div>
         </Section>
 
         <Section soft labelledBy="order-title" id="order">
+          <div className="kitbox" id="inside">
+            <figure><BoardAnatomy /></figure>
+            <div>
+              <h2 className="h-1">What comes in the box</h2>
+              <ol className="anat-list">{ANATOMY.map(([t]) => <li key={t}>{t}</li>)}</ol>
+            </div>
+            <figure className="kitbox__photo">
+              <img src={path('/work/board-clock.webp')} alt="Our red LED board in its frame. It shows the time, 04:35:55, and the date" width="708" height="576" loading="lazy" />
+              <figcaption>A photo of one of our own boards. <a href={contact.instagram.value} target="_blank" rel="noopener noreferrer">Videos on Instagram<span className="visually-hidden"> (opens in a new tab)</span></a></figcaption>
+            </figure>
+          </div>
           <div className="order">
             <div>
               <h2 className="h-1" id="order-title">How to order</h2>
               <ol className="order__steps">{ORDER_STEPS.map(([t, b]) => <li key={t}><strong>{t}</strong><span>{b}</span></li>)}</ol>
+              <p className="price-note">{PRICE_NOTE}</p>
             </div>
             <div>
               <h2 className="h-1" id="questions">Before you decide</h2>
-              <Questions />
+              <Questions first={['When does it pay for itself?', <Payback />]} />
             </div>
           </div>
           <details className="more more--big" id="parts">
@@ -140,15 +110,14 @@ export default function Displays() {
           </details>
         </Section>
 
-        <Section labelledBy="studio-title" id="studio">
-          <SectionHead id="studio-title" title="Now make yours"
-            lede="Choose the colour, the size and your words. The price changes while you do it." />
+        <Section labelledBy="studio-title" className="designer">
           <span id="pricing" /><span id="size" />
-          <BoardStudio />
+          <details id="studio">
+            <summary><span><h2 className="d-2" id="studio-title">Design your board</h2><span className="lede">Any size, any colour, your words. The price changes while you do it.</span></span></summary>
+            <BoardStudio />
+          </details>
         </Section>
       </div>
-
-      <CtaStrip title="Where will your board go?" cta={{ label: 'Get a quote', href: '/start/?service=display' }} />
     </Layout>
   );
 }

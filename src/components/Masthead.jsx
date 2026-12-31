@@ -21,17 +21,19 @@ import { companyOf } from '../content/divisions.js';
    The usual rules of a header hold (owner, 31 Dec 2026): logo on the left and
    it leads home, plain words in the menu, the current page marked, one button
    on the right, a menu button on phones, everything reachable by keyboard. */
-export default function Masthead({ current = '' }) {
+export default function Masthead({ current = '', opens = '' }) {
   const [open, setOpen] = useState(false);
   const [shut, setShut] = useState(false);         // Escape puts the small menu away
   const [scrolled, setScrolled] = useState(false);
   const [away, setAway] = useState(false);
-  const [over, setOver] = useState(current === '/' ? 'night' : '');   // the story on Home says how light the picture under the header is
+  const [over, setOver] = useState(opens);         // how light the picture under the header is: 'night', 'daylight' or the page's own
   const btn = useRef(null);
 
   useEffect(() => {
-    const onOver = (e) => setOver(e.detail); window.addEventListener('ai-over', onOver);
-    return () => window.removeEventListener('ai-over', onOver);
+    const onOver = (e) => setOver(e.detail); window.addEventListener('ai-over', onOver);   // the story on Home tells it part by part
+    const first = opens && !document.querySelector('.tale') && document.querySelector('main > section');
+    const io = first ? new IntersectionObserver(([e]) => setOver(e.isIntersecting ? opens : ''), { rootMargin: '0px 0px -94% 0px' }) : null; io?.observe(first);
+    return () => { window.removeEventListener('ai-over', onOver); io?.disconnect(); };
   }, []);
 
   useEffect(() => {
