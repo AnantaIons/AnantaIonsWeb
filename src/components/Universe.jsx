@@ -111,7 +111,7 @@ export default function Universe({ items = divisions, heading: H = 'h2', title: 
       const U = best;
       const lanes = LANES[items.length][tall ? 0 : 1];
       const mx = W / 2 + (tall ? 0 : W * 0.075 * k); const my = H / 2 + (tall ? 0.035 * H * k : 18 * k);
-      const sx = lerp(1, tall ? 1 : 1.28, k); const sy = lerp(1, tall ? Math.max(1, Math.min(1.3, (my - 142 - best * 0.5) / (3.02 * best))) : big > 1 ? 0.89 : 0.98, k);
+      const sx = lerp(1, tall ? 1 : 1.28, k); const sy = lerp(1, tall ? Math.max(1, Math.min(1.3, (my - 142 - best * 0.5) / (3.02 * best))) : big > 1 ? 0.855 : 0.98, k);
       const cfx = tall ? W / 2 : W * 0.31; const cfy = tall ? H * 0.262 : H * 0.53;
       const R0 = tall ? Math.min(W * 0.36, H * 0.17) : Math.min(H * 0.34, W * 0.2);
 
