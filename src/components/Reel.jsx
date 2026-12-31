@@ -6,22 +6,28 @@ import { moving } from '../lib/rest.js';
    - rests while the pointer is over it, while it is touched and while a tile
      has focus; a button stops it for good
    - does not move by itself when the visitor asks for less motion
-   `render(item, copy)` draws a tile. The list is drawn twice so the loop has
-   no seam; the second copy is hidden from screen readers and the Tab key.
-   Without a script it is an ordinary sideways-scrolling row. */
+   `render(item, copy)` draws a tile. So that the loop has no seam, the browser
+   adds a second copy of the row. That copy is not in the page's own code, so
+   search engines, AI agents and visitors without a script see every item once.
+   It is hidden from screen readers and the Tab key (`copy` sets tabIndex -1),
+   but a tap on it still works. Without a script it is an ordinary
+   sideways-scrolling row. */
 export default function Reel({ items, render, label, speed = 34 }) {
   const view = useRef(null);
   const s = useRef({ x: 0, over: false, focus: false, until: 0, drag: null, moved: 0 }).current;
   const [on, setOn] = useState(true);
+  const [twice, setTwice] = useState(false);
+  const second = useRef(null);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setOn(false);
+    setTwice(true);
   }, []);
 
   useEffect(() => {
     const el = view.current;
     let raf = 0; let last = 0; let seen = false;
-    const half = () => el.scrollWidth / 2;
+    const half = () => (second.current ? second.current.offsetLeft - el.querySelector('.reel__set').offsetLeft : 1e9);
     const step = (t) => {
       raf = requestAnimationFrame(step);
       const dt = Math.min(50, t - last); last = t;
@@ -76,7 +82,7 @@ export default function Reel({ items, render, label, speed = 34 }) {
       <div className="reel__view" ref={view} role="region" aria-label={label} tabIndex={0}>
         <div className="reel__track">
           <div className="reel__set">{items.map((it) => render(it, false))}</div>
-          <div className="reel__set" aria-hidden="true">{items.map((it) => render(it, true))}</div>
+          {twice ? <div className="reel__set" ref={second} aria-hidden="true">{items.map((it) => render(it, true))}</div> : null}
         </div>
       </div>
       <div className="reel__tools">
