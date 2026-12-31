@@ -7,7 +7,7 @@
 export const LEVELS = ['Concept', 'In development', 'Prototype', 'Complete'];
 
 /* The colour of a stage word: green works, blue is being tested, gold is being made, grey is only planned. */
-export const stageOf = (s) => ({ Complete: 'done', Built: 'done', Live: 'done', Prototype: 'test', 'Being tested': 'test', 'Being built': 'make', 'In development': 'make' }[s] || 'plan');
+export const stageOf = (s) => ({ Complete: 'done', Built: 'done', Live: 'done', 'Live, our own': 'done', 'On trial': 'test', Prototype: 'test', 'Being tested': 'test', 'Being built': 'make', 'In development': 'make' }[s] || 'plan');
 
 export const projects = [
   {

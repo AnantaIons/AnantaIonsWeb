@@ -43,8 +43,8 @@ export default function Home() {
           </a>
           <Note arrow="left" className="make__n1">324 LEDs in this one. <br />yes, we counted.</Note>
           <a className="tile-b" data-tone="neel" href={path('/digital/')}>
-            <img src={path('/work/web-saree.webp')} alt="An online saree shop we built, on a laptop and a phone" width="1500" height="1000" loading="lazy" />
-            <span className="make__copy"><span className="d-3" role="heading" aria-level="3">Websites</span><span>In this saree shop the owner adds a saree, sets its price and uploads the photos. Nobody has to call us.</span></span>
+            <img src={path('/work/web-saree.webp')} alt="A saree shop we built, now on trial, on a laptop and a phone" width="1500" height="1000" loading="lazy" />
+            <span className="make__copy"><span className="d-3" role="heading" aria-level="3">Websites</span><span>A saree shop we built, now on trial. The owner can add sarees, set prices and upload photos without calling us.</span></span>
           </a>
           <a className="tile-c" data-tone="haldi" href={path('/engineering/')}>
             <Ink name="bell" />

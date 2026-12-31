@@ -114,7 +114,7 @@ Without JavaScript, without WebGL, or with reduced motion, every page still work
 - **LED colours:** single-colour boards come in amber, red, white and green, and a visitor can switch the colour of all of them (`LedPicker.jsx`). Rangoli boards are drawn in moving full colour (`RgbBoard.jsx`). Unlit LEDs stay dark; only lit ones glow.
 - The footer is a map of the whole site (`groups` in `SiteFooter.jsx`): divisions, LED displays, our work, company. Add every new page or main section there.
 - The header stays at the top on every width. It hides while the visitor scrolls down and returns when they scroll up, use the keyboard or open the menu (`Masthead.jsx`, `.is-away` in `tune.css`). The basket opens inside the header, so never move the header while `.drawer` exists.
-- **Website work is shown without client names** (`Digital.jsx`, `TEMPLATES`), and only on Digital, not on Projects. Who we built for is listed at the end of that page (`BUILT_FOR`). A site still being built says so and gets its link when it is live. Our own site is called our own, not a client.
+- **Website work** (`Digital.jsx`, `TEMPLATES`) is shown only on Digital, each piece with its true stage: live and our own, on trial, being built. No client is named anywhere, also not in this repository, until `clients` in `src/content/owner.js` holds a written yes. Our own site is called our own.
 - The home page has no live demo and no Chakra section; those are on Projects and Research.
 
 ## 7. Open items
@@ -122,6 +122,6 @@ Without JavaScript, without WebGL, or with reduced motion, every page still work
 1. Real photos and videos of the boards, for Projects and Displays. The clock picture on Projects (`public/work/board-clock.webp`) is a small crop from our Instagram page; replace it with the original video.
    The true stage of the LoRa Messaging Terminal: it is listed as a concept until the owner says otherwise.
 2. Shop data: exact variants, prices and stock. "Ask price" shows until then.
-3. The Vilasta: add the link in `BUILT_FOR` (`src/pages/Digital.jsx`) when the site launches on its own address.
+3. Client names: ask each client for a written yes, then add them to `clients` in `src/content/owner.js`.
 4. Confirm which single LED colours are supplied (the site says amber, red, white and green).
 5. A custom domain.

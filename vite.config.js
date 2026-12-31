@@ -1,7 +1,12 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
+import { existsSync } from 'node:fs';
 import { pages } from './src/lib/pages.js';
+
+/* Samples for a private preview only: see src/content/owner.js. */
+const SAMPLE = resolve(import.meta.dirname, 'src/content/sample.local.js');
+const sample = process.env.PREVIEW === '1' ? (existsSync(SAMPLE) ? (await import(SAMPLE)).default : {}) : null;
 
 /* Multi-page build: every route is a real HTML document with its own <head>,
    so metadata and structured data are per-page and the prerender step has a
@@ -38,5 +43,6 @@ export default defineConfig({
       input: Object.fromEntries(pages.map((p) => [p.key, resolve(import.meta.dirname, p.file)])),
     },
   },
+  define: { __SAMPLE__: JSON.stringify(sample) },
   plugins: [react()],
 });

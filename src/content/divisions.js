@@ -26,7 +26,7 @@ const list = [
     line: 'Websites, and the tools behind them that your own people can run.',
     sectors: [
       ['Website development', 'For shops, schools, clinics and property. Made first for a phone on slow data, because that is how most people will open it.'],
-      ['Web applications', 'Logins, listings, orders and records. In the saree shop we built, the owner changes prices and photos without calling us.'],
+      ['Web applications', 'Logins, listings, orders and records. A saree shop we built, now on trial. The owner can add sarees, set prices and upload photos without calling us.'],
       ['UI and UX', 'You see every screen before we write the code behind it, and you can say no.'],
       ['Business automation', 'Enquiries that arrive on WhatsApp already filled in. Reminders and reports that send themselves.'],
     ],

@@ -5,6 +5,8 @@ import Reel from '../components/Reel.jsx';
 import { path } from '../lib/paths.js';
 import { websiteIncludes } from '../content/capabilities.js';
 import { divisionById } from '../content/divisions.js';
+import { owner } from '../content/owner.js';
+import { stageOf } from '../content/projects.js';
 import { stories } from '../content/notebook.js';
 import { Story } from '../components/Hand.jsx';
 
@@ -17,11 +19,11 @@ const DEMOS = [
   { id: 'clinic', brand: 'Arogya Dental', kind: 'Clinic', note: 'Straight answers, clear prices and an appointment picker.' },
 ];
 
-/* Designs from our own website work, shown as templates: no names on the
-   pictures or in the text. The people we built for are listed at the end. */
+/* Our website work, each with its true stage. No client is named here; names
+   appear at the end of the page, and only with a written yes (owner.js). */
 const TEMPLATES = [
   {
-    id: 'learning', title: 'Learning website', img: '/work/web-learning.webp', alt: 'A learning website on a laptop and a phone: Think. Build. Explore.',
+    id: 'learning', title: 'Learning website', stage: 'Live, our own', href: 'https://kotaquantumvalley.in', img: '/work/web-learning.webp', alt: 'A learning website on a laptop and a phone: Think. Build. Explore.',
     lede: 'For schools, coaching classes and anyone who teaches.',
     facts: [
       ['English + हिन्दी', 'Every page has a Hindi version, one tap away.'],
@@ -31,17 +33,16 @@ const TEMPLATES = [
     ],
   },
   {
-    id: 'saree', title: 'Saree and handloom shop', img: '/work/web-saree.webp', alt: 'An online saree shop on a laptop and a phone, with a Banarasi saree on its own page',
-    lede: 'For boutiques, weavers and clothing brands who want to sell online.', note: 'Shown with sample sarees and prices.',
+    id: 'saree', title: 'Saree shop', stage: 'On trial', img: '/work/web-saree.webp', alt: 'An online saree shop on a laptop and a phone, with a Banarasi saree on its own page',
+    lede: 'A saree shop we built, now on trial. The owner can add sarees, set prices and upload photos without calling us.', note: 'Shown with sample sarees and prices.',
     facts: [
       ['Every fold, up close', 'Front, back and pallu of each saree, with a full-size view.'],
       ['Find it fast', 'Search by name or colour, filter by collection, sort by price.'],
       ['A bag that remembers', 'Quantities, stock checks and an order request to the shop.'],
-      ['The owner runs it', 'Add a saree, change its price or stock and upload photos, without a developer.'],
     ],
   },
   {
-    id: 'property', title: 'Property website', img: '/work/web-property.webp', alt: 'A property website on a laptop and a phone, with a search by city, type and budget',
+    id: 'property', title: 'Property website', stage: 'Being built', img: '/work/web-property.webp', alt: 'A property website on a laptop and a phone, with a search by city, type and budget',
     lede: 'For agents and builders who sell, rent and list property.', note: 'Shown with sample listings.',
     facts: [
       ['Search first', 'City, type and budget on the first screen, for buying or renting.'],
@@ -57,23 +58,19 @@ const Template = ({ t, flip }) => (
     <img className="work__shot" src={path(t.img)} alt={t.alt} width="1500" height="1000" loading="lazy" />
     <div className="work__info">
       <h3 className="h-1">{t.title}</h3>
+      <p className="work__stage" data-stage={stageOf(t.stage)}>{t.stage}</p>
       <p className="lede">{t.lede}</p>
       <dl className="work__facts">
         {t.facts.map(([k, b]) => <div key={k}><dt>{k}</dt><dd>{b}</dd></div>)}
       </dl>
       {t.note ? <p className="work__note">{t.note}</p> : null}
-      <Button href={path(`/start/?service=website`)} variant="line">Start from this one</Button>
+      <div className="btn-row">
+        {t.href ? <Button href={t.href} variant="line">Open it</Button> : null}
+        <Button href={path(`/start/?service=website`)} variant="line">Start from this one</Button>
+      </div>
     </div>
   </article>
 );
-
-/* True at all times: a site still being built says so and gets its link when
-   it is live, and our own site is called our own. */
-const BUILT_FOR = [
-  { name: 'The Vilasta', what: 'Property website, being built now' },
-  { name: 'Laxmi Handlooms and Sarees', what: 'Online saree shop, on trial now' },
-  { name: 'Kota Quantum Valley', what: 'Our own free learning website', href: 'https://kotaquantumvalley.in' },
-];
 
 /* The demo websites as moving tiles. Each tile is a real screenshot of the
    site it opens (scripts/demo-shots.mjs). */
@@ -122,8 +119,8 @@ export default function Digital() {
       </Section>
 
       <Section soft labelledBy="work-title" id="work">
-        <SectionHead id="work-title" title="Three that are not demos"
-          lede="Shown without their names. Yours gets your own name, colours and words." />
+        <SectionHead id="work-title" title="Three we are working on"
+          lede="Yours gets your own name, colours and words." />
         <div className="tpls">{TEMPLATES.map((t, i) => <Template key={t.id} t={t} flip={i % 2 === 1} />)}</div>
       </Section>
 
@@ -147,17 +144,19 @@ export default function Digital() {
         <Trace steps={STEPS} />
       </Section>
 
-      <Section soft labelledBy="for-title" id="clients">
-        <SectionHead id="for-title" title="Who we build for" />
-        <ul className="built-for">
-          {BUILT_FOR.map((c) => (
-            <li key={c.name}>
-              {c.href ? <a href={c.href} target="_blank" rel="noopener">{c.name}<span className="visually-hidden"> (opens in a new tab)</span></a> : <strong>{c.name}</strong>}
-              <span>{c.what}</span>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      {owner.clients.length ? (
+        <Section soft labelledBy="for-title" id="clients">
+          <SectionHead id="for-title" title="Who we build for" />
+          <ul className="built-for">
+            {owner.clients.map((c) => (
+              <li key={c.name}>
+                {c.href ? <a href={c.href} target="_blank" rel="noopener">{c.name}<span className="visually-hidden"> (opens in a new tab)</span></a> : <strong>{c.name}</strong>}
+                <span>{c.what}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
 
       <CtaStrip title="What should your website do?" cta={{ label: 'Get a quote', href: '/start/?service=website' }} />
     </Layout>

@@ -5,3 +5,6 @@ dist/
 .DS_Store
 .preview-tmp/
 dist-preview/
+
+# Samples for a private preview. Never commit them.
+src/content/sample.local.js

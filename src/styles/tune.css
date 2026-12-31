@@ -213,3 +213,4 @@ img.product-art { display: block; object-fit: cover; } .anat { width: 100%; heig
 
 /* A board with battery: the sum, written out. */
 .sum { display: flex; flex-wrap: wrap; gap: 0 .4em; font-size: 15px; color: var(--ink-1); } .sum b { font-weight: 600; color: var(--ink); }
+.work__stage { margin-top: 6px; font-weight: 600; font-size: 15px; }
