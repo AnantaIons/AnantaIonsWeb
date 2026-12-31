@@ -8,15 +8,18 @@ import { site } from '../content/site.js';
    real thing is written over it, one after another. Each line is something we
    have built or are building now (content/projects.js, templates on Digital).
 
+   LED boards come last: on Home we are a technology company, and LED boards are
+   one of its works (owner, 31 Dec 2026).
+
    One still picture. The page scrolls by itself, at the speed of the
    visitor's finger. An earlier version flew a camera over the
    board while scrolling; it asked too much of ordinary office computers, so it
    is gone. Do not tie drawing to the scroll again. */
 const REAL = [
-  'signboards you change from your phone.',
   'a chip that understands missed calls.',
-  'a pump that stops when the well runs dry.',
   'a school bell that gets its time from space.',
+  'a pump that stops when the well runs dry.',
+  'signboards you change from your phone.',
 ];
 
 function Slogan() {
@@ -41,7 +44,7 @@ export default function Opening() {
       <div className="container hero__copy">
         <Slogan />
         <p className="hero__promise">{site.proposition}</p>
-        <p className="lede">We build LED signboards for shops and schools, write firmware for small machines, and make websites. In India.</p>
+        <p className="lede">A technology company in India. We design the circuit, write the software and build the screen people look at.</p>
         <div className="btn-row">
           <a className="btn btn--primary btn--lg" href="#work">See what we do</a>
           <a className="btn btn--line btn--lg" href={waLink('Hello Ananta Ions, ')} target="_blank" rel="noopener noreferrer">Ask us on WhatsApp<span className="visually-hidden"> (opens in a new tab)</span></a>

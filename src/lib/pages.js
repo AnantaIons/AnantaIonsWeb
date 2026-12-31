@@ -32,10 +32,10 @@ import { policies } from '../content/policies.js';
 export const pages = [
   {
     key: 'home', route: '/', file: 'index.html', component: 'Home',
-    title: 'Ananta Ions | LED boards, firmware and websites, made in India',
+    title: 'Ananta Ions | A technology company in India',
     description:
-      'We make things that have to work when nobody is watching: LED signboards, firmware for small ' +
-      'machines, and websites. Who we are and what we stand by.',
+      'We make things that have to work when nobody is watching: electronics, the software that runs ' +
+      'them, websites and displays. Who we are and what we stand by.',
     priority: '1.0',
   },
   {
@@ -50,7 +50,7 @@ export const pages = [
     key: 'about', route: '/about/', file: 'about/index.html', component: 'About',
     title: 'About Ananta Ions | Who we are and what you get from us',
     description:
-      'An electronics and software company in India. Who we are, what you get from us, ' +
+      'A technology company in India. Who we are, what you get from us, ' +
       'four ways to check us, and what the name Ananta means.',
     priority: '0.8',
   },

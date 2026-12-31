@@ -14,8 +14,8 @@ export const site = {
      structured data and on the picture people see when they share a link. */
   proposition: 'We make things that have to work when nobody is watching.',
   description:
-    'Ananta Ions is an electronics and software company in India. We build LED signboards, write firmware ' +
-    'and make websites.',
+    'Ananta Ions is a technology company in India. We design electronics, write the software that runs ' +
+    'them, and build websites and LED displays.',
 };
 
 /* Contact details, all supplied by Ananta Ions. */

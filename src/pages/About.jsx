@@ -64,7 +64,7 @@ export default function About() {
           <p className="namesake__sign" lang="sa">अन् + अन्त</p>
           <div>
             <h2 className="d-2" id="name-title">Ananta: without an end</h2>
-            <p className="lede">A Sanskrit word made of two. <i lang="sa-Latn">An</i> means without, and <i lang="sa-Latn">anta</i> means end.</p>
+            <p className="lede">A Sanskrit word made of two. <i lang="sa-Latn">An</i> means without, and <i lang="sa-Latn">anta</i> means end. For us it means there is no end to what we can work on.</p>
             <p className="namesake__logo"><Mark size={44} />Our logo is a ring that never closes, with a gold ion in the gap.</p>
           </div>
         </div>

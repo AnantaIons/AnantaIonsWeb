@@ -102,9 +102,10 @@ export const companies = [...divisions,
   { id: 'next', route: '/learn/', tone: 'neem', name: 'Ananta Learning', links: [['Mentorship', '/learn/#mentorship'], ['Projects to build', '/learn/#projects'], ['How it works', '/learn/#how']] }];
 export const companyOf = (route = '') => companies.find((c) => [c.route, ...(c.also || [])].some((r) => route.startsWith(r)));
 
-/* What the company leads with (owner, 31 Dec 2026): these names, in this order,
-   in the header, on the home page and in the footer. The other pages stay
-   where they are and are reached from the footer, About and Explore. `deg` is
-   where each planet starts when there are only three. */
-export const main = [['displays', 'LED Boards', 14], ['digital', 'Websites', 134], ['engineering', 'Engineering', -106]]
+/* What the company leads with (owner, 31 Dec 2026), in the header, on the home
+   page and in the footer. Engineering comes first and LED boards last, because
+   the brand is a technology company and not an LED company. The other pages
+   stay where they are and are reached from the footer, About and Explore.
+   `deg` is where each planet starts when there are only three. */
+export const main = [['engineering', 'Engineering', 14], ['digital', 'Websites', 134], ['displays', 'LED Boards', -106]]
   .map(([id, label, deg]) => ({ ...divisionById[id], short: label, deg }));

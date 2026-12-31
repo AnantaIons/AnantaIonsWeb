@@ -12,7 +12,8 @@ import { stories } from '../content/notebook.js';
 /* The home page builds the brand and does nothing else (owner, 31 Dec 2026):
    what we believe, one door to each kind of work, what we stand by, what the
    name means and where we want to go. No products, prices or project lists:
-   they live with the company they belong to (content/divisions.js).
+   they live with the company they belong to (content/divisions.js). Here we are
+   a technology company, not an LED company.
 
    Say little. Every statement here is something we have shown or refused. If
    another company could paste a sentence from this page onto its own site,
@@ -20,7 +21,7 @@ import { stories } from '../content/notebook.js';
 const STAND = [
   ['We say when something is not finished.', 'Every project here shows its real stage. A drawing is called a drawing.'],
   ['We would rather lose the job.', 'A caller’s number can be faked. So we will not put a missed-call switch on your gate, even if you ask.', 'gate'],
-  ['The price is on the page.', 'Any LED board, any size, before you talk to anyone.'],
+  ['You know the price first.', 'In writing, before we start. Not after.'],
   ['No invented customers.', 'There are no reviews on this site yet. When there are, they will be real.'],
 ];
 
@@ -36,7 +37,7 @@ export default function Home() {
           <p className="lede">You think of it only on the day it fails. We build for that day.</p>
           <figure>
             <Ink name="powercut" label={stories.powercut.alt} />
-            <figcaption>Our notice board keeps two copies of every message. We cut the power at each step of saving, in a simulator, to be sure.</figcaption>
+            <figcaption>One of our controllers keeps two copies of every message. We cut the power at each step of saving, in a simulator, to be sure.</figcaption>
           </figure>
         </div>
       </section>
@@ -62,8 +63,8 @@ export default function Home() {
         <div className="container">
           <p className="origin__word" lang="sa">अनन्त</p>
           <div className="origin__say">
-            <h2 className="d-2" id="origin-title">Ananta means without an end.</h2>
-            <p className="lede">That is what we want from the things we make.</p>
+            <h2 className="d-2" id="origin-title">No end to what we can work on.</h2>
+            <p className="lede">Bring us the thing that feels too complex, or too hard. We like those best.</p>
           </div>
           <p className="origin__vision">Machines designed in India that people anywhere trust.</p>
           <p><a className="link-more" href={path('/about/')}>Who we are</a></p>

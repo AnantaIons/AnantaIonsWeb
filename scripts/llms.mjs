@@ -76,7 +76,7 @@ const link = (p) => `- [${p.title.split(' | ')[0]}](${at(mdPath(p.route))}): ${p
 const group = (test) => docs.filter(({ p }) => test(p)).map(({ p }) => link(p)).join('\n');
 
 /* The order of the header: what the company leads with comes first. */
-const LEAD = ['home', 'displays', 'digital', 'engineering', 'projects', 'about', 'start'];
+const LEAD = ['home', 'engineering', 'projects', 'digital', 'displays', 'about', 'start'];
 
 const price = (x) => `- ${x.name}: ${inr(x.base)} for the controller and power supply + ${inr(x.price)} per sq ft, smallest order ${inr(x.smallest)}. ${x.body}`;
 
@@ -89,7 +89,7 @@ This file is for AI agents and assistants. Every page of the website is also ava
 ## Key facts
 
 - Business: ${site.name}, ${contact.location.value}
-- What we do: made-to-order LED display boards (single colour and full colour), websites for local businesses, embedded firmware and IoT engineering, electronic components, and mentorship for students who build their own projects
+- What we do: electronics, embedded firmware and IoT engineering, websites and web applications, made-to-order LED display boards (single colour and full colour), electronic components, and mentorship for students who build their own projects
 - Phone: ${contact.phone.value}
 - WhatsApp: https://wa.me/${contact.whatsapp.value}
 - Instagram: ${contact.instagram.value}

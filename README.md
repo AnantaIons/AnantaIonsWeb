@@ -1,6 +1,6 @@
 # Ananta Ions website
 
-We make things that have to work when nobody is watching. The website of Ananta Ions, an electronics and software company in India.
+We make things that have to work when nobody is watching. The website of Ananta Ions, a technology company in India.
 
 **Live:** https://anantaions.github.io/AnantaIonsWeb/
 

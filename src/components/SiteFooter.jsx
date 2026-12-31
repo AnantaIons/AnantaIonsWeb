@@ -10,6 +10,17 @@ import Where from './Where.jsx';
    everything else under "More". Research, Careers and Explore keep their pages
    but are not listed here (owner, 31 Dec 2026). */
 const groups = [
+  ['Engineering', [
+    ['What we can take on', '/engineering/'],
+    ['Projects', '/projects/'],
+    ['Take a controller apart', '/engineering/#board'],
+    ['From the notebook', '/engineering/#notebook'],
+  ]],
+  ['Websites', [
+    ['What we make', '/digital/'],
+    ['Our website work', '/digital/#work'],
+    ['Six demos to try', '/digital/#experience'],
+  ]],
   ['LED Boards', [
     ['Boards and prices', '/displays/#boards'],
     ['Design your board', '/displays/#studio'],
@@ -17,17 +28,6 @@ const groups = [
     ['Display solutions', '/displays/#solutions'],
     ['How to order', '/displays/#order'],
     ['Parts and kits', '/displays/#parts'],
-  ]],
-  ['Websites', [
-    ['What we make', '/digital/'],
-    ['Our website work', '/digital/#work'],
-    ['Six demos to try', '/digital/#experience'],
-  ]],
-  ['Engineering', [
-    ['What we can take on', '/engineering/'],
-    ['Projects', '/projects/'],
-    ['Take a controller apart', '/engineering/#board'],
-    ['From the notebook', '/engineering/#notebook'],
   ]],
   ['Company', [
     ['Home', '/'],

@@ -15,11 +15,11 @@ Last updated: 31 Dec 2026, after the clean-up that made Home the brand page and 
 
 ## 2. What the site says
 
-**Ananta Ions. We make things that have to work when nobody is watching.** An electronics and software company in India. The location is written as **India** until the owner fills in a city in `owner.js`.
+**Ananta Ions. We make things that have to work when nobody is watching.** A technology company in India. **On Home it is never an LED company** (owner, 31 Dec 2026): LED boards are one of its works and come last in the headline, the menu, the planets and the footer. The location is written as **India** until the owner fills in a city in `owner.js`.
 
 **One brand, several companies** (owner, 31 Dec 2026: "like each work as an independent company under the same brand", "like Google"). `/` tells only the brand: what we believe, one door to each kind of work, what we stand by, what the name means, where we want to go. Few words, no products, no prices, no project list. Every kind of work is like its own company: own name, own menu in a second header row, own colour for everything one can press (`companies` in `src/content/divisions.js`, `.co` and `main[data-co]` in `hand.css`). Header and footer belong to the brand and stay gold.
 
-The header has five links: LED Boards, Websites, Engineering (with Projects under it), About, Contact. The footer lists the same three first, then the company, then Shop, Learn, Journal and Design Studio under "More". Research, Careers and Explore keep their pages but are in neither.
+The header has five links: Engineering (with Projects under it), Websites, LED Boards, About, Contact. The footer lists the same three first, then the company, then Shop, Learn, Journal and Design Studio under "More". Research, Careers and Explore keep their pages but are in neither.
 
 The name is written **Ananta Ions**, never in capitals. Do not use the word "Universe" in the text; the page is called Explore.
 

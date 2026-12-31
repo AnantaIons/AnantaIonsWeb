@@ -237,7 +237,7 @@ export default function Universe({ items = divisions, heading: H = 'h2', title: 
           <li key={v.id}>
             <a ref={(n) => { nodes.current[i] = n; }} className="uni__node" data-tone={v.tone} href={path(v.route)} onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); open(i); }}>
               <img className="uni__still" src={path(`/world/p_${v.id}.webp`)} alt="" width="360" height="360" loading="lazy" />
-              <span>{v.short}</span>
+              <span>{more ? v.short : v.name}</span>
             </a>
           </li>
         ))}
@@ -263,7 +263,7 @@ export default function Universe({ items = divisions, heading: H = 'h2', title: 
           </ul>
           <p className="uni__text">{d.sectors[sector][1]}</p>
           <div className="btn-row">
-            <a className="btn btn--primary" href={path(d.route)}>Open {d.short}</a>
+            <a className="btn btn--primary" href={path(d.route)}>Open {more ? d.short : d.name}</a>
             <button type="button" className="btn btn--line" onClick={close}>All planets</button>
           </div>
         </section>
