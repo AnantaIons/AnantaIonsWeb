@@ -46,7 +46,7 @@ img.is-late { opacity: 0; } img.is-here { transition: opacity .7s ease; }
   /* And they answer: a row one points at steps forward, and the opening leans towards the pointer. */
   @media (hover: hover) {
     :is(.asks, .hold, .doors) h3, :is(.svc-list, .ways) dt, .index-list a > span:first-child, .prow h3 { transition: translate .5s cubic-bezier(.16, 1, .3, 1), color .3s; } :is(.asks li, .hold li, .doors a, .prow a):hover h3, :is(.svc-list, .ways) > div:hover dt, .index-list a:hover > span:first-child { translate: 12px 0; color: var(--pen); }
-    .ions { translate: calc(var(--mx, 0) * -26px) calc(var(--my, 0) * -16px); transition: translate 1.2s cubic-bezier(.16, 1, .3, 1); } .phero--big .phero__img, .js .chapter picture > img { translate: calc(var(--mx, 0) * 14px) 0; transition: translate 1.2s cubic-bezier(.16, 1, .3, 1); }
+    .ions { translate: calc(var(--mx, 0) * -26px) calc(var(--my, 0) * -16px); transition: translate 1.2s cubic-bezier(.16, 1, .3, 1); }
   }
 
   /* The gold ion of the logo makes its round: once when a page opens, and when one points at it. */

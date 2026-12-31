@@ -146,3 +146,11 @@ Rehearsed on 31 Dec 2026 with a made-up name: after steps 3 and 4 no link, tag, 
 4. `.github/workflows/deploy.yml`: `BASE_PATH: /`, and `SITE_ORIGIN` and `VITE_SITE_ORIGIN` to `https://your-domain`. Canonical links, social tags, the sitemap, internal links and the llms files follow by themselves.
 5. Push to `main`, then open five old links, for example `https://anantaions.github.io/AnantaIonsWeb/displays/`. Each must arrive on the new address.
 6. Change the link in the Instagram bio, the WhatsApp Business profile, this file, the README and the repository's "About", and give the new sitemap to Google Search Console.
+
+## Added on 31 Dec 2026
+
+- **Uses** (`/displays/#campus`): all uses stand in one collection. Texts in `src/content/uses.js`; `scripts/check-uses.mjs` stops the build if a line does not fit on its board. `#education`, `#transport` and so on open one place directly.
+- **The name in silver** is part of the pictures (`engrave()` in `scripts/world-3d/story.py`), on Home and About only.
+- **No zoom** on any picture, neither on arrival nor under the pointer.
+- **Colours**: every page but Home sets its own (`data-own`); the footer groups keep fixed colours.
+- `docs/old-design-system/` is an old design kit that used to be published by mistake. No page uses it.
