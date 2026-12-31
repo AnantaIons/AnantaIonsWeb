@@ -9,8 +9,9 @@ import { main } from './divisions.js';
 
 export const site = {
   name: 'Ananta Ions',
-  proposition: 'Engineering beyond the ordinary.',
-  discipline: 'Technology, engineering and innovation',
+  /* The one promise: under the headline on Home, in llms.txt, in the
+     structured data and on the picture people see when they share a link. */
+  proposition: 'We make things that have to work when nobody is watching.',
   description:
     'Ananta Ions is an electronics and software company in India. We build LED signboards, write firmware ' +
     'and make websites.',

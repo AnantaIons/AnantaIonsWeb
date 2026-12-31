@@ -24,7 +24,7 @@ export function organizationSchema() {
     url: at('/'),
     logo: at('/logo.png'),
     description: site.description,
-    slogan: 'Engineering beyond the ordinary.',
+    slogan: site.proposition,
     email: contact.email.value,
     telephone: contact.phone.value,
     address: { '@type': 'PostalAddress', addressCountry: 'IN' },

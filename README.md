@@ -1,6 +1,6 @@
 # Ananta Ions website
 
-Engineering beyond the ordinary. The website of Ananta Ions, a technology and engineering company from India.
+We make things that have to work when nobody is watching. The website of Ananta Ions, an electronics and software company in India.
 
 **Live:** https://anantaions.github.io/AnantaIonsWeb/
 

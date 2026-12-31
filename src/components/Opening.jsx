@@ -6,6 +6,7 @@ import Shot from './Shot.jsx';
 import Universe from './Universe.jsx';
 import { Note } from './Hand.jsx';
 import { main } from '../content/divisions.js';
+import { site } from '../content/site.js';
 
 /* The top of the home page. The printed slogan is crossed out by hand and a
    real thing is written over it, one after another. Each line is something we
@@ -44,6 +45,7 @@ export default function Opening() {
         <Shot name="hd0" tall="hm0" first w={1920} h={1080} className="hero__pic" alt="A brushed copper ring on a matte circuit board, with a polished gold ball resting in its gap" />
         <div className="container hero__copy">
           <Slogan />
+          <p className="hero__promise">{site.proposition}</p>
           <p className="lede">We build LED signboards for shops and schools, write firmware for small machines, and make websites. In India.</p>
           <div className="btn-row">
             <a className="btn btn--primary btn--lg" href="#capabilities">See what we make</a>
