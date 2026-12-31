@@ -52,7 +52,7 @@ const list = [
   },
   {
     id: 'design', img: 'des', route: '/design-studio/', tone: 'gulal', deg: -90, planet: 3,
-    links: [['What we do', '/design-studio/#what'], ['Our logo', '/design-studio/#mark'], ['Our work', '/design-studio/#work'], ['How it goes', '/design-studio/#how']],
+    links: [['Our work', '/design-studio/#work'], ['What we do', '/design-studio/#what'], ['Our logo', '/design-studio/#mark'], ['How it goes', '/design-studio/#how']],
     name: 'Ananta Design Studio', short: 'Design Studio',
     line: 'Products, logos, 3D pictures and print.',
     sectors: [

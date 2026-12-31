@@ -21,7 +21,7 @@ export default function Learn() {
   const [level, setLevel] = useState(-1);
   const shown = library.filter((p) => level < 0 || p.level === level);
   return (
-    <Layout current="/learn/">
+    <Layout current="/learn/" over="night">
       <PageHero learn alt="An ESP32 board wired to an LED panel that spells LEARN, beside a copper screwdriver"
         title="Build it yourself, with an engineer beside you."
         lede="From a Wi-Fi switch you can finish in a weekend to a pump controller we are still working out ourselves.">

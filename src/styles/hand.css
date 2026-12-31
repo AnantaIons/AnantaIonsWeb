@@ -77,9 +77,10 @@
 .co { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 40px); height: 48px; padding: 0 var(--gutter); overflow-x: auto; scrollbar-width: none; } .co::-webkit-scrollbar { display: none; } .co ul { display: flex; gap: clamp(16px, 2vw, 32px); } .masthead.is-open .co { display: none; }
 .co a { flex: none; display: inline-flex; align-items: center; min-height: 46px; font-size: 15px; color: var(--ink-1); text-decoration: none; white-space: nowrap; } .co a:hover, .co li a[aria-current] { color: var(--pen); }
 .co .co__name { gap: 10px; font: 500 20px/1 var(--font-d); color: var(--pen); } 
-main[data-co] { --gold: var(--pen); --gold-text: var(--pen); --gold-hover: var(--ink); --fill: var(--pen); --fill-hover: color-mix(in srgb, var(--pen) 82%, var(--ink)); --on-fill: rgb(var(--kc)); --btn-primary-bg: var(--pen); --btn-primary-fg: rgb(var(--kc)); --aurum-hover: var(--fill-hover); }
-main[data-tone='haldi'] .night { --pen: var(--haldi); } main[data-tone='neel'] .night { --pen: var(--neel); } main[data-tone='sindoor'] .night { --pen: var(--sindoor); } main[data-tone='gulal'] .night { --pen: var(--gulal); } main[data-tone='tamba'] .night { --pen: var(--tamba); } main[data-tone='neem'] .night { --pen: var(--neem); }
-main[data-co] .night { --gold: var(--pen); --fill: var(--pen); --fill-hover: color-mix(in srgb, var(--pen) 82%, #fff); --on-fill: #14110A; --btn-primary-bg: var(--pen); --btn-primary-fg: #14110A; }
+[data-own] { --gold: var(--pen); --gold-text: var(--pen); --gold-hover: var(--ink); --fill: var(--pen); --fill-hover: color-mix(in srgb, var(--pen) 82%, var(--ink)); --on-fill: rgb(var(--kc)); --btn-primary-bg: var(--pen); --btn-primary-fg: rgb(var(--kc)); --aurum-hover: var(--fill-hover); }
+[data-tone='haldi'] .night, [data-tone='haldi'].night { --pen: var(--haldi); } [data-tone='neel'] .night, [data-tone='neel'].night { --pen: var(--neel); } [data-tone='sindoor'] .night, [data-tone='sindoor'].night { --pen: var(--sindoor); } [data-tone='gulal'] .night, [data-tone='gulal'].night { --pen: var(--gulal); } [data-tone='tamba'] .night, [data-tone='tamba'].night { --pen: var(--tamba); } [data-tone='neem'] .night, [data-tone='neem'].night { --pen: var(--neem); }
+:root[data-theme='light'] [data-own][data-tone='haldi']:not(.night) { --fill: #D3A957; --fill-hover: #C49741; --on-fill: #14110A; --btn-primary-bg: #D3A957; --btn-primary-fg: #14110A; }
+[data-own] .night, [data-own].night { --gold: var(--pen); --fill: var(--pen); --fill-hover: color-mix(in srgb, var(--pen) 82%, #fff); --on-fill: #14110A; --btn-primary-bg: var(--pen); --btn-primary-fg: #14110A; }
 .masthead:has(.co)::before { background: linear-gradient(to bottom, rgb(var(--kc) / .95), rgb(var(--kc) / .88) 62%, transparent); } :root[data-theme='light']:has(.phero.night) .masthead::after { opacity: 1; }
 
 /* Real photos and videos (components/Real.jsx). */
@@ -102,7 +103,7 @@ main[data-co] .night { --gold: var(--pen); --fill: var(--pen); --fill-hover: col
 @media (min-width: 900px) { .asks li { grid-template-columns: minmax(0, 2fr) minmax(0, 6fr) minmax(0, 4fr); padding: 36px 0 38px; align-items: start; } .asks__field { padding-top: .55em; } }
 
 /* In the dark parts pictures have no edges: they come out of the black. */
-.night .prog > img, .works-dark .work__shot { -webkit-mask: var(--fade); -webkit-mask-composite: source-in; mask: var(--fade); mask-composite: intersect; border-radius: 0; background: none; }
+.night .prog > img, .works-dark .work__shot, .night .works img { -webkit-mask: var(--fade); -webkit-mask-composite: source-in; mask: var(--fade); mask-composite: intersect; border-radius: 0; background: none; }
 .night + .night.section { padding-top: 0; }
 
 /* Chakra: the sorter, and where each thing goes. */

@@ -51,13 +51,13 @@ const groups = [
 
 /* The usual order of a footer (owner, 31 Dec 2026): who we are and how to
    reach us, the map of the site, then the legal line. */
-export default function SiteFooter({ current }) {
+export default function SiteFooter({ current, own }) {
   const year = new Date().getFullYear();
   const tel = contact.phone.value.replace(/\s/g, '');
   const away = <span className="visually-hidden"> (opens in a new tab)</span>;
   const legal = owner.policiesApproved ? [['Privacy', '/privacy/'], ['Warranty and returns', '/warranty/']] : [];
   return (
-    <footer className="site-footer">
+    <footer {...own} className="site-footer">
       <div className="container">
         <div className="site-footer__top">
           <div className="site-footer__brand">

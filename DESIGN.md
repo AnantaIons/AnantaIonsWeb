@@ -19,7 +19,7 @@ One ring, one piece missing, one gold ball that fits. The ring is a problem, the
 | `--sindoor` vermilion | | | LED Boards |
 | `--tamba`, `--gulal` | | | Shop, Learn, Design Studio |
 
-`data-tone="neel"` on any element gives it that colour (`--pen`), its tint and its button. One page has one colour. The colour of a page is also the light in its pictures.
+`data-tone="neel"` on any element gives it that colour (`--pen`), its tint and its button. One page has one colour, from the button in the header to the footer (`data-own`, owner, 31 Dec 2026). Only Home is gold for all. The colour of a page is also the light in its pictures: `scripts/world-3d/tone.py` gives a picture the light of another page.
 
 ## Type
 

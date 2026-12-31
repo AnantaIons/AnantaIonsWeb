@@ -84,7 +84,7 @@ export default function About() {
 
       <Melt into />
       <section className="join night" id="careers" aria-labelledby="join-title">
-        <picture><source media="(max-width: 899px)" srcSet={path('/world/work-job-tall.webp')} /><img src={path('/world/work-job.webp')} alt="An empty chair. Its back is our copper ring, with a gold ball in the gap." width="1920" height="1080" loading="lazy" /></picture>
+        <picture><source media="(max-width: 899px)" srcSet={path('/world/work-join-tall.webp')} /><img src={path('/world/work-join.webp')} alt="An empty chair. Its back is our copper ring, with a gold ball in the gap." width="1920" height="1080" loading="lazy" /></picture>
         <div className="container">
           <Say className="d-2" id="join-title">We are looking for people</Say>
           <p className="lede">Interns in software and electronics, and subject matter experts.</p>

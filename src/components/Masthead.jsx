@@ -21,7 +21,7 @@ import { companyOf } from '../content/divisions.js';
    The usual rules of a header hold (owner, 31 Dec 2026): logo on the left and
    it leads home, plain words in the menu, the current page marked, one button
    on the right, a menu button on phones, everything reachable by keyboard. */
-export default function Masthead({ current = '', opens = '' }) {
+export default function Masthead({ current = '', opens = '', own }) {
   const [open, setOpen] = useState(false);
   const [shut, setShut] = useState(false);         // Escape puts the small menu away
   const [scrolled, setScrolled] = useState(false);
@@ -69,7 +69,7 @@ export default function Masthead({ current = '', opens = '' }) {
   const link = (n, cls) => <a className={cls} href={path(n.href)} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a>;
 
   return (
-    <header className={`masthead${over && !open ? ` ${over}` : ''}${scrolled ? ' is-scrolled' : ''}${away ? ' is-away' : ''}${open ? ' is-open' : ''}`}>
+    <header {...own} className={`masthead${over && !open ? ` ${over}` : ''}${scrolled ? ' is-scrolled' : ''}${away ? ' is-away' : ''}${open ? ' is-open' : ''}`}>
       <div className="masthead__inner">
         <a className="wordmark" href={path('/')} aria-label="Ananta Ions, home">
           <Mark size={34} />
