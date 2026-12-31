@@ -5,6 +5,8 @@
    customers, numbers, awards or installations. Stages are the true stages.
    ========================================================================= */
 
+import { main } from './divisions.js';
+
 export const site = {
   name: 'Ananta Ions',
   proposition: 'Engineering beyond the ordinary.',
@@ -26,13 +28,10 @@ export const contact = {
   formEndpoint: null,
 };
 
-/* Header links. The six divisions sit in their own menu (content/divisions.js). */
+/* Header links. `under` holds the pages that belong to one of them. */
 export const nav = [
-  { label: 'Explore', href: '/explore/' },
-  { label: 'Projects', href: '/projects/' },
-  { label: 'Research', href: '/research/' },
-  { label: 'Learn',    href: '/learn/' },
-  { label: 'About',    href: '/about/' },
+  ...main.map((d) => ({ label: d.short, href: d.route, ...(d.id === 'engineering' ? { under: [{ label: 'Projects', href: '/projects/' }] } : {}) })),
+  { label: 'About', href: '/about/' },
 ];
 
-export const primaryCta = { label: 'Start a project', href: '/start/' };
+export const primaryCta = { label: 'Contact', href: '/start/' };

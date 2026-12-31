@@ -5,6 +5,7 @@ import { waLink } from '../lib/wa.js';
 import Shot from './Shot.jsx';
 import Universe from './Universe.jsx';
 import { Note } from './Hand.jsx';
+import { main } from '../content/divisions.js';
 
 /* The top of the home page. The printed slogan is crossed out by hand and a
    real thing is written over it, one after another. Each line is something we
@@ -51,7 +52,7 @@ export default function Opening() {
         </div>
         <Note arrow="up" className="hero__note">our logo, drawn in 3D. <br />not a photo!</Note>
       </section>
-      <section className="sky" aria-label="Our six divisions"><Universe /></section>
+      <section className="sky" aria-label="Three main kinds of work"><Universe items={main} title="Three main kinds of work" /></section>
     </>
   );
 }

@@ -75,6 +75,9 @@ for (const p of listed) {
 const link = (p) => `- [${p.title.split(' | ')[0]}](${at(mdPath(p.route))}): ${p.description}`;
 const group = (test) => docs.filter(({ p }) => test(p)).map(({ p }) => link(p)).join('\n');
 
+/* The order of the header: what the company leads with comes first. */
+const LEAD = ['home', 'displays', 'digital', 'engineering', 'projects', 'about', 'start'];
+
 const price = (x) => `- ${x.name}: ${inr(x.base)} for the controller and power supply + ${inr(x.price)} per sq ft, smallest order ${inr(x.smallest)}. ${x.body}`;
 
 const llms = `# ${site.name}
@@ -119,7 +122,11 @@ ${FEATURES.map(([t, b]) => `- ${t}: ${b}`).join('\n')}
 
 ## Main pages
 
-${group((p) => !p.key.startsWith('product-') && !p.key.startsWith('article-'))}
+${LEAD.map((k) => link(docs.find(({ p }) => p.key === k).p)).join('\n')}
+
+## More pages
+
+${group((p) => !LEAD.includes(p.key) && !p.key.startsWith('product-') && !p.key.startsWith('article-'))}
 
 ## Shop
 

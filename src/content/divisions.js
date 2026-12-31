@@ -1,5 +1,6 @@
-/* The six divisions. One list drives the opening scene, the planets,
-   the capability plates, the menu, the footer and the structured data.
+/* The six divisions. One list drives the planets, the page openings, the
+   About page and the structured data. The header, the home page and the footer
+   lead with three of them: see `main` at the end.
    deg     where the division sits around the ring on the 3D board
    planet  which surface the planet has (see components/planets.js)
    sectors the kinds of work it does; each is a sector on the planet
@@ -84,3 +85,10 @@ const list = [
 
 export const divisions = list.map((d) => ({ ...d, pos: at(d.deg), items: d.sectors.map(([n]) => n) }));
 export const divisionById = Object.fromEntries(divisions.map((d) => [d.id, d]));
+
+/* What the company leads with (owner, 31 Dec 2026): these names, in this order,
+   in the header, on the home page and in the footer. The other pages stay
+   where they are and are reached from the footer, About and Explore. `deg` is
+   where each planet starts when there are only three. */
+export const main = [['displays', 'LED Boards', 14], ['digital', 'Websites', 134], ['engineering', 'Engineering', -106]]
+  .map(([id, label, deg]) => ({ ...divisionById[id], name: label, short: label, deg }));

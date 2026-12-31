@@ -2,7 +2,6 @@ import Button from './Button.jsx';
 import Shot from './Shot.jsx';
 import { Note } from './Hand.jsx';
 import { path } from '../lib/paths.js';
-import { primaryCta } from '../content/site.js';
 import { divisions } from '../content/divisions.js';
 
 /* Small layout pieces shared by every page. */
@@ -81,7 +80,7 @@ export function Stat({ value, caption }) {
   );
 }
 
-export function CtaStrip({ title = 'Have something in mind?', body, cta = primaryCta }) {
+export function CtaStrip({ title = 'Have something in mind?', body, cta = { label: 'Tell us about it', href: '/start/' } }) {
   return (
     <section className="cta" aria-labelledby="cta-title">
       <div className="container">

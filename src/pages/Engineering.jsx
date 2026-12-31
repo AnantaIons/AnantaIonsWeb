@@ -43,6 +43,7 @@ export default function Engineering() {
       <Section labelledBy="work-title" id="work">
         <SectionHead id="work-title" title="On our own bench" />
         <ul className="prows">{labProjects.map((p) => <ProjectRow key={p.id} p={p} />)}</ul>
+        <p className="notebook__more"><a className="link-more" href={path('/projects/')}>All projects, with their block diagrams</a></p>
       </Section>
 
       <Section soft labelledBy="steps-title">

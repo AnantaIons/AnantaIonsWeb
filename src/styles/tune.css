@@ -11,8 +11,6 @@
 .pcard__price { font-family: var(--font-d); font-weight: 500; letter-spacing: -.01em; }
 .anat-list { counter-reset: a; margin-top: 24px; } .anat-list li { counter-increment: a; display: flex; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); font: 400 22px/1.3 var(--font-d); } .anat-list li::before { content: counter(a); color: var(--gold); min-width: 1em; }
 .anat__dot circle { fill: var(--gold); stroke: none; } .anat__dot text { fill: #14110A; }
-.menu__divisions a { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 18px; padding: 16px 20px; background: var(--k-2); } .menu__divisions img { width: 92px; height: 92px; aspect-ratio: 1; opacity: 1; } .menu__divisions span { position: static; text-shadow: none; }
-@media (max-width: 660px) { .menu__divisions a { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 8px; padding: 14px 8px; } .menu__divisions img { width: 84px; height: 84px; } .menu__divisions span { font-size: 20px; } }
 .contact-list { display: grid; gap: 2px; margin: 18px 0 32px; } .contact-list li { display: flex; align-items: center; gap: 14px; min-height: 52px; border-top: 1px solid var(--line); } .contact-list a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: none; font-weight: 600; overflow-wrap: anywhere; } .contact-list a:hover { color: var(--gold); } .contact-list svg { color: var(--gold); flex: none; } .aside .checks { margin-top: 14px; }
 
 .pcb__skill span, .product-card__cat, .wizard__label { text-transform: none !important; letter-spacing: 0 !important; font-size: 14px; } .pcb__skill { border-left: 0; background: rgba(207, 162, 80, .08); }
@@ -33,7 +31,6 @@
 .masthead:has(.drawer) { transform: none !important; transition: none; }
 
 /* On a wide screen the header already shows these. */
-@media (min-width: 900px) { .menu__same { display: none; } }
 
 /* Pages that open without a picture: clear the fixed header. */
 .hero--page { padding: calc(var(--header-h) + clamp(28px, 5vw, 72px)) 0 clamp(24px, 3vw, 48px); } .hero--page .lede { margin: 18px 0 14px; } .hero--page h1 { max-width: 18ch; } .hero--article + .section { padding-top: clamp(24px, 3vw, 48px); }
@@ -206,5 +203,5 @@ img.product-art { display: block; object-fit: cover; } .anat { width: 100%; heig
 .team__list { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(32px, 3.6vw, 60px) 24px; margin-top: clamp(28px, 3.4vw, 56px); } .team__list li { position: relative; grid-column: span 3; } .team__list li.is-front { grid-column: span 4; } .team__list li.is-front:nth-child(2) { margin-top: 44px; }
 .team__list img, .team__ring { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--k-3); } .team__ring path { stroke: var(--copper); } .team__ring circle { fill: var(--gold); } .team__ring text { font: 400 15px var(--font-d); fill: var(--ink-1); }
 .team__list h3 { margin-top: 14px; font: 400 clamp(20px, 1.6vw, 25px)/1.2 var(--font-d); } .team__list .is-front h3 { font-size: clamp(24px, 2.2vw, 34px); } .team__role { color: var(--gold); font-size: 15px; } .team__list p:not(.team__role) { color: var(--ink-2); font-size: 15px; margin-top: 4px; max-width: 34ch; }
-.sample { display: inline-block; padding: 2px 9px; background: #F4C84A; color: #14110A; font: 700 13px/1.5 var(--font-ui); } .team__list .sample { position: absolute; top: 10px; left: 10px; }
+.sample { display: inline-block; padding: 2px 9px; background: #F4C84A; color: #14110A; font: 700 13px/1.5 var(--font-ui); } h2 .sample { margin-left: 14px; vertical-align: middle; }
 @media (max-width: 860px) { .namesake { grid-template-columns: minmax(0, 1fr); } .team__list { grid-template-columns: 1fr 1fr; } .team__list li, .team__list li.is-front { grid-column: auto; } .team__list li.is-front:first-child { grid-column: 1 / -1; } .team__list li.is-front:nth-child(2) { margin-top: 0; } }

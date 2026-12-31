@@ -3,13 +3,13 @@ import Cycle from './Cycle.jsx';
 import WhatsAppFab from './WhatsAppFab.jsx';
 import { path } from '../lib/paths.js';
 import { contact } from '../content/site.js';
-import { divisions } from '../content/divisions.js';
 import { owner } from '../content/owner.js';
 
-/* A clear map of the site: from the end of any page a visitor can go anywhere. */
+/* A clear map of the site: the three things we lead with, the company, and
+   everything else under "More". Research, Careers and Explore keep their pages
+   but are not listed here (owner, 31 Dec 2026). */
 const groups = [
-  ['Divisions', divisions.map((d) => [d.short, d.route])],
-  ['LED displays', [
+  ['LED Boards', [
     ['Boards and prices', '/displays/#boards'],
     ['Design your board', '/displays/#studio'],
     ['Shops and schools', '/displays/#uses'],
@@ -17,21 +17,28 @@ const groups = [
     ['How to order', '/displays/#order'],
     ['Parts and kits', '/displays/#parts'],
   ]],
-  ['Our work', [
+  ['Websites', [
+    ['What we make', '/digital/'],
+    ['Our website work', '/digital/#work'],
+    ['Six demos to try', '/digital/#experience'],
+  ]],
+  ['Engineering', [
+    ['What we can take on', '/engineering/'],
     ['Projects', '/projects/'],
-    ['Websites we design', '/digital/#work'],
-    ['Learning', '/learn/'],
-    ['Mentorship', '/learn/#mentorship'],
-    ['Journal', '/journal/'],
-    ['Explore', '/explore/'],
+    ['Take a controller apart', '/engineering/#board'],
+    ['From the notebook', '/engineering/#notebook'],
   ]],
   ['Company', [
     ['Home', '/'],
     ['About us', '/about/'],
     ...(owner.team.length ? [['Who does the work', '/about/#people']] : []),
-    ['Careers', '/careers/'],
-    ['Start a project', '/start/'],
-    ['Contact', '/start/#contact'],
+    ['Contact', '/start/'],
+  ]],
+  ['More', [
+    ['Shop', '/shop/'],
+    ['Learn', '/learn/'],
+    ['Journal', '/journal/'],
+    ['Design Studio', '/design-studio/'],
   ]],
 ];
 

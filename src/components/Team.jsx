@@ -9,11 +9,10 @@ const initials = (n) => n.replace(/^(Mr|Mrs|Ms|Miss|Dr)\.? /i, '').split(/\s+/).
 
 export default function Team() {
   if (!owner.team.length) return null;
-  const sample = isSample('team');
   return (
     <section className="section section--soft team" id="people" aria-labelledby="team-title">
       <div className="container">
-        <h2 className="d-2" id="team-title">Who does the work</h2>
+        <h2 className="d-2" id="team-title">Who does the work{isSample('team') ? <Sample>Sample names</Sample> : null}</h2>
         <ul className="team__list">
           {owner.team.map((p, i) => (
             <li key={p.name} className={i < 3 ? 'is-front' : undefined}>
@@ -23,7 +22,6 @@ export default function Team() {
               <h3>{p.name}</h3>
               <p className="team__role">{p.role}</p>
               {p.line ? <p>{p.line}</p> : null}
-              {sample ? <Sample /> : null}
             </li>
           ))}
         </ul>

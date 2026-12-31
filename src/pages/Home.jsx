@@ -58,9 +58,6 @@ export default function Home() {
             <Shot name="s_com" alt="A coil wound with copper wire, capacitors, resistors and a chip" />
             <span className="make__copy"><span className="d-3" role="heading" aria-level="3">Parts</span><span>ESP32, Arduino, GSM modules, LED panels. The ones we build with.</span></span>
           </a>
-          <a className="tile-f" data-tone="neem" href={path('/research/')}>
-            <span className="make__copy"><span className="d-3" role="heading" aria-level="3">And four ideas at the very start</span><span>A hand that can feel. A home assistant that keeps your secrets. A search for medicines. A bin that sorts. None of them works yet, and we say so.</span></span>
-          </a>
         </div>
         <div className="container"><p className="make__else">Need something that is not here? <a className="text-link" href={path('/start/?service=new')}>Ask us</a>. If we cannot do it, we will tell you.</p></div>
       </section>
