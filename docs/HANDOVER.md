@@ -17,7 +17,7 @@ Last updated: 31 Dec 2026, after the clean-up that made Home the brand page and 
 
 **Ananta Ions. We make things that have to work when nobody is watching.** A technology company in India. **On Home it is never an LED company** (owner, 31 Dec 2026): LED boards are one of its works and come last in the headline, the menu, the planets and the footer. The location is written as **India** until the owner fills in a city in `owner.js`.
 
-**One brand, several companies** (owner, 31 Dec 2026: "like each work as an independent company under the same brand", "like Google"). `/` tells only the brand: what we believe, one door to each kind of work, what we stand by, what the name means, where we want to go. Few words, no products, no prices, no project list. Every kind of work is like its own company: own name, own menu in a second header row, own colour for everything one can press (`companies` in `src/content/divisions.js`, `.co` and `main[data-co]` in `hand.css`). Header and footer belong to the brand and stay gold.
+**One brand, several companies** (owner, 31 Dec 2026: "like each work as an independent company under the same brand", "like Google"). `/` tells only the brand: one door to each kind of work, what we stand by, what the name means, where we want to go. Few words, no products, no prices, no project list. Every kind of work is like its own company: own name, own menu in a second header row, own colour for everything one can press (`companies` in `src/content/divisions.js`, `.co` and `main[data-co]` in `hand.css`). Header and footer belong to the brand and stay gold.
 
 The header has five links: Engineering (with Projects under it), Websites, LED Boards, About, Contact. The footer lists the same three first, then the company, then Shop, Learn, Journal and Design Studio under "More". Research, Careers and Explore keep their pages but are in neither.
 
@@ -87,7 +87,7 @@ public/ink/       sketches, block diagrams and paper, written by scripts/ink.py
 
 **Add a page:** an entry in `lib/pages.js`, a page component, an entry file, and the component name in `entry-server.jsx`.
 
-**The opening** (`Opening.jsx`): one still picture and a headline that is a slogan crossed out by hand, with true things we make written under it (`REAL`), then the promise. Until 31 Dec 2026 a camera flew over the board while the visitor scrolled; it dropped frames on ordinary office computers, so it was taken out. Do not tie drawing to the scroll again.
+**The opening** (`Opening.jsx`): one still picture and a headline that is a slogan crossed out by hand, with the meaning of our name written under it ("without an end."), then the promise. No line about a project stands here: the owner took them out on 31 Dec 2026, together with the power-cut sketch below, because Home must not explain the work. Until 31 Dec 2026 a camera flew over the board while the visitor scrolled; it dropped frames on ordinary office computers, so it was taken out. Do not tie drawing to the scroll again.
 
 **Scrolling comes first** (`src/lib/rest.js`): while the page moves, no loop draws anything (`moving()`), and it goes on once the page rests (`rested(fn)`). Animations that never end may use only `transform` and `opacity`, and run only while they are on screen. No `mix-blend-mode`, `backdrop-filter` or `filter` on anything that moves.
 
