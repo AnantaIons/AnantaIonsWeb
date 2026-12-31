@@ -158,16 +158,27 @@ function messageTexture(font, text) {
 }
 
 /* `sectors[kind]`: how many continents each planet has. */
-export function createPlanets(canvas, font, sectors = {}, eager = false) {
+/* Building the shaders can take a second on some computers. They are built in the
+   background and `done` gets the finished painter (or null without WebGL2). With
+   `eager` everything happens at once, for a still picture. */
+export function createPlanets(canvas, font, sectors, eager, done) {
   const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' });
-  if (!gl) return null;
-  const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
+  if (!gl) { done(null); return; }
+  const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; };
   const program = (fs) => {
     const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
-    gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); return p;
+    gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p); return p;
   };
-  let pr; let bake;
-  try { pr = program(FS); bake = program(BAKE); } catch (e) { console.warn('planets', e.message); return null; }
+  const pr = program(FS); const bake = program(BAKE); const side = gl.getExtension('KHR_parallel_shader_compile');
+  const check = () => {
+    if (!eager && side && !(gl.getProgramParameter(pr, side.COMPLETION_STATUS_KHR) && gl.getProgramParameter(bake, side.COMPLETION_STATUS_KHR))) { setTimeout(check, 60); return; }
+    const bad = [pr, bake].find((p) => !gl.getProgramParameter(p, gl.LINK_STATUS));
+    if (bad) { if (!gl.isContextLost()) console.warn('planets', gl.getProgramInfoLog(bad)); done(null); } else done(painter(gl, canvas, pr, bake, font, sectors, eager));
+  };
+  check();
+}
+
+function painter(gl, canvas, pr, bake, font, sectors, eager) {
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
@@ -194,6 +205,13 @@ export function createPlanets(canvas, font, sectors = {}, eager = false) {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   gl.uniform1i(u.uTx, 0); gl.uniform1i(u.uH, 1); gl.activeTexture(gl.TEXTURE1); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   return {
+    /* One step of getting ready ahead of time; false when nothing is left. */
+    warm() {
+      const k = [0, 1, 2, 3, 4, 5].find((n) => !maps[n]);
+      if (k !== undefined) makeMap(k);
+      this.draw({ x: 8, y: 8, r: 6, kind: k ?? 6, light: [0, 0, 1], t: 0, spin: 0 }); gl.flush();
+      return k !== undefined;
+    },
     begin(w, h) { baked = 0; if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(u.uRes, w, h); },
     draw({ x, y, r, kind, light, t, spin, alpha = 1, focus = 0, sector = 0 }) {
       if (alpha < 0.01) return;

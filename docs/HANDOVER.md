@@ -81,6 +81,13 @@ public/world/     rendered 3D pictures and the camera move
 
 **The opening** (`Opening.jsx`): one 3D camera move, scrubbed by scroll, that ends above the board and dissolves into the planets. Frames are packed in `public/world/move-*.webp`, with their layout in `src/content/world.json`. `scripts/world.py <render folder>` rebuilds both. The Blender scripts are in `scripts/world-3d/`.
 
+Only 44 pictures (36 on phones) are stored. `flight.js` draws the views in between with WebGL2: it knows how high every point of the board is (`public/world/move-dh.webp` and `move-mh.webp`), so it moves the two nearest pictures to where the camera really is instead of fading one into the other. Fading looked jittery. Things to keep in mind:
+
+- `camera()` in `flight.js` must stay the same as `path()` in `scripts/world-3d/scene.py`. After a new render, run `height.py` in Blender and then `scripts/world.py --heights <folder>`.
+- While the visitor scrolls, nothing may unpack a picture, compile a shader or read the layout. Pictures are unpacked with `createImageBitmap` and sent to the graphics card one per frame; the planets compile in the background and draw their maps while the page is at rest.
+- The easing uses real time, so it feels the same at 60 and 144 Hz.
+- On a slow computer the picture gets smaller first, then falls back to the old fade. Computers without a graphics card use the fade from the start.
+
 **The planets** (`Universe.jsx`, `planets.js`): live WebGL with no library. Each division has its own orbit. Sectors come from `divisions.js`, and each one is a raised continent: a height map is drawn once per planet (`BAKE`), and every pixel walks down onto that relief, so coasts, cliffs and hills are real. The chosen continent rises. After changing how a planet looks, run `node scripts/planet-stills.mjs`.
 
 Without JavaScript, without WebGL, or with reduced motion, every page still works and reads in full.

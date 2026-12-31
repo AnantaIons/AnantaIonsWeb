@@ -6,10 +6,27 @@ Stills (s_*, hd0, hm0) become single WebP files. The camera move becomes a few
 sheets per set: `d` for wide screens, `m` for tall ones. Every sheet spans the
 whole move, so the opening works after the first sheet and gets smoother with
 each one. The layout is written to src/content/world.json.
+
+usage: python3 scripts/world.py --heights <dir>
+
+Packs the height maps of the move (scripts/world-3d/height.py) into one small
+sheet per set. The page uses them to rebuild the exact view between two frames
+(src/components/flight.js), so run it again whenever the board changes.
 """
 import glob, json, math, os, sys
 import numpy as np
 from PIL import Image
+def heights(folder):
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); j = os.path.join(root, 'src', 'content', 'world.json'); meta = json.load(open(j))
+    for key, w, h, cols in (('d', 400, 225, 4), ('m', 200, 372, 6)):
+        n = meta[key]['n']; sheet = Image.new('L', (w * cols, h * math.ceil(n / cols)))
+        for i in range(n):
+            a = np.asarray(Image.open(os.path.join(folder, f'{key}{i:02d}.png')), dtype=np.float32) / 65535
+            sheet.paste(Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)).resize((w, h), Image.BOX), ((i % cols) * w, (i // cols) * h))
+        p = os.path.join(root, 'public', 'world', f'move-{key}h.webp'); sheet.convert('RGB').save(p, quality=88, method=6); meta[key]['height'] = [w, h, cols]; print(p, os.path.getsize(p) // 1024, 'kB')
+    json.dump(meta, open(j, 'w'))
+
+if sys.argv[1] == '--heights': heights(sys.argv[2]); sys.exit()
 src = sys.argv[1]; root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 out = os.path.join(root, 'public', 'world'); os.makedirs(out, exist_ok=True)
 

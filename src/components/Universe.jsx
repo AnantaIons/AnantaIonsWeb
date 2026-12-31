@@ -60,8 +60,7 @@ export default function Universe({ settle = false, heading: H = 'h2', head = tru
     const el = root.current; const s = st.current;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cx = sky.current.getContext('2d');
-    const planets = createPlanets(glc.current, FONT, Object.fromEntries(divisions.map((d) => [d.planet, d.sectors.length])), still);
-    setMode(planets ? ' is-on' : ' is-on no-gl');
+    let planets = null; let ready = 0; setMode(' is-on');
     let W = 0; let H = 0; let dpr = 1; let raf = 0; let on = false; let dead = false; let prev = 0; let board = 60;
     let q = 1; let slow = 0; let seen = 0;                 // drops planet resolution on slower phones
 
@@ -73,7 +72,7 @@ export default function Universe({ settle = false, heading: H = 'h2', head = tru
       board = tall ? dw / ar / 14.76 : dw / 18;           // same scale as the 3D board
       kick();
     };
-    const hidden = () => settle && getComputedStyle(el.parentElement).visibility === 'hidden';
+    const hidden = () => settle && el.parentElement.style.visibility !== 'visible';      // set by Opening; reading the style itself costs no layout
 
     const frame = (now) => {
       raf = 0; if (dead) return;
@@ -145,7 +144,7 @@ export default function Universe({ settle = false, heading: H = 'h2', head = tru
           s.spin = still ? want : s.spin + (wrapTo(s.spin, want) - s.spin) * (1 - Math.exp(-dt * 3.2));
           spin = lerp(wrapTo(s.spin, spin), s.spin, f);
         }
-        const alpha = (isSel ? 1 : clamp(1 - z * 1.5)) * (settle ? clamp((t - 0.05) / 0.7) : 1);
+        const alpha = (isSel ? 1 : clamp(1 - z * 1.5)) * (settle ? clamp((t - 0.05) / 0.7) : 1) * (still ? 1 : clamp((now - ready) / 400));
         if (planets) planets.draw({ x: x * gs, y: y * gs, r: r * gs, kind: d.planet, light, t, spin, alpha, focus: isSel ? f : 0, sector: s.sector });
         const node = nodes.current[i];
         if (node) {
@@ -170,6 +169,22 @@ export default function Universe({ settle = false, heading: H = 'h2', head = tru
     };
     function kick() { if (!raf && !dead) { prev = 0; raf = requestAnimationFrame(frame); } }
     s.wake = kick;
+    const born = (p) => {
+      if (dead) return;
+      planets = p; ready = performance.now(); setMode(p ? ' is-on' : ' is-on no-gl'); kick();
+      /* Before the opening gets here, get everything ready in the moments when
+         the page is not being scrolled. */
+      let y = -1;
+      const prepare = () => {
+        if (dead || !p || !hidden()) return;
+        const rest = window.scrollY === y; y = window.scrollY;
+        if (rest) { p.begin(Math.round(W * dpr * q), Math.round(H * dpr * q)); if (!p.warm()) return; }
+        setTimeout(prepare, 140);
+      };
+      if (settle) setTimeout(prepare, 300);
+    };
+    const start = () => { if (!dead) createPlanets(glc.current, FONT, Object.fromEntries(divisions.map((d) => [d.planet, d.sectors.length])), still, born); };
+    if (still || !settle) start(); else setTimeout(start, 900);
     const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) kick(); else if (s.sel !== null) setSel(null); }, { rootMargin: '80px' });
     io.observe(el);
     const ro = new ResizeObserver(size); ro.observe(el);

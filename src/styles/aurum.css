@@ -109,7 +109,7 @@ main:focus { outline: none; }
    Default (no JavaScript, reduced motion): three stacked sections. */
 .open { position: relative; background: var(--k); }
 .open__pin { position: relative; }
-.open__canvas { display: none; }
+.open__canvas, .open__veil { display: none; }
 .beat { position: relative; min-height: 100svh; display: flex; }
 .beat__still { position: absolute; inset: 0; } .beat__still img { width: 100%; height: 100%; object-fit: cover; }
 .beat__copy { position: relative; }
@@ -126,10 +126,10 @@ main:focus { outline: none; }
 /* Pinned version */
 .open.is-live { height: 520vh; }
 .is-live .open__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.is-live .open__canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
-.is-live .open__pin::before { content: ''; position: absolute; inset: 0; z-index: 1; background: #080808; opacity: var(--veil, 0); pointer-events: none; }
+.is-live .open__canvas, .is-live .open__canvas canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.is-live .open__veil { display: block; position: absolute; inset: 0; z-index: 1; background: #080808; opacity: 0; pointer-events: none; will-change: opacity; }
 .is-live .open__pin::after { content: ''; position: absolute; inset: auto 0 0; height: 16vh; z-index: 1; background: linear-gradient(to top, #080808, transparent); pointer-events: none; }
-.is-live .beat { position: absolute; inset: 0; z-index: 2; min-height: 0; }
+.is-live .beat { position: absolute; inset: 0; z-index: 2; min-height: 0; will-change: opacity; }
 .is-live .beat--belief, .is-live .beat--universe { opacity: 0; visibility: hidden; }
 .is-painted .beat__still, .is-live .beat--universe .beat__still { display: none; }
 
