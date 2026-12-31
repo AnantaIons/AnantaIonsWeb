@@ -37,7 +37,7 @@ export default function BoardHero({ title, lede }) {
       <div className={`bhero__offer ${cls}`}>
         <p><span>This board, {size}</span> <BoardPrice as="strong" className="" note={false} panels={panels} /> <span>+ GST</span></p>
         <a className="btn btn--primary btn--lg" target="_blank" rel="noopener noreferrer"
-          href={waLink(`Hello Ananta Ions, I want the ${size} single colour LED board (${inr(boardPrice(panels, 'single').price)} + GST), ${colour}. It should say: ${hindi ? text : words}`)}>
+          href={waLink(`Hello Ananta Ions, I want the ${size} single colour LED board (${inr(boardPrice(panels, 'single').price)} + GST), ${colour}.${text.trim() ? ` It should say: ${hindi ? text : words}` : ''}`)}>
           Order this board<span className="visually-hidden"> on WhatsApp (opens in a new tab)</span>
         </a>
       </div>
@@ -55,8 +55,8 @@ export default function BoardHero({ title, lede }) {
           <p className="lede">{lede}</p>
         </div>
         <div className="bhero__try">
-          <label htmlFor="bh-name">Type your name and see it lit</label>
-          <input id="bh-name" type="text" value={text} placeholder={START} maxLength={44} autoComplete="organization" onInput={(e) => setText(e.currentTarget.value)} />
+          <label htmlFor="bh-name">See your words lit up</label>
+          <input id="bh-name" type="text" value={text} placeholder="Enter your tagline" maxLength={44} autoComplete="off" onInput={(e) => setText(e.currentTarget.value)} />
           {hindi ? <p className="bhero__hint" role="status">Hindi works on the real board. See it in the <a href="#studio">designer below</a>.</p> : null}
           <LedPicker value={colour} onPick={setLed} />
           {offer(WIDE, 'is-wide')}{offer(PHONE, 'is-phone')}
