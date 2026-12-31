@@ -3,7 +3,7 @@ import BoardPrice from './BoardPrice.jsx';
 import { path } from '../lib/paths.js';
 import { waLink } from '../lib/wa.js';
 import { solutions } from '../content/solutions.js';
-import { PRICES, boardPrice, inr, sizeText } from '../content/pricing.js';
+import { PRICES, batterySum, boardPrice, inr, sizeText } from '../content/pricing.js';
 
 /* What a board can become: each one a complete product, with its real stage. */
 export default function Solutions() {
@@ -23,7 +23,7 @@ export default function Solutions() {
               <p>{price ? <><BoardPrice as="strong" className="" note={false} panels={s.size} kind={s.kind} battery={s.battery} /><span>{size}, {type}, + GST</span></> : <><strong>{s.stage}</strong><span>Quoted for your site</span></>}</p>
               {s.demo ? <a className="link-more" tabIndex={tab} href={s.demo[0] === '#' ? s.demo : path(s.demo)}>Try the demo<span className="visually-hidden"> of the {s.title}</span></a> : null}
               <a className="link-more" target="_blank" rel="noopener noreferrer" tabIndex={tab}
-                href={waLink(`Hello Ananta Ions, I am interested in the ${s.title}${size ? ` (${size}, ${type}, ${price} + GST)` : ''}. My place: `)}>
+                href={waLink(`Hello Ananta Ions, I am interested in the ${s.title}${size ? ` (${size}, ${type}, ${s.battery ? batterySum(s.size, s.kind) : price} + GST)` : ''}. My place: `)}>
                 Ask about this<span className="visually-hidden">, {s.title}, on WhatsApp (opens in a new tab)</span>
               </a>
             </div>

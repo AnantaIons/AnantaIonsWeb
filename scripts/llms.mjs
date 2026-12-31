@@ -18,7 +18,7 @@ import { parse } from 'node-html-parser';
 import { pages, ORIGIN } from '../src/lib/pages.js';
 import { site, contact } from '../src/content/site.js';
 import { solutions } from '../src/content/solutions.js';
-import { PRICES, INCLUDED, FEATURES, PRICE_NOTE, inr, SERIES, SIZES, boardPrice, sizeText } from '../src/content/pricing.js';
+import { PRICES, INCLUDED, FEATURES, PRICE_NOTE, inr, SERIES, SIZES, boardPrice, sizeText, batterySum } from '../src/content/pricing.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = resolve(ROOT, 'dist');
@@ -113,7 +113,7 @@ ${PRICE_NOTE}
 
 ## Display solutions
 
-${solutions.map((x) => `- ${x.title} (${x.stage}): ${x.text}${x.size ? ` Example: ${sizeText(x.size)}, ${inr(boardPrice(x.size, x.kind, x.battery).price)} + GST.` : ''}`).join('\n')}
+${solutions.map((x) => `- ${x.title} (${x.stage}): ${x.text}${x.size ? ` Example: ${sizeText(x.size)}, ${x.battery ? batterySum(x.size, x.kind) : inr(boardPrice(x.size, x.kind).price)} + GST.` : ''}`).join('\n')}
 
 Included with every board:
 ${INCLUDED.map((i) => `- ${i}`).join('\n')}

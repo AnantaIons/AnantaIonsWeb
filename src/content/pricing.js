@@ -31,7 +31,9 @@ export function earlier([across, down], kind, now) {
 }
 
 /* Lithium battery backup adds its own rate per sq ft times a share: 1.8 on small
-   boards, easing to 1.4 on large ones. Internal, not shown on the site. */
+   boards, easing to 1.4 on large ones. It is a price rule only: no battery size
+   and no running time stand behind it yet. Pages always show it as a sum:
+   board + battery = total (see withBattery). */
 export const BATTERY = { small: 1.8, large: 1.4, from: 4, to: 40, single: 1800, rgb: 3600 };
 const batteryShare = (sqft) => BATTERY.small - (BATTERY.small - BATTERY.large) * Math.min(1, Math.max(0, (sqft - BATTERY.from) / (BATTERY.to - BATTERY.from)));
 
@@ -104,3 +106,13 @@ export function boardPrice([across, down], kind = 'single', backup = false) {
   const price = Math.round(total / 100) * 100 - 1;
   return { sqft, price, name, smallest: board < P.smallest, perSqft: Math.round(price / sqft) };
 }
+
+/* The three numbers of a board with battery. They always add up exactly. */
+export function withBattery(panels, kind = 'single') {
+  const board = boardPrice(panels, kind).price; const total = boardPrice(panels, kind, true).price;
+  return total ? { board, battery: total - board, total } : null;
+}
+export const batterySum = (panels, kind) => {
+  const s = withBattery(panels, kind);
+  return s && `board ${inr(s.board)} + battery ${inr(s.battery)} = ${inr(s.total)}`;
+};

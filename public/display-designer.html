@@ -55,6 +55,7 @@ if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('
   @media (min-width:900px) { .buy { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:40px; align-items:center; } .buy .price { flex-direction:column; align-items:flex-start; border:0; border-left:1px solid #332E28; padding:4px 0 4px 40px; margin:22px 0 0; } .buy .price__go { margin-left:0; } }
   .price s { font-size:18px; color:var(--muted); } .price s:empty, .price__less:empty { display:none; } .price__less { display:block; color:#CFA250; font-size:15px; font-weight:600; }
   .price__what, .price__gst { display:block; font-size:14px; color:var(--muted); }
+  .price__sum:not([hidden]) { display:block; margin:4px 0 2px; font-size:15px; font-weight:600; }
   .price__go { margin-left:auto; display:inline-flex; align-items:center; min-height:48px; padding:0 24px; border-radius:980px; background:linear-gradient(100deg,#B5822F,#E3BE79 38%,#D0A34F 62%,#AE7B2C); color:#14110A; font-weight:600; text-decoration:none; }
   .price__go:hover { background:#E6C27C; }
   @media (max-width:560px) { .price__go { margin-left:0; width:100%; justify-content:center; } }
@@ -132,7 +133,7 @@ if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('
     <div class="info" id="info"></div>
     </div>
     <div class="price" id="price" aria-live="polite">
-      <div><span class="price__what" id="pwhat"></span><s id="pwas"></s><strong id="pnum"></strong><span class="price__less" id="pless"></span><span class="price__gst" id="pgst"></span></div>
+      <div><span class="price__what" id="pwhat"></span><s id="pwas"></s><strong id="pnum"></strong><span class="price__less" id="pless"></span><span class="price__sum" id="psum" hidden></span><span class="price__gst" id="pgst"></span></div>
       <a class="price__go" id="pgo" target="_blank" rel="noopener noreferrer">Order this board</a>
     </div>
     </div>
@@ -804,6 +805,8 @@ function showPrice(pw, ph) {
   const same = R.ready.find(r => r.panels[0] === pw && r.panels[1] === ph), size = sizeOf(pw, ph);
   $('pwhat').textContent = (RATES.label ? RATES.label + '. ' : '') + (same ? same.name + ', ' + KINDS[KIND].toLowerCase() : KINDS[KIND]) + (bat ? ' with battery' : '');
   $('pnum').textContent = price ? rs(price) : 'Ask us';
+  const board = priceOf(pw, ph, KIND, false), sum = bat && price ? 'Board ' + rs(board) + ' + battery ' + rs(price - board) + ' = ' + rs(price) : '';
+  $('psum').hidden = !sum; $('psum').textContent = sum;
   $('pgst').textContent = !price ? 'We quote a board this big for your site.' : '+ GST. ' + (R.base + sqft * R.rate < R.smallest ? 'This is our smallest order.' : 'Starting price for ' + size + ', ' + sqft + ' sq ft.');
   /* The price this site really asked before (see EARLIER in pricing.js). */
   const was = R.was && !bat && Date.now() < Date.parse(RATES.show + 'T23:59:59+05:30') ? R.was[pw + 'x' + ph] || Math.round(pw * 320 * ph * 160 / 92903.04 * R.wasRate / 100) * 100 - 1 : 0, low = price && was > price;
@@ -811,7 +814,7 @@ function showPrice(pw, ph) {
   const name = $('name').value || '';
   $('pgo').href = 'https://wa.me/' + RATES.wa + '?text=' + encodeURIComponent(
     'Hello Ananta Ions, I designed an LED board on your website.\nType: ' + KINDS[KIND] + (KIND === 'single' ? ', ' + LEDS[LED][0].toLowerCase() : '') + (bat ? ', with battery backup' : '') +
-    '\nSize: ' + size + ' (' + pw + ' × ' + ph + ' panels)' + (price ? '\nPrice shown: ' + rs(price) + ' + GST' : '') + (name ? '\nName on the board: ' + name : '') + '\nI will send the design picture here.');
+    '\nSize: ' + size + ' (' + pw + ' × ' + ph + ' panels)' + (price ? '\nPrice shown: ' + (sum || rs(price)) + ' + GST' : '') + (name ? '\nName on the board: ' + name : '') + '\nI will send the design picture here.');
 }
 const repaintPrice = () => showPrice(W / 32, H / 16);
 function setKind(kind, led) {
