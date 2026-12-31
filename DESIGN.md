@@ -43,7 +43,7 @@ Block diagrams and sketches are exact technical drawings from `scripts/plans.py`
 
 ## Motion
 
-Small and light. It may use only `transform` and `opacity`, never follows the scroll position, and stands still with "reduce motion". What exists: headlines whose words rise one after the other (`Say.jsx`), large words in lists that step forward under the pointer, openings that lean a little towards it, ions round the opening pictures, rows whose line draws itself, blocks that rise once, the ion of the logo, lights on wires, one page fading into the next, and a picture on Home that grows into its page. Nothing a visitor already sees may blink out, and without JavaScript everything is there.
+Small and light. It may use only `transform` and `opacity`, never follows the scroll position, and stands still with "reduce motion". What exists: headlines whose words rise one after the other (`Say.jsx`), large words in lists that step forward under the pointer, openings that lean a little towards it, ions round the opening pictures, rows whose line draws itself, blocks that rise once, the ion of the logo, lights on wires, one page fading into the next, and a picture on Home that grows into its page. No zooming in or out of pictures (owner, 31 Dec 2026). Nothing a visitor already sees may blink out, and without JavaScript everything is there.
 
 ## Words
 
@@ -53,3 +53,7 @@ Small and light. It may use only `transform` and `opacity`, never follows the sc
 - **Ananta means limitless.** Never "without an end".
 - India, never a town. "Ananta Ions", never in capitals, and never the word "Universe".
 - An idea is called an idea. What does not exist is not offered.
+
+## The name on the ring
+
+The big ring carries "Ananta Ions" in silver, set into the copper (`engrave()` in `scripts/world-3d/story.py`). Only on Home and About; the small logo stays without it, because nobody could read it there.

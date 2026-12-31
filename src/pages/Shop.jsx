@@ -49,7 +49,7 @@ export default function Shop() {
           <div className="shop-search">
             <Icon name="search" size={18} className="shop-search__icon" />
             <label htmlFor="shop-q" className="visually-hidden">Search components</label>
-            <input id="shop-q" type="search" placeholder="Search, e.g. ESP32, GSM, relay"
+            <input id="shop-q" type="search" placeholder="Search, e.g. ESP32"
               value={q} onInput={(e) => setQ(e.target.value)} autoComplete="off" />
           </div>
           <div className="shop-tabs" role="group" aria-label="Filter by category">

@@ -57,7 +57,7 @@ export default function Careers() {
               <p className="apply__show">Show us: {x.show[0].toLowerCase() + x.show.slice(1)}</p>
               {x.expert ? <div className="field"><label htmlFor="ap-subject">Your subject</label><input id="ap-subject" value={f.subject} onInput={set('subject')} /></div> : null}
               <div className="field"><label htmlFor="ap-name">Your name</label><input id="ap-name" autoComplete="name" value={f.name} onInput={set('name')} /></div>
-              <div className="field"><label htmlFor="ap-link">A link to your work <span className="field__hint">(optional)</span></label><input id="ap-link" inputMode="url" placeholder="Website, GitHub, LinkedIn or Drive" value={f.link} onInput={set('link')} /></div>
+              <div className="field"><label htmlFor="ap-link">A link to your work <span className="field__hint">(optional)</span></label><input id="ap-link" inputMode="url" placeholder="Link to your work" value={f.link} onInput={set('link')} /></div>
               {intern ? <div className="field"><label htmlFor="ap-when">When are you free, and for how long?</label><input id="ap-when" value={f.when} onInput={set('when')} /></div> : null}
               <div className="field"><label htmlFor="ap-note">{x.expert ? 'A hard problem you solved, and how' : 'One thing you made, and what was hard about it'}</label><textarea id="ap-note" value={f.note} onInput={set('note')} /></div>
               <div className="btn-row">
