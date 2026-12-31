@@ -65,8 +65,8 @@ export const steps = [
 ];
 
 export const more = [
-  ['Take a circuit board apart', 'Tap each part and see what it does.', '/engineering/#board'],
+  ['Take a circuit board apart', 'Every part, and what it does.', '/engineering/#board'],
   ['Read the workbench notes', 'Choosing a controller, planning a website and more.', '/journal/'],
   ['Free courses', 'Programming, mathematics, Linux and quantum computing, at Kota Quantum Valley.', 'https://kotaquantumvalley.in/courses/'],
-  ['Work on open questions', 'Our research is early, and there is room to join.', '/research/'],
+  ['Work on unsolved problems', 'Our research is early, and there is room to join.', '/research/'],
 ];

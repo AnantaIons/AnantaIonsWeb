@@ -88,7 +88,7 @@ export default function Displays() {
             </div>
             <figure className="kitbox__photo">
               <img src={path('/work/board-clock.webp')} alt="Our red LED board in its frame. It shows the time, 04:35:55, and the date" width="708" height="576" loading="lazy" />
-              <figcaption>A photo of one of our own boards. <a href={contact.instagram.value} target="_blank" rel="noopener noreferrer">Videos on Instagram<span className="visually-hidden"> (opens in a new tab)</span></a></figcaption>
+              <figcaption>One of our boards, running. <a href={contact.instagram.value} target="_blank" rel="noopener noreferrer">Videos on Instagram<span className="visually-hidden"> (opens in a new tab)</span></a></figcaption>
             </figure>
           </div>
           <div className="order">
@@ -104,7 +104,7 @@ export default function Displays() {
           </div>
           <details className="more more--big" id="parts">
             <summary>Building your own board? Parts and kits</summary>
-            <p className="price-note">The pictures of parts are drawn in 3D. The part you get can look a little different.</p>
+            <p className="price-note">Ask us for a photo of the exact part before you order.</p>
             <div className="product-grid">{PARTS.map((p) => <ProductCard key={p.id} p={p} />)}</div>
             <div className="grid grid--2 kits-row">{KITS.map((k) => <Kit key={k.id} k={k} />)}</div>
           </details>

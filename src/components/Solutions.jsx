@@ -1,6 +1,5 @@
 import BoardPrice from './BoardPrice.jsx';
 import { path } from '../lib/paths.js';
-import { Drawn } from './Shot.jsx';
 import { waLink } from '../lib/wa.js';
 import { solutions } from '../content/solutions.js';
 import { PRICES, batterySum, boardPrice, inr, sizeText } from '../content/pricing.js';
@@ -16,7 +15,7 @@ export default function Solutions() {
         const price = s.size && inr(boardPrice(s.size, s.kind, s.battery).price);
         return (
           <li key={s.id}>
-            <span className="sols__pic"><img src={path(s.img)} alt="" width="900" height="562" loading="lazy" /><Drawn /></span>
+            <span className="sols__pic"><img src={path(s.img)} alt="" width="900" height="562" loading="lazy" /></span>
             <h3 className="h-2">{s.title}</h3>
             <p>{s.text}</p>
             <p className="sols__price">{price ? <><BoardPrice as="strong" className="" note={false} panels={s.size} kind={s.kind} battery={s.battery} /> <span>{size}, {type}, + GST</span></> : <><strong>{s.stage}</strong> <span>quoted for your site</span></>}</p>

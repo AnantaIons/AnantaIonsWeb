@@ -1,6 +1,5 @@
 import Layout from '../components/Layout.jsx';
 import Story from '../components/Story.jsx';
-import Shot from '../components/Shot.jsx';
 import { RealPhotos, RealVideo } from '../components/Real.jsx';
 import { path } from '../lib/paths.js';
 import { waLink } from '../lib/wa.js';
@@ -16,23 +15,24 @@ import { contact, site } from '../content/site.js';
    works for us: Ananta is limitless. Never write "without an end", which
    sounds like work that is never finished. */
 const CHAPTERS = [
-  { id: 'problem', nav: 'The problem', over: 'night', say: site.proposition, text: `Ananta Ions is ${site.kind[0].toLowerCase()}${site.kind.slice(1)} in India.`, links: [['See what we do', '#work'], ['Contact us', '/start/']], alt: 'A rough iron ring standing in the dark. One piece of it is missing, and a thin line of light marks the place.' },
+  { id: 'problem', nav: 'The problem', over: 'night', say: site.proposition, text: site.line, links: [['See what we do', '#work'], ['Contact us', '/start/']], alt: 'A rough iron ring standing in the dark. One piece of it is missing, and a thin line of light marks the place.' },
   { id: 'research', nav: 'Research', over: 'night', word: 'Research', say: 'We find out what is really missing.', text: 'Is it heat, weight, cost or time? We measure before we build.', links: [['Our research', '/research/']], alt: 'The same ring in green light, covered in fine measuring lines. The missing piece is being measured.' },
   { id: 'technology', nav: 'Technology', over: 'night', word: 'Technology', say: 'We build it, crack it, and build it again.', text: 'The first one is there to show us where it breaks.', links: [['Our engineering', '/engineering/']], alt: 'The same ring glowing hot, with sparks flying where the missing piece belongs.' },
   { id: 'services', nav: 'Services', over: 'night', word: 'Services', say: 'We hand over everything.', text: 'The code, the drawings, the parts list, and a note on what it cannot do.', links: [['Work with us', '/start/']], alt: 'The finished ring in blue light, sending circles of light across the floor to small points around it.' },
   { id: 'answer', nav: 'The answer', over: 'daylight', say: 'There is your answer.', text: 'Ananta means limitless. The next problem can be harder.', alt: 'The ring in copper and full daylight, complete: a gold ball sits where the missing piece was.' },
 ];
 
-/* One line for each door. The pictures are the ones their pages open with. */
+/* One line for each door. The pictures come from scripts/world-3d/works.py: one
+   object for each kind of work, in the light of its colour. */
 const DOORS = {
   engineering: ['eng', 'Circuits and firmware for machines that stand alone.'],
-  research: ['res', 'Four hard questions, each at its real stage.'],
-  digital: ['dig', 'Eight you can open and use today.'],
+  research: ['res', 'Exploring the possibilities of the future.'],
+  digital: ['dig', 'Your business, open on every phone.'],
   displays: ['dis', 'Every size, with its price on the page.'],
 };
 
 const HOLD = [
-  ['A drawing is called a drawing.', 'Every 3D picture here says so, and every project shows how far it really is.'],
+  ['An idea is called an idea.', 'Concept, prototype or complete: every project carries its true stage.'],
   ['The price comes first.', 'In writing, before we start. Not after.'],
   ['You learn what it cannot do.', 'We write that down too, and hand it over with the code.'],
   ['Not safe means no.', 'Even when it costs us the job.'],
@@ -51,7 +51,7 @@ export default function Home() {
             {main.map((d) => (
               <li key={d.id} data-tone={d.tone}>
                 <a href={path(d.route)}>
-                  <span className="doors__pic"><Shot name={`s_${DOORS[d.id][0]}`} alt="" /></span>
+                  <span className="doors__pic"><img src={path(`/world/door-${DOORS[d.id][0]}.webp`)} alt="" width="1200" height="900" loading="lazy" /></span>
                   <h3 className="d-3">{d.short}</h3>
                   <p>{DOORS[d.id][1]}</p>
                 </a>

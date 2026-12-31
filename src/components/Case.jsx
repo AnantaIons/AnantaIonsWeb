@@ -1,6 +1,6 @@
 import StageRing from './StageRing.jsx';
 import ProjectDemo from './ProjectDemo.jsx';
-import Diagram from './Diagram.jsx';
+import Diagram from './Plan.jsx';
 import { contact } from '../content/site.js';
 import { path } from '../lib/paths.js';
 

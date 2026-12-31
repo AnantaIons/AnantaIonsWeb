@@ -87,7 +87,6 @@ export default function Reel({ items, render, label, speed = 34 }) {
       </div>
       <div className="reel__tools">
         <button type="button" className="demo__chip" aria-pressed={!on} onClick={() => setOn(!on)}>{on ? 'Pause' : 'Play'}</button>
-        <span>Drag or swipe to look around.</span>
       </div>
     </div>
   );

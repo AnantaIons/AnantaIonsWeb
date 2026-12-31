@@ -13,7 +13,3 @@ export default function Shot({ name, dir = '/world', tall, small, sizes, alt = '
   };
   return <>{one('only-dark')}{one('only-light')}</>;
 }
-
-/* Says plainly that a picture was drawn in 3D, so nobody takes it for a photo.
-   Every scene with a board in it carries this. */
-export const Drawn = ({ className = '' }) => <span className={`drawn ${className}`.trim()}>3D picture</span>;

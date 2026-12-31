@@ -35,6 +35,8 @@ const P = {
   globe:      'M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM3.5 12h17M12 3.5c2.5 2.3 3.5 5.3 3.5 8.5s-1 6.2-3.5 8.5c-2.5-2.3-3.5-5.3-3.5-8.5s1-6.2 3.5-8.5z',
   pen:        'M4 20l4.5-1 10-10-3.5-3.5-10 10zM13.5 7l3.5 3.5',
   loader:     'M12 3.5a8.5 8.5 0 1 0 8.5 8.5',
+  sun:        'M12 16.2a4.200 4.200 0 1 0 0-8.400 4.200 4.200 0 0 0 0 8.400zM12 2.500v2.300M12 19.200v2.300M2.500 12h2.300M19.200 12h2.300M5.300 5.300l1.600 1.600M17.100 17.100l1.600 1.600M18.700 5.300l-1.600 1.600M6.900 17.100l-1.600 1.600',
+  moon:       'M20 14.200A8.300 8.300 0 0 1 9.800 4a8.300 8.300 0 1 0 10.200 10.200z',
 };
 
 /* The one filled glyph in the set: GitHub's own mark, used to link to the
@@ -72,3 +74,10 @@ export default function Icon({ name, size = 20, title, className = '', strokeWid
     </svg>
   );
 }
+
+/* The place that is still free: a dashed ring with a plus in it. */
+export const Free = ({ className = '' }) => (
+  <svg className={`free ${className}`.trim()} viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+    <circle cx="32" cy="32" r="29" strokeWidth="1.600" strokeDasharray="4.200 4.900" /><path d="M32 22v20M22 32h20" stroke="var(--pen)" strokeWidth="2.200" />
+  </svg>
+);

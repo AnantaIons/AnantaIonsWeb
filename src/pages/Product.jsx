@@ -35,7 +35,6 @@ export default function Product({ id }) {
           <div className="pdp__grid">
             <div className="pdp__media">
               <ProductArt id={p.id} />
-              <p className="pdp__media-note">3D illustration. Photos coming soon.</p>
             </div>
 
             <div className="pdp__info">

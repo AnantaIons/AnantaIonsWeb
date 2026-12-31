@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Ink } from './Hand.jsx';
+import Icon from './Icon.jsx';
 
 /* Black board or white board. Black is the first choice; the visitor's own
    choice is kept in this browser. The head of every page applies it before
@@ -16,7 +16,7 @@ export default function ThemeToggle() {
   };
   return (
     <button type="button" className="theme" onClick={flip}>
-      <Ink name={light ? 'moon' : 'sun'} />
+      <Icon name={light ? 'moon' : 'sun'} size={24} />
       <span className="visually-hidden">{light ? 'Switch to the dark theme' : 'Switch to the light theme'}</span>
     </button>
   );

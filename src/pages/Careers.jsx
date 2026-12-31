@@ -4,7 +4,7 @@ import Mark from '../components/Mark.jsx';
 import { Section, SectionHead, PageHero } from '../components/Ui.jsx';
 import Button from '../components/Button.jsx';
 import { path } from '../lib/paths.js';
-import { Ink } from '../components/Hand.jsx';
+import { Free } from '../components/Icon.jsx';
 import { contact } from '../content/site.js';
 import { waLink } from '../lib/wa.js';
 import { FIELDS, LOOK_FOR } from '../content/careers.js';
@@ -26,8 +26,8 @@ export default function Careers() {
   const mail = `mailto:${contact.email.value}?subject=${encodeURIComponent(`Careers: ${title}`)}&body=${encodeURIComponent(text)}`;
   return (
     <Layout current="/careers/">
-      <PageHero work="careers" name="Careers" title="Interns, and two experts."
-        lede="Interns in software and electronics. And two people who know one subject so well that they can argue with us about it."
+      <PageHero work="careers" name="Careers" title="Come and work on hard problems."
+        lede="Open now: interns in software and in electronics, and two subject matter experts."
         alt="People working around a copper bench shaped like our ring. In the gap a gold ion glows above an empty place.">
         <div className="btn-row"><Button href="#apply" size="lg">See the open places</Button></div>
       </PageHero>
@@ -43,7 +43,7 @@ export default function Careers() {
                   {list.map((o) => (
                     <label key={o.id} className="apply__field">
                       <input type="radio" name="field" checked={o.id === id} onChange={() => setId(o.id)} />
-                      {o.expert ? <Mark size={58} /> : o.id === 'next' ? <Ink name="next" /> : <img src={path(`/world/p_${o.id}.webp`)} alt="" width="64" height="64" loading="lazy" />}
+                      {o.expert ? <Mark size={58} /> : o.id === 'next' ? <Free /> : <img src={path(`/world/p_${o.id}.webp`)} alt="" width="64" height="64" loading="lazy" />}
                       <span>{o.open ? <em>{o.open}</em> : null}<strong>{o.name}</strong><span>{o.text}</span></span>
                     </label>
                   ))}
@@ -62,7 +62,6 @@ export default function Careers() {
                 <Button href={waLink(text)} size="lg">Send on WhatsApp</Button>
                 <Button href={mail} variant="line" size="lg">Send by email</Button>
               </div>
-              <p className="price-note">Your note opens in your own app, and you press send. This page does not keep it.</p>
             </form>
           </div>
         </Section>

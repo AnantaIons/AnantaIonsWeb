@@ -58,7 +58,7 @@ const list = [
     sectors: [
       ['Product design', 'The case, the buttons and the material, drawn around the circuit board that has to fit inside.'],
       ['Branding', 'A name, a mark, colours and lettering that still work painted on a wall or printed 2 cm wide.'],
-      ['3D and motion', 'Pictures of a product before it exists. The 3D pictures on this site are all ours.'],
+      ['3D and motion', 'Pictures and films of a product before it exists. Every picture on this site is ours.'],
       ['Graphics and print', 'Posters, labels, cards and brochures, as files your printer can use straight away.'],
     ],
     alt: 'A copper ribbon curling upward in a spiral on a white plinth.',
@@ -77,9 +77,9 @@ const list = [
   },
   {
     id: 'research', img: 'res', route: '/research/', tone: 'neem', deg: 150, planet: 5,
-    links: [['The four questions', '/research/#programmes'], ['What next', '/research/#next']],
+    links: [['Unsolved problems', '/research/#problems'], ['Where we have started', '/research/#programmes'], ['How we work', '/research/#how']],
     name: 'Ananta Research', short: 'Research',
-    line: 'Four questions we cannot answer yet.',
+    line: 'Exploring the possibilities of the future.',
     sectors: [
       ['Artificial body parts', 'A hand that can feel what it holds. An idea so far, nothing built.'],
       ['Personal AI assistant', 'One that lives in your house and keeps what it hears there. An idea so far.'],

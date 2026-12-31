@@ -57,7 +57,7 @@ export default function Shop() {
 
       <Section soft labelledBy="catalogue-title" id="catalogue">
         <SectionHead eyebrow="Catalogue" id="catalogue-title" title="All components"
-          lede="The pictures are drawn in 3D. The part you get can look a little different, so ask us for a photo of it." />
+          lede="Ask us for a photo of the exact part before you order." />
         <div className="shop-bar">
           <div className="shop-search">
             <Icon name="search" size={18} className="shop-search__icon" />

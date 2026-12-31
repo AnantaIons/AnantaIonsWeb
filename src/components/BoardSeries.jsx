@@ -40,7 +40,7 @@ export default function BoardSeries() {
         </ul>
       ))}
       <div className="pick__led"><LedPicker value={led || 'amber'} onPick={setLed} /></div>
-      <p className="pick__fine">Sample messages shown. For battery backup and other sizes, <a href="#studio">design your board</a>.</p>
+      <p className="pick__fine">Another size, or battery backup? <a href="#studio">Design your board</a>.</p>
     </div>
   );
 }

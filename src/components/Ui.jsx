@@ -1,5 +1,5 @@
 import Button from './Button.jsx';
-import Shot, { Drawn } from './Shot.jsx';
+import Shot from './Shot.jsx';
 import { path } from '../lib/paths.js';
 
 /* Small layout pieces shared by every page. */
@@ -34,9 +34,10 @@ export function SectionHead({ title, id, lede, children, row }) {
 /* `name` is only for a page that belongs to no company: the header already
    shows a company's name. `note` is one of the three pencil notes. */
 
-export function PageHero({ name, title, lede, img, work, alt = '', note, children }) {
+export function PageHero({ name, title, lede, img, work, big, alt = '', note, children }) {
   return (
-    <section className={`phero${img || work ? ' phero--img' : ''}${work ? ' phero--wide' : ''}${img === 'learn' ? ' night' : ''}`} aria-labelledby="page-title">
+    <section className={`phero${img || work || big ? ' phero--img' : ''}${work ? ' phero--wide' : ''}${big ? ' phero--big' : ''}${img === 'learn' || big ? ' night' : ''}`} aria-labelledby="page-title">
+      {big ? <picture><source media="(max-width: 899px)" srcSet={path(`/world/work-${big}-tall.webp`)} /><img className="phero__img" src={path(`/world/work-${big}.webp`)} alt={alt} width="2080" height="1170" fetchpriority="high" /></picture> : null}
       {img === 'learn' ? <img className="phero__img" src={path('/world/s_learn.webp')} alt={alt} width="1400" height="1050" fetchpriority="high" /> : null}
       {img && img !== 'learn' ? <Shot name={`s_${img}`} className="phero__img" alt={alt} first /> : null}
       {work ? <Shot dir="/work" name={work} small sizes="(max-width: 899px) 190vw, 100vw" w={2000} h={1000} className="phero__img" alt={alt} first /> : null}
@@ -46,7 +47,6 @@ export function PageHero({ name, title, lede, img, work, alt = '', note, childre
         {lede ? <p className="lede">{lede}</p> : null}
         {children}
       </div>
-      {img || work ? <Drawn /> : null}
       {note}
     </section>
   );

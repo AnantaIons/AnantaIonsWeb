@@ -15,6 +15,6 @@ h1{position:absolute;left:64px;bottom:118px;font-size:66px;line-height:1.02;font
 p{position:absolute;left:64px;bottom:58px;font-size:27px;color:#D8D0C6}</style>
 <img src="data:image/webp;base64,${img}"><i></i>
 <div><svg width="62" height="62" viewBox="18 18 64 64"><path d="M60.99 26.44 A26 26 0 1 0 73.56 39.01" fill="none" stroke="#B86B43" stroke-width="10"/><circle cx="68.38" cy="31.62" r="5.6" fill="#CFA250"/></svg>Ananta Ions</div>
-<h1>${site.proposition}</h1><p>${site.kind} in India.</p>`);
+<h1>${site.proposition}</h1><p>${site.line}</p>`);
 await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
 await writeFile('public/og-image.jpg', await p.screenshot({ type: 'jpeg', quality: 86 })); await b.close(); console.log('og-image written');

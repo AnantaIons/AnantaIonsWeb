@@ -1,9 +1,9 @@
 import Layout from '../components/Layout.jsx';
 import Button from '../components/Button.jsx';
 import Mark from '../components/Mark.jsx';
-import Shot, { Drawn } from '../components/Shot.jsx';
+import Shot from '../components/Shot.jsx';
 import Team from '../components/Team.jsx';
-import { Ink } from '../components/Hand.jsx';
+import Icon from '../components/Icon.jsx';
 import { Section, PageHero } from '../components/Ui.jsx';
 import { path } from '../lib/paths.js';
 import { divisions } from '../content/divisions.js';
@@ -28,7 +28,7 @@ const GET = [
 const CHECK = [
   ['Open a website we built.', '50 lessons in English and Hindi, and a quantum computer you can play with.', 'Kota Quantum Valley', 'https://kotaquantumvalley.in'],
   ['Work out the price of any board.', 'Pick a size and a colour. The price is right there, no call needed.', 'Design a board', '/displays/#studio'],
-  ['Send an SMS to a board.', 'It runs in your browser by the same rules as the one we built.', 'Try the notice board', '/displays/#gsm-sms-notice-board'],
+  ['Send an SMS to a board.', 'The demo follows the same rules as the one we built.', 'Try the notice board', '/displays/#gsm-sms-notice-board'],
   ['Read our code.', 'This whole website is public, with its notes and tests.', 'On GitHub', 'https://github.com/AnantaIons/AnantaIonsWeb'],
 ];
 const out = (h) => /^https/.test(h);
@@ -36,8 +36,8 @@ const out = (h) => /^https/.test(h);
 export default function About() {
   return (
     <Layout current="/about/">
-      <PageHero title={`${site.kind}.`}
-        lede="We build things. We ask questions we cannot answer yet. And when you have a hard problem, we work on yours. We are Ananta Ions, in India." />
+      <PageHero title="Hard problems are our work."
+        lede="We do the research, design the electronics and write the software. When a problem has no ready answer, we look for one and build it." />
 
       <Team />
 
@@ -50,7 +50,7 @@ export default function About() {
         <div className="container deal__grid">
           <div className="deal__get">
             <h2 className="d-2" id="deal-title">What you get from us</h2>
-            <ul>{GET.map((t) => <li key={t}><Ink name="tick" />{t}</li>)}</ul>
+            <ul>{GET.map((t) => <li key={t}><Icon name="check" size={24} />{t}</li>)}</ul>
           </div>
           <div className="deal__check">
             <h3 className="d-3">Do not take our word for it.</h3>
@@ -75,8 +75,7 @@ export default function About() {
       </Section>
 
       <Section labelledBy="div-title">
-        <h2 className="d-2" id="div-title">Six kinds of work, so far</h2>
-        <p className="lede div-lede">There will be a seventh when somebody brings us a problem that needs it.</p>
+        <h2 className="d-2" id="div-title">What we do</h2>
         <ul className="index-list">
           {divisions.map((d) => <li key={d.id} data-tone={d.tone}><a href={path(d.route)}><span>{d.name}</span><span>{d.line}</span></a></li>)}
         </ul>
@@ -85,10 +84,9 @@ export default function About() {
 
       <section className="join" id="careers" aria-labelledby="join-title">
         <Shot dir="/work" name="careers" small sizes="(max-width: 899px) 190vw, 100vw" w={2000} h={1000} alt="People working around a copper bench shaped like our ring, with one place open" />
-        <Drawn />
         <div className="container">
           <h2 className="d-2" id="join-title">We are looking for people</h2>
-          <p className="lede">Interns in software and electronics, and two experts who know one subject deeply.</p>
+          <p className="lede">Interns in software and electronics, and two subject matter experts.</p>
           <div className="btn-row"><Button href={path('/careers/')} size="lg">See careers</Button></div>
         </div>
       </section>

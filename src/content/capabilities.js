@@ -53,7 +53,7 @@ export const websiteKinds = [
 ];
 
 export const websiteIncludes = [
-  'Made for a phone first, then for the computer',
+  'Made for a phone first, then tried on an ordinary office computer',
   'WhatsApp and call buttons that open with the message already written',
   'Your own domain, in your name and not in ours',
   'Set up so that Google Search and Maps can find you',

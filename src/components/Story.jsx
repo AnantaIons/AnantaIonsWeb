@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { path } from '../lib/paths.js';
-import { Drawn } from './Shot.jsx';
 
 /* The story at the top of the home page, told in colour (owner, 31 Dec 2026):
    black is the problem, green is research, fire is technology, blue is
@@ -56,7 +55,6 @@ export default function Story({ chapters }) {
         <ol className={`tale__nav ${chapters[on].over}`} aria-label="Parts of the tale">
           {chapters.map((c, i) => <li key={c.id}><a href={`#${c.id}`} aria-current={i === on ? 'step' : undefined} className={i <= on ? 'is-done' : undefined}>{c.nav}</a></li>)}
         </ol>
-        <Drawn className={chapters[on].over} />
       </div>
     </section>
   );

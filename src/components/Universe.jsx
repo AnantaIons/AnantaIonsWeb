@@ -3,8 +3,7 @@ import { path } from '../lib/paths.js';
 import { divisions } from '../content/divisions.js';
 import { FONT } from './LedMatrix.jsx';
 import { createPlanets } from './planets.js';
-import Icon from './Icon.jsx';
-import { Ink } from './Hand.jsx';
+import Icon, { Free } from './Icon.jsx';
 import { moving, rested } from '../lib/rest.js';
 
 /* The planets. The ring is the sun; each division is a planet on its own orbit,
@@ -46,7 +45,7 @@ const STARS = Array.from({ length: 190 }, (_, i) => {
   return [h(12.9898) * 2 - 1, h(78.233) * 2 - 1, 0.35 + h(37.719) ** 3 * 1.5, h(93.989) * 6.28, h(11.13)];
 });
 
-export default function Universe({ items = divisions, heading: H = 'h2', title: say = 'Six kinds of work', hint = 'Tap a planet.', next: more = items === divisions }) {
+export default function Universe({ items = divisions, heading: H = 'h2', title: say = 'What we do', hint = '', next: more = items === divisions }) {
   const few = items.length < 5; const big = few ? 1.42 : 1;
   const [sel, setSel] = useState(null);
   const [sector, setSector] = useState(0);
@@ -240,7 +239,7 @@ export default function Universe({ items = divisions, heading: H = 'h2', title: 
       <canvas className="uni__layer" ref={glc} aria-hidden="true" />
       <div className="uni__head" aria-hidden={d ? 'true' : undefined}>
         <H className="d-2">{say}</H>
-        <p>{hint}</p>
+        {hint ? <p>{hint}</p> : null}
       </div>
       <ul className="uni__map">
         {items.map((v, i) => (
@@ -253,7 +252,7 @@ export default function Universe({ items = divisions, heading: H = 'h2', title: 
         ))}
         {more ? <li>
           <a ref={(n) => { nodes.current[items.length] = n; }} className="uni__node uni__node--next" href={path('/start/?service=new')}>
-            <Ink name="next" className="uni__sketch" />
+            <Free className="uni__free" />
             <span>What comes next?</span>
           </a>
         </li> : null}

@@ -9,7 +9,6 @@
    ========================================================================= */
 @font-face { font-family: 'Jost'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('../fonts/jost-latin-var.woff2') format('woff2'); }
 @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 200 800; font-display: swap; src: url('../fonts/manrope-latin-var.woff2') format('woff2'); }
-@font-face { font-family: 'Ions Hand'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/ions-hand.woff2') format('woff2'); }
 @font-face { font-family: 'Ananta Deva'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/ananta-deva-700.woff2') format('woff2'); }   /* only the letters of our name, 2 kB */
 @font-face { font-family: 'Noto Deva'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/noto-sans-devanagari-700.woff2') format('woff2'); }
 
@@ -19,7 +18,7 @@
   --gold: #CFA250; --gold-hover: #E6C27C; --fill: #CFA250; --fill-hover: #DDB468; --on-fill: #14110A; --pen: #E3BE79; --copper: #B86B43; --copper-hi: #D98F63;
   --ink: #FFFFFF; --ink-1: #D5CEC5; --ink-2: #B5ADA3; --bg-raised: #1F1C19; --bg-hover: #2A2622;
   --copper-soft: rgba(184, 107, 67, .14); --patina: #6FB08E; --success: #6FB08E; --warning: #E0AD54; --error: #F08A7E;
-  --glow: rgba(184, 107, 67, .20); --glow-2: rgba(111, 176, 142, .07); --strike: url('../ink/strike-d.svg'); --lit: #FFDFA0;
+  --glow: rgba(184, 107, 67, .20); --glow-2: rgba(111, 176, 142, .07); --lit: #FFDFA0;
   --haldi: #E3BE79; --neel: #8DB4E2; --sindoor: #F0876A; --gulal: #E99AB4; --tamba: #E0A078; --neem: #8CCBA6;
   --haldi-t: #14110A; --neel-t: #0B111B; --sindoor-t: #1A0F0B; --gulal-t: #190D13; --tamba-t: #17100B; --neem-t: #0A1510; --squares: rgb(141 180 226 / .13); --margin-line: rgb(240 135 106 / .5);
 }
@@ -30,7 +29,7 @@
   --gold: #7E5712; --gold-hover: #5F400A; --fill: #D3A957; --fill-hover: #C49741; --pen: #94630F; --copper: #B0623A; --copper-hi: #93492A;
   --ink: #16130F; --ink-1: #3B352D; --ink-2: #5E574D; --bg-raised: #EFECE6; --bg-hover: #E5E0D7;
   --copper-soft: rgba(176, 98, 58, .12); --patina: #2C6A4B; --success: #2C6A4B; --warning: #8A5A0A; --error: #A8322A;
-  --glow: rgba(196, 140, 74, .22); --glow-2: rgba(60, 130, 96, .08); --strike: url('../ink/strike-l.svg'); --lit: #7E5712;
+  --glow: rgba(196, 140, 74, .22); --glow-2: rgba(60, 130, 96, .08); --lit: #7E5712;
   --haldi: #85570B; --neel: #2F5F9E; --sindoor: #B23E25; --gulal: #A63A62; --tamba: #93492A; --neem: #2C7554;
   --haldi-t: #F3EEE1; --neel-t: #E9EEF4; --sindoor-t: #F4ECE8; --gulal-t: #F4ECEF; --tamba-t: #F3ECE6; --neem-t: #E8EFEA; --squares: rgb(47 95 158 / .14); --margin-line: rgb(178 62 37 / .42);
 }
@@ -46,7 +45,7 @@
   --gradient-obsidian: linear-gradient(var(--k-2), var(--k-2));
   --shadow-card: none; --shadow-lift: none; --shadow-modal: 0 30px 80px rgba(0, 0, 0, .5);
   --font-d: 'Jost', 'Century Gothic', 'Futura', system-ui, sans-serif;
-  --font-ui: 'Manrope', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; --font-h: 'Ions Hand', 'Segoe Print', 'Bradley Hand', cursive;
+  --font-ui: 'Manrope', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   --font-mono: var(--font-ui); --font-editorial: var(--font-d); --font-sans: var(--font-ui);
   --radius-sm: 4px; --radius-md: 6px; --radius-lg: 4px; --radius-xl: 4px;
   --transition-fast: 160ms ease-out; --transition-normal: 240ms ease-out; --transition-slow: 320ms ease-out;
@@ -184,7 +183,7 @@ figcaption { margin-top: 10px; font-size: 14px; color: var(--ink-2); }
 @media (max-width: 860px) { .case__facts { grid-template-columns: minmax(0, 1fr); } } 
 .pdemo-wrap { padding: clamp(18px, 2.6vw, 40px); background: var(--k-3); } .pdemo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(24px, 4vw, 64px); align-items: center; } @media (max-width: 860px) { .pdemo { grid-template-columns: minmax(0, 1fr); } }
  .pdemo__controls { display: grid; gap: 12px; justify-items: start; } .pdemo__controls label { display: flex; justify-content: space-between; width: 100%; font-weight: 600; } .pdemo__controls input { width: 100%; }
-.pdemo__controls input:not([type='range']) { height: 52px; padding: 0 16px; font-size: 17px; color: var(--ink); background: var(--k); border: 1px solid var(--line-2); border-radius: 6px; } .pdemo__fine { margin-top: 20px; font-size: 14px; color: var(--ink-2); } .pdemo__state { font-weight: 600; } .pdemo__state.is-alarm { color: #FF8A7A; }
+.pdemo__controls input:not([type='range']) { height: 52px; padding: 0 16px; font-size: 17px; color: var(--ink); background: var(--k); border: 1px solid var(--line-2); border-radius: 6px; } .pdemo__state { font-weight: 600; } .pdemo__state.is-alarm { color: #FF8A7A; }
 input[type='range'] { -webkit-appearance: none; appearance: none; height: 32px; background: none; cursor: pointer; } input[type='range']::-webkit-slider-runnable-track { height: 2px; background: var(--line-2); } input[type='range']::-moz-range-track { height: 2px; background: var(--line-2); }
 input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -11px; border-radius: 50%; border: 0; background: var(--fill); } input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; border: 0; background: var(--fill); }
 .relay { display: grid; justify-items: center; gap: 20px; padding: 24px; } .relay i { width: clamp(130px, 20vw, 220px); aspect-ratio: 1; border-radius: 50%; border: clamp(20px, 3vw, 34px) solid var(--off); border-top-color: transparent; transition: border-color .3s; } .relay.is-on i { border-color: var(--copper); border-top-color: transparent; animation: spin 1.6s linear infinite; } .relay span { font: 400 26px/1 var(--font-d); } @keyframes spin { to { transform: rotate(360deg); } }

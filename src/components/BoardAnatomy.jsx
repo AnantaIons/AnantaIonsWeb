@@ -1,5 +1,4 @@
 import { path } from '../lib/paths.js';
-import { Drawn } from './Shot.jsx';
 import MARKS from '../content/anatomy.json';
 
 /* What is inside an Ananta board: a 3D exploded view, three layers pulled
@@ -22,6 +21,6 @@ export default function BoardAnatomy() {
       {MARKS.map(([n, x, y]) => (
         <g className="anat__dot" key={n}><circle cx={x} cy={y} r="25" /><text x={x} y={y + 9} textAnchor="middle">{n}</text></g>
       ))}
-    </svg><Drawn /></div>
+    </svg></div>
   );
 }

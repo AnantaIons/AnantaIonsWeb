@@ -217,7 +217,6 @@ export default function EnquiryWizard() {
               <button type="submit" className="btn btn--whatsapp btn--lg"><Icon name="whatsapp" size={18} /> Send on WhatsApp</button>
               <button type="button" className="btn btn--outline btn--lg" onClick={() => send('mail')}><Icon name="mail" size={18} /> Send by email</button>
             </div>
-            <p className="form__note">Opens WhatsApp or your email app with this message ready. You press send.</p>
           </div>
         ) : null}
 

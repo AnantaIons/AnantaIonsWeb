@@ -7,13 +7,13 @@ import { divisionById } from '../content/divisions.js';
 
 const STEPS = [
   ['We ask', 'Who will use it, where, and what they do today.'],
-  ['We draw badly', 'Several ideas, fast, so the weak ones die early.'],
+  ['We draw many', 'Several ideas, fast, so the weak ones fall out early.'],
   ['You choose', 'One idea, worked out in detail with you.'],
   ['You get the files', 'Ready for the factory or the printer. They are yours.'],
 ];
 
 const WORK = [
-  ['world/s_des', 'The Ananta world', 'One circuit board, six divisions. Modelled and rendered for this site.'],
+  ['world/s_des', 'The Ananta world', 'One circuit board, with a place on it for each kind of work.'],
   ['work/chakra', 'Chakra Home', 'Product concept: a doorstep bin that should look at home beside the front door.'],
   ['world/hd0', 'The Ananta Ions identity', 'One ring and one ion, carried from a line drawing to copper and gold.'],
   ['parts/esp32-devkit', 'Part portraits', 'Every part in our shop, modelled and lit in 3D as one family.'],
@@ -24,7 +24,7 @@ export default function DesignStudio() {
   return (
     <Layout current="/design-studio/">
       <PageHero img="des" alt={d.alt} title="Everything you see here was made here."
-        lede="The ring, the 3D pictures, even the drawings in our notebook. We can do the same for your product, your shop or your brand.">
+        lede="We can do the same for your product, your shop or your brand.">
         <div className="btn-row">
           <Button href={path('/start/?service=design')} size="lg">Start a design project</Button>
           <Button href="#work" variant="line" size="lg">See the work</Button>
@@ -38,8 +38,8 @@ export default function DesignStudio() {
       </Section>
 
       <Section soft labelledBy="mark-title" id="mark">
-        <SectionHead id="mark-title" title="Go on, break our logo"
-          lede="Every part of it comes from one measurement, the radius of the ring. Move a slider a little and see what happens." />
+        <SectionHead id="mark-title" title="How our logo is built"
+          lede="Every part comes from one measurement, the radius of the ring." />
         <MarkConstruction />
       </Section>
 

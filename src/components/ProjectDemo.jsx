@@ -4,7 +4,6 @@ import LedPicker, { useLed } from './LedPicker.jsx';
 import { lay, wrap } from '../content/uses.js';
 import RECT from '../content/scenes.json';
 import { path } from '../lib/paths.js';
-import { Drawn } from './Shot.jsx';
 
 /* Working demonstrations of the real projects. Each one follows the rules the
    real system follows; every one is labelled as a simulation. */
@@ -24,7 +23,6 @@ function Campus() {
   return (
     <div className="net">
       <div className="scene scene--quad" aria-hidden="true">
-        <Drawn />
         <div className="scene__in">
           <img className="is-on" src={path('/work/day/quad.webp')} alt="" width="1600" height="800" loading="lazy" />
           {SITES.map(([k, , panels, idle]) => {
@@ -112,5 +110,5 @@ const DEMOS = { campus: Campus, climate: Climate, sms: Sms, switch: Switch };
 export default function ProjectDemo({ id }) {
   const D = DEMOS[id];
   if (!D) return null;
-  return <div className="pdemo-wrap"><D /><p className="pdemo__fine">Simulation in your browser. It follows the same rules as the real system.</p></div>;
+  return <div className="pdemo-wrap"><D /></div>;
 }

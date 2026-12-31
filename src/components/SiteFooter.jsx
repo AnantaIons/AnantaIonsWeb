@@ -16,6 +16,7 @@ const groups = [
     ['From the notebook', '/engineering/#notebook'],
   ]],
   ['Research', [
+    ['Unsolved problems', '/research/#problems'],
     ['Artificial body parts', '/research/#body-parts'],
     ['Personal AI assistant', '/research/#assistant'],
     ['New medicine', '/research/#medicine'],
@@ -24,7 +25,7 @@ const groups = [
   ['Websites', [
     ['What we make', '/digital/'],
     ['Our website work', '/digital/#work'],
-    ['Six demos to try', '/digital/#experience'],
+    ['Sample websites', '/digital/#experience'],
   ]],
   ['LED Boards', [
     ['Boards and prices', '/displays/#boards'],
@@ -61,7 +62,7 @@ export default function SiteFooter({ current }) {
         <div className="site-footer__top">
           <div className="site-footer__brand">
             <a className="wordmark" href={path('/')} aria-label="Ananta Ions, home"><Mark size={38} /><span>Ananta Ions</span></a>
-            <p>{site.kind} in India.</p>
+            <p>{site.kind}</p>
           </div>
           <dl className="site-footer__reach">
             <div><dt>Phone</dt><dd><a href={`tel:${tel}`}>{contact.phone.value}</a></dd></div>

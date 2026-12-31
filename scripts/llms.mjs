@@ -90,7 +90,7 @@ This file is for AI agents and assistants. Every page of the website is also ava
 
 - Business: ${site.name}, ${contact.location.value}
 - What we do: electronics, embedded firmware and IoT engineering, websites and web applications, made-to-order LED display boards (single colour and full colour), electronic components, and mentorship for students who build their own projects
-- Research: artificial body parts, a personal AI assistant, new medicine and waste sorting. All four are ideas on paper so far; none is running, sold or given to anyone
+- Research: we explore unsolved problems. We have started with artificial body parts, a personal AI assistant, new medicine and waste sorting; these are concepts, and none is running, sold or given to anyone
 - Phone: ${contact.phone.value}
 - WhatsApp: https://wa.me/${contact.whatsapp.value}
 - Instagram: ${contact.instagram.value}

@@ -32,33 +32,33 @@ import { policies } from '../content/policies.js';
 export const pages = [
   {
     key: 'home', route: '/', file: 'index.html', component: 'Home',
-    title: 'Ananta Ions | Technology, research and services in India',
+    title: 'Ananta Ions | Research, electronics and software',
     description:
-      'A technology, research and services company in India. Bring us the problem with no answer: we measure ' +
-      'it, build it, and hand over everything.',
+      'Bring us the problem with no answer. We research it, design the electronics, write the software, ' +
+      'and hand you the answer.',
     priority: '1.0',
   },
   {
     key: 'explore', route: '/explore/', file: 'explore/index.html', component: 'UniversePage',
     title: 'Everything we do | Ananta Ions',
     description:
-      'Six kinds of work on one map: engineering, websites, LED displays, design, ' +
-      'components and research, and what is in each.',
+      'All our work on one map: engineering, research, websites, LED displays, design and ' +
+      'components, and what is in each.',
     priority: '0.9',
   },
   {
     key: 'about', route: '/about/', file: 'about/index.html', component: 'About',
     title: 'About Ananta Ions | Who we are and what you get from us',
     description:
-      'A technology, research and services company in India. Who we are, what you get from us, ' +
-      'four ways to check us, and what the name Ananta means.',
+      'Hard problems are our work. Who does it, what you get from us, how to check us, ' +
+      'and what the name Ananta means.',
     priority: '0.8',
   },
   {
     key: 'careers', route: '/careers/', file: 'careers/index.html', component: 'Careers',
     title: 'Internships and careers | Ananta Ions',
     description:
-      'We are looking for interns in software and electronics, and for two subject matter experts. ' +
+      'Open now: interns in software and in electronics, and two subject matter experts. ' +
       'Show us something you made or solved.',
     priority: '0.7',
   },
@@ -66,16 +66,16 @@ export const pages = [
     key: 'design-studio', route: '/design-studio/', file: 'design-studio/index.html', component: 'DesignStudio',
     title: 'Ananta Design Studio: products, brands, 3D and print',
     description:
-      'Products, logos, 3D pictures and print. Every picture and drawing on this site ' +
+      'Products, logos, 3D pictures and print. Every picture on this site ' +
       'was made here.',
     priority: '0.8',
   },
   {
     key: 'research', route: '/research/', file: 'research/index.html', component: 'Research',
-    title: 'Ananta Research: body parts, AI, medicine | Ananta Ions',
+    title: 'Ananta Research: the possibilities of the future | Ananta Ions',
     description:
-      'Early research at Ananta Ions: artificial body parts, a personal AI assistant, new medicine ' +
-      'and doorstep waste sorting, each shown at its real stage.',
+      'Unsolved problems of the body, the mind, medicine, language, energy, water and the earth, ' +
+      'and where we have started.',
     priority: '0.8',
   },
   {
@@ -83,7 +83,7 @@ export const pages = [
     title: 'Projects on our bench | Ananta Ions',
     description:
       'A missed-call switch, a GPS school bell, a water guard, a factory monitor, a pump controller and a radio messenger, ' +
-      'each at its real stage. Some run in your browser.',
+      'each with its block diagram and its true stage.',
     priority: '0.9',
   },
   {
@@ -114,16 +114,16 @@ export const pages = [
     key: 'digital', route: '/digital/', file: 'digital/index.html', component: 'Digital',
     title: 'Ananta Digital: websites, web apps and automation | Ananta Ions',
     description:
-      'Eight websites you can open and use before you talk to us. Yours comes with its code, ' +
-      'on a domain in your own name.',
+      'Websites, online shops and web applications, made for a phone first. Open one and use it. ' +
+      'You keep the code and the domain.',
     priority: '0.9',
   },
   {
     key: 'learn', route: '/learn/', file: 'learn/index.html', component: 'Learn',
     title: 'Ananta Learning | Build real projects with a mentor',
     description:
-      'Eleven electronics, IoT and software projects to build yourself, with an engineer to ask ' +
-      'when you are stuck. For college students and curious makers.',
+      'Electronics, IoT and software projects to build yourself, with an engineer beside you. ' +
+      'For college students and curious makers.',
     priority: '0.9',
   },
   {

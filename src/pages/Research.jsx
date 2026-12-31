@@ -1,23 +1,46 @@
 import Layout from '../components/Layout.jsx';
 import Button from '../components/Button.jsx';
 import StageRing from '../components/StageRing.jsx';
-import { Section, SectionHead, PageHero, CtaStrip } from '../components/Ui.jsx';
+import { Section, SectionHead, PageHero, Trace, CtaStrip } from '../components/Ui.jsx';
 import { path } from '../lib/paths.js';
 import Shot from '../components/Shot.jsx';
-import { divisionById } from '../content/divisions.js';
-import { programmes, interests } from '../content/research.js';
+import { method, problems, programmes } from '../content/research.js';
 
+const title = (id) => programmes.find((r) => r.id === id).title;
+
+/* Research (owner, 31 Dec 2026): exploring the possibilities of the future.
+   First the problems that are open for everybody, then where we have started,
+   then how we work. No headline counts anything. */
 export default function Research() {
-  const d = divisionById.research;
   return (
-    <Layout current="/research/">
-      <PageHero img="res" alt={d.alt} title="Four things we do not know yet."
-        lede="Can a hand feel? Can an assistant keep a secret? Can a computer find a medicine, or a bin sort waste? These are the hardest questions we have. All four are still ideas on paper.">
-        <div className="btn-row"><Button href="#programmes" size="lg">See the programmes</Button></div>
+    <Layout current="/research/" over="night">
+      <PageHero big="res" alt="An artificial hand in black metal and gold, with soft green fingertips, holding a marigold" title="Exploring the possibilities of the future."
+        lede="We look for the problems nobody has solved, and for the first step that can be tested.">
+        <div className="btn-row">
+          <Button href="#problems" size="lg">See the unsolved problems</Button>
+          <Button href={path('/start/?service=research')} variant="line" size="lg">Work with us on one</Button>
+        </div>
       </PageHero>
 
+      <Section className="night asks-sec" labelledBy="ask-title" id="problems">
+        <SectionHead id="ask-title" title="Unsolved problems" lede="Nobody in the world has answered these yet. Each one is worth years of work." />
+        <ul className="asks">
+          {problems.map((p) => (
+            <li key={p.id}>
+              <p className="asks__field">{p.field}</p>
+              <h3>{p.ask}</h3>
+              <div>
+                <p>{p.now}</p>
+                <p className="asks__from">{p.from.map(([l, h], i) => <span key={h}>{i ? ', ' : ''}<a href={h} target="_blank" rel="noopener">{l}<span className="visually-hidden"> (opens in a new tab)</span></a></span>)}</p>
+                {p.ours ? <a className="link-more" href={`#${p.ours}`}>Where we have started<span className="visually-hidden">: {title(p.ours)}</span></a> : null}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
       <Section labelledBy="prog-title" id="programmes">
-        <SectionHead id="prog-title" title="The four questions" />
+        <SectionHead id="prog-title" title="Where we have started" />
         <div className="progs">
           {programmes.map((r) => (
             <article key={r.id} id={r.id} className="prog" aria-labelledby={`${r.id}-t`}>
@@ -33,20 +56,14 @@ export default function Research() {
             </article>
           ))}
         </div>
-        <p className="price-note prog__note">All pictures are 3D concept images. None of these programmes is running yet.</p>
       </Section>
 
-      <Section soft labelledBy="next-title" id="next">
-        <div className="demo-grid">
-          <div>
-            <h2 className="h-1" id="next-title">What we want to study next</h2>
-            <p className="lede">These are interests, not running projects. If you work on one of them, we would like to hear from you.</p>
-          </div>
-          <ul className="big-list">{interests.map((i) => <li key={i}>{i}</li>)}</ul>
-        </div>
+      <Section soft labelledBy="how-title" id="how">
+        <SectionHead id="how-title" title="How we work on a problem" />
+        <Trace steps={method} />
       </Section>
 
-      <CtaStrip title="Know something about this?" cta={{ label: 'Talk to us about research', href: '/start/?service=research' }} />
+      <CtaStrip title="Which problem keeps you awake?" cta={{ label: 'Talk to us about research', href: '/start/?service=research' }} />
     </Layout>
   );
 }

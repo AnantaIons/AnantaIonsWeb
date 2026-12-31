@@ -2,16 +2,16 @@ import Layout from '../components/Layout.jsx';
 import Universe from '../components/Universe.jsx';
 import { CtaStrip } from '../components/Ui.jsx';
 import { path } from '../lib/paths.js';
-import { Ink } from '../components/Hand.jsx';
+import { Free } from '../components/Icon.jsx';
 import { divisions } from '../content/divisions.js';
 
 export default function UniversePage() {
   return (
     <Layout current="/explore/">
-      <section className="uni-page" aria-label="Six kinds of work"><Universe heading="h1" /></section>
+      <section className="uni-page" aria-label="What we do"><Universe heading="h1" /></section>
       <section className="section" aria-labelledby="sect-title">
         <div className="container">
-          <h2 className="d-2" id="sect-title">All of it, planet by planet</h2>
+          <h2 className="d-2" id="sect-title">All our work</h2>
           <div className="worlds">
             {divisions.map((d) => (
               <article key={d.id} className="world" data-tone={d.tone} aria-labelledby={`w-${d.id}`}>
@@ -23,16 +23,16 @@ export default function UniversePage() {
               </article>
             ))}
             <article className="world" aria-labelledby="w-next">
-              <Ink name="next" />
+              <Free />
               <div>
                 <h3 className="h-1" id="w-next"><a href={path('/start/?service=new')}>What comes next?</a></h3>
-                <p className="lede">These six are where we work today. When somebody brings us a problem that needs a seventh, we will learn it and add a planet.</p>
+                <p className="lede">Bring a problem that fits none of these. It can become the next one.</p>
               </div>
             </article>
           </div>
         </div>
       </section>
-      <CtaStrip title="Bring us a seventh." />
+      <CtaStrip title="Bring us something new." />
     </Layout>
   );
 }

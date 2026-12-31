@@ -13,11 +13,13 @@ export const site = {
   /* The one line: the headline on Home, in llms.txt, in the structured data
      and on the picture people see when they share a link. */
   proposition: 'Bring us the problem with no answer.',
-  /* What kind of company this is, in the owner's own terms (31 Dec 2026). */
-  kind: 'A technology, research and services company',
+  /* The line under it. It says what we do with that problem. Never "a company
+     in India": the owner finds that generic (31 Dec 2026). */
+  line: 'We research it, design the electronics, write the software, and hand you the answer.',
+  kind: 'Research, electronics and software',
   description:
-    'Ananta Ions is a technology, research and services company in India. We design electronics, write the ' +
-    'software that runs them, and build websites and LED displays. What we make has to work when nobody is watching.',
+    'Ananta Ions takes on problems that have no ready answer. We do the research, design the electronics and write ' +
+    'the software, and hand over the code, the drawings and a note on what it cannot do.',
 };
 
 /* Contact details, all supplied by Ananta Ions. */

@@ -7,8 +7,6 @@ import { websiteIncludes } from '../content/capabilities.js';
 import { divisionById } from '../content/divisions.js';
 import { owner } from '../content/owner.js';
 import { stageOf } from '../content/projects.js';
-import { stories } from '../content/notebook.js';
-import { Story } from '../components/Hand.jsx';
 
 const DEMOS = [
   { id: 'commerce', brand: 'Kesar & Clay', kind: 'Online shop', note: 'Filters, a working bag and pictures that do the selling.' },
@@ -34,7 +32,7 @@ const TEMPLATES = [
   },
   {
     id: 'saree', title: 'Saree shop', stage: 'On trial', img: '/work/web-saree.webp', alt: 'An online saree shop on a laptop and a phone, with a Banarasi saree on its own page',
-    lede: 'A saree shop we built, now on trial. The owner can add sarees, set prices and upload photos without calling us.', note: 'Shown with sample sarees and prices.',
+    lede: 'A saree shop we built, now on trial. The owner can add sarees, set prices and upload photos without calling us.',
     facts: [
       ['Every fold, up close', 'Front, back and pallu of each saree, with a full-size view.'],
       ['Find it fast', 'Search by name or colour, filter by collection, sort by price.'],
@@ -43,7 +41,7 @@ const TEMPLATES = [
   },
   {
     id: 'property', title: 'Property website', stage: 'Being built', img: '/work/web-property.webp', alt: 'A property website on a laptop and a phone, with a search by city, type and budget',
-    lede: 'For agents and builders who sell, rent and list property.', note: 'Shown with sample listings.',
+    lede: 'For agents and builders who sell, rent and list property.',
     facts: [
       ['Search first', 'City, type and budget on the first screen, for buying or renting.'],
       ['For sellers too', 'Owners can send in the property they want to sell.'],
@@ -63,7 +61,6 @@ const Template = ({ t, flip }) => (
       <dl className="work__facts">
         {t.facts.map(([k, b]) => <div key={k}><dt>{k}</dt><dd>{b}</dd></div>)}
       </dl>
-      {t.note ? <p className="work__note">{t.note}</p> : null}
       <div className="btn-row">
         {t.href ? <Button href={t.href} variant="line">Open it</Button> : null}
         <Button href={path(`/start/?service=website`)} variant="line">Start from this one</Button>
@@ -103,9 +100,9 @@ const STEPS = [
 export default function Digital() {
   const d = divisionById.digital;
   return (
-    <Layout current="/digital/">
-      <PageHero img="dig" alt={d.alt} title="Eight websites you can open right now."
-        lede="Ours, our free learning site, and six demos for made-up businesses. Use them the way your customers would, then tell us which is closest to yours.">
+    <Layout current="/digital/" over="night">
+      <PageHero big="dig" alt="Five phones standing in a dark blue room, each showing one of our sample websites" title="Your business, open on every phone."
+        lede="We design and build websites, online shops and web applications. Fast on slow data, easy to change, and yours to keep.">
         <div className="btn-row">
           <Button href={path('/start/?service=website')} size="lg">Get a quote</Button>
           <Button href="#work" variant="line" size="lg">See our work</Button>
@@ -119,20 +116,16 @@ export default function Digital() {
       </Section>
 
       <Section soft labelledBy="work-title" id="work">
-        <SectionHead id="work-title" title="Three we are working on"
+        <SectionHead id="work-title" title="Our website work"
           lede="Yours gets your own name, colours and words." />
         <div className="tpls">{TEMPLATES.map((t, i) => <Template key={t.id} t={t} flip={i % 2 === 1} />)}</div>
       </Section>
 
       <Section labelledBy="exp-title" id="experience" className="section--showcase">
-        <SectionHead id="exp-title" title="Six to walk around in"
-          lede="The businesses are made up. The websites are real: open one, fill its bag, book its table, try to break it." />
+        <SectionHead id="exp-title" title="Open one and use it"
+          lede="Sample websites for a shop, a restaurant, a clinic and more. Fill the bag, book a table, pick an appointment." />
         <Showcase />
       </Section>
-
-      <section className="section notebook" id="notebook" aria-label="From the notebook">
-        <div className="container notebook__one"><Story s={stories.frames} level={2} /></div>
-      </section>
 
       <Section soft labelledBy="inc-title" id="get">
         <SectionHead id="inc-title" title="What comes with every website" />
