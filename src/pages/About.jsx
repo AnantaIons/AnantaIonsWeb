@@ -3,6 +3,7 @@ import Button from '../components/Button.jsx';
 import Mark from '../components/Mark.jsx';
 import Shot, { Drawn } from '../components/Shot.jsx';
 import Team from '../components/Team.jsx';
+import { Ink } from '../components/Hand.jsx';
 import { Section, PageHero } from '../components/Ui.jsx';
 import { path } from '../lib/paths.js';
 import { divisions } from '../content/divisions.js';
@@ -12,14 +13,21 @@ const IDEAS = [
   ['Mission', 'We build LED boards and small machines that keep working without anyone looking after them.'],
 ];
 
-/* What we stand by. Opinions, not values: each one has cost or will cost us
-   something. */
-const BELIEFS = [
-  ['We say when something is not finished.', 'Every project here shows its real stage. A drawing is called a drawing, and none of our research works yet.'],
-  ['We would rather lose the job.', 'We do not put a missed-call switch on a gate, because a caller’s number can be faked. We will tell you that before you pay, not after.'],
-  ['The price is on the page.', 'You can work out what any LED board costs without calling us. A program checks every price each time we publish.'],
-  ['No made-up customers.', 'There are no reviews on this site yet. When there are, they will be real.'],
+/* What everybody gets, whichever of our companies does the work, and four ways
+   to check us. What we believe is on the home page. */
+const GET = [
+  'The price, in writing, before we start.',
+  'The design, before we build it.',
+  'The code, the files and the passwords when we finish. Your domain is in your name, not ours.',
+  'An honest no, if it is something we cannot do well.',
 ];
+const CHECK = [
+  ['Open a website we built.', '50 lessons in English and Hindi, and a quantum computer you can play with.', 'Kota Quantum Valley', 'https://kotaquantumvalley.in'],
+  ['Work out the price of any board.', 'Pick a size and a colour. The price is right there, no call needed.', 'Design a board', '/displays/#studio'],
+  ['Send an SMS to a board.', 'It runs in your browser by the same rules as the one we built.', 'Try the notice board', '/displays/#gsm-sms-notice-board'],
+  ['Read our code.', 'This whole website is public, with its notes and tests.', 'On GitHub', 'https://github.com/AnantaIons/AnantaIonsWeb'],
+];
+const out = (h) => /^https/.test(h);
 
 export default function About() {
   return (
@@ -34,12 +42,22 @@ export default function About() {
         {IDEAS.map(([t, b]) => <div key={t} className="idea"><h3 className="h-3">{t}</h3><p className="d-3">{b}</p></div>)}
       </Section>
 
-      <Section labelledBy="bel-title">
-        <div className="why__grid">
-          <h2 className="d-2" id="bel-title">What we stand by</h2>
-          <dl>{BELIEFS.map(([t, b]) => <div key={t}><dt>{t}</dt><dd>{b}</dd></div>)}</dl>
+      <section className="section deal" data-tone="neem" aria-labelledby="deal-title">
+        <div className="container deal__grid">
+          <div className="deal__get">
+            <h2 className="d-2" id="deal-title">What you get from us</h2>
+            <ul>{GET.map((t) => <li key={t}><Ink name="tick" />{t}</li>)}</ul>
+          </div>
+          <div className="deal__check">
+            <h3 className="d-3">Do not take our word for it.</h3>
+            <ul>
+              {CHECK.map(([t, b, l, h]) => (
+                <li key={t}><strong>{t}</strong> {b} <a className="link-more" href={out(h) ? h : path(h)} {...(out(h) ? { target: '_blank', rel: 'noopener' } : {})}>{l}{out(h) ? <span className="visually-hidden"> (opens in a new tab)</span> : null}</a></li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </Section>
+      </section>
 
       <Section soft labelledBy="name-title" id="name">
         <div className="namesake">

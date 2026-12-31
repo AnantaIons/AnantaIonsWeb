@@ -2,7 +2,7 @@ import { stageOf } from '../content/projects.js';
 import StageRing from './StageRing.jsx';
 import { path } from '../lib/paths.js';
 
-/* One line of the Labs list on the home page. */
+/* One line of the list of projects on Engineering. */
 export default function ProjectRow({ p }) {
   return (
     <li className="prow">

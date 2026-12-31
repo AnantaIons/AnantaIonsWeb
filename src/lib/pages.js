@@ -31,8 +31,8 @@ export const pages = [
     key: 'home', route: '/', file: 'index.html', component: 'Home',
     title: 'Ananta Ions | LED boards, firmware and websites, made in India',
     description:
-      'We build LED signboards for shops and schools, write firmware for small machines and make websites. ' +
-      'Prices on the page, projects at their real stage.',
+      'We make things that have to work when nobody is watching: LED signboards, firmware for small ' +
+      'machines, and websites. Who we are and what we stand by.',
     priority: '1.0',
   },
   {
@@ -45,10 +45,10 @@ export const pages = [
   },
   {
     key: 'about', route: '/about/', file: 'about/index.html', component: 'About',
-    title: 'About Ananta Ions | What we do and what we stand by',
+    title: 'About Ananta Ions | Who we are and what you get from us',
     description:
-      'An electronics and software company in India. What we make, what we refuse to do, ' +
-      'and what the name Ananta means.',
+      'An electronics and software company in India. Who we are, what you get from us, ' +
+      'four ways to check us, and what the name Ananta means.',
     priority: '0.8',
   },
   {

@@ -23,7 +23,7 @@ export default function DesignStudio() {
   const d = divisionById.design;
   return (
     <Layout current="/design-studio/">
-      <PageHero name={d.name} img="des" alt={d.alt} title="Everything you see here was made here."
+      <PageHero img="des" alt={d.alt} title="Everything you see here was made here."
         lede="The ring, the 3D pictures, even the drawings in our notebook. We can do the same for your product, your shop or your brand.">
         <div className="btn-row">
           <Button href={path('/start/?service=design')} size="lg">Start a design project</Button>
@@ -31,7 +31,7 @@ export default function DesignStudio() {
         </div>
       </PageHero>
 
-      <Section labelledBy="svc-title">
+      <Section labelledBy="svc-title" id="what">
         <SectionHead id="svc-title" title="What the studio does" />
         <Services items={d.sectors} />
         <p className="elsewhere">Need a website, an app or its screens? <a href={path('/digital/')}>Ananta Digital</a> does that.</p>
@@ -55,7 +55,7 @@ export default function DesignStudio() {
         </div>
       </Section>
 
-      <Section soft labelledBy="steps-title">
+      <Section soft labelledBy="steps-title" id="how">
         <SectionHead id="steps-title" title="How a design comes together" />
         <Trace steps={STEPS} />
       </Section>

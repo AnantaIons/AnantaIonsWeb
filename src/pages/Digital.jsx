@@ -104,7 +104,7 @@ export default function Digital() {
   const d = divisionById.digital;
   return (
     <Layout current="/digital/">
-      <PageHero name={d.name} img="dig" alt={d.alt} title="Eight websites you can open right now."
+      <PageHero img="dig" alt={d.alt} title="Eight websites you can open right now."
         lede="Ours, our free learning site, and six demos for made-up businesses. Use them the way your customers would, then tell us which is closest to yours.">
         <div className="btn-row">
           <Button href={path('/start/?service=website')} size="lg">Get a quote</Button>
@@ -112,7 +112,7 @@ export default function Digital() {
         </div>
       </PageHero>
 
-      <Section labelledBy="svc-title">
+      <Section labelledBy="svc-title" id="what">
         <SectionHead id="svc-title" title="What we make" />
         <Services items={d.sectors} />
         <p className="elsewhere">Need a logo, a product body or 3D pictures? <a href={path('/design-studio/')}>Ananta Design Studio</a> does that.</p>
@@ -134,12 +134,12 @@ export default function Digital() {
         <div className="container notebook__one"><Story s={stories.frames} level={2} /></div>
       </section>
 
-      <Section soft labelledBy="inc-title">
+      <Section soft labelledBy="inc-title" id="get">
         <SectionHead id="inc-title" title="What comes with every website" />
         <ul className="checks checks--cols">{websiteIncludes.map((w) => <li key={w}>{w}</li>)}</ul>
       </Section>
 
-      <Section labelledBy="steps-title">
+      <Section labelledBy="steps-title" id="how">
         <SectionHead id="steps-title" title="How it goes" />
         <Trace steps={STEPS} />
       </Section>

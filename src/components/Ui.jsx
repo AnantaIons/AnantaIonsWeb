@@ -1,7 +1,6 @@
 import Button from './Button.jsx';
 import Shot, { Drawn } from './Shot.jsx';
 import { path } from '../lib/paths.js';
-import { divisions } from '../content/divisions.js';
 
 /* Small layout pieces shared by every page. */
 
@@ -32,22 +31,23 @@ export function SectionHead({ title, id, lede, children, row }) {
 /* Page opening. With `img` it is a full-width picture of that division's
    object on the 3D board; with `src` it is any other wide picture; without
    either, a quiet type-only opening. */
-const PLANET = { ...Object.fromEntries(divisions.map((d) => [d.name, d.id])), 'Ananta Learning': 'next' };
+/* `name` is only for a page that belongs to no company: the header already
+   shows a company's name. `note` is one of the three pencil notes. */
 
-export function PageHero({ name, title, lede, img, work, alt = '', children }) {
-  const planet = PLANET[name];
+export function PageHero({ name, title, lede, img, work, alt = '', note, children }) {
   return (
     <section className={`phero${img || work ? ' phero--img' : ''}${work ? ' phero--wide' : ''}${img === 'learn' ? ' night' : ''}`} aria-labelledby="page-title">
       {img === 'learn' ? <img className="phero__img" src={path('/world/s_learn.webp')} alt={alt} width="1400" height="1050" fetchpriority="high" /> : null}
       {img && img !== 'learn' ? <Shot name={`s_${img}`} className="phero__img" alt={alt} first /> : null}
       {work ? <Shot dir="/work" name={work} small sizes="(max-width: 899px) 190vw, 100vw" w={2000} h={1000} className="phero__img" alt={alt} first /> : null}
       <div className="container phero__copy">
-        {name ? <p className="phero__name">{planet ? <img src={path(`/world/p_${planet}.webp`)} alt="" width="72" height="72" /> : null}{name}</p> : null}
+        {name ? <p className="phero__name">{name}</p> : null}
         <h1 className="d-1 d-1--page" id="page-title">{title}</h1>
         {lede ? <p className="lede">{lede}</p> : null}
         {children}
       </div>
       {img || work ? <Drawn /> : null}
+      {note}
     </section>
   );
 }

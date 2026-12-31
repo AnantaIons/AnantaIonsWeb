@@ -11,7 +11,7 @@ export default function Research() {
   const d = divisionById.research;
   return (
     <Layout current="/research/">
-      <PageHero name={d.name} img="res" alt={d.alt} title="Four things we do not know yet."
+      <PageHero img="res" alt={d.alt} title="Four things we do not know yet."
         lede="Can a hand feel? Can an assistant keep a secret? Can a computer find a medicine, or a bin sort waste? Nothing here works yet.">
         <div className="btn-row"><Button href="#programmes" size="lg">See the programmes</Button></div>
       </PageHero>
@@ -36,7 +36,7 @@ export default function Research() {
         <p className="price-note prog__note">All pictures are 3D concept images. None of these programmes is running yet.</p>
       </Section>
 
-      <Section soft labelledBy="next-title">
+      <Section soft labelledBy="next-title" id="next">
         <div className="demo-grid">
           <div>
             <h2 className="h-1" id="next-title">What we want to study next</h2>

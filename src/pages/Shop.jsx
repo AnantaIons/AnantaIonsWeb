@@ -32,7 +32,7 @@ export default function Shop() {
 
   return (
     <Layout current="/shop/">
-      <PageHero name={divisionById.components.name} img="com" alt={divisionById.components.alt}
+      <PageHero img="com" alt={divisionById.components.alt}
         title="The parts we build with."
         lede="Boards, chips and modules. Make a list, send it on WhatsApp, and we reply with today’s price.">
         <div className="btn-row">

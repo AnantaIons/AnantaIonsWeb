@@ -46,7 +46,7 @@ const STARS = Array.from({ length: 190 }, (_, i) => {
   return [h(12.9898) * 2 - 1, h(78.233) * 2 - 1, 0.35 + h(37.719) ** 3 * 1.5, h(93.989) * 6.28, h(11.13)];
 });
 
-export default function Universe({ items = divisions, heading: H = 'h2', title: say = 'Six kinds of work', next: more = items === divisions }) {
+export default function Universe({ items = divisions, heading: H = 'h2', title: say = 'Six kinds of work', hint = 'Tap a planet.', next: more = items === divisions }) {
   const big = items.length < 5 ? 1.55 : 1;
   const [sel, setSel] = useState(null);
   const [sector, setSector] = useState(0);
@@ -230,7 +230,7 @@ export default function Universe({ items = divisions, heading: H = 'h2', title: 
       <canvas className="uni__layer" ref={glc} aria-hidden="true" />
       <div className="uni__head" aria-hidden={d ? 'true' : undefined}>
         <H className="d-2">{say}</H>
-        <p>Tap a planet.</p>
+        <p>{hint}</p>
       </div>
       <ul className="uni__map">
         {items.map((v, i) => (

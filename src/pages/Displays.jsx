@@ -17,7 +17,7 @@ import { displayProjects } from '../content/projects.js';
 import { products, kits } from '../content/catalogue.js';
 import { PRICE_NOTE, boardPrice, inr } from '../content/pricing.js';
 import { stories } from '../content/notebook.js';
-import { Story } from '../components/Hand.jsx';
+import { Note, Story } from '../components/Hand.jsx';
 
 const FROM = inr(boardPrice([3, 1]).price);
 
@@ -26,7 +26,6 @@ const FROM = inr(boardPrice([3, 1]).price);
    demos, how to order with questions, parts, and the design studio last. */
 const PARTS = products.filter((p) => p.cat === 'led');
 const KITS = kits.filter((k) => k.display);
-const JUMP = [['Why digital', '#why'], ['See it at work', '#uses'], ['Boards and prices', '#boards'], ['Solutions', '#solutions'], ['What you get', '#inside'], ['Try a demo', '#projects'], ['How to order', '#order'], ['Parts and kits', '#parts'], ['Design your board', '#studio']];
 
 const ORDER_STEPS = [
   ['Tell us', 'Where the board goes and what it should show.'],
@@ -54,15 +53,14 @@ export default function Displays() {
   useUnfold();
   return (
     <Layout current="/displays/">
-      <PageHero name={d.name} img="dis" alt={d.alt} title={`LED boards from ${FROM}.`}
-        lede="Plus GST, for a 3 × 0.5 ft board, complete and ready to hang. You type the words on your phone and a minute later the street can read them.">
+      <PageHero img="dis" alt={d.alt} title={`LED boards from ${FROM}.`}
+        lede="Plus GST, for a 3 × 0.5 ft board, complete and ready to hang. You type the words on your phone and a minute later the street can read them."
+        note={<Note arrow="left" className="phero__note">324 LEDs in this one. <br />yes, we counted.</Note>}>
         <div className="btn-row">
           <Button href={waLink('Hello Ananta Ions, I want an LED board. Where it will go: ')} size="lg">Ask for a price on WhatsApp</Button>
           <Button href="#uses" variant="line" size="lg">See a board at work</Button>
         </div>
       </PageHero>
-
-      <nav className="jump" aria-label="In Displays"><div className="container">{JUMP.map(([t, h]) => <a key={t} href={h}>{t}</a>)}</div></nav>
 
       <div className="tight">
         <Section soft labelledBy="why-title" id="why">

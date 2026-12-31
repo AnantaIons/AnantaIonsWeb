@@ -22,7 +22,7 @@ export default function Learn() {
   const shown = library.filter((p) => level < 0 || p.level === level);
   return (
     <Layout current="/learn/">
-      <PageHero name="Ananta Learning" img="learn" alt="An ESP32 board wired to an LED panel that spells LEARN, beside a copper screwdriver"
+      <PageHero img="learn" alt="An ESP32 board wired to an LED panel that spells LEARN, beside a copper screwdriver"
         title="Eleven projects to build, and someone to ask."
         lede="From a Wi-Fi switch you can finish in a weekend to a pump controller we are still working out ourselves.">
         <div className="btn-row">
@@ -77,7 +77,7 @@ export default function Learn() {
         </ul>
       </Section>
 
-      <Section labelledBy="steps-title">
+      <Section labelledBy="steps-title" id="how">
         <SectionHead id="steps-title" title="How we work through a project" />
         <Trace steps={steps} />
         <p className="learn__safe">Learn on low voltage first. Anything connected to mains power needs an experienced person beside you.</p>

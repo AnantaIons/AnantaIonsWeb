@@ -7,7 +7,7 @@
    ========================================================================= */
 .only-light, [data-theme='light'] .only-dark { display: none !important; } [data-theme='light'] .only-light { display: block !important; }
 :root { --paper: url('../ink/paper-d.png'); } :root[data-theme='light'] { --paper: url('../ink/paper-l.png'); }
-body, .section, .section--soft, .hero, .make, .last, .site-footer, .phero { background-image: var(--paper); background-size: 300px; }
+body, .section, .section--soft, .hero, .last, .site-footer, .phero { background-image: var(--paper); background-size: 300px; }
 @media (min-width: 900px) { [data-theme='light'] .hero::before { background: linear-gradient(to top, rgb(var(--kc) / .9) 0, transparent 26%), linear-gradient(to right, rgb(var(--kc) / .96) 14%, rgb(var(--kc) / .72) 32%, transparent 54%); } }
 
 /* A pencil box of Indian pigments. Gold is the main one. Every division and every
@@ -23,7 +23,7 @@ body, .section, .section--soft, .hero, .make, .last, .site-footer, .phero { back
 [data-tone] :is(.svc-list > div, .why__grid dl > div, .index-list a)::before, [data-tone] .anat-list li:not(:first-child)::after { background: var(--pen); opacity: .62; }
 .why__grid dl > div:nth-child(4n+2) { --pen: var(--neel); } .why__grid dl > div:nth-child(4n+3) { --pen: var(--sindoor); } .why__grid dl > div:nth-child(4n) { --pen: var(--neem); }
 [data-tone] .trace li::before, [data-tone] .trace li h3::before { background: var(--pen); } [data-tone] .trace li:last-child::before { background: linear-gradient(90deg, var(--pen), transparent); } [data-tone] .trace li::after { border-color: var(--pen); }
-.make__copy .d-3::after, .uni__node[data-tone] span::after, .world[data-tone] h3::after { content: ''; display: block; width: min(5em, 78%); height: 9px; margin-top: 7px; background: var(--pen); -webkit-mask: url('../ink/under1.svg') 0 0 / 100% 100% no-repeat; mask: url('../ink/under1.svg') 0 0 / 100% 100% no-repeat; }
+.uni__node[data-tone] span::after, .world[data-tone] h3::after { content: ''; display: block; width: min(5em, 78%); height: 9px; margin-top: 7px; background: var(--pen); -webkit-mask: url('../ink/under1.svg') 0 0 / 100% 100% no-repeat; mask: url('../ink/under1.svg') 0 0 / 100% 100% no-repeat; }
 .uni__node[data-tone] span::after { width: 100%; height: 7px; margin-top: 2px; }
 .about-ideas .idea:nth-child(2) h3 { color: var(--neel); } .about-ideas .idea:nth-child(3) h3 { color: var(--neem); }
 .site-footer__map > div:nth-child(1) { --gold: var(--sindoor); } .site-footer__map > div:nth-child(2) { --gold: var(--neel); } .site-footer__map > div:nth-child(5) { --gold: var(--neem); }
@@ -57,26 +57,19 @@ body, .section, .section--soft, .hero, .make, .last, .site-footer, .phero { back
 @media (max-width: 899px) { .hero { min-height: min(100svh, 860px); } .hero::before { background: linear-gradient(to top, var(--k) 26%, rgb(var(--kc) / .78) 48%, transparent 70%); } .slogan ins { min-height: 3.06em; margin-left: .1em; } .hero .lede { margin: 16px 0 22px; } }
 .sky { position: relative; } .uni__sketch { width: 110px; max-width: none; margin: 0 auto; } .is-on .uni__sketch { position: absolute; width: calc(var(--pr, 30px) * 2.1); left: calc(var(--pr, 30px) * -1.05); top: calc(var(--pr, 30px) * -1.05); }
 
-/* --- What we make: nothing lines up, everything overlaps a little --- */
-.make { padding: var(--section) 0 clamp(48px, 6vw, 96px); overflow: hidden; }
-.make a { color: inherit; text-decoration: none; } .make__grid > a { position: relative; display: block; } .make__grid img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.make__copy { display: grid; gap: 8px; margin-top: 18px; max-width: 40ch; color: var(--ink-1); } .make__copy .d-3 { color: var(--ink); } .make a:hover .d-3 { color: var(--gold); }
-.make__else { color: var(--ink-2); } .make__else { margin-top: clamp(36px, 5vw, 80px); }
+/* --- Home: the brand, said in few words --- */
+.belief, .origin { background-image: var(--paper); background-size: 300px; overflow: hidden; } .belief { padding: clamp(84px, 11vw, 190px) 0 clamp(60px, 7vw, 120px); } .origin { background-color: var(--tint); padding: clamp(56px, 6vw, 110px) 0 clamp(64px, 8vw, 140px); }
+.belief__say, .origin__vision { font: 400 clamp(47px, 8.2vw, 148px)/.97 var(--font-d); letter-spacing: -.03em; color: var(--ink); } .belief .lede, .origin .lede { margin-top: 22px; font-size: clamp(20px, 1.8vw, 29px); line-height: 1.4; color: var(--ink-1); }
+.belief figure { margin: 44px 0 0; } .belief figcaption { margin-top: 12px; max-width: 46ch; color: var(--ink-2); font-size: 16px; }
+.stand__title { font: 500 21px/1.3 var(--font-d); color: var(--pen); margin-bottom: clamp(30px, 4vw, 64px); } .stand ul { display: grid; gap: clamp(54px, 7vw, 120px) 24px; } .stand li p { margin-top: 16px; max-width: 42ch; font-size: clamp(17px, 1.3vw, 20px); color: var(--ink-2); } .stand .ink { width: min(100%, 460px); margin-top: 26px; }
+.origin__word { font: 700 clamp(118px, 25vw, 430px)/1.24 'Noto Deva', sans-serif; color: var(--copper-hi); white-space: nowrap; margin-left: -.03em; } .origin__vision { margin: clamp(56px, 8vw, 130px) 0 34px; font-size: clamp(40px, 6.3vw, 108px); max-width: 13ch; }
 @media (min-width: 900px) {
-  .make__head { display: flex; justify-content: flex-end; } .make__head h2 { width: 41%; }
-  .make__grid { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); margin-top: -46px; }
-  .tile-a { grid-area: 1 / 1 / 2 / 15; height: 47vw; max-height: 780px; } .tile-a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(var(--kc) / .95) 3%, rgb(var(--kc) / .6) 26%, transparent 52%); } .tile-a .make__copy { position: absolute; z-index: 1; left: var(--gutter); bottom: 34px; }
-  .tile-b { grid-area: 1 / 14 / 3 / 24; z-index: 2; margin-top: 22vw; } .tile-b img { height: auto; rotate: .8deg; }
-  .tile-c { grid-area: 2 / 2 / 4 / 11; margin-top: 7vw; } .tile-c .ink { width: 92%; }
-  .tile-d { grid-area: 3 / 12 / 4 / 17; margin-top: 3vw; } .tile-d .ink { width: 82%; margin-left: -6%; }
-  .tile-e { grid-area: 3 / 18 / 4 / 25; margin-top: 6.5vw; } .tile-e img { height: 27vw; max-height: 430px; }
-  .make__n1 { grid-area: 1 / 16 / 2 / 23; margin: 9vw 0 0; rotate: 2deg; } .make__n1 .ink { width: 120px; margin: 0 0 2px -34px; }
+  .belief .container, .stand ul, .origin .container { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+  .belief__say { grid-column: 1 / 11; max-width: 9.4ch; } .belief .lede { grid-column: 2 / 6; } .belief figure { grid-column: 7 / 13; margin-top: -13vw; }
+  .stand li:nth-child(1) { grid-column: 1 / 8; } .stand li:nth-child(2) { grid-column: 6 / 13; } .stand li:nth-child(3) { grid-column: 2 / 8; margin-top: -9vw; } .stand li:nth-child(4) { grid-column: 7 / 13; }
+  .origin__word { grid-column: 1 / 13; } .origin__say { grid-column: 7 / 13; margin-top: -3vw; } .origin__vision { grid-column: 2 / 13; } .origin .container > :last-child { grid-column: 2 / 13; }
 }
-@media (max-width: 899px) {
-  .make__grid { display: flex; flex-direction: column; gap: 44px; margin-top: 26px; } .make__grid > * { margin-inline: var(--gutter); } .make__copy { margin-top: 14px; }
-  .tile-a { margin-inline: 0 34px; } .tile-a img { aspect-ratio: 1 / 1; } .tile-a .make__copy { margin-left: var(--gutter); } .tile-b { margin-left: 52px; } .tile-c { margin-right: 44px; } .tile-d { display: grid; grid-template-columns: 38% 1fr; gap: 18px; align-items: center; } .tile-e { margin-inline: 64px 0; } .tile-e img { aspect-ratio: 5 / 4; }
-  .make__n1 { align-self: flex-end; margin: -26px 26px -18px 0 !important; rotate: -3deg; } .make__n1 .ink { display: none; }
-}
+@media (max-width: 899px) { .stand li:nth-child(2n) { margin-left: 28px; } .belief__say { max-width: 8ch; } }
 
 /* --- From the notebook --- */
 .story .d-3 { margin: 20px 0 10px; max-width: 18ch; } .story > p { color: var(--ink-2); max-width: 46ch; } .story .story__from { margin-top: 14px; font: 400 20px/1.2 var(--font-h); color: var(--pen); }
@@ -131,3 +124,15 @@ body, .section, .section--soft, .hero, .make, .last, .site-footer, .phero { back
 .hero > .drawn, .phero > .drawn, .join > .drawn { right: max(var(--gutter), 100px); bottom: 24px; } .day__pic > .drawn, .scene > .drawn { right: auto; left: 12px; } .cycle__what .drawn { position: static; margin-left: 8px; background: none; color: var(--ink-2); }
 .sol__pic, .anat-box { position: relative; display: block; }
 @media (max-width: 899px) { .hero > .drawn, .phero > .drawn, .join > .drawn { top: calc(var(--header-h) + 8px); right: 12px; bottom: auto; } }
+/* One of the three pencil notes: beside the panel on the Displays opening. */
+.phero__note { position: absolute; z-index: 2; right: clamp(24px, 13vw, 240px); bottom: clamp(56px, 11vh, 120px); rotate: -2.5deg; text-shadow: 0 0 9px var(--k), 0 0 4px var(--k), 0 0 2px var(--k); } .phero__note .ink { width: 92px; margin: 0 0 2px -52px; transform: rotate(28deg); } [data-theme='light'] .phero__note > span { display: block; background: rgb(var(--kc) / .74); box-shadow: 0 0 12px 9px rgb(var(--kc) / .74); } @media (max-width: 899px) { .phero__note { display: none; } }
+
+/* --- One brand, several companies: a second row in the header, and the
+   company's pigment for everything one can press on its pages. Header and
+   footer stay gold: they belong to Ananta Ions. --- */
+.co { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 40px); height: 48px; padding: 0 var(--gutter); overflow-x: auto; scrollbar-width: none; } .co::-webkit-scrollbar { display: none; } .co ul { display: flex; gap: clamp(16px, 2vw, 32px); } .masthead.is-open .co { display: none; }
+.co a { flex: none; display: inline-flex; align-items: center; min-height: 46px; font-size: 15px; color: var(--ink-1); text-decoration: none; white-space: nowrap; } .co a:hover, .co li a[aria-current] { color: var(--pen); }
+.co .co__name { gap: 10px; font: 500 20px/1 var(--font-d); color: var(--pen); } .co__name img { width: 34px; height: 34px; }
+main[data-co] { --gold: var(--pen); --gold-text: var(--pen); --gold-hover: var(--ink); --fill: var(--pen); --fill-hover: color-mix(in srgb, var(--pen) 82%, var(--ink)); --on-fill: rgb(var(--kc)); --btn-primary-bg: var(--pen); --btn-primary-fg: rgb(var(--kc)); --aurum-hover: var(--fill-hover); }
+main[data-co] .night { --pen: var(--neem); --gold: var(--neem); --fill: var(--neem); --fill-hover: #A9DDBE; --on-fill: #14110A; }
+.masthead:has(.co)::before { background: linear-gradient(to bottom, rgb(var(--kc) / .95), rgb(var(--kc) / .88) 62%, transparent); } :root[data-theme='light']:has(.phero.night) .masthead::after { opacity: 1; }

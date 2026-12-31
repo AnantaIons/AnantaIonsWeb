@@ -8,13 +8,13 @@ import { divisionById } from '../content/divisions.js';
 import { labProjects } from '../content/projects.js';
 import { APPROACH } from '../content/approach.js';
 import { stories } from '../content/notebook.js';
-import { Story } from '../components/Hand.jsx';
+import { Note, Story } from '../components/Hand.jsx';
 
 export default function Engineering() {
   const d = divisionById.engineering;
   return (
     <Layout current="/engineering/">
-      <PageHero name={d.name} img="eng" alt={d.alt} title="We write firmware and design circuits."
+      <PageHero img="eng" alt={d.alt} title="We write firmware and design circuits."
         lede="Mostly for things that stand alone somewhere: a pump in a field, a board on a wall, a sensor on a factory floor.">
         <div className="btn-row">
           <Button href={path('/start/?service=engineering')} size="lg">Discuss your product</Button>
@@ -22,7 +22,7 @@ export default function Engineering() {
         </div>
       </PageHero>
 
-      <Section labelledBy="svc-title">
+      <Section labelledBy="svc-title" id="what">
         <SectionHead id="svc-title" title="What we can take on" />
         <Services items={d.sectors} />
       </Section>
@@ -40,13 +40,14 @@ export default function Engineering() {
         </div>
       </section>
 
-      <Section labelledBy="work-title" id="work">
-        <SectionHead id="work-title" title="On our own bench" />
+      <Section labelledBy="work-title" id="work" className="bench">
+        <h2 className="d-2" id="work-title">On our bench now</h2>
+        <Note className="bench__note">the ring shows how far each one <em>really</em> is</Note>
         <ul className="prows">{labProjects.map((p) => <ProjectRow key={p.id} p={p} />)}</ul>
         <p className="notebook__more"><a className="link-more" href={path('/projects/')}>All projects, with their block diagrams</a></p>
       </Section>
 
-      <Section soft labelledBy="steps-title">
+      <Section soft labelledBy="steps-title" id="how">
         <SectionHead id="steps-title" title="How it goes" />
         <Trace steps={APPROACH} />
       </Section>

@@ -4,13 +4,16 @@
    deg     where the division sits around the ring on the 3D board
    planet  which surface the planet has (see components/planets.js)
    sectors the kinds of work it does; each is a sector on the planet
-   tone    its pigment: turmeric, indigo, vermilion, rose, copper or neem green */
+   tone    its pigment: turmeric, indigo, vermilion, rose, copper or neem green
+   links   its own menu, shown under the header on every page that belongs to it
+   also    other pages that belong to it */
 const R = 3.05;
 const at = (deg) => [R * Math.cos((deg * Math.PI) / 180), R * Math.sin((deg * Math.PI) / 180)];
 
 const list = [
   {
     id: 'engineering', img: 'eng', route: '/engineering/', tone: 'haldi', deg: 90, planet: 0,
+    also: ['/projects/'], links: [['What we do', '/engineering/#what'], ['Projects', '/projects/'], ['Inside a controller', '/engineering/#board'], ['Notebook', '/engineering/#notebook'], ['How it goes', '/engineering/#how']],
     name: 'Ananta Engineering', short: 'Engineering',
     line: 'Firmware and circuits for small machines that work alone.',
     sectors: [
@@ -23,6 +26,7 @@ const list = [
   },
   {
     id: 'digital', img: 'dig', route: '/digital/', tone: 'neel', deg: 30, planet: 1,
+    links: [['What we make', '/digital/#what'], ['Our work', '/digital/#work'], ['Try a demo', '/digital/#experience'], ['What you get', '/digital/#get'], ['How it goes', '/digital/#how']],
     name: 'Ananta Digital', short: 'Digital',
     line: 'Websites, and the tools behind them that your own people can run.',
     sectors: [
@@ -35,6 +39,7 @@ const list = [
   },
   {
     id: 'displays', img: 'dis', route: '/displays/', tone: 'sindoor', deg: -30, planet: 2,
+    links: [['See it at work', '/displays/#uses'], ['Boards and prices', '/displays/#boards'], ['Solutions', '/displays/#solutions'], ['What you get', '/displays/#inside'], ['Try a demo', '/displays/#projects'], ['How to order', '/displays/#order'], ['Design your board', '/displays/#studio']],
     name: 'Ananta Displays', short: 'Displays',
     line: 'LED boards for shops and schools, with the price on the page.',
     sectors: [
@@ -47,6 +52,7 @@ const list = [
   },
   {
     id: 'design', img: 'des', route: '/design-studio/', tone: 'gulal', deg: -90, planet: 3,
+    links: [['What we do', '/design-studio/#what'], ['Our logo', '/design-studio/#mark'], ['Our work', '/design-studio/#work'], ['How it goes', '/design-studio/#how']],
     name: 'Ananta Design Studio', short: 'Design Studio',
     line: 'Products, logos, 3D pictures and print.',
     sectors: [
@@ -59,6 +65,7 @@ const list = [
   },
   {
     id: 'components', img: 'com', route: '/shop/', tone: 'tamba', deg: -150, planet: 4,
+    links: [['All parts', '/shop/#catalogue'], ['Kits', '/shop/#kits'], ['How to order', '/shop/#how'], ['LED parts', '/displays/#parts']],
     name: 'Ananta Components', short: 'Components',
     line: 'The same parts we build with.',
     sectors: [
@@ -70,6 +77,7 @@ const list = [
   },
   {
     id: 'research', img: 'res', route: '/research/', tone: 'neem', deg: 150, planet: 5,
+    links: [['The four questions', '/research/#programmes'], ['What next', '/research/#next']],
     name: 'Ananta Research', short: 'Research',
     line: 'Four questions we cannot answer yet.',
     sectors: [
@@ -86,9 +94,17 @@ const list = [
 export const divisions = list.map((d) => ({ ...d, pos: at(d.deg), items: d.sectors.map(([n]) => n) }));
 export const divisionById = Object.fromEntries(divisions.map((d) => [d.id, d]));
 
+/* One brand, several companies (owner, 31 Dec 2026). Every kind of work stands
+   like a company of its own under the Ananta Ions name: its own name, colour
+   and menu (Masthead, Layout). Learning is one of them without being a
+   division. The home page tells only the brand. */
+export const companies = [...divisions,
+  { id: 'next', route: '/learn/', tone: 'neem', name: 'Ananta Learning', links: [['Mentorship', '/learn/#mentorship'], ['Projects to build', '/learn/#projects'], ['How it works', '/learn/#how']] }];
+export const companyOf = (route = '') => companies.find((c) => [c.route, ...(c.also || [])].some((r) => route.startsWith(r)));
+
 /* What the company leads with (owner, 31 Dec 2026): these names, in this order,
    in the header, on the home page and in the footer. The other pages stay
    where they are and are reached from the footer, About and Explore. `deg` is
    where each planet starts when there are only three. */
 export const main = [['displays', 'LED Boards', 14], ['digital', 'Websites', 134], ['engineering', 'Engineering', -106]]
-  .map(([id, label, deg]) => ({ ...divisionById[id], name: label, short: label, deg }));
+  .map(([id, label, deg]) => ({ ...divisionById[id], short: label, deg }));
