@@ -14,7 +14,7 @@ const STEPS = [
 
 const WORK = [
   ['world/s_des', 'The Ananta world', 'One circuit board, with a place on it for each kind of work.'],
-  ['work/chakra', 'Chakra Home', 'Product concept: a doorstep bin that should look at home beside the front door.'],
+  ['work/research-chakra', 'Ananta Chakra', 'Product concept: a bin that should look at home beside the front door.'],
   ['world/hd0', 'The Ananta Ions identity', 'One ring and one ion, carried from a line drawing to copper and gold.'],
   ['parts/esp32-devkit', 'Part portraits', 'Every part in our shop, modelled and lit in 3D as one family.'],
 ];
@@ -51,7 +51,7 @@ export default function DesignStudio() {
           ))}
         </ul>
         <div className="btn-row works__more">
-          <Button href={path('/research/#chakra')} variant="line">See the Chakra Home concept</Button>
+          <Button href={path('/research/chakra/')} variant="line">See the Chakra concept</Button>
         </div>
       </Section>
 

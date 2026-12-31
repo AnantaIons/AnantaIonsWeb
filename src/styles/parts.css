@@ -1,11 +1,6 @@
 /* Styles for the interactive tools that carry over: shop, product pages, quote
    drawer, LED boards, size calculator, circuit explorer, website showcase,
    enquiry form, journal and board studio. Colours come from aurum.css. */
-
-.card__icon {
-  box-sizing: content-box; padding: 11px; border-radius: var(--radius-md);
-  color: var(--gold-text); background: rgba(207, 162, 80, .14);
-}
 .card__foot { margin-top: auto; padding-top: 6px; }
 .card--link { text-decoration: none; }
 .card--link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: var(--border-strong); }
@@ -38,7 +33,6 @@
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(148, 115, 47, .22); }
 .field__hint { font-size: 13px; color: var(--text-secondary); font-weight: 400; }
 .form__error { color: var(--error); font-weight: 700; font-size: 14px; }
-.form__note { font-size: 13px; color: var(--text-secondary); }
 .aside { padding: 32px; background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius-lg); }
 .shop-bar { display: grid; gap: 16px; margin-bottom: 40px; }
 .shop-search { position: relative; max-width: 560px; }
@@ -60,7 +54,6 @@
 @media (prefers-reduced-motion: reduce) {
   .card--link:hover { transform: none; }
 }
-.card__icon { transition: transform var(--transition-normal), background var(--transition-normal); }
 .board { position: relative; width: 100%; background: #070605; border-radius: 6px; overflow: hidden; }
 .board--framed { padding: 10px; border: 1px solid #2D2A24; box-shadow: 0 0 0 1px #000, 0 0 40px -12px rgba(var(--led-glow), .45); }
 .board svg { width: 100%; height: 100%; }

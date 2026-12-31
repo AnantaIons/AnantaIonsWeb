@@ -10,6 +10,8 @@
 .chapter picture, .chapter img { position: absolute; inset: 0; width: 100%; height: 100%; } .chapter img { object-fit: cover; object-position: 82% 50%; }
 .chapter picture::after { content: ''; position: absolute; inset: 0; }
 .chapter.night picture::after { background: linear-gradient(to top, rgb(0 0 0 / .62), transparent 46%), linear-gradient(to right, rgb(0 0 0 / .42), transparent 52%); }
+/* A screen wider than the picture (most office monitors): the picture stands whole at the right, between the header and the names below, and fades into its own dark at the left. */
+@media (min-aspect-ratio: 16/9) and (min-width: 900px) { .chapter.night { background: #000; } .chapter.daylight { background: linear-gradient(#CCC6BF 44%, #CAC4BD 54%, #D6D1CB 74%, #E0DCD8); } .chapter img { left: auto; right: 0; width: auto; aspect-ratio: 16 / 9; object-position: 50% 50%; -webkit-mask: linear-gradient(to right, transparent, #000 20%); mask: linear-gradient(to right, transparent, #000 20%); } }
 .chapter__say { position: relative; z-index: 1; width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin: 0 auto; padding: calc(var(--bar-h) + 20px) var(--gutter) clamp(92px, 14svh, 142px); }
 .chapter__line { max-width: 11.5ch; font: 400 clamp(43px, min(6.4vw, 12svh), 118px)/.98 var(--font-d); letter-spacing: -.028em; text-wrap: balance; }
 .chapter__word { font: 400 clamp(56px, min(9.4vw, 17svh), 178px)/.92 var(--font-d); letter-spacing: -.035em; margin-left: -.04em; }

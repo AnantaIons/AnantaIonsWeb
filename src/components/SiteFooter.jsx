@@ -20,7 +20,7 @@ const groups = [
     ['Artificial body parts', '/research/#body-parts'],
     ['Personal AI assistant', '/research/#assistant'],
     ['New medicine', '/research/#medicine'],
-    ['Waste to resource', '/research/#chakra'],
+    ['Waste to resource', '/research/chakra/'],
   ]],
   ['Websites', [
     ['What we make', '/digital/'],

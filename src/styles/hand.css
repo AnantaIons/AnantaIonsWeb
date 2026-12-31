@@ -69,7 +69,7 @@
   .works { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 56px; } .works li:nth-child(4n + 1), .works li:nth-child(4n) { grid-column: span 7; } .works li:nth-child(4n + 2), .works li:nth-child(4n + 3) { grid-column: span 5; }
 }
 
-.sol__pic, .anat-box { position: relative; display: block; }
+.anat-box { position: relative; display: block; }
 
 /* --- One brand, several companies: a second row in the header, and the
    company's pigment for everything one can press on its pages. Header and
@@ -104,3 +104,17 @@ main[data-co] .night { --gold: var(--pen); --fill: var(--pen); --fill-hover: col
 /* In the dark parts pictures have no edges: they come out of the black. */
 .night .prog > img, .works-dark .work__shot { -webkit-mask: var(--soft); -webkit-mask-composite: source-in; mask: var(--soft); mask-composite: intersect; border-radius: 0; background: none; }
 .night + .night.section { padding-top: 0; }
+
+/* Chakra: the sorter, and where each thing goes. */
+.law { padding-bottom: clamp(70px, 9vw, 150px); } .law .lede { max-width: 48ch; margin-top: 18px; } .law .asks__from { margin-top: 14px; font-size: 15px; color: var(--ink-2); } .law h2 { max-width: 15ch; }
+.sorter { display: grid; gap: 24px clamp(28px, 6vw, 110px); margin-top: clamp(24px, 3vw, 48px); } .sorter__pick { display: grid; align-content: start; } .sorter__pick button { min-height: 52px; padding: 10px 0; border: 0; border-top: 1px solid var(--line-2); background: none; color: var(--ink-1); font: 400 clamp(19px, 1.7vw, 25px)/1.2 var(--font-d); text-align: left; cursor: pointer; transition: color .2s, padding-left .3s; }
+.sorter__pick button:hover { color: var(--ink); } .sorter__pick button[aria-pressed='true'] { color: var(--ink); padding-left: 24px; background: radial-gradient(circle 6px at 7px 50%, var(--way) 96%, transparent); }
+.sorter__view { color: var(--ink); } .sorter__view svg { display: block; width: 100%; height: auto; } .sorter__view text { font: 500 20px var(--font-d); fill: var(--ink-1); } .sorter__view > div { min-height: 118px; margin-top: 10px; } .sorter__view > div p { color: var(--ink-1); margin-top: 6px; max-width: 46ch; }
+.sorter__box path { fill: var(--c); fill-opacity: .1; stroke: var(--c); stroke-width: 2; transition: fill-opacity .4s .35s; } .sorter__box.is-on path { fill-opacity: 1; } .sorter__box text { transition: fill .3s .35s; } .sorter__box.is-on text { fill: #0A0A0A; }
+.sorter .is-way { stroke: var(--way); stroke-opacity: 1; stroke-width: 2.5; } .sorter circle { fill: #F3D9A0; } .sorter__ring { fill: #0A0A0A; fill-opacity: .55; stroke: #D2854F; stroke-width: 7; } .sorter__gate { stroke: var(--way); stroke-width: 6; transition: opacity .2s; }
+.sorter__go > g, .sorter__go circle { transform-box: view-box; } .sorter__go { transform: translateX(var(--to)); } .sorter__go > g { transform: translateY(214px); } .sorter__go circle { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) { .sorter__go { animation: goX .8s cubic-bezier(.6, 0, .5, 1); } .sorter__go > g { animation: goY .8s cubic-bezier(.5, .05, .8, .6); } .sorter__go circle { animation: goO .8s linear; } .sorter__no { animation: no .7s cubic-bezier(.3, .6, .4, 1); }
+  @keyframes goX { 0%, 18% { transform: none; } } @keyframes goY { 0% { transform: translateY(-40px); } } @keyframes goO { 0%, 92% { opacity: 1; } } @keyframes no { 0% { transform: translateY(-50px); } 45% { transform: translateY(16px); } 70% { transform: translateY(-14px); } } }
+.ways-sec .container { display: grid; gap: 28px clamp(28px, 5vw, 90px); align-items: center; } .ways-sec__pic { width: 100%; height: auto; -webkit-mask: var(--soft); -webkit-mask-composite: source-in; mask: var(--soft); mask-composite: intersect; }
+.ways { margin-top: 20px; } .ways > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 4px 20px; padding: 20px 0; border-top: 1px solid var(--line-2); align-items: baseline; } .ways dt { font: 400 clamp(23px, 2vw, 30px)/1.2 var(--font-d); color: var(--c); } .ways dd { color: var(--ink-1); }
+@media (min-width: 900px) { .sorter { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); } .ways-sec .container { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } } @media (max-width: 899px) { .sorter__view { order: -1; } .sorter__pick { grid-template-columns: 1fr 1fr; column-gap: 18px; } .sorter__pick button { font-size: 18px; } }

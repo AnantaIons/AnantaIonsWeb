@@ -29,8 +29,8 @@ function restoreFragment() {
    Only what is still below the screen waits, and only after hydration, so
    nothing a visitor can already see ever blinks out; without JavaScript, or
    with reduced motion, everything is simply there. */
-const RISE = '.section-head, .prog, .sols > li, .pcard, .product-card, .story, .work, .lib__card, .doors li, .team__list li, .order__steps li, .kitbox > *, .trace li, .kit, .worlds .world, .case__plan, .last .container, .vision .container, .namesake, .deal__grid > *, .shop-ask, .aside, .card, .pdemo-wrap, .day, .pcb';
-const RULE = '.asks > li, .svc-list > div, .index-list a, .prow a, .hold li, .why__grid dl > div, .anat-list li';
+const RISE = '.section-head, .prog, .sols > li, .pcard, .product-card, .story, .work, .lib__card, .doors li, .team__list li, .order__steps li, .kitbox > *, .trace li, .kit, .worlds .world, .case__plan, .last .container, .vision .container, .namesake, .deal__grid > *, .shop-ask, .aside, .card, .pdemo-wrap, .day, .pcb, .ways-sec__pic, .sorter';
+const RULE = '.asks > li, .ways > div, .svc-list > div, .index-list a, .prow a, .hold li, .why__grid dl > div, .anat-list li';
 function comeBy() {
   if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -7% 0px' });

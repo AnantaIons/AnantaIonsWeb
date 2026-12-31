@@ -20,6 +20,8 @@ const BASE = process.env.BASE_PATH || '/';
    placeholder projects are replaced and the intake form submits. */
 const INDEXABLE = process.env.INDEXABLE === 'true';
 const asset = (p) => `${BASE.replace(/\/$/, '')}${p}`;
+/* The opening picture of a page is fetched together with the page. */
+const FIRST = { home: 'story-1', engineering: 'work-eng', research: 'work-res', digital: 'work-dig', chakra: 'work-chk' };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
   .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -64,9 +66,9 @@ ${page.indexable === false ? '' : `<link rel="alternate" type="text/markdown" hr
 <link rel="apple-touch-icon" href="${asset('/icon-180.png')}?v=2">
 
 <link rel="preload" href="${asset('/fonts/jost-latin-var.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${asset('/fonts/manrope-latin-var.woff2')}" as="font" type="font/woff2" crossorigin>${page.key === 'home' ? `
-<link rel="preload" as="image" href="${asset('/world/hd0.webp')}" media="(min-aspect-ratio: 9/10)">
-<link rel="preload" as="image" href="${asset('/world/hm0.webp')}" media="(max-aspect-ratio: 9/10)">` : ''}
+<link rel="preload" href="${asset('/fonts/manrope-latin-var.woff2')}" as="font" type="font/woff2" crossorigin>${FIRST[page.key] ? `
+<link rel="preload" as="image" fetchpriority="high" href="${asset(`/world/${FIRST[page.key]}.webp`)}" media="${page.key === 'home' ? '(min-aspect-ratio: 9001/10000)' : '(min-width: 900px)'}">
+<link rel="preload" as="image" fetchpriority="high" href="${asset(`/world/${FIRST[page.key]}-tall.webp`)}" media="${page.key === 'home' ? '(max-aspect-ratio: 9/10)' : '(max-width: 899px)'}">` : ''}
 
 <script type="application/ld+json">
 ${graph}

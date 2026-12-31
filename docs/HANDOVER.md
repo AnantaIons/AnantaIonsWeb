@@ -1,6 +1,6 @@
 # Ananta Ions website: handover
 
-Last updated: 31 Dec 2026, after the clean-up that made Home the brand page and gave every work its own company page. Read this before changing anything.
+Last updated: 31 Dec 2026. Read this and `DESIGN.md` (colours, type, pictures, motion, words) before changing anything.
 
 ## 1. Where things are
 
@@ -15,9 +15,9 @@ Last updated: 31 Dec 2026, after the clean-up that made Home the brand page and 
 
 ## 2. What the site says
 
-**Ananta Ions. We take on the hardest problems and stay until they are solved.** A technology, research and services company in India: the owner's definition of 31 Dec 2026 ("a technology, research, service company that works for excellence and hardest challenges"). The promise, the kind of company and the description live in `src/content/site.js` and go from there to Home, About, the share picture (`node scripts/og-image.mjs`), the structured data and `llms.txt`. "It has to work when nobody is watching", the promise from his brief, is now what we stand by on Home. **On Home it is never an LED company** (owner, 31 Dec 2026): LED boards are one of its works and come last in the headline, the menu, the planets and the footer. The location is written as **India** until the owner fills in a city in `owner.js`.
+**Bring us the problem with no answer. We research it, design the electronics, write the software, and hand you the answer.** A serious technology, research and services company (owner, 31 Dec 2026). The promise, the line and the description live in `src/content/site.js` and go from there to Home, About, the share picture (`node scripts/og-image.mjs`), the structured data and `llms.txt`. **On Home it is never an LED company:** LED boards are one of its works and come last. The location is written as **India** until the owner fills in a city in `owner.js`.
 
-**One brand, several companies** (owner, 31 Dec 2026: "like each work as an independent company under the same brand", "like Google"). `/` tells only the brand: one door to each kind of work, what we stand by, what the name means, where we want to go. Few words, no products, no prices, no project list. Every kind of work is like its own company: own name, own menu in a second header row, own colour for everything one can press (`companies` in `src/content/divisions.js`, `.co` and `main[data-co]` in `hand.css`). Header and footer belong to the brand and stay gold.
+**One brand, several companies** (owner, 31 Dec 2026: "like each work as an independent company under the same brand", "like Google"). `/` tells only the brand, in one story (`Story.jsx`): the problem, research, technology, services, the answer. Then one door to each kind of work, what a customer can hold us to, and what the name means. Few words, no products, no prices, no project list. Every kind of work is like its own company: own name, own menu in a second header row, own colour for everything one can press (`companies` in `src/content/divisions.js`, `.co` and `main[data-co]` in `hand.css`). Header and footer belong to the brand and stay gold.
 
 The header has Engineering (with Projects under it), Research, Websites, LED Boards, About and Contact. The footer lists the same four first, then the company, then Shop, Learn, Journal and Design Studio under "More". The brief had taken Research out of both; it came back on 31 Dec 2026, because a research company has to show its research. Careers and Explore keep their pages but are in neither.
 
@@ -25,7 +25,7 @@ The name is written **Ananta Ions**, never in capitals. Do not use the word "Uni
 
 Six divisions, one list in `src/content/divisions.js`. They are where we work today, not a limit: the forming world on the last orbit of Explore ("What comes next?") and the "Something new" enquiry keep the door open. Home shows the four we lead with (`main`).
 
-| Division | Page | Planet |
+| Division | Page | Planet on Explore |
 |---|---|---|
 | Ananta Engineering | `/engineering/` | black world with gold circuit traces |
 | Ananta Digital | `/digital/` | city lights |
@@ -36,9 +36,9 @@ Six divisions, one list in `src/content/divisions.js`. They are where we work to
 
 **Digital and Design Studio never share work.** Digital: everything that runs on a screen (websites, apps, UI and UX, automation), with our own website designs shown as templates. Design Studio: everything you hold and recognise (product form, brands, 3D and motion, print). LED board layouts belong to Displays.
 
-Research has four programmes, all at concept stage: artificial body parts, a personal AI assistant, new medicine and Chakra (`src/content/research.js`). They replaced Ananta Jeevan (longevity) on 30 Dec 2026 at the owner's request. The health ones never promise a cure, a treatment or a date, and say what has to be proven. The quantum computing language was removed on purpose, and display work lives only in Displays.
+**Research** (`src/content/research.js`) opens with problems nobody in the world has solved. Every fact there has its source beside it, checked on 31 Dec 2026; look again once a year. Then come the programmes where we have started, all of them concepts: artificial body parts, a personal AI assistant, new medicine and Chakra, which has its own page (`/research/chakra/`, `Chakra.jsx`) with a small sorter to try. The health ones never promise a cure, a treatment or a date, and say what has to be proven. The quantum computing language was removed on purpose, and display work lives only in LED Boards.
 
-Other pages: Home, Explore (`/explore/`), Projects, Learning (`/learn/`), About, Careers (`/careers/`), Journal, Contact (`/start/`), research detail (`/research/explore/`). `/websites/` forwards to `/digital/`, `/universe/` to `/explore/`, `/college-projects/` to `/learn/`, and `/displays/templates/` to the design studio on `/displays/#studio`.
+Other pages: Home, Explore (`/explore/`), Projects, Learning (`/learn/`), About, Careers (`/careers/`), Journal, Contact (`/start/`), Chakra (`/research/chakra/`). `/research/explore/` forwards to it, `/websites/` to `/digital/`, `/universe/` to `/explore/`, `/college-projects/` to `/learn/`, and `/displays/templates/` to the design studio on `/displays/#studio`.
 
 **Everything about LED boards is on `/displays/`,** and each fact is said once (the page was cut to half its length on 30 Dec 2026 because it repeated itself; keep it short). Order: why go digital (six short reasons), one board through a day with shops, school and college in the same place (`#campus` opens the school), the picture beside its controls so the whole thing fits a laptop screen, boards and prices with the payback calculator, display solutions as one moving row, what comes in the box, two running demos (one line each, a plus sign opens them), how to order beside the common questions, parts and kits (folded), and last the design studio with the ready layouts (folded). A link to `#parts`, `#layouts` or a project unfolds it. Sample messages live in `src/content/uses.js`; the build stops if a line does not fit its board. The scenes come from `scripts/world-3d/days.py` with empty boards, and `src/content/scenes.json` says where the live boards sit.
 
@@ -56,8 +56,8 @@ Contact details, all real: phone and WhatsApp +91 78911 47275, ananta.ions@outlo
 8. **One price, stated once.** No discounts, no crossed-out or earlier prices, no "launch price", "you save" or referral offers (owner, 31 Dec 2026). `scripts/check-prices.mjs` stops the build if one comes back, or if one of the six ready boards leaves the price the owner fixed. A board with battery is always shown as board + battery = total.
 9. **Learning is mentorship, not sales.** Students build, we guide. Add every new project, small or large, to `src/content/learn.js` with its true stage.
 10. Show changes before publishing, and publish only when the owner says so. The audit must pass.
-11. **Three pencil notes and no more** (owner, 31 Dec 2026): "yes, we counted" on Displays, the ring note on Engineering, "the real board" on Projects. Drawings in the notebook keep their handwriting.
-12. **Every drawn scene with a board in it says "3D picture"** (`Drawn` in `Shot.jsx`). Do not make pictures of people, workshops or installed boards. Real photos and videos go to `public/real/` with `python3 scripts/real.py`; an empty slot shows nothing (`Real.jsx`).
+11. **No label that explains what everybody can see** (owner, 31 Dec 2026): no "3D picture", no counting in headings. "Sample names" and "Sample address" stay, because those people and that address are invented.
+12. Do not make pictures of people, workshops or installed boards. Real photos and videos go to `public/real/` with `python3 scripts/real.py`; an empty slot shows nothing (`Real.jsx`).
 
 ## 4. Commands
 
@@ -79,19 +79,21 @@ Vite and Preact. Every page is prerendered to plain HTML, then made interactive.
 src/content/      all text and data: divisions, projects, research, approach, pricing, catalogue, journal
 src/lib/pages.js  every route, title and description
 src/pages/        one file per page        src/entries/  one client entry per page
-src/components/   Opening, Universe, planets, StageRing, ProjectDemo, MarkConstruction, Cycle, Masthead, Ui ...
-src/styles/       aurum.css (identity and layout), parts.css (shop, LED and form tools), tune.css (last adjustments)
+src/components/   Story, Ions, Plan, Universe, planets, StageRing, ProjectDemo, Masthead, Ui ...
+src/styles/       aurum.css (identity and layout), parts.css (shop, LED and form tools), hand.css (openings, lists, colours), motion.css (motion, soft edges)
 public/world/     rendered 3D pictures, dark and light (packed by scripts/world.py)
-public/ink/       sketches, block diagrams and paper, written by scripts/ink.py
+public/plans/     block diagrams and sketches for both themes, written by scripts/plans.py
 ```
 
 **Add a page:** an entry in `lib/pages.js`, a page component, an entry file, and the component name in `entry-server.jsx`.
 
-**The opening** (`Opening.jsx`): one still picture and a headline that is a slogan crossed out by hand, with the meaning of our name written under it ("without an end."), then the promise. No line about a project stands here: the owner took them out on 31 Dec 2026, together with the power-cut sketch below, because Home must not explain the work. Until 31 Dec 2026 a camera flew over the board while the visitor scrolled; it dropped frames on ordinary office computers, so it was taken out. Do not tie drawing to the scroll again.
+**The story on Home** (`Story.jsx`): one stage stands still while the page moves under it, and the pictures change at each part. The same ring is told five times (`scripts/world-3d/story.py`). A camera that followed the scroll was taken out on 31 Dec 2026 because it dropped frames on ordinary office computers. Do not tie drawing to the scroll again.
+
+**The openings of the works** are one object each (`scripts/world-3d/works.py`, then `finish_works.py`): the chip, the hand, the phones, the board. `PageHero big="eng"` shows one, and Home shows the same picture in its door, so it can grow into its page.
 
 **Scrolling comes first** (`src/lib/rest.js`): while the page moves, no loop draws anything (`moving()`), and it goes on once the page rests (`rested(fn)`). Animations that never end may use only `transform` and `opacity`, and run only while they are on screen. No `mix-blend-mode`, `backdrop-filter` or `filter` on anything that moves.
 
-**The planets** (`Universe.jsx`, `planets.js`): live WebGL with no library. `items` says which divisions to show: four on Home, all six on Explore. On Home the orbits are fitted to the room the heading leaves (`few` in the code), so that for a whole turn no name touches the ring, the heading or another planet. Each division has its own orbit. The section has its final size from the first paint (`.js .uni`); the ring shows when it stands in its place (`data-live="sky"`), planets and names when they are ready (`data-live="all"`), so a refresh does not jump. Sectors come from `divisions.js`, and each one is a raised continent: a height map is drawn once per planet (`BAKE`), and every pixel walks down onto that relief, so coasts, cliffs and hills are real. The chosen continent rises. After changing how a planet looks, run `node scripts/planet-stills.mjs`.
+**The planets** (`Universe.jsx`, `planets.js`): live WebGL with no library. They live on Explore only. Each division has its own orbit. The section has its final size from the first paint (`.js .uni`); the ring shows when it stands in its place (`data-live="sky"`), planets and names when they are ready (`data-live="all"`), so a refresh does not jump. Sectors come from `divisions.js`, and each one is a raised continent: a height map is drawn once per planet (`BAKE`), and every pixel walks down onto that relief, so coasts, cliffs and hills are real. The chosen continent rises. After changing how a planet looks, run `node scripts/planet-stills.mjs`.
 
 Without JavaScript, without WebGL, or with reduced motion, every page still works and reads in full.
 
@@ -108,14 +110,12 @@ Without JavaScript, without WebGL, or with reduced motion, every page still work
 - Colours: black `#080808`, panels `#0E0D0C` and `#171513`, gold `#CFA250`, copper `#B86B43` (small text `#D98F63`), white, warm grey `#B5ADA3`.
 - Type: Jost for headings, Manrope for reading, Noto Sans Devanagari for अनन्त. All self-hosted.
 - **Two themes.** Black is the default. The switch in the header writes `data-theme="light"` on `<html>` and remembers it (`ThemeToggle.jsx`; an inline script in `scripts/pages.mjs` sets it before the first paint). Colours are tokens at the top of `aurum.css`; write new CSS only with tokens, and put `.night` on a part that must stay dark. 3D pictures exist twice, in `public/world/` and `public/world/light/` (`public/work/` the same way); use `Shot.jsx`. The audit checks contrast in both themes.
-- **By hand** (`hand.css`): a gold pencil over the printed page. Notes in the margin, crossed-out words, sketches, paper grain, squared paper, and layouts that are off balance on purpose. The drawings come from `scripts/ink.py` (`ink-drawings.py` for sketches, `ink-blocks.py` for block diagrams), the lettering from `scripts/hand-font.py`. `Hand.jsx` has `Ink`, `Note`, `Story` and `Diagram`.
-- **Every project has a block diagram** (owner, 31 Dec 2026), drawn from its real code and wiring notes: one function in `ink-blocks.py`, its description in `src/content/diagrams.js`. Our own display controller is shown from outside only.
-- **Colours through the whole site** (owner, 31 Dec 2026). Gold and copper lead. Beside them stand six Indian pigments (`--haldi` turmeric, `--neel` indigo, `--sindoor` vermilion, `--gulal` rose, `--tamba` copper, `--neem` green), each with a paper tint (`--neel-t` ...), for both themes, at the top of `aurum.css`. `data-tone="neel"` on any element gives it that pencil, tint and glow: divisions have theirs in `divisions.js`, other pages in `Layout.jsx`, projects in `projects.js`. The six orbits, the lines, the notes, the stage words and the footer follow. The notebook has blue squares and a red margin line. In drawings red is power, stop and mistakes, blue is water, green is radio and "it works". Buttons stay gold.
+- **Every project has a block diagram** (owner, 31 Dec 2026), drawn from its real code and wiring notes: one function in `scripts/plans-projects.py`, its description in `src/content/diagrams.js`. Our own display controller is shown from outside only.
+- **Colours through the whole site** (owner, 31 Dec 2026). Gold and copper lead. Beside them stand six Indian pigments (`--haldi` turmeric, `--neel` indigo, `--sindoor` vermilion, `--gulal` rose, `--tamba` copper, `--neem` green), each with a paper tint (`--neel-t` ...), for both themes, at the top of `aurum.css`. `data-tone="neel"` on any element gives it that pencil, tint and glow: divisions have theirs in `divisions.js`, other pages in `Layout.jsx`, projects in `projects.js`. The six orbits, the lines, the notes, the stage words and the footer follow. In drawings red is power and stop, blue is water, green is radio.
 - **Matte and gloss** are balanced: board, paper, buttons and copper are matte; gloss is for the gold ball, lit LEDs and a button under the pointer.
 - **From the notebook** (`src/content/notebook.js`): true stories of what went wrong and what we did. Add one whenever something goes wrong on the bench; this is what makes strangers trust us.
-- Buttons are pills, cut by hand. Panels and pictures have square corners. The stage ring is the brand mark filled as far as a project has got.
-- The making-of strip (`Cycle.jsx`, pictures from `scripts/world-3d/cycle.py`) belongs to its own page only: electronics on Engineering, websites and apps on Digital, LED boards on Displays, a question growing into something useful on Research, how parts travel on Components. No other page shows one (owner, 31 Dec 2026).
-- **Careers** (`Careers.jsx`, `src/content/careers.js`): the gap in our ring is the open place. It leads with the open places the owner asked for on 30 Dec 2026: interns in software and electronics, and two subject matter experts (`open` on a line). Pay, length, place and the experts' subjects are not given, so the page does not state them. Never invent an open place. The form only writes a WhatsApp message or an email that the visitor sends. Picture: `scripts/world-3d/careers.py`.
+- The stage ring is the brand mark filled as far as a project has got.
+- **Careers** (`Careers.jsx`, `src/content/careers.js`): the gap in our ring is the open place. It leads with the open places the owner asked for on 30 Dec 2026: interns in software and electronics, and two subject matter experts (`open` on a line). Pay, length, place and the experts' subjects are not given, so the page does not state them. Never invent an open place. The form only writes a WhatsApp message or an email that the visitor sends. Picture: the chair whose back is our ring (`works.py job`).
 - **What only the owner knows** is in one file, `src/content/owner.js`: people, city, address, GST number, domain, business email, warranty, delivery and payment terms, clients who may be named. A blank line means "not confirmed" and hides its block; filling it in shows it: below the prices (`Terms.jsx`), in "What if something stops working?", in the footer and on Contact (`Where.jsx`), on About. Dummy values live only in `sample.js` and never reach structured data or the files for AI agents.
 - **Warranty and returns, Privacy** are drafts in `src/content/policies.js`. They are built only when `policiesApproved` is true, and the build stops while a gap is open.
 - **Team** (About, `#people`, near the top): appears only when `team` has names. Photos go to `public/real/`; a person without a photo gets initials in our ring, never a drawn face.

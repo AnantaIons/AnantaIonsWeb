@@ -103,8 +103,8 @@ img.product-art { display: block; object-fit: cover; } .anat { width: 100%; heig
 @media (max-width: 640px) { .tile__text { grid-template-columns: 1fr; padding-right: 0; } .tile .tile__open { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 10px; } }
 
 /* Gold as metal, not as yellow: a warm sheen on everything you press. */
-.btn--primary, .btn--dark, .pcard__buy, .masthead .btn { background: var(--fill) linear-gradient(100deg, transparent 30%, rgba(255, 244, 214, .75) 48%, transparent 66%) 190% 0 / 260% 100% no-repeat; color: var(--on-fill); transition: background-position .7s ease, background-color var(--transition-fast); }
-.btn--primary:hover, .btn--dark:hover, .pcard__buy:hover, .masthead .btn:hover { background-color: var(--fill-hover); background-position: -60% 0; }
+.btn--primary, .pcard__buy, .masthead .btn { background: var(--fill) linear-gradient(100deg, transparent 30%, rgba(255, 244, 214, .75) 48%, transparent 66%) 190% 0 / 260% 100% no-repeat; color: var(--on-fill); transition: background-position .7s ease, background-color var(--transition-fast); }
+.btn--primary:hover, .pcard__buy:hover, .masthead .btn:hover { background-color: var(--fill-hover); background-position: -60% 0; }
 
 /* The picture rises out of the dark page: a dusk tint that multiplies into the sky, then soft edges on all four sides. */
 
@@ -112,20 +112,18 @@ img.product-art { display: block; object-fit: cover; } .anat { width: 100%; heig
 .tpls { display: grid; gap: clamp(56px, 7vw, 112px); } .tpls .btn { margin-top: 6px; }
 .built-for { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 8px clamp(28px, 5vw, 88px); } .built-for li { padding: 20px 0; border-top: 1px solid var(--line-2); display: grid; gap: 4px; align-content: start; } .built-for a, .built-for strong { font: 400 clamp(24px, 2.2vw, 32px)/1.2 var(--font-d); color: var(--ink); justify-self: start; } .built-for a { text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 7px; } .built-for a:hover { color: var(--gold); } .built-for span:not(.visually-hidden) { color: var(--ink-2); }
 
-/* The glow behind the last call fades out before the footer begins. */
-.cta:not(.cta--home)::after { content: ''; position: absolute; inset: auto 0 0; height: 55%; z-index: 0; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--k)); } .cta { position: relative; } .cta > .container { position: relative; z-index: 1; }
+/* The glow behind the last call fades out before the footer begins. */ .cta { position: relative; } .cta > .container { position: relative; z-index: 1; }
 
 /* Use cases: a board through the day (UseCases.jsx). */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-.chip-btn, .day__time { min-height: 44px; padding: 0 18px; border: 0; border-radius: 980px; background: var(--k-3); color: var(--ink); font-size: 16px; cursor: pointer; transition: background-color var(--transition-fast), color var(--transition-fast); } .chip-btn:hover, .day__time:hover { background: #2A2622; }
+.chip-btn { min-height: 44px; padding: 0 18px; border: 0; border-radius: 980px; background: var(--k-3); color: var(--ink); font-size: 16px; cursor: pointer; transition: background-color var(--transition-fast), color var(--transition-fast); } .chip-btn:hover { background: #2A2622; }
 .chip-btn[aria-pressed='true'] { background: var(--fill); color: var(--on-fill); }
 .scene { position: relative; overflow: hidden; border-radius: 4px; background: #0B0908; aspect-ratio: 2 / 1; } .scene__in { position: absolute; inset: 0; }
 .scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.1s ease; } .scene img.is-on { opacity: 1; }
 .scene__board { position: absolute; background: #070605; box-shadow: 0 0 60px 6px rgba(255, 168, 70, .16); } .scene__board .board, .spot .board { border-radius: 0; }
-.scene--hall, .scene--shop { aspect-ratio: 2.4 / 1; } :is(.scene--hall, .scene--shop) .scene__in { inset: auto 0 0; aspect-ratio: 2 / 1; }
 .scene__board .board { position: absolute; inset: 0; } .scene__board .board svg { width: 100%; height: 100%; }
 @media (max-width: 760px) {
-  .scene, .scene--hall, .scene--shop { aspect-ratio: 1.12 / 1; margin-inline: calc(var(--gutter) * -1); border-radius: 0; } .scene__in, :is(.scene--hall, .scene--shop) .scene__in { inset: auto; height: 100%; width: auto; aspect-ratio: 2 / 1; left: 50%; top: 0; transform: translateX(-50%); }
+  .scene { aspect-ratio: 1.12 / 1; margin-inline: calc(var(--gutter) * -1); border-radius: 0; } .scene__in { inset: auto; height: 100%; width: auto; aspect-ratio: 2 / 1; left: 50%; top: 0; transform: translateX(-50%); }
 }
 
 /* LED colour picker, wherever a single-colour board can change colour. */
@@ -146,8 +144,7 @@ img.product-art { display: block; object-fit: cover; } .anat { width: 100%; heig
 @media (max-width: 760px) { .net__desk { grid-template-columns: minmax(0, 1fr); } .pdemo-wrap .scene { margin-inline: calc(clamp(18px, 2.6vw, 40px) * -1); } .scene--quad { aspect-ratio: 1.25 / 1; } }
 
 /* Reasons, payback and questions. */
-.ask { margin-top: 30px; }
-.payback__title { margin: clamp(36px, 4vw, 60px) 0 18px; } .payback { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--k-3); border-radius: 4px; } .payback > div { padding: clamp(20px, 2.4vw, 34px); }
+.ask { margin-top: 30px; } .payback { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--k-3); border-radius: 4px; } .payback > div { padding: clamp(20px, 2.4vw, 34px); }
 .payback__in { display: grid; gap: 20px; align-content: center; } .payback__in label { display: grid; grid-template-columns: 1fr auto; gap: 10px 16px; align-items: center; font-weight: 600; } .payback__in output { color: var(--gold); } .payback__in input[type='range'], .payback__in select { grid-column: 1 / -1; width: 100%; } .payback__in input[type='range'] { accent-color: var(--gold); height: 28px; }
 .payback__money { display: inline-flex; align-items: center; gap: 6px; padding-left: 14px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--k); } .payback__money:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; } .payback__money input:focus, .payback__money input:focus-visible { outline: none; } .payback__money input { -moz-appearance: textfield; appearance: textfield; } .payback__money input::-webkit-inner-spin-button, .payback__money input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; } .payback__money input { width: 104px; height: 50px; padding: 0; border: 0; background: none; color: var(--ink); font-size: 20px; font-weight: 600; } .payback__in select { height: 52px; padding: 0 14px; color: var(--ink); background: var(--k); border: 1px solid var(--line-2); border-radius: 6px; font-size: 17px; }
 .payback__out { display: grid; gap: 10px; justify-items: start; align-content: center; border-left: 1px solid var(--line); font-size: 19px; } .payback__out strong { font-weight: 600; font-variant-numeric: tabular-nums; } .payback__end { margin: 8px 0 12px; font: 400 clamp(26px, 2.6vw, 38px)/1.2 var(--font-d); min-height: 2.4em; } .payback__end strong { color: var(--gold); font-weight: 400; }
@@ -160,7 +157,7 @@ img.product-art { display: block; object-fit: cover; } .anat { width: 100%; heig
  }
 
 /* Displays, kept short: closer sections, folded extras. */
-.tight { --section: clamp(44px, 5vw, 84px); } .tight .section-head { margin-bottom: clamp(20px, 2.2vw, 34px); } .tight .section-head .lede { margin-top: 10px; max-width: 72ch; } .pick__grid .pcard__body > :not(a) { grid-column: 1; } .pick__grid .pcard__buy { grid-row: 1 / 7; } .sol__foot p strong span:not(.visually-hidden) { font: inherit; color: var(--ink); } .pcard__price s, .sol__foot strong s { margin: 0 10px 0 0; font-size: .74em; font-weight: 400; color: var(--ink-2); text-decoration-color: var(--copper-hi); } .tight .pcard__art { aspect-ratio: 16 / 9.5; } .tight .pick__switch { margin-bottom: 22px; } .tight .pick__led { margin-top: 18px; } .tight .pick__fine { margin-top: 12px; }
+.tight { --section: clamp(44px, 5vw, 84px); } .tight .section-head { margin-bottom: clamp(20px, 2.2vw, 34px); } .tight .section-head .lede { margin-top: 10px; max-width: 72ch; } .pick__grid .pcard__body > :not(a) { grid-column: 1; } .pick__grid .pcard__buy { grid-row: 1 / 7; } .pcard__price s { margin: 0 10px 0 0; font-size: .74em; font-weight: 400; color: var(--ink-2); text-decoration-color: var(--copper-hi); } .tight .pcard__art { aspect-ratio: 16 / 9.5; } .tight .pick__switch { margin-bottom: 22px; } .tight .pick__led { margin-top: 18px; } .tight .pick__fine { margin-top: 12px; }
 .more { border-top: 1px solid var(--line); } .more--big { margin-top: clamp(28px, 3vw, 48px); border-bottom: 1px solid var(--line); } .more--big summary { min-height: 72px; font-size: clamp(21px, 1.9vw, 27px); } .more--big[open] { padding-bottom: 32px; } .more--big[open] > summary { margin-bottom: 14px; }
 #solutions .reel { --reel-gap: 20px; } #solutions .reel__view { padding: 0 0 18px; }
 #inside .anat { max-height: 460px; } @media (max-width: 760px) { #inside .anat-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; } #inside .demo-grid { gap: 24px; } } #inside .price-note { margin-top: 22px; max-width: 52ch; }

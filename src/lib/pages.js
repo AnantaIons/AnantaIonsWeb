@@ -79,6 +79,14 @@ export const pages = [
     priority: '0.8',
   },
   {
+    key: 'chakra', route: '/research/chakra/', file: 'research/chakra/index.html', component: 'Chakra',
+    title: 'Ananta Chakra: a bin that sorts as you throw | Ananta Ions',
+    description:
+      'An idea from Ananta Research: a doorstep bin that looks, weighs and sorts, a daily clean container, ' +
+      'and what we still have to prove.',
+    priority: '0.6',
+  },
+  {
     key: 'projects', route: '/projects/', file: 'projects/index.html', component: 'Projects',
     title: 'Projects on our bench | Ananta Ions',
     description:

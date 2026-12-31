@@ -1,6 +1,6 @@
 /* Where we have started, with the honest stage of each. All of them are ideas
    on paper: nothing is running, sold or given to anyone, and each text says
-   what has to be proven first. Chakra has a page of its own at /research/explore/. The
+   what has to be proven first. Chakra has a page of its own at /research/chakra/. The
    health ones never promise a cure, a treatment or a date.
    Pictures: scripts/world-3d/research.py. */
 export const programmes = [
@@ -30,8 +30,8 @@ export const programmes = [
     line: 'A doorstep bin that sorts waste at home, with daily pickup and cleaning.',
     body: 'A camera, a scale and a metal sensor check one item at a time, and a gate guides it to the right container.',
     prove: 'Sorting accuracy, cost and how long the bin lasts outdoors.',
-    link: ['See the Chakra Home concept', '/research/explore/'], shot: 'chakra',
-    alt: '3D concept of the Chakra Home smart bin in front of a gold lattice screen.',
+    link: ['Try the sorter', '/research/chakra/'], shot: 'research-chakra',
+    alt: 'A round, fluted ivory bin with a copper ring as its opening. Beside it stand its containers for bottles, paper, cans and vegetables.',
   },
 ];
 
