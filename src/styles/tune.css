@@ -26,7 +26,7 @@
    behind the links once you scroll. They are separate layers so that nothing
    inside the header is trapped by a blur. */
 .masthead::before { content: ''; position: absolute; inset: 0 0 -46px; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, rgba(8, 8, 8, .9), rgba(8, 8, 8, .55) 52%, transparent); transition: opacity var(--transition-normal); }
-.masthead::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; background: rgba(8, 8, 8, .84); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); transition: opacity var(--transition-normal); }
+.masthead::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; background: rgba(8, 8, 8, .95); transition: opacity var(--transition-normal); }
 .masthead.is-scrolled::before, .masthead.is-open::before { opacity: 0; } .masthead.is-scrolled::after, .masthead.is-open::after { opacity: 1; } .masthead.is-open::after { background: var(--k); }
 
 /* Out of the way while the visitor scrolls down. The basket opens inside the

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { path } from '../lib/paths.js';
 
 /* The strip at the foot of every page: one product from the first idea to
@@ -22,11 +22,14 @@ export default function Cycle({ current = '' }) {
   const kinds = FOR[current] || ALL;
   const [k, setK] = useState(0);
   const [near, setNear] = useState(false);           // load the other pictures only once the strip has played
+  const [seen, setSeen] = useState(false);           // it moves only while it is on screen
+  const box = useRef(null);
+  useEffect(() => { const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting)); io.observe(box.current); return () => io.disconnect(); }, []);
   useEffect(() => { setK(0); }, [current]);
   const next = (e) => { if (e.animationName !== 'travel' || kinds.length < 2) return; setNear(true); setK((v) => (v + 1) % kinds.length); };
   const now = KINDS[kinds[k]];
   return (
-    <div className="cycle">
+    <div className={`cycle${seen ? ' is-seen' : ''}`} ref={box}>
       <p className="cycle__what">{now.what}</p>
       <div className="cycle__view">
         <div className="cycle__in" onAnimationIteration={next}>
@@ -35,7 +38,7 @@ export default function Cycle({ current = '' }) {
           </div>
           <i className="cycle__light" aria-hidden="true" />
           <ol aria-label={now.what}>
-            {now.stages.map((name, i) => <li key={i} style={{ left: `${X[i]}%`, '--i': i }}>{name}</li>)}
+            {now.stages.map((name, i) => <li key={i} data-t={name} style={{ left: `${X[i]}%`, '--i': i }}>{name}</li>)}
           </ol>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { moving } from '../lib/rest.js';
 import { useEffect, useRef } from 'react';
 import { textPath, textWidth } from './LedMatrix.jsx';
 
@@ -83,7 +84,7 @@ export default function RgbBoard({ panels, scene }) {
     paint(2.5); cv.parentElement.classList.add('is-live');
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     let raf = 0; let last = 0; const t0 = performance.now() - 2500;
-    const loop = (now) => { raf = requestAnimationFrame(loop); if (now - last < 48) return; last = now; paint((now - t0) / 1000); };
+    const loop = (now) => { raf = requestAnimationFrame(loop); if (now - last < 48 || moving()) return; last = now; paint((now - t0) / 1000); };
     const io = new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); if (e.isIntersecting) raf = requestAnimationFrame(loop); });
     io.observe(cv);
     return () => { cancelAnimationFrame(raf); io.disconnect(); };

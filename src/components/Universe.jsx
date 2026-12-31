@@ -4,6 +4,7 @@ import { divisions } from '../content/divisions.js';
 import { FONT } from './LedMatrix.jsx';
 import { createPlanets } from './planets.js';
 import Icon from './Icon.jsx';
+import { moving, rested } from '../lib/rest.js';
 
 /* The planets. The ring is the sun; each of the six divisions is a planet on
    its own orbit, spiralling outward. Choosing a planet brings it close: each
@@ -14,8 +15,9 @@ import Icon from './Icon.jsx';
    canvas (planets). Names are real links to the division pages, so the map
    works without JavaScript, without WebGL and with a keyboard.
 
-   `settle` starts the planets where the divisions sit on the 3D board, so the
-   opening scene can turn into this one without a jump. */
+   Kept light on purpose: nothing is drawn while the page scrolls or while the
+   map is out of sight, the planets run at 30 pictures a second and the sky at
+   10, because it moves only a few pixels a second. */
 
 const SIZE = [0.5, 0.47, 0.52, 0.62, 0.46, 0.55];
 const PERIOD = 110;                       // seconds for one turn
@@ -29,7 +31,7 @@ const STARS = Array.from({ length: 190 }, (_, i) => {
   return [h(12.9898) * 2 - 1, h(78.233) * 2 - 1, 0.35 + h(37.719) ** 3 * 1.5, h(93.989) * 6.28, h(11.13)];
 });
 
-export default function Universe({ settle = false, heading: H = 'h2', head = true }) {
+export default function Universe({ heading: H = 'h2', head = true }) {
   const [sel, setSel] = useState(null);
   const [sector, setSector] = useState(0);
   const [auto, setAuto] = useState(true);
@@ -61,28 +63,25 @@ export default function Universe({ settle = false, heading: H = 'h2', head = tru
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cx = sky.current.getContext('2d');
     let planets = null; let ready = 0; setMode(' is-on');
-    let W = 0; let H = 0; let dpr = 1; let raf = 0; let on = false; let dead = false; let prev = 0; let board = 60;
+    let W = 0; let H = 0; let dpr = 1; let raf = 0; let on = false; let dead = false; let prev = 0; let skyAt = 0; let off = () => {};
     let q = 1; let slow = 0; let seen = 0;                 // drops planet resolution on slower phones
 
     const size = () => {
-      W = el.clientWidth; H = el.clientHeight; dpr = Math.min(window.devicePixelRatio || 1, W < 900 ? 2 : 1.5);
+      W = el.clientWidth; H = el.clientHeight; dpr = Math.min(window.devicePixelRatio || 1, W < 900 ? 2 : 1.25);
       sky.current.width = Math.round(W * dpr); sky.current.height = Math.round(H * dpr);
-      const tall = W / H < 0.9; const ar = tall ? 860 / 1600 : 16 / 9;
-      const dw = W / H > ar ? W : H * ar;
-      board = tall ? dw / ar / 14.76 : dw / 18;           // same scale as the 3D board
-      kick();
+      skyAt = 0; kick();
     };
-    const hidden = () => settle && el.parentElement.style.visibility !== 'visible';      // set by Opening; reading the style itself costs no layout
 
     const frame = (now) => {
       raf = 0; if (dead) return;
-      if (hidden()) { s.born = 0; if (on) raf = requestAnimationFrame(frame); return; }
-      if (!s.born) s.born = now;
+      if (moving()) { prev = 0; off = rested(kick); return; }
+      if (prev && now - prev < 30) { raf = requestAnimationFrame(frame); return; }
+      if (!s.born) s.born = now - 1400;
       const gap = now - (prev || now); const dt = Math.min(0.05, gap / 1000); prev = now;
       if (gap && gap < 400) { seen += 1; slow += gap > 40 ? 1 : 0; if (seen === 40) { if (slow > 24 && q > 0.6) q = Math.max(0.6, q * 0.78); seen = 0; slow = 0; } }
       const gs = dpr * q;
       const t = still ? 6 : (now - s.born) / 1000;
-      const k = settle && !still ? ease(clamp((t - 0.15) / 2.4)) : 1;
+      const k = 1;
       const tall = W / H < 0.9;
       const zTo = s.sel === null ? 0 : 1;
       s.z = still ? zTo : s.z + (zTo - s.z) * (1 - Math.exp(-dt * 4.6));
@@ -90,14 +89,17 @@ export default function Universe({ settle = false, heading: H = 'h2', head = tru
       const z = ease(clamp(s.z));
 
       const best = tall ? Math.min(W / 7.15, H / 11.6) : Math.min(W / (W < 1200 ? 13.8 : 12.4), (H - 60) / 8.7);
-      const U = lerp(board, best, k);
+      const U = best;
       const lanes = tall ? [1.62, 1.9, 2.18, 2.46, 2.74, 3.02] : [1.85, 2.2, 2.55, 2.9, 3.25, 3.6];
       const mx = W / 2 + (tall ? 0 : W * 0.075 * k); const my = H / 2 + (tall ? 0.035 * H * k : 18 * k);
       const sx = lerp(1, tall ? 1 : 1.28, k); const sy = lerp(1, tall ? Math.max(1, Math.min(1.3, (my - 142 - best * 0.5) / (3.02 * best))) : 0.98, k);
       const cfx = tall ? W / 2 : W * 0.31; const cfy = tall ? H * 0.262 : H * 0.53;
       const R0 = tall ? Math.min(W * 0.36, H * 0.17) : Math.min(H * 0.34, W * 0.2);
 
+      const spread = 1 + z * 1.9;
       /* sky */
+      if (!skyAt || now - skyAt > 96 || s.z !== zTo || (z > 0 && z < 1)) {
+      skyAt = now;
       cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
       STARS.forEach(([x, y, r, ph, warm], i) => {              // the sky drifts outward, so space keeps opening up
         const g = (i * 0.618 + t / 150) % 1; const p = (0.1 + 1.25 * g ** 0.75) * (1 + z * (0.12 + r * 0.1)); const tw = 0.55 + 0.45 * Math.sin(t * 0.9 + ph);
@@ -105,7 +107,6 @@ export default function Universe({ settle = false, heading: H = 'h2', head = tru
         cx.beginPath(); cx.arc(mx + (x * W * p) / 2, H / 2 + (y * H * p) / 2, r * 0.8, 0, 6.29); cx.fill();
       });
       cx.globalAlpha = 1;
-      const spread = 1 + z * 1.9;
       lanes.forEach((ln) => {
         const rr = lerp(3.05, ln, k) * U * spread;
         cx.beginPath(); cx.ellipse(mx, my, rr * sx, rr * sy, 0, 0, 6.29);
@@ -116,6 +117,7 @@ export default function Universe({ settle = false, heading: H = 'h2', head = tru
         const g = (t / 26 + i / 3) % 1; const rr = (lanes[5] + 0.1 + g * 3.2) * U * spread;
         cx.beginPath(); cx.ellipse(mx, my, rr * sx, rr * sy, 0, 0, 6.29);
         cx.strokeStyle = `rgba(217,143,99,${0.17 * Math.min(1, g * 7) * (1 - g) ** 1.3 * k * (1 - z)})`; cx.stroke();
+      }
       }
 
       /* sun */
@@ -144,14 +146,14 @@ export default function Universe({ settle = false, heading: H = 'h2', head = tru
           s.spin = still ? want : s.spin + (wrapTo(s.spin, want) - s.spin) * (1 - Math.exp(-dt * 3.2));
           spin = lerp(wrapTo(s.spin, spin), s.spin, f);
         }
-        const alpha = (isSel ? 1 : clamp(1 - z * 1.5)) * (settle ? clamp((t - 0.05) / 0.7) : 1) * (still ? 1 : clamp((now - ready) / 400));
+        const alpha = (isSel ? 1 : clamp(1 - z * 1.5)) * (still ? 1 : clamp((now - ready) / 400));
         if (planets) planets.draw({ x: x * gs, y: y * gs, r: r * gs, kind: d.planet, light, t, spin, alpha, focus: isSel ? f : 0, sector: s.sector });
         const node = nodes.current[i];
         if (node) {
           const hit = Math.max(26, r);
           node.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
           node.style.setProperty('--r', `${hit.toFixed(1)}px`); node.style.setProperty('--pr', `${r.toFixed(1)}px`);
-          node.style.opacity = (clamp(1 - z * 3) * clamp((t - 0.7) / 0.8 + (still || !settle ? 1 : 0))).toFixed(3);
+          node.style.opacity = (clamp(1 - z * 3) * 1).toFixed(3);
           node.style.visibility = z > 0.4 ? 'hidden' : 'visible';
         }
       });
@@ -167,31 +169,29 @@ export default function Universe({ settle = false, heading: H = 'h2', head = tru
       }
       if (on && !still) raf = requestAnimationFrame(frame);
     };
-    function kick() { if (!raf && !dead) { prev = 0; raf = requestAnimationFrame(frame); } }
+    function kick() { if (!raf && !dead && (on || !s.born)) { prev = 0; raf = requestAnimationFrame(frame); } }
     s.wake = kick;
     const born = (p) => {
       if (dead) return;
       planets = p; ready = performance.now(); setMode(p ? ' is-on' : ' is-on no-gl'); kick();
-      /* Before the opening gets here, get everything ready in the moments when
-         the page is not being scrolled. */
-      let y = -1;
+      /* Before the visitor gets here, get everything ready in small steps, in
+         the moments when the page is not being scrolled. */
       const prepare = () => {
-        if (dead || !p || !hidden()) return;
-        const rest = window.scrollY === y; y = window.scrollY;
-        if (rest) { p.begin(Math.round(W * dpr * q), Math.round(H * dpr * q)); if (!p.warm()) return; }
-        setTimeout(prepare, 140);
+        if (dead || !p || on) return;
+        if (!moving()) { p.begin(Math.round(W * dpr * q), Math.round(H * dpr * q)); if (!p.warm()) return; }
+        setTimeout(prepare, 160);
       };
-      if (settle) setTimeout(prepare, 300);
+      setTimeout(prepare, 300);
     };
     const start = () => { if (!dead) createPlanets(glc.current, FONT, Object.fromEntries(divisions.map((d) => [d.planet, d.sectors.length])), still, born); };
-    if (still || !settle) start(); else setTimeout(start, 900);
-    const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) kick(); else if (s.sel !== null) setSel(null); }, { rootMargin: '80px' });
+    if (still || el.getBoundingClientRect().top < window.innerHeight) start(); else setTimeout(start, 1200);
+    const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) kick(); else if (s.sel !== null) setSel(null); }, { rootMargin: '40px' });
     io.observe(el);
     const ro = new ResizeObserver(size); ro.observe(el);
     size();
     const h = divisions.findIndex((d) => `#${d.id}` === window.location.hash);
-    if (!settle && h >= 0) { setSel(h); s.last = h; }
-    return () => { dead = true; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); };
+    if (h >= 0) { setSel(h); s.last = h; }
+    return () => { dead = true; off(); cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); };
   }, []);
 
   const d = sel === null ? null : divisions[sel];

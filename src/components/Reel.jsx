@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { moving } from '../lib/rest.js';
 
 /* Tiles that move slowly by themselves in an endless loop.
    - drag with a mouse, swipe on a phone, or tab through with a keyboard
@@ -24,6 +25,7 @@ export default function Reel({ items, render, label, speed = 34 }) {
     const step = (t) => {
       raf = requestAnimationFrame(step);
       const dt = Math.min(50, t - last); last = t;
+      if (moving()) return;
       if (!on || s.over || s.focus || s.drag || t < s.until) { s.x = el.scrollLeft; return; }
       if (Math.abs(el.scrollLeft - s.x) > 2) s.x = el.scrollLeft;
       s.x += (speed * dt) / 1000;
