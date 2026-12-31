@@ -12,7 +12,7 @@
 export const FIELDS = [
   { id: 'engineering', open: 'Intern', as: 'an intern in electronics', name: 'Electronics', text: 'Circuits, boards and the firmware that runs on them.', show: 'A board you brought to life, or code that runs on a chip.' },
   { id: 'digital', open: 'Intern', as: 'an intern in software', name: 'Software', text: 'Websites, apps and the systems behind them.', show: 'A link we can open and use, or your code.' },
-  { id: 'expert', open: 'Two places', as: 'a subject matter expert', expert: true, name: 'Subject matter expert', text: 'You know one subject deeply, and can guide others in it.', show: 'A hard problem in your subject, and how you solved it.' },
+  { id: 'expert', open: 'Open', as: 'a subject matter expert', expert: true, name: 'Subject matter expert', text: 'You know one subject deeply, and can guide others in it.', show: 'A hard problem in your subject, and how you solved it.' },
   { id: 'displays', name: 'LED displays', text: 'Building boards, wiring them safely and putting them up.', show: 'Photos of something you built, wired or installed.' },
   { id: 'design', name: 'Design', text: 'Product form, brands, 3D pictures, film and print.', show: 'Three pieces you are proud of.' },
   { id: 'components', name: 'Parts and supply', text: 'Finding the right part, checking it, packing it and sending it.', show: 'How you would tell a good part from a bad copy.' },

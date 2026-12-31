@@ -58,7 +58,7 @@ export const pages = [
     key: 'careers', route: '/careers/', file: 'careers/index.html', component: 'Careers',
     title: 'Internships and careers | Ananta Ions',
     description:
-      'Open now: interns in software and in electronics, and two subject matter experts. ' +
+      'Open now: interns in software and in electronics, and subject matter experts. ' +
       'Show us something you made or solved.',
     priority: '0.7',
   },

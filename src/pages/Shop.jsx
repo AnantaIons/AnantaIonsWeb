@@ -37,26 +37,12 @@ export default function Shop() {
         lede="Boards, chips and modules. Make a list, send it on WhatsApp, and we reply with today’s price.">
         <div className="btn-row">
           <Button href="#catalogue" size="lg">Explore components</Button>
-          <Button href="#kits" variant="on-dark" size="lg">Shop by project</Button>
+          <Button href="#kits" variant="line" size="lg">Shop by project</Button>
         </div>
       </PageHero>
 
-      <Section labelledBy="cats-title" tight>
-        <h2 className="visually-hidden" id="cats-title">Categories</h2>
-        <div className="cat-tiles">
-          {live.map((c) => (
-            <a key={c.id} className="cat-tile" href="#catalogue" onClick={() => setCat(c.id)}>
-              <Icon name={c.icon} size={22} className="card__icon" />
-              <span className="cat-tile__name">{c.title}</span>
-              <span className="cat-tile__count">{counts[c.id]} {counts[c.id] === 1 ? 'item' : 'items'}</span>
-            </a>
-          ))}
-        </div>
-        <p className="elsewhere">LED panels, supplies, cables and board kits are in <a href={path('/displays/#parts')}>Ananta Displays</a>.</p>
-      </Section>
-
       <Section soft labelledBy="catalogue-title" id="catalogue">
-        <SectionHead eyebrow="Catalogue" id="catalogue-title" title="All components"
+        <SectionHead id="catalogue-title" title="All components"
           lede="Ask us for a photo of the exact part before you order." />
         <div className="shop-bar">
           <div className="shop-search">
@@ -79,25 +65,20 @@ export default function Shop() {
         ) : (
           <p className="shop-empty">No match for “{q}”. Ask us on WhatsApp. We may still be able to get it.</p>
         )}
+        <p className="elsewhere">LED panels, supplies, cables and board kits are with our <a href={path('/displays/#parts')}>LED boards</a>.</p>
       </Section>
 
       <Section labelledBy="kits-title" id="kits">
-        <SectionHead eyebrow="Shop by project" id="kits-title" title="Everything for one project"
-          lede="Things we have built ourselves, so we know these parts work together. Add the whole list in one tap." />
+        <SectionHead id="kits-title" title="Everything for one project"
+          lede="We have built these ourselves, so we know the parts work together." />
         <div className="grid grid--2">{kits.filter((k) => !k.display).map((k) => <Kit key={k.id} k={k} />)}</div>
       </Section>
 
-      <Section dark labelledBy="how-title" id="how">
-        <SectionHead eyebrow="How ordering works" id="how-title" title="Nothing is charged until you confirm" />
-        <ol className="steps">
-          {ORDER_STEPS.map(([t, b], i) => (
-            <li className="step" key={t}>
-              <span className="step__no">{String(i + 1).padStart(2, '0')}</span>
-              <h3 className="h-3">{t}</h3>
-              <p>{b}</p>
-            </li>
-          ))}
-        </ol>
+      <Section soft labelledBy="how-title" id="how">
+        <div className="demo-grid shop-how">
+          <h2 className="d-2" id="how-title">Nothing is charged until you confirm</h2>
+          <ol className="order__steps">{ORDER_STEPS.map(([t, b]) => <li key={t}><strong>{t}</strong><span>{b}</span></li>)}</ol>
+        </div>
       </Section>
 
       <Section labelledBy="help-title">

@@ -27,7 +27,7 @@ export default function Careers() {
   return (
     <Layout current="/careers/">
       <PageHero work="careers" name="Careers" title="Come and work on hard problems."
-        lede="Open now: interns in software and in electronics, and two subject matter experts."
+        lede="Open now: interns in software and in electronics, and subject matter experts."
         alt="People working around a copper bench shaped like our ring. In the gap a gold ion glows above an empty place.">
         <div className="btn-row"><Button href="#apply" size="lg">See the open places</Button></div>
       </PageHero>

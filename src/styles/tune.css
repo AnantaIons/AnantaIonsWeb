@@ -13,7 +13,7 @@
 .anat__dot circle { fill: var(--gold); stroke: none; } .anat__dot text { fill: rgb(var(--kc)); }
 .contact-list { display: grid; gap: 2px; margin: 18px 0 32px; } .contact-list li { display: flex; align-items: center; gap: 14px; min-height: 52px; border-top: 1px solid var(--line); } .contact-list a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: none; font-weight: 600; overflow-wrap: anywhere; } .contact-list a:hover { color: var(--gold); } .contact-list svg { color: var(--gold); flex: none; } .aside .checks { margin-top: 14px; }
 
-.pcb__skill span, .product-card__cat, .wizard__label { text-transform: none !important; letter-spacing: 0 !important; font-size: 14px; } .pcb__skill { border-left: 0; background: rgba(207, 162, 80, .08); }
+.pcb__skill span, .wizard__label { text-transform: none !important; letter-spacing: 0 !important; font-size: 14px; } .pcb__skill { border-left: 0; background: rgba(207, 162, 80, .08); }
 .phero--img::after { content: ''; position: absolute; inset: 0 0 auto; height: 150px; z-index: 1; background: linear-gradient(to bottom, rgb(var(--kc) / .86), transparent); }
 .studio-frame { background: transparent; border-radius: 0; }
 

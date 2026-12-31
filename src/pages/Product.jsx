@@ -38,7 +38,6 @@ export default function Product({ id }) {
             </div>
 
             <div className="pdp__info">
-              <span className="eyebrow">{cat.title}</span>
               <h1 className="h-1" id="page-title">{p.name}</h1>
               <p className="lede">{p.short}</p>
               <ul className="spec-chips spec-chips--lg">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
@@ -113,7 +112,7 @@ export default function Product({ id }) {
 
       {inKits.length ? (
         <Section labelledBy="kits-title">
-          <SectionHead eyebrow="Used in" id="kits-title" title="Project kits with this part" />
+          <SectionHead id="kits-title" title="Project kits with this part" />
           <div className="grid grid--3">
             {inKits.map((k) => (
               <a key={k.id} className="card card--link" href={path(`/shop/#kits`)}>
@@ -128,7 +127,7 @@ export default function Product({ id }) {
 
       {related.length ? (
         <Section soft={!inKits.length} labelledBy="rel-title">
-          <SectionHead eyebrow="Related" id="rel-title" title={`More ${cat.title.toLowerCase()}`} />
+          <SectionHead id="rel-title" title={`More ${cat.title.toLowerCase()}`} />
           <div className="product-grid">{related.map((r) => <ProductCard key={r.id} p={r} />)}</div>
         </Section>
       ) : null}

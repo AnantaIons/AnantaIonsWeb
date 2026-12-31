@@ -7,8 +7,10 @@
      job  rose   a free place: a chair whose back is our ring
      des  rose   a line, a clay model, the finished ring
      com  copper parts, lined up like a town at night
+   and three cards for the Research page, in the green room:
+     touch assist medic   research-hand, research-assistant, research-medicine
    The left half stays empty for the words.
-   python3 works.py <out dir> [draft] [eng|res|dig|dis|job|des|com]   writes work-<name>.png"""
+   python3 works.py <out dir> [draft] [eng|res|dig|dis|job|des|com|touch|assist|medic]   writes work-<name>.png"""
 import sys,os,time
 HERE=os.path.dirname(os.path.abspath(__file__))+'/'
 exec(open(HERE+'research.py').read().split("VIEW={")[0])
@@ -159,10 +161,25 @@ def com():
     own([x for x in bpy.data.objects if x not in ids and x.type in('MESH','CURVE')])
     spot((3.6,4,7.6),(1.4,6.4,2.6),2300,(1,.36,.14),R(76)); rim((-4.6,2.4,3.6),(0,0,1.0),.6,4.4,460,(1,.74,.54)); rim((4.6,2.2,4.4),(1,0,1.0),.6,4.4,480,(1,.70,.46)); rim((-6.0,-4.8,2.6),(.2,0,.8),1.4,4.0,300,(1,.88,.76)); rim((3.0,-6.2,4.4),(.8,0,.8),3,1.4,130,(1,.84,.70))
     view((.75,0,.98),-90,7,9.8,60,-.175,.010,4,(-.4,-.6,.8))
-for name in('eng','res','dig','dis','job','des','com'):
+# ---- the research cards: same green room, 3:2, the object in the middle ----
+def touch():
+    res(); aim((-.86,-.72,2.52),-74,7,5.0,70,(-.02,.03),1.6,(-.83,-.80,2.46)); cam.sensor_fit='HORIZONTAL'
+def table(m): box(0,.6,-.12,14,4.6,.12,m,.03)
+def green(e=1500): world((.1,.6,.4),.005); room('g',(.028,.112,.070),0,.24); spot((2.0,4,6.6),(.4,6.4,2.0),e,(.14,1,.50),R(66))
+def assist():
+    green(); b=set(bpy.data.objects); assistant(); [bpy.data.objects.remove(x,do_unlink=True) for x in list(bpy.data.objects) if x not in b and x.type=='LIGHT']; own([x for x in bpy.data.objects if x not in b and x.type in('MESH','CURVE')])
+    rim((-4.4,2.4,3.6),(0,0,.8),.7,4.4,300,(.60,1,.78)); rim((4.2,2.2,3.8),(.6,0,.8),.7,4.0,330,(1,.82,.58)); rim((-5.0,-5.2,3.6),(.2,0,.7),2.6,2.4,300,(1,.93,.84)); point((-.3,-.9,1.9),14,(1,.76,.46),.3)
+    cam.type='PERSP'; cam.sensor_fit='HORIZONTAL'; aim((.60,.0,.84),-92,9,9.0,60,(0,.0),4,(-.2,-.2,.8))
+def medic():
+    green(); b=set(bpy.data.objects); medicine(); [bpy.data.objects.remove(x,do_unlink=True) for x in list(bpy.data.objects) if x not in b and x.type=='LIGHT']; own([x for x in bpy.data.objects if x not in b and x.type in('MESH','CURVE')])
+    rim((-4.4,2.4,4.2),(0,0,1.2),.7,4.4,330,(.60,1,.78)); rim((4.2,2.2,4.4),(0,0,1.2),.7,4.0,360,(1,.82,.58)); rim((-5.0,-5.2,4.6),(0,0,1.1),2.6,2.6,360,(1,.93,.84)); rim((3.6,-5.0,1.4),(0,0,1.0),1.2,2.2,60,(.62,1,.80)); point((.9,-.8,2.6),10,(1,.80,.50),.3)
+    cam.type='PERSP'; cam.sensor_fit='HORIZONTAL'; aim((-.05,0,1.18),-88,10,9.4,62,(0,.0),4.5,(-.2,-.1,1.2))
+CARDS={'touch':'research-hand','assist':'research-assistant','medic':'research-medicine'}
+for name in('eng','res','dig','dis','job','des','com','touch','assist','medic'):
     if ONLY and name not in ONLY: continue
     for o in list(bpy.data.objects):
         if o not in KEEP: bpy.data.objects.remove(o,do_unlink=True)
     [bpy.data.collections.remove(c) for c in list(bpy.data.collections) if c.name.startswith('ring')]; RING=bpy.data.collections.new('ring'); q=.42 if DRAFT else 1
-    setup(int(W_*q),int(H_*q),24 if DRAFT else 60); S.cycles.max_bounces=6; S.cycles.adaptive_threshold=.05; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure=0
-    t=time.time(); globals()[name](); shot(OUT+'work-'+name+'.png'); print('WORK',name,round(time.time()-t),'s',flush=True)
+    if name in CARDS and not ONLY: continue
+    w_,h_=(1500,1000) if name in CARDS else (W_,H_); setup(int(w_*q),int(h_*q),24 if DRAFT else 60); S.cycles.max_bounces=6; S.cycles.adaptive_threshold=.05; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure=0
+    t=time.time(); globals()[name](); shot(OUT+(CARDS[name] if name in CARDS else 'work-'+name)+'.png'); print('WORK',name,round(time.time()-t),'s',flush=True)

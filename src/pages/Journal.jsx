@@ -11,7 +11,6 @@ export default function Journal() {
   return (
     <Layout current="/journal/">
       <PageHero
-        eyebrow="Ananta Journal"
         title={<>Notes from the <span className="hl">workbench</span></>}
         lede="Practical guides on electronics, embedded systems and websites, written for people who need to make a decision, not pass an exam."
       />

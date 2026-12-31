@@ -12,7 +12,7 @@ export default function Start() {
     <Layout current="/start/">
       <PageHero
         title="What do you need?"
-        lede="Five short questions. Or skip them and send us a message, in Hindi or English."
+        lede="A few short questions, or just send us a message, in Hindi or English."
       />
 
       <Section tight labelledBy="form-title">

@@ -23,7 +23,7 @@ export default function Research() {
       </PageHero>
 
       <Section className="night asks-sec" labelledBy="ask-title" id="problems">
-        <SectionHead id="ask-title" title="Unsolved problems" lede="Nobody in the world has answered these yet. Each one is worth years of work." />
+        <SectionHead id="ask-title" title="Unsolved problems" lede="Here are some of the problems the world has not solved yet. Each one is worth years of work." />
         <ul className="asks">
           {problems.map((p) => (
             <li key={p.id}>

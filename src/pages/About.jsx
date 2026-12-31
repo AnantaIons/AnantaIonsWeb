@@ -86,7 +86,7 @@ export default function About() {
         <Shot dir="/work" name="careers" small sizes="(max-width: 899px) 190vw, 100vw" w={2000} h={1000} alt="People working around a copper bench shaped like our ring, with one place open" />
         <div className="container">
           <h2 className="d-2" id="join-title">We are looking for people</h2>
-          <p className="lede">Interns in software and electronics, and two subject matter experts.</p>
+          <p className="lede">Interns in software and electronics, and subject matter experts.</p>
           <div className="btn-row"><Button href={path('/careers/')} size="lg">See careers</Button></div>
         </div>
       </section>
