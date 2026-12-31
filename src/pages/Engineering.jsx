@@ -2,7 +2,7 @@ import Layout from '../components/Layout.jsx';
 import Button from '../components/Button.jsx';
 import PcbExplorer from '../components/PcbExplorer.jsx';
 import ProjectRow from '../components/ProjectRow.jsx';
-import { Section, SectionHead, PageHero, Services, Trace, CtaStrip } from '../components/Ui.jsx';
+import { Melt, Section, SectionHead, PageHero, Services, Trace, CtaStrip } from '../components/Ui.jsx';
 import { path } from '../lib/paths.js';
 import { divisionById } from '../content/divisions.js';
 import { labProjects } from '../content/projects.js';
@@ -22,6 +22,7 @@ export default function Engineering() {
         </div>
       </PageHero>
 
+      <Melt />
       <Section labelledBy="svc-title" id="what">
         <SectionHead id="svc-title" title="What we can take on" />
         <Services items={d.sectors} />

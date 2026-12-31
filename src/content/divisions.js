@@ -26,7 +26,7 @@ const list = [
   },
   {
     id: 'digital', img: 'dig', route: '/digital/', tone: 'neel', deg: 30, planet: 1,
-    links: [['What we make', '/digital/#what'], ['Our work', '/digital/#work'], ['Try a demo', '/digital/#experience'], ['What you get', '/digital/#get'], ['How it goes', '/digital/#how']],
+    links: [['Our work', '/digital/#work'], ['What we make', '/digital/#what'], ['Try a demo', '/digital/#experience'], ['What you get', '/digital/#get'], ['How it goes', '/digital/#how']],
     name: 'Ananta Digital', short: 'Digital',
     line: 'Websites, and the tools behind them that your own people can run.',
     sectors: [

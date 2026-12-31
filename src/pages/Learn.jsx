@@ -2,7 +2,7 @@ import { stageOf } from '../content/projects.js';
 import { useState } from 'react';
 import Layout from '../components/Layout.jsx';
 import Button from '../components/Button.jsx';
-import { Section, SectionHead, PageHero, Trace, CtaStrip } from '../components/Ui.jsx';
+import { Melt, Section, SectionHead, PageHero, Trace, CtaStrip } from '../components/Ui.jsx';
 import Diagram, { Plan } from '../components/Plan.jsx';
 import { path } from '../lib/paths.js';
 import { library, LEVELS, ideas, mentor, steps, more } from '../content/learn.js';
@@ -30,6 +30,7 @@ export default function Learn() {
         </div>
       </PageHero>
 
+      <Melt />
       <Section labelledBy="mentor-title" id="mentorship">
         <div className="why__grid">
           <div>

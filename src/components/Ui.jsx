@@ -1,5 +1,6 @@
 import Button from './Button.jsx';
 import Shot from './Shot.jsx';
+import Ions from './Ions.jsx';
 import { path } from '../lib/paths.js';
 
 /* Small layout pieces shared by every page. */
@@ -14,8 +15,10 @@ export function Section({ soft, dark, gold, copper, tight, id, labelledBy, child
   );
 }
 
-/* `eyebrow` is accepted from older pages and left out on purpose: the heading
-   does the work alone. */
+/* After a dark part in the light theme: the colour of the page fades up into
+   daylight, so no picture ends at an edge. */
+export const Melt = () => <div className="melt" aria-hidden="true" />;
+
 export function SectionHead({ title, id, lede, children, row }) {
   return (
     <div className={`section-head${row ? ' section-head--row' : ''}`}>
@@ -28,16 +31,16 @@ export function SectionHead({ title, id, lede, children, row }) {
   );
 }
 
-/* Page opening. With `img` it is a full-width picture of that division's
-   object on the 3D board; with `src` it is any other wide picture; without
-   either, a quiet type-only opening. */
-/* `name` is only for a page that belongs to no company: the header already
-   shows a company's name. `note` is one of the three pencil notes. */
+/* Page opening. `big` is the picture of the company, one object in a dark room
+   (scripts/world-3d/works.py); `img` and `work` are older pictures; without any
+   of them it is a quiet opening with words only. `name` is for a page that
+   belongs to no company: the header already shows a company's name. */
 
-export function PageHero({ name, title, lede, img, work, big, alt = '', note, children }) {
+export function PageHero({ name, title, lede, img, work, big, alt = '', children }) {
   return (
     <section className={`phero${img || work || big ? ' phero--img' : ''}${work ? ' phero--wide' : ''}${big ? ' phero--big' : ''}${img === 'learn' || big ? ' night' : ''}`} aria-labelledby="page-title">
       {big ? <picture><source media="(max-width: 899px)" srcSet={path(`/world/work-${big}-tall.webp`)} /><img className="phero__img" src={path(`/world/work-${big}.webp`)} alt={alt} width="2080" height="1170" fetchpriority="high" /></picture> : null}
+      {big || img === 'learn' ? <Ions /> : null}
       {img === 'learn' ? <img className="phero__img" src={path('/world/s_learn.webp')} alt={alt} width="1400" height="1050" fetchpriority="high" /> : null}
       {img && img !== 'learn' ? <Shot name={`s_${img}`} className="phero__img" alt={alt} first /> : null}
       {work ? <Shot dir="/work" name={work} small sizes="(max-width: 899px) 190vw, 100vw" w={2000} h={1000} className="phero__img" alt={alt} first /> : null}
@@ -47,7 +50,6 @@ export function PageHero({ name, title, lede, img, work, big, alt = '', note, ch
         {lede ? <p className="lede">{lede}</p> : null}
         {children}
       </div>
-      {note}
     </section>
   );
 }

@@ -7,8 +7,9 @@
      job  rose   a free place: a chair whose back is our ring
      des  rose   a line, a clay model, the finished ring
      com  copper parts, lined up like a town at night
-   and three cards for the Research page, in the green room:
-     touch assist medic   research-hand, research-assistant, research-medicine
+     chk  green  the Chakra bin and its four containers
+   and the cards for the Research page, in the green room:
+     touch assist medic chkcard   research-hand, -assistant, -medicine, -chakra
    The left half stays empty for the words.
    python3 works.py <out dir> [draft] [eng|res|dig|dis|job|des|com|touch|assist|medic]   writes work-<name>.png"""
 import sys,os,time
@@ -174,8 +175,62 @@ def medic():
     green(); b=set(bpy.data.objects); medicine(); [bpy.data.objects.remove(x,do_unlink=True) for x in list(bpy.data.objects) if x not in b and x.type=='LIGHT']; own([x for x in bpy.data.objects if x not in b and x.type in('MESH','CURVE')])
     rim((-4.4,2.4,4.2),(0,0,1.2),.7,4.4,330,(.60,1,.78)); rim((4.2,2.2,4.4),(0,0,1.2),.7,4.0,360,(1,.82,.58)); rim((-5.0,-5.2,4.6),(0,0,1.1),2.6,2.6,360,(1,.93,.84)); rim((3.6,-5.0,1.4),(0,0,1.0),1.2,2.2,60,(.62,1,.80)); point((.9,-.8,2.6),10,(1,.80,.50),.3)
     cam.type='PERSP'; cam.sensor_fit='HORIZONTAL'; aim((-.05,0,1.18),-88,10,9.4,62,(0,.0),4.5,(-.2,-.1,1.2))
-CARDS={'touch':'research-hand','assist':'research-assistant','medic':'research-medicine'}
-for name in('eng','res','dig','dis','job','des','com','touch','assist','medic'):
+# ---- Chakra: one round bin, our ring is the opening, four clean containers form a wheel ----
+def wedge(r,h,m,w=.028,deep=.12,g=.045):
+    """a quarter of the wheel: a container with a real rim, open at the top. It points along +x+y."""
+    def poly(q,o,k=20):
+        P=[]; rc=.07; c=o
+        P+=[(c+rc-rc*math.cos(R(a)),c+rc-rc*math.sin(R(a))) for a in range(0,91,15)][::1]; P=[(c+rc*(1-math.sin(R(a))),c+rc*(1-math.cos(R(a)))) for a in range(90,-1,-15)]
+        b=math.asin((c+rc)/(q-rc)); x=(q-rc)*math.cos(b); P+=[(x+rc*math.sin(R(a)),c+rc-rc*math.cos(R(a))) for a in range(0,int(90+math.degrees(b))+1,15)]
+        P+=[(q*math.cos(b+(math.pi/2-2*b)*i/k),q*math.sin(b+(math.pi/2-2*b)*i/k)) for i in range(1,k)]; P+=[(c+rc-rc*math.cos(R(a)),x+rc*math.sin(R(a))) for a in range(int(90+math.degrees(b))//15*15,-1,-15)]; return P
+    A,B=poly(r,g),poly(r-w,g+w); n=min(len(A),len(B)); A,B=A[:n],B[:n]; V=[(x,y,0) for x,y in A]+[(x,y,h) for x,y in A]+[(x,y,h) for x,y in B]+[(x,y,h-deep) for x,y in B]; F=[tuple(range(n-1,-1,-1))]
+    for k in range(3): F+=[(k*n+i,k*n+(i+1)%n,(k+1)*n+(i+1)%n,(k+1)*n+i) for i in range(n)]
+    F.append(tuple(3*n+i for i in range(n))); return bevel(mesh('wedge',V,F,m),.010,3)
+def inside(r,n,rr,g=.12):
+    out=[]
+    while len(out)<n:
+        x,y=rr.uniform(g,r),rr.uniform(g,r)
+        if math.hypot(x,y)<r-.10: out.append((x,y))
+    return out
+def fill_food(r,h,rr):
+    C=[mat('f%d'%i,c,0,q) for i,(c,q) in enumerate([((.80,.26,.02),.5),((.10,.30,.05),.6),((.22,.42,.08),.55),((.62,.05,.02),.28),((.78,.55,.08),.55),((.36,.20,.09),.7)])]
+    for i,(x,y) in enumerate(inside(r,46,rr)):
+        k=i%6; o=sphere(0,0,0,rr.uniform(.040,.075),C[k],20); o.scale=[(1.5,1.1,.35),(1.7,.8,.16),(1.5,.9,.20),(1,1,.92),(2.1,.55,.40),(1.2,1,.7)][k]; o.location=(x,y,h-.085+rr.uniform(-.01,.07)); o.rotation_euler=(rr.uniform(-.7,.7),rr.uniform(-.7,.7),rr.uniform(0,6.3))
+def fill_plastic(r,h,rr):
+    PET=mat('pet',(.62,.80,.90),0,.06,trans=.94,ior=1.30); CP=[mat('cap%d'%i,c,0,.35) for i,c in enumerate([(.04,.16,.50),(.80,.78,.74),(.02,.35,.20)])]
+    for i,(x,y) in enumerate(inside(r,7,rr,.15)):
+        def b(): lathe([(0,0),(.052,0),(.058,.02),(.058,.075),(.053,.085),(.058,.095),(.058,.165),(.022,.225),(.022,.24),(0,.24)],0,0,0,PET,28); cyl(0,0,.236,.026,.026,CP[i%3],.004,24)
+        group(new(b),(x,y,h-.10+rr.uniform(0,.05)),(R(rr.uniform(40,88)),0,rr.uniform(0,6.3))).scale=(1.25,)*3
+def fill_paper(r,h,rr):
+    K=[mat('kr%d'%i,c,0,.85) for i,c in enumerate([(.46,.29,.15),(.38,.23,.11),(.74,.70,.62)])]
+    for i,(x,y) in enumerate(inside(r,13,rr,.14)): o=box(0,0,-.05,rr.uniform(.13,.22),rr.uniform(.10,.16),rr.choice((.012,.05,.08)),K[i%3],.003); o.location=(x,y,h-.085+rr.uniform(0,.08)); o.rotation_euler=(rr.uniform(-.8,.8),rr.uniform(-.8,.8),rr.uniform(0,6.3))
+def fill_metal(r,h,rr):
+    K=[mat('al%d'%i,c,1,.26) for i,c in enumerate([(.72,.72,.74),(.70,.10,.06),(.08,.20,.52),(.80,.52,.14)])]
+    for i,(x,y) in enumerate(inside(r,10,rr,.14)):
+        def c_(): lathe([(0,0),(.044,0),(.056,.014),(.056,.156),(.046,.172),(.046,.176),(.040,.170),(0,.168)],0,0,0,K[i%4],32)
+        group(new(c_),(x,y,h-.10+rr.uniform(0,.05)),(R(rr.uniform(30,90)),0,rr.uniform(0,6.3)))
+def chakra_bin():
+    BODY=mat('body',(.60,.565,.50),0,.42,coat=.15); GL=mat('gls',(.006,.006,.007),0,.06,coat=1); LINE_=lit('ln',(.10,1,.46),5); ION=mat('ionb',(.95,.63,.20),1,.12,emit=(1,.55,.12),es=1.3); n=288; r=.60
+    def prof(z,q,rib): return [((q+(rib*abs(math.sin(math.pi*36*i/n))**.7))*math.cos(2*math.pi*i/n),(q+(rib*abs(math.sin(math.pi*36*i/n))**.7))*math.sin(2*math.pi*i/n),z) for i in range(n)]
+    L=[prof(.10,r-.030,0),prof(.112,r-.012,.012),prof(.14,r-.010,.016),prof(1.245,r-.010,.016),prof(1.262,r-.014,.008),prof(1.268,r-.026,0)]; V=[p for l in L for p in l]; mesh('flutes',V,[(k*n+i,k*n+(i+1)%n,(k+1)*n+(i+1)%n,(k+1)*n+i) for k in range(len(L)-1) for i in range(n)],BODY,True)
+    cyl(0,0,0,r-.055,.10,EPOXY,.01,96); cyl(0,0,1.262,r-.022,.030,LINE_,0,128)
+    lathe([(r-.012,1.290),(r+.004,1.300),(r+.006,1.34),(r+.006,1.86),(r-.006,1.90),(r-.040,1.925)],0,0,0,BODY,160); lathe([(r-.040,1.925),(r-.055,1.932),(.40,1.955),(0,1.970)],0,0,0,GL,128); arc_band(r-.050,r-.036,.010,0,R(359.9),COPD,z=1.924,n=160)
+    # the opening: our ring, set into the front
+    def ring_(): cyl(0,0,-.22,.412,.22,BODY,.018,96); cyl(0,0,.0,.300,.006,GL,0,96); arc_band(.295,.402,.050,A0,A1,COPD,z=0,n=200,bv=.012); arc_band(.272,.286,.012,0,R(359.9),LINE_,z=.002,n=140); sphere(.349*math.cos(R(45)),.349*math.sin(R(45)),.030,.060,ION,48)
+    group(new(ring_),(0,-.632,1.585),(R(84),0,0)).scale=(.88,.88,1)
+def wheel(open_=.055,h=.56,r=.56):
+    CO_=[mat('cg',(.035,.205,.105),0,.45),mat('cb',(.035,.110,.330),0,.45),mat('cy',(.66,.36,.040),0,.45),mat('cc',(.46,.165,.070),.2,.42)]; rr=random.Random(8)
+    for i,(m,f) in enumerate(zip(CO_,(fill_food,fill_plastic,fill_paper,fill_metal))):
+        a=R(90*i); g=group(new(lambda:(wedge(r,h,m),f(r,h,rr))),(open_*math.cos(a+R(45)),open_*math.sin(a+R(45)),0),(0,0,a))
+def _chakra(card):
+    green(1700); b=set(bpy.data.objects); group(new(chakra_bin),(-.66,.36,0),(0,0,R(10))).scale=(1.06,)*3; g=group(new(wheel),(.98,-.30,0),(0,0,R(-32))); g.scale=(1.30,)*3; own([x for x in bpy.data.objects if x not in b and x.type in('MESH','CURVE')])
+    rim((-4.6,2.4,4.0),(0,0,1.0),.7,4.4,300,(.62,1,.80)); rim((4.4,2.4,4.4),(.4,0,.8),.7,4.2,360,(1,.84,.62)); rim((-4.6,-5.6,5.2),(0,0,.9),2.8,2.4,380,(1,.95,.88)); rim((1.2,-3.2,6.2),(.9,-.3,.6),2.4,1.6,150,(1,.95,.88)); rim((3.8,-5.0,1.2),(.6,0,.7),1.2,2.2,60,(.66,1,.84)); S.cycles.transmission_bounces=6
+    if card: cam.type='PERSP'; cam.sensor_fit='HORIZONTAL'; aim((.17,0,.92),-90,19,8.5,70)
+    else: view((.17,0,.95),-90,16,9.6,60,-.200,.006)
+def chk(): _chakra(False)
+def chkcard(): _chakra(True)
+CARDS={'touch':'research-hand','assist':'research-assistant','medic':'research-medicine','chkcard':'research-chakra'}
+for name in('eng','res','dig','dis','job','des','com','chk','touch','assist','medic','chkcard'):
     if ONLY and name not in ONLY: continue
     for o in list(bpy.data.objects):
         if o not in KEEP: bpy.data.objects.remove(o,do_unlink=True)

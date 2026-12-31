@@ -5,8 +5,8 @@ import sys,os
 import numpy as np
 from PIL import Image,ImageFilter
 SRC=sys.argv[1]; HERE=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(HERE,'..','..','public','world')
-MID={'eng':.715,'res':.655,'dig':.70,'dis':.715,'job':.715,'des':.70,'com':.66}; GLOW={'eng':.55,'res':.30,'dig':.16,'dis':.85,'job':.35,'des':.55,'com':.30}
-CARDS=('research-hand','research-assistant','research-medicine')
+MID={'eng':.715,'res':.655,'dig':.70,'dis':.715,'job':.715,'des':.70,'com':.66,'chk':.70}; GLOW={'eng':.55,'res':.30,'dig':.16,'dis':.85,'job':.35,'des':.55,'com':.30,'chk':.25}
+CARDS=('research-hand','research-assistant','research-medicine','research-chakra')
 def glow(im,k):
     a=np.asarray(im,dtype=np.float32)/255; l=a.max(2,keepdims=True); hot=a*np.clip((l-.62)/.38,0,1)**1.5; w=im.size[0]; add=0
     for r,g in((.004,.55),(.013,.34),(.040,.26)): add=add+g*np.asarray(Image.fromarray((np.clip(hot,0,1)*255).astype('uint8')).filter(ImageFilter.GaussianBlur(w*r)),dtype=np.float32)/255

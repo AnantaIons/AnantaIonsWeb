@@ -25,29 +25,39 @@ function restoreFragment() {
   target.scrollIntoView({ behavior: 'instant', block: 'start' });
 }
 
-/* Gentle reveal as sections scroll in. Only elements still below the fold
-   are hidden, and only after hydration, so nothing a visitor can already see
-   ever blinks out; without JavaScript, or with reduced motion, everything is
-   simply visible. */
-function revealOnScroll() {
-  if (!('IntersectionObserver' in window)) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const els = document.querySelectorAll(
-    '.section .section-head, .section .grid > *, .section .steps > li, .section .project, ' +
-    '.section .shop-mini, .section .demo, .shop-cat, .shop-ask, .cta-strip .container'
-  );
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-    }
-  }, { rootMargin: '0px 0px -8% 0px' });
-  const fold = window.innerHeight;
-  els.forEach((el, i) => {
-    if (el.getBoundingClientRect().top < fold) return;
-    el.classList.add('reveal');
-    el.style.setProperty('--d', `${(i % 4) * 70}ms`);
-    io.observe(el);
+/* What rises a little when it comes by, and the rows whose line draws itself.
+   Only what is still below the screen waits, and only after hydration, so
+   nothing a visitor can already see ever blinks out; without JavaScript, or
+   with reduced motion, everything is simply there. */
+const RISE = '.section-head, .prog, .sols > li, .pcard, .product-card, .story, .work, .lib__card, .doors li, .team__list li, .order__steps li, .kitbox > *, .trace li, .kit, .worlds .world, .case__plan, .last .container, .vision .container, .namesake, .deal__grid > *, .shop-ask, .aside, .card, .pdemo-wrap, .day, .pcb';
+const RULE = '.asks > li, .svc-list > div, .index-list a, .prow a, .hold li, .why__grid dl > div, .anat-list li';
+function comeBy() {
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -7% 0px' });
+  const fold = window.innerHeight; let row = -1; let k = 0;
+  document.querySelectorAll(`${RISE}, ${RULE}`).forEach((el) => {
+    const r = el.getBoundingClientRect(); const top = Math.round(r.top);
+    if (top < fold || r.left >= window.innerWidth - 40 || el.parentElement.closest('.reveal, details:not([open])')) return;   // not what is folded away or beside the screen
+    k = top === row ? k + 1 : 0; row = top;                    // side by side: one after the other
+    el.classList.add('reveal'); if (el.matches(RULE)) el.classList.add('rule');
+    el.style.setProperty('--d', `${Math.min(k, 5) * 90}ms`); io.observe(el);
   });
+}
+
+/* Pictures are there before the visitor is: once the page itself has loaded,
+   the rest is fetched ahead, except on slow or metered lines. One that still
+   comes late fades in. */
+function picturesAhead() {
+  document.querySelectorAll('main img').forEach((im) => {
+    if (im.complete) return;
+    const here = () => im.classList.replace('is-late', 'is-here');
+    im.classList.add('is-late'); im.addEventListener('load', here, { once: true }); im.addEventListener('error', here, { once: true });
+  });
+  const net = navigator.connection || {};
+  if (net.saveData || /2g|3g/.test(net.effectiveType || '')) return;
+  const go = () => document.querySelectorAll('main img[loading="lazy"]').forEach((im) => { if (im.offsetParent !== null) im.loading = 'eager'; });
+  const soon = () => (window.requestIdleCallback ? window.requestIdleCallback(go, { timeout: 2500 }) : window.setTimeout(go, 800));
+  if (document.readyState === 'complete') soon(); else window.addEventListener('load', soon, { once: true });
 }
 
 export default function mount(Page) {
@@ -65,5 +75,5 @@ export default function mount(Page) {
   if (window.location.hash) {
     requestAnimationFrame(() => requestAnimationFrame(restoreFragment));
   }
-  requestAnimationFrame(() => requestAnimationFrame(revealOnScroll));
+  requestAnimationFrame(() => requestAnimationFrame(() => { comeBy(); picturesAhead(); }));
 }

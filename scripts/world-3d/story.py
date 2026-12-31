@@ -1,6 +1,6 @@
 """The five pictures of the story on the home page: one ring, one camera, five colours.
      1 black   a hard problem: the ring with an empty gap
-     2 green   research measures it
+     2 green   research scans it and finds the missing piece
      3 fire    technology builds it, breaks it, builds it again
      4 blue    services put it to work
      5 day     solved: the gold ion sits in the gap
@@ -55,15 +55,36 @@ def s1():
     rim((-4.4,2.2,3.0),(0,0,1.3),.7,4.6,620,(.78,.87,1)); rim((3.8,2.4,3.8),(0,0,1.3),.6,4,300,(1,.88,.76)); rim((0,.6,6.0),(0,0,1.2),4,.7,260,(.9,.95,1)); rim((-6,-7,3.5),(0,0,1.2),2.4,5,150,(.80,.88,1))
     spot((3.4,3.2,7),(1.6,6.6,2.6),150,(.62,.70,.86),R(70)); p=at(R(45),1.0); point(p,34,(1,.66,.34),.05)
     trace=[(math.cos(R(27+36*i/30)),math.sin(R(27+36*i/30)),0) for i in range(31)]; stand([tube(trace,.0075,lit('tr',(1,.60,.24),9),res=2)])
+def points(P,r,m):
+    """thousands of small lights as one mesh: P is a list of (x,y,z,size)"""
+    import numpy as np
+    bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=1,radius=1); bv=np.array([v.co[:] for v in bm.verts]); bf=np.array([[v.index for v in f.verts] for f in bm.faces]); bm.free()
+    A=np.array(P,dtype=float); n=len(A); v=(A[:,None,:3]+bv[None]*(A[:,3]*r)[:,None,None]).reshape(-1,3); f=(bf[None]+(np.arange(n)*len(bv))[:,None,None]).reshape(-1,3)
+    return mesh('points',v.tolist(),f.tolist(),m)
 def s2():
-    G=(.16,1,.52); world((.1,.6,.4),.004); room('2',(.030,.115,.075),0,.34); L=lit('gl',(.10,1,.44),3.4); L2=lit('gl2',G,2.0); o=ring(DARKG,.02); e=.012
-    for i in range(0,49):
-        a=A0+(A1-A0)*i/48; c,s=math.cos(a),math.sin(a); w=.0052 if i%6 else .0085
-        o.append(tube([((R0-e)*c,(R0-e)*s,-DEP/2-e),((R1+e)*c,(R1+e)*s,-DEP/2-e),((R1+e)*c,(R1+e)*s,DEP/2+e),((R0-e)*c,(R0-e)*s,DEP/2+e)],w,L,cyc=True,res=2))
-    for r in(R0-e,1.0,R1+e):
-        o.append(tube([(r*math.cos(A0+(A1-A0)*i/160),r*math.sin(A0+(A1-A0)*i/160),DEP/2+e) for i in range(161)],.0052,L,res=2))
-    n0=[tube([(1.42*math.cos(R(25+40*i/30)),1.42*math.sin(R(25+40*i/30)),DEP/2) for i in range(31)],.009,L,res=2)]+[tube([(1.28*math.cos(a),1.28*math.sin(a),DEP/2),(1.56*math.cos(a),1.56*math.sin(a),DEP/2)],.007,L,res=2) for a in(R(25),R(65))]
-    stand(o+n0); spot((3,4,7),(1.6,6,2.4),1100,(.35,1,.66),R(74)); rim((-4,3,4),(0,0,1.2),.6,4,150,(.4,1,.7)); rim((3.4,2.4,4),(0,0,1.2),.6,4,150,(.6,1,.8)); rim((-5,-7,5),(0,0,1.2),3,3,60,(.6,1,.8))
+    """research: the ring as a laser scan. The scanner finds what is missing and shows it in gold."""
+    world((.1,.6,.4),.004); room('2',(.022,.092,.060),0,.20); rr=random.Random(11); o=ring(mat('scanb',(.004,.014,.010),.4,.46),.02)
+    M=[lit('p%d'%i,c,e) for i,(c,e) in enumerate((((.05,.62,.30),.55),((.07,.80,.38),1.5),((.14,1,.50),3.6),((.55,1,.78),9)))]; L=[[] for _ in M]; hw=DEP/2+.004; da=.0165; side=[]
+    k=int((R1-R0)/da)+1; side+=[(R0+(R1-R0)*i/(k-1),hw,0) for i in range(k)]; side+=[(R0+(R1-R0)*i/(k-1),-hw,0) for i in range(k)]; k=int(DEP/da)+1; side+=[(R1+.004,-hw+2*hw*i/(k-1),1) for i in range(1,k-1)]+[(R0-.004,-hw+2*hw*i/(k-1),1) for i in range(1,k-1)]
+    scan=R(212)
+    for q,z,_ in side:
+        n=int((A1-A0)*q/da)
+        for i in range(n+1):
+            a=A0+(A1-A0)*i/n+rr.uniform(-.18,.18)*da/q; g=min(a-A0,A1-a); near=math.exp(-(g/.55)**2); s=abs(a-scan); hot=math.exp(-(s/.020)**2); tail=math.exp(-((scan-a)/.75)**2) if a<scan else 0
+            b=.10+.55*near+.42*tail+rr.uniform(-.10,.16); c=3 if hot>.30 else 2 if b>.60 else 1 if b>.26 else 0
+            if c==0 and rr.random()<.16: continue
+            L[c].append((q*math.cos(a)+rr.uniform(-.0022,.0022),q*math.sin(a)+rr.uniform(-.0022,.0022),z+rr.uniform(-.0022,.0022),rr.uniform(.82,1.14)*(1.35 if c==3 else 1.12 if c==2 else 1)))
+    for a in(A0,A1):                                     # the two cut faces, measured closest
+        for i in range(25):
+            for j in range(25): q=R0+(R1-R0)*i/24; z=-hw+2*hw*j/24; L[2].append((q*math.cos(a),q*math.sin(a),z,1.1))
+    o+=[points(P,.0043,m) for P,m in zip(L,M) if P]
+    G=[lit('g0',(1,.42,.05),1.5),lit('g1',(1,.60,.16),4.2)]; N=1500; S_=[[],[]]                 # what is missing: found, not there yet
+    for i in range(N):
+        y=1-2*(i+.5)/N; w=math.sqrt(1-y*y); t=i*2.39996; q=.205*(1+rr.gauss(0,.012)); S_[rr.random()<.22].append((gx+q*w*math.cos(t),gy+q*w*math.sin(t),q*y,rr.uniform(.85,1.2)))
+    for _ in range(420):                                  # points on their way from the cut faces to it
+        a,e=(A0,1) if rr.random()<.5 else (A1,-1); t=rr.random()**1.6; q=R0+(R1-R0)*rr.random(); z=rr.uniform(-hw,hw); x0,y0=q*math.cos(a),q*math.sin(a); d=rr.uniform(0,6.28); h=rr.uniform(-1,1); w=math.sqrt(1-h*h); x1,y1,z1=gx+.21*w*math.cos(d),gy+.21*w*math.sin(d),.21*h; S_[0].append((x0+(x1-x0)*t,y0+(y1-y0)*t,z+(z1-z)*t,rr.uniform(.45,.85)))
+    o+=[points(P,.0046,m) for P,m in zip(S_,G)]; stand(o)
+    c=at(R(45),1.0); point(c,11,(1,.56,.18),.20); spot((3,4,7),(1.6,6,2.4),1050,(.20,1,.56),R(74)); rim((-4,3,4),(0,0,1.2),.6,4,90,(.4,1,.7)); rim((3.4,2.4,4),(0,0,1.2),.6,4,80,(.6,1,.8))
 def s3():
     world((1,.35,.1),.003); room('3',(.115,.034,.010),0,.30); o=ring(HOT,.03); rr=random.Random(7); SP=lit('sp',(1,.50,.14),26); SP2=lit('sp2',(1,.26,.04),12)
     for i in range(260):
@@ -90,5 +111,5 @@ def view():
 for s in STEPS:
     for o in list(bpy.data.objects):
         if o not in KEEP: bpy.data.objects.remove(o,do_unlink=True)
-    [bpy.data.collections.remove(c) for c in list(bpy.data.collections) if c.name.startswith('ring')]; RING=bpy.data.collections.new('ring'); k=.4 if DRAFT else 1; W,H=(900,1600) if TALL else (1760,990); setup(int(W*k),int(H*k),20 if DRAFT else 56); S.cycles.max_bounces=6; S.cycles.adaptive_threshold=.05; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure={5:.15}.get(s,0)
+    [bpy.data.collections.remove(c) for c in list(bpy.data.collections) if c.name.startswith('ring')]; RING=bpy.data.collections.new('ring'); k=.4 if DRAFT else 1; W,H=(900,1600) if TALL else (1920,1080); setup(int(W*k),int(H*k),20 if DRAFT else 56); S.cycles.max_bounces=6; S.cycles.adaptive_threshold=.05; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure={5:.15}.get(s,0)
     globals()['s%d'%s](); view(); t=time.time(); shot(OUT+'story-%d%s.png'%(s,'-tall' if TALL else '')); print('STORY',s,'tall' if TALL else 'wide',round(time.time()-t),'s',flush=True)

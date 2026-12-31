@@ -1,6 +1,6 @@
 import Layout from '../components/Layout.jsx';
 import Button from '../components/Button.jsx';
-import { Section, SectionHead, PageHero, Services, Trace, CtaStrip } from '../components/Ui.jsx';
+import { Melt, Section, SectionHead, PageHero, Services, Trace, CtaStrip } from '../components/Ui.jsx';
 import Reel from '../components/Reel.jsx';
 import { path } from '../lib/paths.js';
 import { websiteIncludes } from '../content/capabilities.js';
@@ -109,16 +109,17 @@ export default function Digital() {
         </div>
       </PageHero>
 
+      <Section className="night works-dark" labelledBy="work-title" id="work">
+        <SectionHead id="work-title" title="Our website work"
+          lede="Yours gets your own name, colours and words." />
+        <div className="tpls">{TEMPLATES.map((t, i) => <Template key={t.id} t={t} flip={i % 2 === 1} />)}</div>
+      </Section>
+
+      <Melt />
       <Section labelledBy="svc-title" id="what">
         <SectionHead id="svc-title" title="What we make" />
         <Services items={d.sectors} />
         <p className="elsewhere">Need a logo, a product body or 3D pictures? <a href={path('/design-studio/')}>Ananta Design Studio</a> does that.</p>
-      </Section>
-
-      <Section soft labelledBy="work-title" id="work">
-        <SectionHead id="work-title" title="Our website work"
-          lede="Yours gets your own name, colours and words." />
-        <div className="tpls">{TEMPLATES.map((t, i) => <Template key={t.id} t={t} flip={i % 2 === 1} />)}</div>
       </Section>
 
       <Section labelledBy="exp-title" id="experience" className="section--showcase">

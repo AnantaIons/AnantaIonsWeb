@@ -1,6 +1,7 @@
 import Layout from '../components/Layout.jsx';
 import Story from '../components/Story.jsx';
 import { RealPhotos, RealVideo } from '../components/Real.jsx';
+import { Melt } from '../components/Ui.jsx';
 import { path } from '../lib/paths.js';
 import { waLink } from '../lib/wa.js';
 import { main } from '../content/divisions.js';
@@ -44,7 +45,8 @@ export default function Home() {
       <Story chapters={CHAPTERS} />
       <RealVideo name="video-home" label="A video from our bench" />
 
-      <section className="section doors" id="work" aria-labelledby="work-title">
+      <div className="dusk" aria-hidden="true" />
+      <section className="section doors night" id="work" aria-labelledby="work-title">
         <div className="container">
           <h2 className="d-1" id="work-title">What we do</h2>
           <ul>
@@ -61,7 +63,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--soft hold" aria-labelledby="hold-title">
+      <Melt />
+
+      <section className="section hold" aria-labelledby="hold-title">
         <div className="container">
           <h2 className="d-2" id="hold-title">What you can hold us to</h2>
           <ul>{HOLD.map(([say, how]) => <li key={say}><h3 className="h-2">{say}</h3><p>{how}</p></li>)}</ul>

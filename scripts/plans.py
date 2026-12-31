@@ -48,7 +48,7 @@ LED = {m[0].strip("'\"") or "'": re.findall(r'[01]{5}', m[1]) for m in re.findal
 
 
 class Sheet:
-    def __init__(s, w, h): s.w, s.h, s.out, s.defs, s.words, s.solid, s.wires = w, h, [[], [], [], []], {}, [], [], []
+    def __init__(s, w, h): s.w, s.h, s.out, s.defs, s.words, s.solid, s.wires, s.flow = w, h, [[], [], [], []], {}, [], [], [], []
     # --- shapes. z: 0 fills, 1 wires, 2 outlines, 3 words
     def path(s, d, c='ink', w=1.8, z=2, dash='', fill='none', op=1, cap=''): s.out[z].append((d, c, w, dash, fill, op, cap))
     def fill(s, d, c, op=1, z=0): s.path(d, '', 0, z, fill=c, op=op)
@@ -74,7 +74,7 @@ class Sheet:
             if W > w - 10: print(f'   too wide: "{q}" {W:.0f} in {w}')
     def wire(s, *p, c='ink', w=1.8, both=False, end=True, dash=''):
         """A connection with right angles. `both` puts an arrow at each end."""
-        s.wires += [(a, b) for a, b in zip(p, p[1:])]; q = list(p); k = 8.5 + w
+        s.wires += [(a, b) for a, b in zip(p, p[1:])]; s.flow.append((''.join(f'{"L" if i else "M"}{n1(a)} {n1(b)}' for i, (a, b) in enumerate(p)), c, w)); q = list(p); k = 8.5 + w
         def head(a, b):
             m = math.hypot(b[0] - a[0], b[1] - a[1]); ux, uy = (b[0] - a[0]) / m, (b[1] - a[1]) / m; g = k * .44
             s.fill(f'M{n1(b[0])} {n1(b[1])}L{n1(b[0] - ux * k - uy * g)} {n1(b[1] - uy * k + ux * g)}L{n1(b[0] - ux * k + uy * g)} {n1(b[1] - uy * k - ux * g)}z', c, z=1); return b[0] - ux * k * .7, b[1] - uy * k * .7
@@ -140,7 +140,9 @@ class Sheet:
             for q in flat:
                 if isinstance(q, str): o += q; continue
                 (c, w, dash, fill, op, cap) = q[1]; o += f'<path d="{q[0]}"' + (f' stroke="{col(c)}" stroke-width="{w:g}"' if c else '') + (f' stroke-dasharray="{dash}"' if dash else '') + (f' fill="{col(fill)}"' if fill != 'none' else '') + (f' opacity="{op}"' if op != 1 else '') + (f' stroke-linecap="{cap}"' if cap else '') + '/>'
-        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {s.w} {s.h}" width="{s.w}" height="{s.h}" fill="none" stroke-linejoin="round" stroke-linecap="butt"><defs>{d}</defs>{o}</svg>'
+        run = ''.join(f'<path d="{q}" stroke="{C["pen"] if c in ("ink", "mid") else col(c)}" stroke-width="{w + 2.6:g}"/>' for q, c, w in s.flow)   # lights that run along the wires: only where the page asks for them with #live
+        if run: o += f'<g class="f" stroke-linecap="round" stroke-dasharray=".1 29.9">{run}</g>'; d += '<style>.f{display:none}svg:target .f{display:inline;animation:f 1.5s steps(30) infinite}@keyframes f{from{stroke-dashoffset:30}to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){svg:target .f{display:none}}</style>'
+        return f'<svg id="live" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {s.w} {s.h}" width="{s.w}" height="{s.h}" fill="none" stroke-linejoin="round" stroke-linecap="butt"><defs>{d}</defs>{o}</svg>'
 
 
 PLANS = {}

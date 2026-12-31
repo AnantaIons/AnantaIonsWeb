@@ -9,7 +9,7 @@ import { path } from '../lib/paths.js';
 export default function Case({ p, level = 2, compact }) {
   const H = `h${level}`;
   const nums = p.facts ? <dl className="nums">{p.facts.map(([n, t]) => <div key={t}><dt>{t}</dt><dd>{n}</dd></div>)}</dl> : null;
-  const plan = <figure className="sheet"><Diagram id={p.id} /></figure>;
+  const plan = <figure className="sheet"><Diagram id={p.id} live /></figure>;
   const snap = p.photo ? (
     <a className="snap" href={contact.instagram.value} target="_blank" rel="noopener noreferrer">
       <img src={path(p.photo[0])} alt={p.photo[1]} width="708" height="576" loading="lazy" /><span>{p.photo[2]}<span className="visually-hidden"> (opens Instagram in a new tab)</span></span>

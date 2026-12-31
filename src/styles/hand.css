@@ -100,3 +100,7 @@ main[data-co] .night { --gold: var(--pen); --fill: var(--pen); --fill-hover: col
 .asks__field { color: var(--pen); font-size: 17px; } .asks h3 { font: 400 clamp(26px, 2.9vw, 44px)/1.14 var(--font-d); letter-spacing: -.012em; text-wrap: balance; max-width: 19ch; }
 .asks li > div { display: grid; gap: 12px; justify-items: start; color: var(--ink-1); } .asks li > div p { max-width: 44ch; } .asks .asks__from { font-size: 15px; color: var(--ink-2); } .asks__from a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--line-2); } .asks__from a:hover { color: var(--ink); }
 @media (min-width: 900px) { .asks li { grid-template-columns: minmax(0, 2fr) minmax(0, 6fr) minmax(0, 4fr); padding: 36px 0 38px; align-items: start; } .asks__field { padding-top: .55em; } }
+
+/* In the dark parts pictures have no edges: they come out of the black. */
+.night .prog > img, .works-dark .work__shot { -webkit-mask: var(--soft); -webkit-mask-composite: source-in; mask: var(--soft); mask-composite: intersect; border-radius: 0; background: none; }
+.night + .night.section { padding-top: 0; }

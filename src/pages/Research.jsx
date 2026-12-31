@@ -1,9 +1,8 @@
 import Layout from '../components/Layout.jsx';
 import Button from '../components/Button.jsx';
 import StageRing from '../components/StageRing.jsx';
-import { Section, SectionHead, PageHero, Trace, CtaStrip } from '../components/Ui.jsx';
+import { Melt, Section, SectionHead, PageHero, Trace, CtaStrip } from '../components/Ui.jsx';
 import { path } from '../lib/paths.js';
-import Shot from '../components/Shot.jsx';
 import { method, problems, programmes } from '../content/research.js';
 
 const title = (id) => programmes.find((r) => r.id === id).title;
@@ -39,12 +38,12 @@ export default function Research() {
         </ul>
       </Section>
 
-      <Section labelledBy="prog-title" id="programmes">
+      <Section className="night" labelledBy="prog-title" id="programmes">
         <SectionHead id="prog-title" title="Where we have started" />
         <div className="progs">
           {programmes.map((r) => (
             <article key={r.id} id={r.id} className="prog" aria-labelledby={`${r.id}-t`}>
-              {r.shot ? <Shot dir="/work" name={r.shot} alt={r.alt} w={1500} h={1000} /> : <img src={path(r.img)} alt={r.alt} width="1500" height="1000" loading="lazy" />}
+              <img src={path(`/work/${r.shot}.webp`)} alt={r.alt} width="1200" height="800" loading="lazy" />
               <div className="prog__head">
                 <div><h3 className="h-1" id={`${r.id}-t`}>{r.title}</h3><p className="prog__field">{r.field}</p></div>
                 <StageRing level={r.level} status={r.status} size={56} />
@@ -58,7 +57,8 @@ export default function Research() {
         </div>
       </Section>
 
-      <Section soft labelledBy="how-title" id="how">
+      <Melt />
+      <Section labelledBy="how-title" id="how">
         <SectionHead id="how-title" title="How we work on a problem" />
         <Trace steps={method} />
       </Section>

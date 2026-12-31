@@ -11,7 +11,7 @@ import ProductCard from '../components/ProductCard.jsx';
 import { Advantages, Payback, Questions } from '../components/WhyDigital.jsx';
 import Solutions from '../components/Solutions.jsx';
 import Terms from '../components/Terms.jsx';
-import { Section, SectionHead } from '../components/Ui.jsx';
+import { Melt, Section, SectionHead } from '../components/Ui.jsx';
 import { RealVideo } from '../components/Real.jsx';
 import { path } from '../lib/paths.js';
 import { contact } from '../content/site.js';
@@ -58,6 +58,7 @@ export default function Displays() {
       <BoardHero title={`LED boards from ${FROM}`} lede="Plus GST. Complete, tested and ready to hang." />
       <RealVideo name="video-displays" label="A video of one of our LED boards" />
 
+      <Melt />
       <div className="tight">
         <Section labelledBy="boards-title" id="boards">
           <SectionHead id="boards-title" title="Boards and prices"

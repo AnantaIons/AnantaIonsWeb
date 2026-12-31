@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { path } from '../lib/paths.js';
+import Ions from './Ions.jsx';
 
 /* The story at the top of the home page, told in colour (owner, 31 Dec 2026):
    black is the problem, green is research, fire is technology, blue is
@@ -13,12 +14,18 @@ import { path } from '../lib/paths.js';
 
    Without JavaScript, and on very low screens, the five simply follow each
    other down the page. */
+const ION = ['#FFC98A', '#7FE0AE', '#FFB067', '#9CC4FF', '#C98B3C'];   // the light in each part
 export default function Story({ chapters }) {
   const [on, setOn] = useState(0);
   const [far, setFar] = useState(0);                       // pictures up to here may load
   const root = useRef(null); const marks = useRef([]);
 
   useEffect(() => { setFar((f) => Math.max(f, on + 1)); }, [on]);
+  useEffect(() => {                                        // once the page is there, fetch all of them: nobody should see one arrive
+    const all = () => window.setTimeout(() => setFar(chapters.length), 600);
+    if (document.readyState === 'complete') all(); else window.addEventListener('load', all, { once: true });
+    return () => window.removeEventListener('load', all);
+  }, []);
   useEffect(() => {
     const el = root.current; let under = true; let now = 0;
     const tell = () => window.dispatchEvent(new CustomEvent('ai-over', { detail: under ? chapters[now].over : '' }));
@@ -52,6 +59,7 @@ export default function Story({ chapters }) {
             </article>
           );
         })}
+        <Ions colour={ION[on]} />
         <ol className={`tale__nav ${chapters[on].over}`} aria-label="Parts of the tale">
           {chapters.map((c, i) => <li key={c.id}><a href={`#${c.id}`} aria-current={i === on ? 'step' : undefined} className={i <= on ? 'is-done' : undefined}>{c.nav}</a></li>)}
         </ol>

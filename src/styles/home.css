@@ -33,7 +33,7 @@
   .js .tale__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
   .js .chapter { position: absolute; inset: 0; min-height: 0; opacity: 0; pointer-events: none; transition: opacity .85s ease; }
   .js .chapter.is-on { opacity: 1; pointer-events: auto; } .js .chapter.is-past { opacity: 1; }
-  .js .chapter:not(.is-near) picture { display: none; }
+  .js .chapter:not(.is-near) picture { display: none; } .tale .ions { z-index: 6; }
   .js .chapter__say { opacity: 0; transform: translateY(16px); transition: opacity .25s, transform .25s; }
   .js .is-on .chapter__say { opacity: 1; transform: none; transition: opacity .6s .28s, transform .7s .28s cubic-bezier(.2, .7, .2, 1); }
   .js .tale__nav { display: grid; }
@@ -47,7 +47,9 @@
 /* --- What we do --- */
 .doors ul { display: grid; gap: clamp(44px, 5vw, 76px) 24px; margin-top: clamp(32px, 4vw, 60px); }
 .doors a { display: block; text-decoration: none; } .doors h3 { margin-top: 20px; } .doors p { margin-top: 6px; color: var(--ink-2); font-size: clamp(17px, 1.2vw, 19px); }
-.doors__pic { display: block; overflow: hidden; height: clamp(230px, 33vw, 500px); background: var(--k-2); border-bottom: 3px solid var(--pen); }
+.doors.night { background: #050505; padding-top: 0; } .doors__pic { display: block; overflow: hidden; height: clamp(250px, 34vw, 520px); -webkit-mask: var(--soft); -webkit-mask-composite: source-in; mask: var(--soft); mask-composite: intersect; }
+/* The day of the story ends, night falls, and in the dark the works light up. */
+.dusk { height: clamp(220px, 46vh, 460px); background: linear-gradient(to bottom in oklab, #DBD8D3, #E0B989 26%, #B86B43 50%, #4A1E10 72%, #050505); }
 .doors__pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.2, .7, .2, 1); } .doors a:hover img { transform: scale(1.035); } .doors a:hover h3 { color: var(--pen); }
 @media (min-width: 760px) { .doors ul { grid-template-columns: repeat(12, minmax(0, 1fr)); } .doors li:nth-child(4n + 1), .doors li:nth-child(4n) { grid-column: span 7; } .doors li:nth-child(4n + 2), .doors li:nth-child(4n + 3) { grid-column: span 5; } }
 

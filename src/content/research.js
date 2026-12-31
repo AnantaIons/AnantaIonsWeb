@@ -30,7 +30,7 @@ export const programmes = [
     line: 'A doorstep bin that sorts waste at home, with daily pickup and cleaning.',
     body: 'A camera, a scale and a metal sensor check one item at a time, and a gate guides it to the right container.',
     prove: 'Sorting accuracy, cost and how long the bin lasts outdoors.',
-    link: ['See the Chakra Home concept', '/research/explore/'], img: '/work/chakra.webp',
+    link: ['See the Chakra Home concept', '/research/explore/'], shot: 'chakra',
     alt: '3D concept of the Chakra Home smart bin in front of a gold lattice screen.',
   },
 ];

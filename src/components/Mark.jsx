@@ -14,7 +14,7 @@
 export default function Mark({ size = 28, className = '' }) {
   return (
     <svg
-      className={className}
+      className={`mark ${className}`.trim()}
       width={size} height={size} viewBox="0 0 100 100"
       role="presentation" aria-hidden="true" focusable="false"
     >
@@ -25,7 +25,7 @@ export default function Mark({ size = 28, className = '' }) {
         strokeWidth="10"
         strokeLinecap="butt"
       />
-      <circle cx="68.38" cy="31.62" r="5.6" fill="var(--mark-ion, #CFA250)" />
+      <circle className="mark__ion" cx="68.38" cy="31.62" r="5.6" fill="var(--mark-ion, #CFA250)" />
     </svg>
   );
 }
