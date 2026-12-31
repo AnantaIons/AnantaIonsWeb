@@ -18,7 +18,7 @@ export default function Case({ p, level = 2, compact }) {
   const facts = (
     <dl className="case__facts">
       <div><dt>Problem</dt><dd>{p.problem}</dd></div>
-      <div><dt>What we did</dt><dd>{p.approach}</dd></div>
+      <div><dt>{p.level === 1 ? 'The plan' : 'What we did'}</dt><dd>{p.approach}</dd></div>
       <div><dt>Technology</dt><dd><ul>{p.tech.map((t) => <li key={t}>{t}</li>)}</ul></dd></div>
     </dl>
   );
