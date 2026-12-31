@@ -7,6 +7,7 @@
 import { ORIGIN } from './pages.js';
 import { path } from './paths.js';
 import { contact, site } from '../content/site.js';
+import { confirmed } from '../content/owner.js';
 
 /* Absolute URL for an internal route, carrying the deploy prefix. Structured
    data is where a wrong URL travels furthest — it is what search engines and
@@ -27,7 +28,8 @@ export function organizationSchema() {
     slogan: site.proposition,
     email: contact.email.value,
     telephone: contact.phone.value,
-    address: { '@type': 'PostalAddress', addressCountry: 'IN' },
+    address: { '@type': 'PostalAddress', ...(confirmed.address ? { streetAddress: confirmed.address } : {}), ...(confirmed.city ? { addressLocality: confirmed.city } : {}), addressCountry: 'IN' },
+    ...(confirmed.gst ? { taxID: confirmed.gst } : {}),
     sameAs: [contact.github.value, contact.instagram.value],
     contactPoint: {
       '@type': 'ContactPoint',

@@ -6,6 +6,7 @@
    ========================================================================= */
 
 import { main } from './divisions.js';
+import { owner } from './owner.js';
 
 export const site = {
   name: 'Ananta Ions',
@@ -15,12 +16,11 @@ export const site = {
   description:
     'Ananta Ions is an electronics and software company in India. We build LED signboards, write firmware ' +
     'and make websites.',
-  origin: 'https://anantaions.com',
 };
 
 /* Contact details, all supplied by Ananta Ions. */
 export const contact = {
-  email:    { value: 'ananta.ions@outlook.com',        verified: true },
+  email:    { value: owner.email || 'ananta.ions@outlook.com', verified: true },
   github:   { value: 'https://github.com/AnantaIons',  verified: true },
   instagram: { value: 'https://www.instagram.com/anantaions/', handle: '@anantaions', verified: true },
   phone:    { value: '+91 78911 47275',                verified: true },

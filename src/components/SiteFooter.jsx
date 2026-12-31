@@ -4,6 +4,7 @@ import WhatsAppFab from './WhatsAppFab.jsx';
 import { path } from '../lib/paths.js';
 import { contact } from '../content/site.js';
 import { owner } from '../content/owner.js';
+import Where from './Where.jsx';
 
 /* A clear map of the site: the three things we lead with, the company, and
    everything else under "More". Research, Careers and Explore keep their pages
@@ -33,6 +34,7 @@ const groups = [
     ['About us', '/about/'],
     ...(owner.team.length ? [['Who does the work', '/about/#people']] : []),
     ['Contact', '/start/'],
+    ...(owner.policiesApproved ? [['Warranty and returns', '/warranty/'], ['Privacy', '/privacy/']] : []),
   ]],
   ['More', [
     ['Shop', '/shop/'],
@@ -70,7 +72,10 @@ export default function SiteFooter({ current }) {
           ))}
         </nav>
         <div className="site-footer__end">
-          <p>© {year} Ananta Ions. Made in India.</p>
+          <div>
+            <p>© {year} Ananta Ions. Made in India.</p>
+            <Where />
+          </div>
           <ul>
             <li><a href={contact.github.value} rel="noopener noreferrer me" target="_blank">GitHub<span className="visually-hidden"> (opens in a new tab)</span></a></li>
           </ul>

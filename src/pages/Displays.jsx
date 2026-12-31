@@ -10,6 +10,7 @@ import ProductCard from '../components/ProductCard.jsx';
 import { Advantages, Payback, Questions } from '../components/WhyDigital.jsx';
 import WorkDay from '../components/UseCases.jsx';
 import Solutions from '../components/Solutions.jsx';
+import Terms from '../components/Terms.jsx';
 import { Section, SectionHead, PageHero, CtaStrip } from '../components/Ui.jsx';
 import { RealVideo } from '../components/Real.jsx';
 import { path } from '../lib/paths.js';
@@ -93,6 +94,7 @@ export default function Displays() {
           <SectionHead id="boards-title" title="Boards and prices"
             lede="Jyoti is single colour, for clear text. Rangoli is full colour, for logos and pictures. Every price includes the panels, controller, power supply, frame, testing and set-up, and a bigger board costs less per sq ft." />
           <BoardSeries />
+          <Terms />
           <h3 className="d-3 payback__title">When does it pay for itself?</h3>
           <Payback />
         </Section>

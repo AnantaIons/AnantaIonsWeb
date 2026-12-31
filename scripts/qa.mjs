@@ -224,6 +224,21 @@ for (const [route, frag] of [['/displays/', 'studio'], ['/displays/', 'layouts']
   await p.close();
 }
 
+/* ---- 1c: privacy ------------------------------------------------------ */
+/* What content/policies.js promises: no cookies, and nothing is loaded from
+   another company's server. */
+say('\nPRIVACY');
+{
+  const cx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const p = await cx.newPage(); const away = new Set(); const home = new URL(BASE).origin;
+  p.on('request', (r) => { if (/^https?:/.test(r.url()) && new URL(r.url()).origin !== home) away.add(new URL(r.url()).origin); });
+  for (const page of pages) { await p.goto(BASE + page.route, { waitUntil: 'load' }); await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(150); }
+  const cookies = await cx.cookies();
+  check(cookies.length === 0, 'no cookies on any page', cookies.map((c) => c.name).join(', '));
+  check(away.size === 0, 'nothing loaded from other companies', [...away].join(', '));
+  await cx.close();
+}
+
 /* ---- 2: responsive ------------------------------------------------------ */
 say('\nRESPONSIVE');
 for (const width of WIDTHS) {

@@ -4,9 +4,8 @@ import { resolve } from 'node:path';
 import { existsSync, readdirSync } from 'node:fs';
 import { pages } from './src/lib/pages.js';
 
-/* Samples for a private preview only: see src/content/owner.js. */
-const SAMPLE = resolve(import.meta.dirname, 'src/content/sample.local.js');
-const sample = process.env.PREVIEW === '1' ? (existsSync(SAMPLE) ? (await import(SAMPLE)).default : {}) : null;
+/* Dummy names for the team review, only with SAMPLES=1: see src/content/sample.js. */
+const sample = process.env.SAMPLES === '1' ? (await import('./src/content/sample.js')).default : null;
 
 /* Real photos and videos that are there: see src/components/Real.jsx. */
 const REAL = resolve(import.meta.dirname, 'public/real');

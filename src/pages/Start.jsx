@@ -3,6 +3,8 @@ import Icon from '../components/Icon.jsx';
 import EnquiryWizard from '../components/EnquiryWizard.jsx';
 import { Section, PageHero } from '../components/Ui.jsx';
 import { contact } from '../content/site.js';
+import { owner } from '../content/owner.js';
+import Where from '../components/Where.jsx';
 
 export default function Start() {
   const tel = contact.phone.value.replace(/\s/g, '');
@@ -32,7 +34,7 @@ export default function Start() {
                 <a href={contact.instagram.value} rel="noopener noreferrer" target="_blank">Instagram {contact.instagram.handle}<span className="visually-hidden"> (opens in a new tab)</span></a>
               </li>
               <li><Icon name="mail" size={20} /><a href={`mailto:${contact.email.value}`}>{contact.email.value}</a></li>
-              <li><Icon name="pin" size={20} /><span>{contact.location.value}</span></li>
+              <li><Icon name="pin" size={20} />{owner.address || owner.city || owner.gst ? <Where /> : <span>{contact.location.value}</span>}</li>
             </ul>
             <h3 className="h-3">What happens next</h3>
             <ol className="checks" style={{ marginTop: '12px' }}>

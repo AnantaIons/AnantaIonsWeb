@@ -13,11 +13,12 @@ import Shop from './pages/Shop.jsx';
 import Engineering from './pages/Engineering.jsx';
 import Journal from './pages/Journal.jsx';
 import Article from './pages/Article.jsx';
+import Policy from './pages/Policy.jsx';
 import Product from './pages/Product.jsx';
 import Start from './pages/Start.jsx';
 import NotFound from './pages/NotFound.jsx';
 
-const PAGES = { Home, Displays, Engineering, Journal, Article, Product, Digital, UniversePage, About, Careers, DesignStudio, Research, Projects, Learn, Shop, Start, NotFound };
+const PAGES = { Home, Displays, Engineering, Journal, Article, Policy, Product, Digital, UniversePage, About, Careers, DesignStudio, Research, Projects, Learn, Shop, Start, NotFound };
 
 /** Render one page to static HTML for the prerender step. */
 export function render(componentName, props = {}) {

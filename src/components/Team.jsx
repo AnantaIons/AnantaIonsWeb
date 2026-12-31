@@ -4,13 +4,15 @@ import { Sample } from './Sample.jsx';
 
 /* The people, with names and photos. Nothing at all while owner.js has no
    names. The first three stand in front, the rest in a row behind them. A
-   person without a photo gets their initials in our ring, never a drawn face. */
+   person without a photo gets their initials in our ring, never a drawn face.
+   Dummy names (sample.js) carry the words "Sample names". */
 const initials = (n) => n.replace(/^(Mr|Mrs|Ms|Miss|Dr)\.? /i, '').split(/\s+/).map((w) => w[0]).slice(0, 2).join('');
 
 export default function Team() {
   if (!owner.team.length) return null;
+  const sample = isSample('team') ? { 'data-nosnippet': '', 'data-agent-skip': '' } : {};   // stays out of search results and AI copies
   return (
-    <section className="section section--soft team" id="people" aria-labelledby="team-title">
+    <section className="section section--soft team" id="people" aria-labelledby="team-title" {...sample}>
       <div className="container">
         <h2 className="d-2" id="team-title">Who does the work{isSample('team') ? <Sample>Sample names</Sample> : null}</h2>
         <ul className="team__list">

@@ -2,9 +2,9 @@
    structured data all derive from this list, so a page cannot drift out of
    the sitemap, the nav or its own canonical URL. */
 
-/* The production domain. SITE_ORIGIN overrides it so a preview deployment
-   (GitHub Pages) emits canonicals, Open Graph URLs and a sitemap that point at
-   where it is actually served, rather than at a domain that is not live yet.
+/* Where the site is served. Your own domain, once it is in owner.js; until then
+   GitHub's address. SITE_ORIGIN (set in the workflow) overrides both, so
+   canonicals, social tags and the sitemap always name the real place.
 
    The host is lowercased. Hostnames are case-insensitive and every URL parser
    normalises them, so "https://AnantaIons.github.io" and the lowercase form are
@@ -13,10 +13,12 @@
    display casing, so without this a canonical would be emitted mixed-case and
    read back lowercase from the DOM, which is both sloppy output and a false
    mismatch. Normalising once here fixes the emitted URL and the comparison. */
+import { confirmed } from '../content/owner.js';
+
 const RAW_ORIGIN =
   (typeof process !== 'undefined' && process.env && process.env.SITE_ORIGIN) ||
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SITE_ORIGIN) ||
-  'https://anantaions.com';
+  (confirmed.domain ? `https://${confirmed.domain}` : 'https://anantaions.github.io');
 
 export const ORIGIN = RAW_ORIGIN.replace(
   /^([a-zA-Z][a-zA-Z0-9+.-]*:\/\/)([^/?#]+)/,
@@ -25,6 +27,7 @@ export const ORIGIN = RAW_ORIGIN.replace(
 
 import { products } from '../content/catalogue.js';
 import { articles } from '../content/journal.js';
+import { policies } from '../content/policies.js';
 
 export const pages = [
   {
@@ -149,6 +152,10 @@ export const pages = [
     // Not a destination: kept out of the sitemap and marked noindex.
     indexable: false,
   },
+  ...(confirmed.policiesApproved ? policies : []).map((p) => ({
+    key: p.key, entry: 'policy', route: p.route, file: `${p.key}/index.html`, component: 'Policy', props: { id: p.key },
+    title: `${p.name} | Ananta Ions`, description: p.description, priority: '0.4',
+  })),
   ...products.map((p) => ({
     key: `product-${p.id}`, entry: 'product', route: `/shop/${p.id}/`, file: `shop/${p.id}/index.html`,
     component: 'Product', props: { id: p.id },
