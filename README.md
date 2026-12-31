@@ -12,7 +12,7 @@ BASE_PATH=/AnantaIonsWeb/ node scripts/serve-dist.mjs &   # serve it on :8125
 BASE_PATH=/AnantaIonsWeb/ npm run qa                      # the audit that runs before every publish
 ```
 
-Static, prerendered pages built with Vite and Preact. The opening is a rendered 3D camera move scrubbed by scroll; the planets are live WebGL without a library. Every page can be read without JavaScript.
+Static, prerendered pages built with Vite and Preact. The planets are live WebGL without a library. Every page can be read without JavaScript.
 
 Pushing to `main` builds the site, runs the audit and publishes it to GitHub Pages.
 
