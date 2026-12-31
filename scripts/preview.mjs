@@ -19,7 +19,7 @@ for (const f of await walk(out)) {
     .replace(/(href|src|srcset|srcSet)="\/__R__\/([^"]*)"/g, (_, a, p) => `${a}="${up}${a === 'href' ? p.replace(/(^|\/)(?=$|[?#])/, '$1index.html') : p}"`)
     .replaceAll(/https?:\/\/[^"\s]*\/__R__\//g, 'https://anantaions.github.io/AnantaIonsWeb/').replaceAll('/__R__/', up);
   s = s.replace('<head>', `<head>\n<script>window.__R__="${up}";document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&a.origin===location.origin&&/\\/$/.test(a.pathname))a.href=a.href.replace(/\\/(?=$|[?#])/,"/index.html")},true)</script>`);
-  if (f === join(out, 'index.html')) s = s.replace('</title>', '</title>\n<meta name="claude:search" content="Website preview for Ananta Ions, a technology company in India: engineering, websites and displays.">');
+  if (f === join(out, 'index.html')) s = s.replace('</title>', '</title>\n<meta name="claude:search" content="Website preview for Ananta Ions, a technology, research and services company in India.">');
   await writeFile(f, s);
 }
 console.log((await walk(out)).length, 'files');

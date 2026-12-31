@@ -7,10 +7,14 @@ import { Ink } from '../components/Hand.jsx';
 import { Section, PageHero } from '../components/Ui.jsx';
 import { path } from '../lib/paths.js';
 import { divisions } from '../content/divisions.js';
+import { site } from '../content/site.js';
 
+/* The vision is the owner's sentence from the brief. The mission is what he
+   asked us to stand for on 31 Dec 2026; it replaces the brief's line about LED
+   boards and small machines, because we are not an LED company. */
 const IDEAS = [
   ['Vision', 'Machines designed in India that people anywhere trust.'],
-  ['Mission', 'We build LED boards and small machines that keep working without anyone looking after them.'],
+  ['Mission', 'To take on the hardest challenges in technology and research, and to serve people with excellence.'],
 ];
 
 /* What everybody gets, whichever of our companies does the work, and four ways
@@ -32,8 +36,8 @@ const out = (h) => /^https/.test(h);
 export default function About() {
   return (
     <Layout current="/about/">
-      <PageHero title="We make things that have to work when nobody is watching."
-        lede="A pump in a field. A signboard at two in the morning. A website on a bad connection. That is most of what we do at Ananta Ions, in India." />
+      <PageHero title={`${site.kind}.`}
+        lede="We build things. We ask questions we cannot answer yet. And when you have a hard problem, we work on yours. We are Ananta Ions, in India." />
 
       <Team />
 

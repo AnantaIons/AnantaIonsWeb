@@ -11,17 +11,17 @@ import { contact } from '../content/site.js';
    one door to each kind of work, what we stand by, what the name means and
    where we want to go. No products, prices, project lists, sketches or lines
    that explain a piece of work: all of that lives with the company it belongs
-   to (content/divisions.js). Here we are a technology company, not an LED
-   company.
+   to (content/divisions.js). Here we are a technology, research and services
+   company that works on the hardest problems, not an LED company.
 
    Say little. Every statement here is something we have shown or refused. If
    another company could paste a sentence from this page onto its own site,
    take it out. */
 const STAND = [
+  ['The hard part comes first.', 'If that does not work, nothing else matters. So we start there.'],
+  ['It has to work when nobody is watching.', 'That is what good work means to us.'],
   ['We say when something is not finished.', 'Every project here shows its real stage. A drawing is called a drawing.'],
-  ['We would rather lose the job.', 'If something is not safe, we will not build it. Not even if you ask.'],
-  ['You know the price first.', 'In writing, before we start. Not after.'],
-  ['No invented customers.', 'There are no reviews on this site yet. When there are, they will be real.'],
+  ['We would rather lose the job.', 'If it is not safe, or we cannot do it well, we say no.'],
 ];
 
 export default function Home() {
@@ -30,8 +30,8 @@ export default function Home() {
       <Opening />
       <RealVideo name="video-home" label="A video from our bench" />
 
-      <section className="sky" id="work" aria-label="One name, three kinds of work">
-        <Universe items={main} title="One name, three kinds of work" hint="Each has its own place. Tap a planet." />
+      <section className="sky" id="work" aria-label="One name, four kinds of work">
+        <Universe items={main} title="One name, four kinds of work" hint="Each has its own place. Tap a planet." />
       </section>
 
       <section className="section stand" data-tone="neel" aria-labelledby="stand-title">
@@ -59,7 +59,7 @@ export default function Home() {
 
       <section className="last" data-tone="gulal" aria-labelledby="cta-title">
         <div className="container">
-          <h2 className="d-1" id="cta-title">What do you need built?</h2>
+          <h2 className="d-1" id="cta-title">What do you need solved?</h2>
           <div className="btn-row">
             <a className="btn btn--primary btn--lg" href={path('/start/')}>Tell us about it</a>
             <a className="btn btn--line btn--lg" href={waLink('Hello Ananta Ions, ')} target="_blank" rel="noopener noreferrer">WhatsApp {contact.phone.value}<span className="visually-hidden"> (opens in a new tab)</span></a>

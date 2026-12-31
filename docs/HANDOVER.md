@@ -15,15 +15,15 @@ Last updated: 31 Dec 2026, after the clean-up that made Home the brand page and 
 
 ## 2. What the site says
 
-**Ananta Ions. We make things that have to work when nobody is watching.** A technology company in India. **On Home it is never an LED company** (owner, 31 Dec 2026): LED boards are one of its works and come last in the headline, the menu, the planets and the footer. The location is written as **India** until the owner fills in a city in `owner.js`.
+**Ananta Ions. We take on the hardest problems and stay until they are solved.** A technology, research and services company in India: the owner's definition of 31 Dec 2026 ("a technology, research, service company that works for excellence and hardest challenges"). The promise, the kind of company and the description live in `src/content/site.js` and go from there to Home, About, the share picture (`node scripts/og-image.mjs`), the structured data and `llms.txt`. "It has to work when nobody is watching", the promise from his brief, is now what we stand by on Home. **On Home it is never an LED company** (owner, 31 Dec 2026): LED boards are one of its works and come last in the headline, the menu, the planets and the footer. The location is written as **India** until the owner fills in a city in `owner.js`.
 
 **One brand, several companies** (owner, 31 Dec 2026: "like each work as an independent company under the same brand", "like Google"). `/` tells only the brand: one door to each kind of work, what we stand by, what the name means, where we want to go. Few words, no products, no prices, no project list. Every kind of work is like its own company: own name, own menu in a second header row, own colour for everything one can press (`companies` in `src/content/divisions.js`, `.co` and `main[data-co]` in `hand.css`). Header and footer belong to the brand and stay gold.
 
-The header has five links: Engineering (with Projects under it), Websites, LED Boards, About, Contact. The footer lists the same three first, then the company, then Shop, Learn, Journal and Design Studio under "More". Research, Careers and Explore keep their pages but are in neither.
+The header has Engineering (with Projects under it), Research, Websites, LED Boards, About and Contact. The footer lists the same four first, then the company, then Shop, Learn, Journal and Design Studio under "More". The brief had taken Research out of both; it came back on 31 Dec 2026, because a research company has to show its research. Careers and Explore keep their pages but are in neither.
 
 The name is written **Ananta Ions**, never in capitals. Do not use the word "Universe" in the text; the page is called Explore.
 
-Six divisions, one list in `src/content/divisions.js`. They are where we work today, not a limit: the forming world on the last orbit of Explore ("What comes next?") and the "Something new" enquiry keep the door open. Home shows the three we lead with (`main`).
+Six divisions, one list in `src/content/divisions.js`. They are where we work today, not a limit: the forming world on the last orbit of Explore ("What comes next?") and the "Something new" enquiry keep the door open. Home shows the four we lead with (`main`).
 
 | Division | Page | Planet |
 |---|---|---|
@@ -91,7 +91,7 @@ public/ink/       sketches, block diagrams and paper, written by scripts/ink.py
 
 **Scrolling comes first** (`src/lib/rest.js`): while the page moves, no loop draws anything (`moving()`), and it goes on once the page rests (`rested(fn)`). Animations that never end may use only `transform` and `opacity`, and run only while they are on screen. No `mix-blend-mode`, `backdrop-filter` or `filter` on anything that moves.
 
-**The planets** (`Universe.jsx`, `planets.js`): live WebGL with no library. `items` says which divisions to show: three on Home, all six on Explore. Each division has its own orbit. The section has its final size from the first paint (`.js .uni`); the ring shows when it stands in its place (`data-live="sky"`), planets and names when they are ready (`data-live="all"`), so a refresh does not jump. Sectors come from `divisions.js`, and each one is a raised continent: a height map is drawn once per planet (`BAKE`), and every pixel walks down onto that relief, so coasts, cliffs and hills are real. The chosen continent rises. After changing how a planet looks, run `node scripts/planet-stills.mjs`.
+**The planets** (`Universe.jsx`, `planets.js`): live WebGL with no library. `items` says which divisions to show: four on Home, all six on Explore. On Home the orbits are fitted to the room the heading leaves (`few` in the code), so that for a whole turn no name touches the ring, the heading or another planet. Each division has its own orbit. The section has its final size from the first paint (`.js .uni`); the ring shows when it stands in its place (`data-live="sky"`), planets and names when they are ready (`data-live="all"`), so a refresh does not jump. Sectors come from `divisions.js`, and each one is a raised continent: a height map is drawn once per planet (`BAKE`), and every pixel walks down onto that relief, so coasts, cliffs and hills are real. The chosen continent rises. After changing how a planet looks, run `node scripts/planet-stills.mjs`.
 
 Without JavaScript, without WebGL, or with reduced motion, every page still works and reads in full.
 

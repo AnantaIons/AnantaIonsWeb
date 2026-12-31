@@ -6,15 +6,21 @@ import { contact } from '../content/site.js';
 import { owner } from '../content/owner.js';
 import Where from './Where.jsx';
 
-/* A clear map of the site: the three things we lead with, the company, and
-   everything else under "More". Research, Careers and Explore keep their pages
-   but are not listed here (owner, 31 Dec 2026). */
+/* A clear map of the site: the four kinds of work we lead with, the company,
+   and everything else under "More". Careers and Explore keep their pages but
+   are not listed here (owner, 31 Dec 2026). */
 const groups = [
   ['Engineering', [
     ['What we can take on', '/engineering/'],
     ['Projects', '/projects/'],
     ['Take a controller apart', '/engineering/#board'],
     ['From the notebook', '/engineering/#notebook'],
+  ]],
+  ['Research', [
+    ['Artificial body parts', '/research/#body-parts'],
+    ['Personal AI assistant', '/research/#assistant'],
+    ['New medicine', '/research/#medicine'],
+    ['Waste to resource', '/research/#chakra'],
   ]],
   ['Websites', [
     ['What we make', '/digital/'],

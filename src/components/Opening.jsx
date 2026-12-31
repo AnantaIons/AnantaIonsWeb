@@ -4,7 +4,8 @@ import { site } from '../content/site.js';
 
 /* The top of the home page: the brand, and nothing that explains our work.
    The printed slogan is crossed out by hand and the meaning of our name is
-   written over it: Ananta, without an end. Until 31 Dec 2026 four lines about
+   written over it: Ananta, without an end. Under it, what we take on and what
+   kind of company we are. Until 31 Dec 2026 four lines about
    our projects took turns here; the owner took them out, because the work is
    told on its own pages.
 
@@ -19,7 +20,7 @@ export default function Opening() {
       <div className="container hero__copy">
         <h1 className="slogan"><span>Engineering</span>{' '}<del>the possibilities of tomorrow.</del>{' '}<ins>without an end.</ins></h1>
         <p className="hero__promise">{site.proposition}</p>
-        <p className="lede">A technology company in India.</p>
+        <p className="lede">{site.kind} in India.</p>
         <div className="btn-row">
           <a className="btn btn--primary btn--lg" href="#work">See what we do</a>
           <a className="btn btn--line btn--lg" href={waLink('Hello Ananta Ions, ')} target="_blank" rel="noopener noreferrer">Ask us on WhatsApp<span className="visually-hidden"> (opens in a new tab)</span></a>

@@ -12,10 +12,12 @@ export const site = {
   name: 'Ananta Ions',
   /* The one promise: under the headline on Home, in llms.txt, in the
      structured data and on the picture people see when they share a link. */
-  proposition: 'We make things that have to work when nobody is watching.',
+  proposition: 'We take on the hardest problems and stay until they are solved.',
+  /* What kind of company this is, in the owner's own terms (31 Dec 2026). */
+  kind: 'A technology, research and services company',
   description:
-    'Ananta Ions is a technology company in India. We design electronics, write the software that runs ' +
-    'them, and build websites and LED displays.',
+    'Ananta Ions is a technology, research and services company in India. We design electronics, write the ' +
+    'software that runs them, and build websites and LED displays. What we make has to work when nobody is watching.',
 };
 
 /* Contact details, all supplied by Ananta Ions. */

@@ -12,7 +12,7 @@ export default function Research() {
   return (
     <Layout current="/research/">
       <PageHero img="res" alt={d.alt} title="Four things we do not know yet."
-        lede="Can a hand feel? Can an assistant keep a secret? Can a computer find a medicine, or a bin sort waste? Nothing here works yet.">
+        lede="Can a hand feel? Can an assistant keep a secret? Can a computer find a medicine, or a bin sort waste? These are the hardest questions we have. All four are still ideas on paper.">
         <div className="btn-row"><Button href="#programmes" size="lg">See the programmes</Button></div>
       </PageHero>
 

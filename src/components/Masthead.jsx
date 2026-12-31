@@ -8,8 +8,8 @@ import ThemeToggle from './ThemeToggle.jsx';
 import { nav, primaryCta } from '../content/site.js';
 import { companyOf } from '../content/divisions.js';
 
-/* Five links, the same on every width: LED Boards, Websites, Engineering, About
-   and Contact. Projects sits under Engineering: it opens below that link on a
+/* The four kinds of work we lead with, About and Contact, the same on every
+   width (content/divisions.js, `main`). Projects sits under Engineering: it opens below that link on a
    wide screen, on hover or with the keyboard, and is listed under it in the
    phone menu. The header stays at the top: it moves out of the way when the
    visitor scrolls down and comes back as soon as they scroll up, or reach it

@@ -8,7 +8,7 @@ import { Ink } from './Hand.jsx';
 import { moving, rested } from '../lib/rest.js';
 
 /* The planets. The ring is the sun; each division is a planet on its own orbit,
-   spiralling outward. The home page shows the three we lead with (`items`),
+   spiralling outward. The home page shows the four we lead with (`items`),
    Explore shows all six and the one that is not there yet. Choosing a planet brings it close: each
    continent is one kind of work. The planet turns to the one you pick and that
    land rises from the sea.
@@ -21,8 +21,8 @@ import { moving, rested } from '../lib/rest.js';
    map is out of sight, the planets run at 30 pictures a second and the sky at
    10, because it moves only a few pixels a second. */
 
-const SIZE = [0.5, 0.47, 0.52, 0.62, 0.46, 0.55];   // by planet; with only three there is room for bigger ones
-const LANES = { 6: [[1.62, 1.9, 2.18, 2.46, 2.74, 3.02], [1.85, 2.2, 2.55, 2.9, 3.25, 3.6]], 3: [[2.08, 2.56, 3.02], [2.3, 2.95, 3.6]] };
+const SIZE = [0.5, 0.47, 0.52, 0.62, 0.46, 0.55];   // by planet; with only four there is room for bigger ones
+const LANES = { 6: [[1.62, 1.9, 2.18, 2.46, 2.74, 3.02], [1.85, 2.2, 2.55, 2.9, 3.25, 3.6]], 4: [[2.25, 2.53, 2.79, 3.02], [2.52, 2.88, 3.24, 3.6]] };
 const PERIOD = 110;                       // seconds for one turn
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => t * t * (3 - 2 * t);
@@ -47,7 +47,7 @@ const STARS = Array.from({ length: 190 }, (_, i) => {
 });
 
 export default function Universe({ items = divisions, heading: H = 'h2', title: say = 'Six kinds of work', hint = 'Tap a planet.', next: more = items === divisions }) {
-  const big = items.length < 5 ? 1.55 : 1;
+  const few = items.length < 5; const big = few ? 1.42 : 1;
   const [sel, setSel] = useState(null);
   const [sector, setSector] = useState(0);
   const [auto, setAuto] = useState(true);
@@ -84,10 +84,14 @@ export default function Universe({ items = divisions, heading: H = 'h2', title: 
     let q = 1; let slow = 0; let seen = 0;                 // drops planet resolution on slower phones
 
     const lean = []; let half = [];                                         // half the width of each name, so it can stay on the page
+    let head = [0, 0];                                                      // where the heading ends, to the right and below, so no planet runs over it
     const size = () => {
       W = el.clientWidth; H = el.clientHeight; dpr = Math.min(window.devicePixelRatio || 1, W < 900 ? 2 : 1.25);
       sky.current.width = Math.round(W * dpr); sky.current.height = Math.round(H * dpr);
       half = nodes.current.map((n) => (n?.querySelector('span')?.offsetWidth || 0) / 2);
+      const o = el.getBoundingClientRect(); const text = document.createRange();
+      const ends = [...el.querySelectorAll('.uni__head > *')].map((n) => { text.selectNodeContents(n); return text.getBoundingClientRect(); }).filter((b) => b.width);
+      if (ends.length) head = [Math.max(...ends.map((b) => b.right)) - o.left, Math.max(...ends.map((b) => b.bottom)) - o.top];
       skyAt = 0; kick();
     };
 
@@ -108,10 +112,16 @@ export default function Universe({ items = divisions, heading: H = 'h2', title: 
       const z = ease(clamp(s.z));
 
       const best = tall ? Math.min(W / 7.7, H / 11.6) : Math.min(W / (W < 1200 ? 13.8 : 12.4), (H - 60) / 8.7);
-      const U = best;
+      const U = Math.max(1, best);
       const lanes = LANES[items.length][tall ? 0 : 1];
-      const mx = W / 2 + (tall ? 0 : W * 0.075 * k); const my = H / 2 + (tall ? 0.035 * H * k : 18 * k);
-      const sx = lerp(1, tall ? 1 : 1.28, k); const sy = lerp(1, tall ? Math.max(1, Math.min(1.3, (my - 142 - best * 0.5) / (3.02 * best))) : big > 1 ? 0.855 : 0.98, k);
+      let mx = W / 2 + (tall ? 0 : W * 0.075); let my = H / 2 + (tall ? 0.035 * H : 18);
+      let sx = tall ? 1 : 1.28; let sy = tall ? Math.max(1, Math.min(1.3, (my - 142 - best * 0.5) / (3.02 * best))) : 0.98;
+      if (few) {                                                // on the home page the orbits fill the room the heading leaves
+        const rim = lanes[lanes.length - 1] * U; const r = 0.72 * U; const name = tall ? 58 : 46;
+        const top = (tall ? head[1] + 8 : 22) + r + 0.12 * U; const end = H - 20 - name - r;
+        my = (top + end) / 2; sy = Math.max(0.6, Math.min(tall ? 1.42 : 1, (end - top) / 2 / rim));
+        if (!tall) { const l = head[0] + 34 + r; const e = W - 34 - r; mx = (l + e) / 2; sx = Math.max(0.6, Math.min(1.28, (e - l) / 2 / rim)); }
+      }
       const cfx = tall ? W / 2 : W * 0.31; const cfy = tall ? H * 0.262 : H * 0.53;
       const R0 = tall ? Math.min(W * 0.36, H * 0.17) : Math.min(H * 0.34, W * 0.2);
 
@@ -144,7 +154,7 @@ export default function Universe({ items = divisions, heading: H = 'h2', title: 
       }
 
       /* sun */
-      const sw = 3.2 * lerp(1, tall ? 0.7 : 0.74, k) * U * (1 + z * 0.9);
+      const sw = 3.2 * (tall ? 0.7 : few ? 0.72 : 0.74) * U * (1 + z * 0.9);
       sun.current.style.transform = `translate3d(${(mx - sw / 2).toFixed(1)}px, ${(my - sw / 2).toFixed(1)}px, 0) scale(${(sw / 1000).toFixed(4)})`;
       sun.current.style.opacity = (1 - z).toFixed(3); if (!el.dataset.live) el.dataset.live = 'sky';
 
@@ -214,7 +224,7 @@ export default function Universe({ items = divisions, heading: H = 'h2', title: 
     io.observe(el);
     const ro = new ResizeObserver(size); ro.observe(el);
     const theme = () => { ink = INK[document.documentElement.dataset.theme === 'light' ? 'light' : 'dark']; skyAt = 0; kick(); }; window.addEventListener('ai-theme', theme);
-    size();
+    size(); document.fonts?.ready.then(() => { if (!dead) size(); });
     const h = items.findIndex((d) => `#${d.id}` === window.location.hash);
     if (h >= 0) { setSel(h); s.last = h; }
     return () => { dead = true; clearTimeout(late); off(); window.removeEventListener('ai-theme', theme); cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); };

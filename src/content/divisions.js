@@ -1,6 +1,6 @@
 /* The six divisions. One list drives the planets, the page openings, the
    About page and the structured data. The header, the home page and the footer
-   lead with three of them: see `main` at the end.
+   lead with four of them: see `main` at the end.
    deg     where the division sits around the ring on the 3D board
    planet  which surface the planet has (see components/planets.js)
    sectors the kinds of work it does; each is a sector on the planet
@@ -102,10 +102,12 @@ export const companies = [...divisions,
   { id: 'next', route: '/learn/', tone: 'neem', name: 'Ananta Learning', links: [['Mentorship', '/learn/#mentorship'], ['Projects to build', '/learn/#projects'], ['How it works', '/learn/#how']] }];
 export const companyOf = (route = '') => companies.find((c) => [c.route, ...(c.also || [])].some((r) => route.startsWith(r)));
 
-/* What the company leads with (owner, 31 Dec 2026), in the header, on the home
-   page and in the footer. Engineering comes first and LED boards last, because
-   the brand is a technology company and not an LED company. The other pages
-   stay where they are and are reached from the footer, About and Explore.
-   `deg` is where each planet starts when there are only three. */
-export const main = [['engineering', 'Engineering', 14], ['digital', 'Websites', 134], ['displays', 'LED Boards', -106]]
+/* What the company leads with (owner, 31 Dec 2026): "a technology, research,
+   service company that works for excellence and hardest challenges". The same
+   four, in the same order, in the header, on the home page and in the footer:
+   engineering, research, websites, and LED boards last, because the brand is
+   not an LED company. The other pages stay where they are and are reached from
+   the footer, About and Explore.
+   `deg` is where each planet starts when there are only four. */
+export const main = [['engineering', 'Engineering', 14], ['research', 'Research', 108], ['digital', 'Websites', 196], ['displays', 'LED Boards', -74]]
   .map(([id, label, deg]) => ({ ...divisionById[id], short: label, deg }));

@@ -98,7 +98,9 @@
   min-width: 22px; height: 22px; padding: 0 6px; display: inline-grid; place-items: center;
   border-radius: 999px; background: var(--aurum); color: #11100E; font-size: 12px; font-family: var(--font-mono);
 }
-@media (max-width: 420px) { .basket-btn__label { display: none; } }
+.basket-btn svg { flex: none; }
+/* Where the header is tight, the button keeps its picture and its name for screen readers. */
+@media (max-width: 420px), (min-width: 900px) and (max-width: 1199px) { .basket-btn__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 .has-drawer { overflow: hidden; }
 .drawer { position: fixed; inset: 0; z-index: 90; background: rgba(8, 7, 6, .55); display: flex; justify-content: flex-end; animation: fade-in .2s ease-out; }
 .drawer__panel {
