@@ -23,6 +23,9 @@ for n in (sys.argv[2:] or MID):
         x=min(max(0,c-cw//2),W-cw); y=(H-ch)//2; im.crop((x,y,x+cw,y+ch)).resize((w,h),Image.LANCZOS).save(os.path.join(OUT,out),quality=q,method=6); print(out,(cw,ch),round(os.path.getsize(os.path.join(OUT,out))/1024),'kB')
     im.resize((min(W,1920),round(H*min(W,1920)/W)),Image.LANCZOS).save(os.path.join(OUT,f'work-{n}.webp'),quality=84,method=6); print(f'work-{n}.webp',round(os.path.getsize(os.path.join(OUT,f'work-{n}.webp'))/1024),'kB')
     cut(840,1090,f'work-{n}-tall.webp'); cut(1200,900,f'door-{n}.webp')
+    if n=='chk':                                             # bin and containers both have to stand on a phone: wider cut, its floor goes on into the dark
+        t=im.crop((int(.435*W),0,int(.995*W),H)); tw=t.size[0]; th=round(tw*1.13); a=np.asarray(t,dtype=np.float32); more=np.repeat(a[-1:],th-H,0)*np.linspace(1,0,th-H)[:,None,None]
+        Image.fromarray(np.concatenate([a,more]).round().clip(0,255).astype('uint8')).save(os.path.join(OUT,'work-chk-tall.webp'),quality=84,method=6); print('chk tall',tw,th)
 for n in CARDS:
     f=os.path.join(SRC,n+'.png')
-    if os.path.exists(f) and (len(sys.argv)<3 or n in sys.argv): im=glow(Image.open(f).convert('RGB'),.35); o=os.path.join(HERE,'..','..','public','work',n+'.webp'); im.resize((1200,800),Image.LANCZOS).save(o,quality=84,method=6); print(n,round(os.path.getsize(o)/1024),'kB')
+    if os.path.exists(f) and (len(sys.argv)<3 or n in sys.argv): im=glow(Image.open(f).convert('RGB'),.35); o=os.path.join(HERE,'..','..','public','work',n+'.webp'); im.resize((1200,800),Image.LANCZOS).save(o,quality=84,method=6); n=='research-chakra' and im.crop((int(.47*im.width),int(.40*im.height),int(.915*im.width),int(.985*im.height))).save(o.replace('research-chakra','chakra-boxes'),quality=86,method=6); print(n,round(os.path.getsize(o)/1024),'kB')

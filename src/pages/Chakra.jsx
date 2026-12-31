@@ -66,8 +66,8 @@ function Sorter() {
 export default function Chakra() {
   return (
     <Layout current="/research/" over="night">
-      <PageHero big="chk" alt="A round, fluted ivory bin with a copper ring as its opening" title="You drop it in. We take it from here."
-        lede="Chakra is a doorstep bin that sorts as you throw. Today it is an idea, and this is how it should work.">
+      <PageHero big="chk" alt="A round, fluted ivory bin with a copper ring as its opening" title={<>You drop it in.<br />Chakra sorts it.</>}
+        lede="A bin for your doorstep that sorts as you throw. Today it is an idea, and this is how it should work.">
         <div className="btn-row">
           <Button href="#sorter" size="lg">Try it</Button>
           <Button href={path('/start/?service=research')} variant="line" size="lg">Build it with us</Button>
@@ -86,7 +86,7 @@ export default function Chakra() {
       </Section>
 
       <Section className="night ways-sec" labelledBy="ways-title" id="after">
-        <img className="ways-sec__pic" src={path('/work/research-chakra.webp')} alt="The bin with its containers beside it: blue with bottles, yellow with paper, copper with cans, green with vegetables" width="1200" height="800" loading="lazy" />
+        <img className="ways-sec__pic" src={path('/work/chakra-boxes.webp')} alt="The containers of the bin: blue with bottles, yellow with paper, copper with cans, green with vegetables" width="668" height="585" loading="lazy" />
         <div>
           <SectionHead id="ways-title" title="Where it goes next" />
           <dl className="ways">{WAYS.map((w) => <div key={w.id} style={{ '--c': w.colour }}><dt>{w.name}</dt><dd>{w.next}</dd></div>)}</dl>
