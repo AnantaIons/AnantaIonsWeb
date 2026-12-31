@@ -32,7 +32,7 @@ Left aligned. One thought in each part of a page, and room around it. Lists are 
 ## Pictures
 
 - One object, one light, a dark room in the colour of the page (`scripts/world-3d/works.py`, the story in `story.py`).
-- No picture ends at an edge. In the dark its sides fade out (`--soft`), and a dark part of a page goes over into daylight through its own colour (`.melt`, `.dusk`).
+- No picture ends at an edge. In the dark its sides fade out (`--soft`), and a dark part of a page goes over into daylight through its own colour (`.melt`, `.dusk`): quiet and short, about a quarter of a screen (owner, 31 Dec 2026: soft, and not much space).
 - The first picture of a page is loaded with the page (`FIRST` in `scripts/pages.mjs`), the others ahead of the visitor (`picturesAhead()` in `src/mount.jsx`).
 - No pictures of people, workshops or installed boards. Real photos go to `public/real/`.
 - No label that explains what everybody can see ("3D picture", "sample image").
@@ -43,7 +43,7 @@ Block diagrams and sketches are exact technical drawings from `scripts/plans.py`
 
 ## Motion
 
-Small and light. It may use only `transform` and `opacity`, never follows the scroll position, and stands still with "reduce motion". What exists: ions round the opening pictures, rows whose line draws itself, blocks that rise once, the ion of the logo, lights on wires, one page fading into the next, and a picture on Home that grows into its page. Nothing a visitor already sees may blink out, and without JavaScript everything is there.
+Small and light. It may use only `transform` and `opacity`, never follows the scroll position, and stands still with "reduce motion". What exists: headlines whose words rise one after the other (`Say.jsx`), large words in lists that step forward under the pointer, openings that lean a little towards it, ions round the opening pictures, rows whose line draws itself, blocks that rise once, the ion of the logo, lights on wires, one page fading into the next, and a picture on Home that grows into its page. Nothing a visitor already sees may blink out, and without JavaScript everything is there.
 
 ## Words
 

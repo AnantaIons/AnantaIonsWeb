@@ -11,7 +11,7 @@
 .chapter picture::after { content: ''; position: absolute; inset: 0; }
 .chapter.night picture::after { background: linear-gradient(to top, rgb(0 0 0 / .62), transparent 46%), linear-gradient(to right, rgb(0 0 0 / .42), transparent 52%); }
 /* A screen wider than the picture (most office monitors): the picture stands whole at the right, between the header and the names below, and fades into its own dark at the left. */
-@media (min-aspect-ratio: 16/9) and (min-width: 900px) { .chapter.night { background: #000; } .chapter.daylight { background: linear-gradient(#CCC6BF 44%, #CAC4BD 54%, #D6D1CB 74%, #E0DCD8); } .chapter img { left: auto; right: 0; width: auto; aspect-ratio: 16 / 9; object-position: 50% 50%; -webkit-mask: linear-gradient(to right, transparent, #000 20%); mask: linear-gradient(to right, transparent, #000 20%); } }
+@media (min-aspect-ratio: 16/9) and (min-width: 900px) { .chapter.night { background: #000; } .chapter.daylight { background: linear-gradient(#CCC6BF 44%, #CAC4BD 54%, #D6D1CB 74%, #E0DCD8); } .chapter img { left: auto; right: 0; width: auto; aspect-ratio: 16 / 9; object-position: 50% 50%; } .chapter.daylight img { -webkit-mask: linear-gradient(to right, transparent, #000 20%); mask: linear-gradient(to right, transparent, #000 20%); } }
 .chapter__say { position: relative; z-index: 1; width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin: 0 auto; padding: calc(var(--bar-h) + 20px) var(--gutter) clamp(92px, 14svh, 142px); }
 .chapter__line { max-width: 11.5ch; font: 400 clamp(43px, min(6.4vw, 12svh), 118px)/.98 var(--font-d); letter-spacing: -.028em; text-wrap: balance; }
 .chapter__word { font: 400 clamp(56px, min(9.4vw, 17svh), 178px)/.92 var(--font-d); letter-spacing: -.035em; margin-left: -.04em; }
@@ -51,7 +51,7 @@
 .doors a { display: block; text-decoration: none; } .doors h3 { margin-top: 20px; } .doors p { margin-top: 6px; color: var(--ink-2); font-size: clamp(17px, 1.2vw, 19px); }
 .doors.night { background: #050505; padding-top: 0; } .doors__pic { display: block; overflow: hidden; height: clamp(250px, 34vw, 520px); -webkit-mask: var(--soft); -webkit-mask-composite: source-in; mask: var(--soft); mask-composite: intersect; }
 /* The day of the story ends, night falls, and in the dark the works light up. */
-.dusk { height: clamp(320px, 74vh, 680px); background: linear-gradient(to bottom, #DBD8D3 0%, #D5CFC8 7.1%, #CFC3B9 14.3%, #C7B3A6 21.4%, #BAA090 28.6%, #A98977 35.7%, #94725E 42.9%, #7A5B49 50%, #5E4739 57.1%, #45352B 64.3%, #2F251F 71.4%, #1E1916 78.6%, #12100E 85.7%, #0A0909 92.9%, #050505 100%); }
+.dusk { height: clamp(160px, 30vh, 280px); background: linear-gradient(to bottom, #DBD8D3 0%, #D5CFC8 7.1%, #CFC3B9 14.3%, #C7B3A6 21.4%, #BAA090 28.6%, #A98977 35.7%, #94725E 42.9%, #7A5B49 50%, #5E4739 57.1%, #45352B 64.3%, #2F251F 71.4%, #1E1916 78.6%, #12100E 85.7%, #0A0909 92.9%, #050505 100%); }
 .doors__pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.2, .7, .2, 1); } .doors a:hover img { transform: scale(1.035); } .doors a:hover h3 { color: var(--pen); }
 @media (min-width: 760px) { .doors ul { grid-template-columns: repeat(12, minmax(0, 1fr)); } .doors li:nth-child(4n + 1), .doors li:nth-child(4n) { grid-column: span 7; } .doors li:nth-child(4n + 2), .doors li:nth-child(4n + 3) { grid-column: span 5; } }
 

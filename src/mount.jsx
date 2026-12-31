@@ -58,6 +58,13 @@ function lean() {
   });
 }
 
+/* The drifting lights stop as soon as their opening has left the screen. */
+function restIons() {
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('no-ions', !e.isIntersecting)));
+  document.querySelectorAll('.ions').forEach((n) => io.observe(n.parentElement));
+}
+
 /* Pictures are there before the visitor is: once the page itself has loaded,
    the rest is fetched ahead, except on slow or metered lines. One that still
    comes late fades in. */
@@ -89,5 +96,5 @@ export default function mount(Page) {
   if (window.location.hash) {
     requestAnimationFrame(() => requestAnimationFrame(restoreFragment));
   }
-  requestAnimationFrame(() => requestAnimationFrame(() => { comeBy(); lean(); picturesAhead(); }));
+  requestAnimationFrame(() => requestAnimationFrame(() => { comeBy(); lean(); restIons(); picturesAhead(); }));
 }

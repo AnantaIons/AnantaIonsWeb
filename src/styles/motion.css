@@ -16,7 +16,7 @@
 /* --- Pictures without an edge: a dark part of a page goes over into the next
    part through its own colour, like light at the end of a day. --- */
 :root { --page: #080808; --fade: linear-gradient(to right, #0000, #0003 3%, #000a 8%, #000 15%, #000 87%, #000a 94%, #0003 98%, #0000), linear-gradient(to bottom, #0000, #0003 3%, #000a 8%, #000 15%, #000 87%, #000a 94%, #0003 98%, #0000); --soft: linear-gradient(to right, #0000 0%, #0002 9%, #0007 19%, #000c 30%, #000 43%, #000 66%, #000c 77%, #0007 85%, #0002 93%, #0000 100%), linear-gradient(to bottom, #0000 0%, #0002 9%, #0007 19%, #000c 30%, #000 43%, #000 66%, #000c 77%, #0007 85%, #0002 93%, #0000 100%); } :root[data-theme='light'] { --page: #F6F5F2; }
-.melt { display: none; } :root[data-theme='light'] .melt { display: block; height: clamp(260px, 58vh, 540px); background: linear-gradient(to bottom, #080808, color-mix(in oklab, var(--pen) 9%, color-mix(in oklab, var(--page) 7%, #080808)) 12%, color-mix(in oklab, var(--pen) 21%, color-mix(in oklab, var(--page) 17%, #080808)) 25%, color-mix(in oklab, var(--pen) 32%, color-mix(in oklab, var(--page) 32%, #080808)) 38%, color-mix(in oklab, var(--pen) 36%, color-mix(in oklab, var(--page) 50%, #080808)) 50%, color-mix(in oklab, var(--pen) 32%, color-mix(in oklab, var(--page) 68%, #080808)) 62%, color-mix(in oklab, var(--pen) 21%, color-mix(in oklab, var(--page) 83%, #080808)) 75%, color-mix(in oklab, var(--pen) 9%, color-mix(in oklab, var(--page) 93%, #080808)) 88%, var(--page)); } .melt--into { transform: scaleY(-1); } .melt + .section, .melt + .tight > .section:first-child { padding-top: clamp(28px, 4vw, 64px); }
+.melt { display: none; } :root[data-theme='light'] .melt { display: block; height: clamp(130px, 24vh, 220px); background: linear-gradient(to bottom, #080808, color-mix(in oklab, var(--pen) 9%, color-mix(in oklab, var(--page) 7%, #080808)) 12%, color-mix(in oklab, var(--pen) 21%, color-mix(in oklab, var(--page) 17%, #080808)) 25%, color-mix(in oklab, var(--pen) 32%, color-mix(in oklab, var(--page) 32%, #080808)) 38%, color-mix(in oklab, var(--pen) 36%, color-mix(in oklab, var(--page) 50%, #080808)) 50%, color-mix(in oklab, var(--pen) 32%, color-mix(in oklab, var(--page) 68%, #080808)) 62%, color-mix(in oklab, var(--pen) 21%, color-mix(in oklab, var(--page) 83%, #080808)) 75%, color-mix(in oklab, var(--pen) 9%, color-mix(in oklab, var(--page) 93%, #080808)) 88%, var(--page)); } .melt--into { transform: scaleY(-1); } .melt { position: relative; } .section + .melt { margin-top: calc(var(--section) * -.55); } .melt + .section, .melt + .tight > .section:first-child { padding-top: clamp(28px, 4vw, 64px); }
 /* Loaded late, a picture comes up softly instead of jumping in. */
 img.is-late { opacity: 0; } img.is-here { transition: opacity .7s ease; }
 
@@ -28,12 +28,12 @@ img.is-late { opacity: 0; } img.is-here { transition: opacity .7s ease; }
 
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-  .ions i { animation: ion var(--t) ease-in-out var(--w) infinite; will-change: transform, opacity; }
+  .ions i { animation: ion var(--t) ease-in-out var(--w) infinite; } .no-ions > .ions { display: none; }
   @keyframes ion { 0% { opacity: 0; transform: translate3d(0, 26px, 0) scale(.6); } 22% { opacity: .95; } 70% { opacity: .7; } 100% { opacity: 0; transform: translate3d(var(--dx), -110px, 0) scale(1); } }
 
   /* The opening picture settles; the picture of a part of the story comes a step closer. */
   .phero--big .phero__img { animation: settle 1.8s cubic-bezier(.16, 1, .3, 1) both; transform-origin: 70% 60%; } @keyframes settle { from { transform: scale(1.055); } }
-  .js .chapter picture > img { transform: scale(1.05); transition: transform 2.8s cubic-bezier(.16, 1, .3, 1); transform-origin: 74% 50%; } .js .chapter.is-on picture > img { transform: none; }
+  .js .chapter picture > img { transform: scale(1.05); transition: transform 1.7s cubic-bezier(.16, 1, .3, 1); transform-origin: 74% 50%; } .js .chapter.is-on picture > img { transform: none; }
 
   /* Rows and blocks: what is still below the screen rises a little when it comes by, and its rule draws itself. */
   .reveal { opacity: 0; transform: translateY(22px); } .reveal.is-in { opacity: 1; transform: none; transition: opacity .7s ease var(--d, 0ms), transform .9s cubic-bezier(.16, 1, .3, 1) var(--d, 0ms); }
@@ -46,7 +46,7 @@ img.is-late { opacity: 0; } img.is-here { transition: opacity .7s ease; }
   /* And they answer: a row one points at steps forward, and the opening leans towards the pointer. */
   @media (hover: hover) {
     :is(.asks, .hold, .doors) h3, :is(.svc-list, .ways) dt, .index-list a > span:first-child, .prow h3 { transition: translate .5s cubic-bezier(.16, 1, .3, 1), color .3s; } :is(.asks li, .hold li, .doors a, .prow a):hover h3, :is(.svc-list, .ways) > div:hover dt, .index-list a:hover > span:first-child { translate: 12px 0; color: var(--pen); }
-    .ions { translate: calc(var(--mx, 0) * -26px) calc(var(--my, 0) * -16px); transition: translate 1.2s cubic-bezier(.16, 1, .3, 1); } .phero--big .phero__img, .js .chapter picture > img { translate: calc(var(--mx, 0) * 14px) 0; transition: translate 1.2s cubic-bezier(.16, 1, .3, 1), transform 2.8s cubic-bezier(.16, 1, .3, 1); }
+    .ions { translate: calc(var(--mx, 0) * -26px) calc(var(--my, 0) * -16px); transition: translate 1.2s cubic-bezier(.16, 1, .3, 1); } .phero--big .phero__img, .js .chapter picture > img { translate: calc(var(--mx, 0) * 14px) 0; transition: translate 1.2s cubic-bezier(.16, 1, .3, 1), transform 1.7s cubic-bezier(.16, 1, .3, 1); }
   }
 
   /* The gold ion of the logo makes its round: once when a page opens, and when one points at it. */
