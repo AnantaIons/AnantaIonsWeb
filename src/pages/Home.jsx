@@ -1,6 +1,7 @@
 import Layout from '../components/Layout.jsx';
 import Opening from '../components/Opening.jsx';
 import Universe from '../components/Universe.jsx';
+import { RealPhotos, RealVideo } from '../components/Real.jsx';
 import { Ink } from '../components/Hand.jsx';
 import { path } from '../lib/paths.js';
 import { waLink } from '../lib/wa.js';
@@ -27,6 +28,7 @@ export default function Home() {
   return (
     <Layout current="/">
       <Opening />
+      <RealVideo name="video-home" label="A video from our bench" />
 
       <section className="belief" data-tone="haldi" aria-labelledby="belief-title">
         <div className="container">
@@ -53,6 +55,8 @@ export default function Home() {
           </ul>
         </div>
       </section>
+
+      <RealPhotos />
 
       <section className="origin" data-tone="tamba" aria-labelledby="origin-title">
         <div className="container">

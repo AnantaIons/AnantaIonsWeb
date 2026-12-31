@@ -11,6 +11,9 @@ import { Advantages, Payback, Questions } from '../components/WhyDigital.jsx';
 import WorkDay from '../components/UseCases.jsx';
 import Solutions from '../components/Solutions.jsx';
 import { Section, SectionHead, PageHero, CtaStrip } from '../components/Ui.jsx';
+import { RealVideo } from '../components/Real.jsx';
+import { path } from '../lib/paths.js';
+import { contact } from '../content/site.js';
 import { waLink } from '../lib/wa.js';
 import { divisionById } from '../content/divisions.js';
 import { displayProjects } from '../content/projects.js';
@@ -62,7 +65,18 @@ export default function Displays() {
         </div>
       </PageHero>
 
+      <RealVideo name="video-displays" label="A video of one of our LED boards" />
+
       <div className="tight">
+        <Section labelledBy="photo-title" id="photo" className="photo">
+          <img src={path('/work/board-clock.webp')} alt="Our red LED board in its frame. It shows the time, 04:35:55, and the date" width="708" height="576" loading="lazy" />
+          <div>
+            <h2 className="h-1" id="photo-title">This one is a photo.</h2>
+            <p className="lede">One of our own boards, showing the time and the date. Pictures drawn in 3D say so in the corner.</p>
+            <p><a className="link-more" href={contact.instagram.value} target="_blank" rel="noopener noreferrer">Videos on Instagram<span className="visually-hidden"> (opens in a new tab)</span></a></p>
+          </div>
+        </Section>
+
         <Section soft labelledBy="why-title" id="why">
           <SectionHead id="why-title" title="Why shops change over" />
           <Advantages />

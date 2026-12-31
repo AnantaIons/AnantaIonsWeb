@@ -136,3 +136,9 @@ body, .section, .section--soft, .hero, .last, .site-footer, .phero { background-
 main[data-co] { --gold: var(--pen); --gold-text: var(--pen); --gold-hover: var(--ink); --fill: var(--pen); --fill-hover: color-mix(in srgb, var(--pen) 82%, var(--ink)); --on-fill: rgb(var(--kc)); --btn-primary-bg: var(--pen); --btn-primary-fg: rgb(var(--kc)); --aurum-hover: var(--fill-hover); }
 main[data-co] .night { --pen: var(--neem); --gold: var(--neem); --fill: var(--neem); --fill-hover: #A9DDBE; --on-fill: #14110A; }
 .masthead:has(.co)::before { background: linear-gradient(to bottom, rgb(var(--kc) / .95), rgb(var(--kc) / .88) 62%, transparent); } :root[data-theme='light']:has(.phero.night) .masthead::after { opacity: 1; }
+
+/* Real photos and videos (components/Real.jsx). */
+.real { padding: clamp(40px, 5vw, 84px) 0; background: var(--k); } .real__view { position: relative; } .real video { display: block; width: 100%; height: auto; max-height: 82vh; object-fit: cover; background: var(--k-3); } .real figcaption { margin-top: 10px; color: var(--ink-2); font-size: 16px; }
+.real--photos .container { display: grid; gap: 28px 24px; } .real--photos img { display: block; width: 100%; height: auto; }
+.photo .container { display: grid; gap: 26px clamp(28px, 5vw, 84px); align-items: center; } .photo img { display: block; width: 100%; max-width: 560px; height: auto; } .photo .lede { margin: 14px 0 18px; max-width: 36ch; }
+@media (min-width: 900px) { .real--photos .container { grid-template-columns: 7fr 5fr 5fr; align-items: start; } .real--photos figure:nth-child(2) { margin-top: 70px; } .real--photos figure:nth-child(3) { margin-top: 22px; } .photo .container { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); padding-left: 8%; } .photo img { rotate: -.7deg; } }

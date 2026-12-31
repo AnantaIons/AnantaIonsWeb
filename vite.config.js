@@ -1,12 +1,16 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { pages } from './src/lib/pages.js';
 
 /* Samples for a private preview only: see src/content/owner.js. */
 const SAMPLE = resolve(import.meta.dirname, 'src/content/sample.local.js');
 const sample = process.env.PREVIEW === '1' ? (existsSync(SAMPLE) ? (await import(SAMPLE)).default : {}) : null;
+
+/* Real photos and videos that are there: see src/components/Real.jsx. */
+const REAL = resolve(import.meta.dirname, 'public/real');
+const real = existsSync(REAL) ? readdirSync(REAL).filter((f) => /\.(webp|mp4)$/.test(f)) : [];
 
 /* Multi-page build: every route is a real HTML document with its own <head>,
    so metadata and structured data are per-page and the prerender step has a
@@ -43,6 +47,6 @@ export default defineConfig({
       input: Object.fromEntries(pages.map((p) => [p.key, resolve(import.meta.dirname, p.file)])),
     },
   },
-  define: { __SAMPLE__: JSON.stringify(sample) },
+  define: { __SAMPLE__: JSON.stringify(sample), __REAL__: JSON.stringify(real) },
   plugins: [react()],
 });
