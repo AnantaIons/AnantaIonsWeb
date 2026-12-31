@@ -6,6 +6,7 @@
      dis  red    an LED board, near enough to see every LED
      job  rose   a free place: a chair whose back is our ring
      des  rose   a line, a clay model, the finished ring
+     abt  gold   our ring with our name in silver
      com  copper parts, lined up like a town at night
      chk  green  the Chakra bin and its four containers
    and the cards for the Research page, in the green room:
@@ -146,6 +147,13 @@ def des():
     spot((3.6,5,8),(1.2,7.2,2.8),2300,(1,.16,.36),R(76)); rim((-4.6,2.2,3.8),(0,0,1.2),.6,4.4,300,(1,.70,.72)); rim((5.2,1.2,4.6),(1.6,2,1.2),.6,5,360,(1,.80,.70)); rim((-6.0,-4.8,2.6),(.4,.6,1.0),1.2,4.4,330,(1,.88,.80)); rim((2.6,-6.4,4.6),(.8,1,1),3,1.4,110,(1,.90,.86))
     view((.72,.7,1.02),-90,7,9.8,47,-.205,.004,3.2,(-.35,0,.98))
 
+# ---- gold: our own ring with our name in it, for the About page ----
+def abt():
+    world((1,.7,.3),.004); room('a',(.060,.034,.010),0,.17); ION=mat('iona',(.95,.63,.20),1,.12,emit=(1,.55,.12),es=.45)
+    group(own(new(lambda:(ring(COPD,.022),engrave(),sphere(gx,gy,0,.190,ION,64)))),(0,0,1.215),(R(90),0,R(-24)))
+    spot((3.2,5,8),(1.0,7.2,2.8),2000,(1,.52,.14),R(76)); rim((-4.6,2.2,3.8),(0,0,1.2),.6,4.4,300,(1,.86,.66)); rim((4.6,1.6,4.2),(0,0,1.2),.6,4.4,340,(1,.80,.55)); rim((-5.6,-5.6,3.2),(0,0,1.2),2.2,4.4,130,(1,.93,.84))
+    view((0,0,1.17),-90,6,9.4,60,-.215,.004,4,(0,-.3,1.2))
+
 # ---- copper: parts, lined up like a town at night ----
 def coil(turns=40,Rm=.50,r=.205,w=.030):
     n=48; tor=mesh('core',[((Rm+(r-.02)*math.cos(2*math.pi*j/16))*math.cos(2*math.pi*i/n),(Rm+(r-.02)*math.cos(2*math.pi*j/16))*math.sin(2*math.pi*i/n),(r-.02)*.92*math.sin(2*math.pi*j/16)) for i in range(n) for j in range(16)],[(i*16+j,((i+1)%n)*16+j,((i+1)%n)*16+(j+1)%16,i*16+(j+1)%16) for i in range(n) for j in range(16)],DARKM,True)
@@ -232,7 +240,7 @@ def _chakra(card):
 def chk(): _chakra(False)
 def chkcard(): _chakra(True)
 CARDS={'touch':'research-hand','assist':'research-assistant','medic':'research-medicine','chkcard':'research-chakra'}
-for name in('eng','res','dig','dis','job','des','com','chk','touch','assist','medic','chkcard'):
+for name in('eng','res','dig','dis','job','des','abt','com','chk','touch','assist','medic','chkcard'):
     if ONLY and name not in ONLY: continue
     for o in list(bpy.data.objects):
         if o not in KEEP: bpy.data.objects.remove(o,do_unlink=True)

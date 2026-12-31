@@ -29,9 +29,9 @@ IRON=rough_metal('iron',(.055,.052,.050),.34,.72,.55,6); DARKG=rough_metal('dark
 def ring(m,bv=.022):
     o=arc_band(R0,R1,DEP,A0,A1,m,z=-DEP/2,n=220,bv=bv); return [o]
 RING=bpy.data.collections.new('ring')
-FONT=os.environ.get('ENGRAVE','')                       # a .ttf (without overlapping outlines): the name lies in the face of the finished ring, in silver
+FONT=HERE+'tex/jost500.ttf'                              # Jost 500 without overlapping outlines: the name lies in the face of the ring, in silver
 def engrave(text='Ananta Ions',size=.315,mid=133,r=1.0):
-    f=bpy.data.fonts.load(FONT); silver=mat('silver',(.88,.91,.95),1,.20); groove=mat('groove',(.10,.035,.015),1,.5); out=[]; X=[]
+    f=bpy.data.fonts.load(FONT); silver=mat('silver',(.88,.91,.95),.75,.30,emit=(.80,.88,1),es=.16); groove=mat('groove',(.10,.035,.015),1,.5); out=[]; X=[]
     def glyph(ch,m,ex=0,off=0,bev=0):
         c=bpy.data.curves.new('g','FONT'); c.body=ch; c.font=f; c.size=size; c.extrude=ex; c.offset=off; c.bevel_depth=bev; c.resolution_u=12; c.materials.append(m); q=bpy.data.objects.new('g',c); bpy.context.scene.collection.objects.link(q); return q
     def wide(t): q=glyph(t,silver); bpy.context.view_layer.update(); w=q.dimensions.x; bpy.data.objects.remove(q,do_unlink=True); return w
@@ -63,8 +63,9 @@ def room(name,floor,wall,rough=.28,y=7.5):
 def world(c,s): bg.inputs[0].default_value=(*c,1); bg.inputs[1].default_value=s
 gx,gy=math.cos(R(45)),math.sin(R(45))
 def at(a,r=1,d=0): p=Vector((r*math.cos(a),r*math.sin(a),d)); p.rotate(__import__('mathutils').Euler((R(90),0,YAW))); return p+Vector((0,0,ZC))
+def name_light(e,c): p=at(R(140),1.0); spot((p.x-1.6,p.y-4.2,p.z+1.1),(p.x,p.y,p.z),e,c,R(17),1,.5)   # a small lamp for the letters
 def s1():
-    world((.5,.6,.8),.0015); room('1',(.010,.0105,.012),0,.22); stand(ring(IRON,.03))
+    world((.5,.6,.8),.0015); room('1',(.010,.0105,.012),0,.22); stand(ring(IRON,.03)+engrave()); name_light(46,(.90,.95,1))
     rim((-4.4,2.2,3.0),(0,0,1.3),.7,4.6,620,(.78,.87,1)); rim((3.8,2.4,3.8),(0,0,1.3),.6,4,300,(1,.88,.76)); rim((0,.6,6.0),(0,0,1.2),4,.7,260,(.9,.95,1)); rim((-6,-7,3.5),(0,0,1.2),2.4,5,150,(.80,.88,1))
     spot((3.4,3.2,7),(1.6,6.6,2.6),150,(.62,.70,.86),R(70)); p=at(R(45),1.0); point(p,34,(1,.66,.34),.05)
     trace=[(math.cos(R(27+36*i/30)),math.sin(R(27+36*i/30)),0) for i in range(31)]; stand([tube(trace,.0075,lit('tr',(1,.60,.24),9),res=2)])
@@ -106,7 +107,7 @@ def s3():
         o.append(tube(pts,rr.uniform(.0018,.0052)*(1.25-t0*.6),SP if t0<.55 else SP2,res=1))
     stand(o); point(at(R(45),1.0),170,(1,.50,.16),.16); spot((2.4,3.2,6.6),(1.4,6.2,2.2),620,(1,.42,.10),R(76)); rim((-4,3,4),(0,0,1.2),.5,4,90,(1,.45,.16)); rim((-6,-7,3.5),(0,0,1.2),2.4,5,60,(1,.62,.40))
 def s4():
-    B=(.20,.52,1); world((.2,.45,1),.004); room('4',(.020,.060,.150),0,.20); L=lit('bl',(.10,.40,1),5); L2=lit('bl2',(.10,.38,1),2.4); W=lit('wh',(.75,.88,1),16); stand(ring(COPB,.02)+(engrave() if FONT else [])); rr=random.Random(3)
+    B=(.20,.52,1); world((.2,.45,1),.004); room('4',(.020,.060,.150),0,.20); L=lit('bl',(.10,.40,1),5); L2=lit('bl2',(.10,.38,1),2.4); W=lit('wh',(.75,.88,1),16); stand(ring(COPB,.02)+engrave()); name_light(40,(.90,.95,1)); rr=random.Random(3)
     for i,r in enumerate((1.75,2.35,3.1,4.0,5.1,6.4)):
         w=math.acos(max(-1,-2.3/r)) if not TALL else math.pi; c=arc_band(r-.006-.001*i,r+.006+.001*i,.004,-w,w,L if i<3 else L2,n=220); c.location=(0,0,.004)   # the words stand on the left
     for i in range(46):
@@ -115,7 +116,7 @@ def s4():
         h=rr.uniform(.05,.30); cyl(x,y,0,.012,h,L2,0,10); sphere(x,y,h+.02,.026,W,16)
     spot((2.6,4,7),(1.1,6.4,2.6),900,(.36,.60,1),R(74)); rim((-4,3,4),(0,0,1.2),.6,4,240,(.45,.66,1)); rim((3.4,2.4,4.2),(0,0,1.2),.6,4,220,(.62,.78,1)); rim((-5,-7,4.4),(0,0,1.2),4,5,260,(1,.90,.80))
 def s5():
-    world((1,.96,.90),.55); room('5',(.80,.755,.69),0,.55); o=ring(COPD,.022); o=o+(engrave() if FONT else []); stand(o); p=at(R(45),1.0); sphere(p.x,p.y,p.z,.185,mat('ion5',(.95,.63,.20),1,.12,emit=(1,.55,.12),es=.10),64)
+    world((1,.96,.90),.55); room('5',(.80,.755,.69),0,.55); o=ring(COPD,.022); o=o+engrave(); stand(o); p=at(R(45),1.0); sphere(p.x,p.y,p.z,.185,mat('ion5',(.95,.63,.20),1,.12,emit=(1,.55,.12),es=.10),64)
     area((-5,-6,8),(0,0,1.0),4,4,900,(1,.95,.88)); area((5,3,6),(0,0,1.2),1.2,5,420,(1,.90,.78)); area((-4.5,3.5,4),(0,0,1.2),1,4,200,(1,.97,.93)); point((p.x+.05,p.y-.5,p.z+.1),6,(1,.7,.35),.2)
 def view():
     cam.type='PERSP'; cam.sensor_fit='HORIZONTAL' if not TALL else 'VERTICAL'

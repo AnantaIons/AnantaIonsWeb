@@ -30,7 +30,7 @@ const groups = [
   ['LED Boards', [
     ['Boards and prices', '/displays/#boards'],
     ['Design your board', '/displays/#studio'],
-    ['Shops and schools', '/displays/#uses'],
+    ['Schools and transport', '/displays/#uses'],
     ['Display solutions', '/displays/#solutions'],
     ['How to order', '/displays/#order'],
     ['Parts and kits', '/displays/#parts'],

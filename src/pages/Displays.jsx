@@ -25,7 +25,7 @@ const FROM = inr(boardPrice([3, 1]).price);
 /* Everything about LED boards (owner, 31 Dec 2026: "more tight and
    impactful", "short", "no need of redundant"). The product opens the page,
    the price comes second, and each board and each fact appears once: your name
-   on a board, boards and prices, a day in four messages, four products no ready
+   on a board, boards and prices, where a board goes to work, four products no ready
    board can be, what comes and how to order. The demos and the designer stay
    folded until somebody asks for them. */
 const PARTS = products.filter((p) => p.cat === 'led');
@@ -70,7 +70,7 @@ export default function Displays() {
 
         <Section className="night" labelledBy="uses-title" id="uses">
           <span id="campus" />
-          <SectionHead id="uses-title" title="One board, a new message for every hour" />
+          <SectionHead id="uses-title" title="Where a board goes to work" />
           <BoardDay />
           <Advantages />
         </Section>

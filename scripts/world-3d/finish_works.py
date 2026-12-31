@@ -5,7 +5,7 @@ import sys,os
 import numpy as np
 from PIL import Image,ImageFilter
 SRC=sys.argv[1]; HERE=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(HERE,'..','..','public','world')
-MID={'eng':.715,'res':.655,'dig':.70,'dis':.715,'job':.715,'des':.70,'com':.66,'chk':.70}; GLOW={'eng':.55,'res':.30,'dig':.16,'dis':.85,'job':.35,'des':.55,'com':.30,'chk':.25}
+MID={'eng':.715,'res':.655,'dig':.70,'dis':.715,'job':.715,'des':.70,'abt':.715,'com':.66,'chk':.70}; GLOW={'eng':.55,'res':.30,'dig':.16,'dis':.85,'job':.35,'des':.55,'abt':.35,'com':.30,'chk':.25}
 GROUP={'chk':(.435,.995),'des':(.415,.985),'com':(.37,.985)}
 CARDS=('research-hand','research-assistant','research-medicine','research-chakra')
 def glow(im,k):

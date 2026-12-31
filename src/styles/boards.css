@@ -10,7 +10,7 @@
 @media (min-width: 900px) { .bhero__in { grid-template-columns: repeat(12, minmax(0, 1fr)); } .bhero__in > :first-child { grid-column: 1 / 7; } .bhero__try { grid-column: 7 / 13; } }
 @media (max-width: 759px) { .bhero__board .board { display: none; } .bhero__board .board:last-child { display: block; } .bhero__offer.is-wide { display: none; } .bhero__offer.is-phone { display: flex; } .bhero__offer .btn { width: 100%; } }
 
-.bday__boards { display: grid; gap: 28px 24px; margin-top: 28px; } .bday__boards .board { width: 100%; border: 1px solid #26221E; box-shadow: 0 18px 60px rgb(255 168 70 / .07); } .bday__boards p { margin-top: 10px; color: var(--ink-1); }
+.bday__boards { display: grid; gap: 28px 24px; margin-top: 28px; } .bday__boards .board { width: 100%; border: 1px solid #26221E; box-shadow: 0 18px 60px rgb(255 168 70 / .07); } .bday__boards p { margin-top: 10px; color: var(--ink-2); } .bday__boards strong { margin-right: 8px; color: var(--ink); font-weight: 500; } .bday__say { margin-top: 22px; } .bday__ask { margin-top: 28px; }
 @media (min-width: 760px) { .bday__boards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .reasons { display: grid; gap: 24px; margin-top: clamp(40px, 4.4vw, 68px); } .reasons li { padding-top: 18px; border-top: 1px solid var(--line-2); } .reasons p { margin-top: 6px; color: var(--ink-2); } @media (min-width: 760px) { .reasons { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
