@@ -25,17 +25,21 @@ export default function Masthead({ current = '' }) {
   const btn = useRef(null);
 
   useEffect(() => {
-    let last = window.scrollY;
+    let last = window.scrollY; let jump = 0;
     const check = () => {
       const y = Math.max(0, window.scrollY);
       setScrolled(y > 12);
+      if (performance.now() < jump) { last = y; setAway(false); return; }
       if (y > 80 && Math.abs(y - last) < 6) return;   // a resting finger is not a scroll
       setAway(y > 80 && y > last);
       last = y;
     };
+    /* A link to a place on this page leaves room for the header above that
+       place, so the header stays for the length of the jump. */
+    const onJump = (e) => { const a = e.target.closest?.('a[href*="#"]'); if (a && a.pathname === window.location.pathname && a.hash.length > 1) jump = performance.now() + 1500; };
     check();
-    window.addEventListener('scroll', check, { passive: true });
-    return () => window.removeEventListener('scroll', check);
+    window.addEventListener('scroll', check, { passive: true }); document.addEventListener('click', onJump);
+    return () => { window.removeEventListener('scroll', check); document.removeEventListener('click', onJump); };
   }, []);
 
   useEffect(() => {

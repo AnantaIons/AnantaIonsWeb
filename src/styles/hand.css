@@ -55,8 +55,8 @@ body, .section, .section--soft, .hero, .last, .site-footer, .phero { background-
 .slogan ins { display: block; margin: .1em 0 0 .3em; font: 400 1.13em/1.02 var(--font-h); letter-spacing: 0; color: var(--pen); text-decoration: none; rotate: -2.4deg; transform-origin: 0 40%; animation: write 1s .8s ease-in-out backwards; }
 @keyframes strike { from { background-size: 0 .58em; } } @keyframes write { from { clip-path: inset(-20% 100% -30% -5%); } to { clip-path: inset(-20% -8% -30% -5%); } }
 @media (max-width: 899px) { .hero { min-height: min(100svh, 860px); } .hero::before { background: linear-gradient(to top, var(--k) 26%, rgb(var(--kc) / .78) 48%, transparent 70%); } .slogan ins { margin-left: .1em; } .hero .lede { margin: 16px 0 22px; } }
-/* "See what we do" lands exactly on this section: the header has moved out of the way by then. */
-.sky { position: relative; } .js .sky { scroll-margin-top: calc(var(--header-h) * -1 - 12px); } @media (max-aspect-ratio: 9/10) { .js .sky .uni__head { padding-top: 30px; } } .uni__sketch { width: 110px; max-width: none; margin: 0 auto; } .is-on .uni__sketch { position: absolute; width: calc(var(--pr, 30px) * 2.1); left: calc(var(--pr, 30px) * -1.05); top: calc(var(--pr, 30px) * -1.05); }
+/* "See what we do" lands here: the planets fill exactly what the header leaves of the screen. */
+.sky { position: relative; } .js .sky { scroll-margin-top: -12px; } .js .sky .uni { height: calc(100svh - var(--bar-h)); } @media (max-aspect-ratio: 9/10) { .js .sky .uni__head { padding-top: 26px; } } .uni__sketch { width: 110px; max-width: none; margin: 0 auto; } .is-on .uni__sketch { position: absolute; width: calc(var(--pr, 30px) * 2.1); left: calc(var(--pr, 30px) * -1.05); top: calc(var(--pr, 30px) * -1.05); }
 
 /* --- Home: the brand, said in few words --- */
 .origin { background-image: var(--paper); background-size: 300px; overflow: hidden; background-color: var(--tint); padding: clamp(56px, 6vw, 110px) 0 clamp(64px, 8vw, 140px); }
