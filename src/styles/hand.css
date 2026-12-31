@@ -17,7 +17,7 @@
 [data-tone='gulal'] { --pen: var(--gulal); --tint: var(--gulal-t); } [data-tone='tamba'] { --pen: var(--tamba); --tint: var(--tamba-t); } [data-tone='neem'] { --pen: var(--neem); --tint: var(--neem-t); }
 [data-tone] { --glow: color-mix(in srgb, var(--pen) 20%, transparent); }
 [data-tone] .section--soft, [data-tone].section--soft, .case[data-tone]:nth-of-type(even), .deal__check { background-color: var(--tint); }
-[data-tone] .phero:not(.phero--img), .last { background-image: radial-gradient(62% 105% at 94% 0, var(--glow), transparent 72%); }
+[data-tone] .phero:not(.phero--img), .last { background-image: radial-gradient(46% 50% at 82% 50%, var(--glow), transparent); }
 .last { background-image: radial-gradient(48% 50% at 78% 50%, var(--glow), transparent); }
 [data-tone] .phero__name, [data-tone] .phero .link-more, .world[data-tone] dt { color: var(--pen); }
 .why__grid dl > div:nth-child(4n+2) { --pen: var(--neel); } .why__grid dl > div:nth-child(4n+3) { --pen: var(--sindoor); } .why__grid dl > div:nth-child(4n) { --pen: var(--neem); }
@@ -82,7 +82,7 @@
 :root[data-theme='light'] [data-own][data-tone='haldi']:not(.night) { --fill: #D3A957; --fill-hover: #C49741; --on-fill: #14110A; --btn-primary-bg: #D3A957; --btn-primary-fg: #14110A; }
 main [data-tone] { --gold: var(--pen); }
 [data-own] .night, [data-own].night { --gold: var(--pen); --fill: var(--pen); --fill-hover: color-mix(in srgb, var(--pen) 82%, #fff); --on-fill: #14110A; --btn-primary-bg: var(--pen); --btn-primary-fg: #14110A; }
-.masthead:has(.co)::before { background: linear-gradient(to bottom, rgb(var(--kc) / .95), rgb(var(--kc) / .88) 62%, transparent); } :root[data-theme='light']:has(.phero.night) .masthead::after { opacity: 1; }
+.masthead:has(.co)::before { background: linear-gradient(to bottom, rgb(var(--kc) / .95), rgb(var(--kc) / .88) 62%, transparent); } :root[data-theme='light']:has(.phero.night) .masthead:not(.night)::after { opacity: 1; }
 
 /* Real photos and videos (components/Real.jsx). */
 .real { padding: clamp(40px, 5vw, 84px) 0; background: var(--k); } .real__view { position: relative; } .real video { display: block; width: 100%; height: auto; max-height: 82vh; object-fit: cover; background: var(--k-3); } .real figcaption { margin-top: 10px; color: var(--ink-2); font-size: 16px; }
@@ -94,7 +94,7 @@ main [data-tone] { --gold: var(--pen); }
    under the header; the words stand on the left (scripts/world-3d/works.py).
    The same in both themes. --- */
 .phero--big { --under: calc(var(--header-h) + 34px); --room: #361A03; background: radial-gradient(64% 92% at 86% 30%, var(--room), transparent 74%), var(--k); } [data-tone='neem'] .phero--big { --room: #013A1D; } [data-tone='neel'] .phero--big { --room: #021434; } [data-tone='gulal'] .phero--big { --room: #2A0412; } [data-tone='tamba'] .phero--big { --room: #2B0E03; } main:not([data-co]) .phero--big { --under: var(--header-h); } .phero--big.phero--img::before, .phero--big::after { content: none; } .phero--big h1 { max-width: 13ch; }
-.phero--big .phero__img { top: var(--under); right: 0; width: auto; height: calc(100% - var(--under)); aspect-ratio: 16 / 9; object-fit: cover; -webkit-mask: linear-gradient(to right, transparent 2%, #000 38%), linear-gradient(to bottom, transparent, #000 7%, #000 90%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(to right, transparent 2%, #000 38%), linear-gradient(to bottom, transparent, #000 7%, #000 90%, transparent); mask-composite: intersect; }
+.phero--big .phero__img { top: var(--under); right: 0; width: auto; height: calc(100% - var(--under)); aspect-ratio: 16 / 9; object-fit: cover; -webkit-mask: linear-gradient(to right, transparent 2%, #000 38%), linear-gradient(to bottom, transparent, #0006 9%, #000 24%, #000 88%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(to right, transparent 2%, #000 38%), linear-gradient(to bottom, transparent, #0006 9%, #000 24%, #000 88%, transparent); mask-composite: intersect; }
 @media (max-width: 899px) { .phero--big { min-height: 100svh; background: radial-gradient(110% 46% at 60% 22%, var(--room), transparent 78%), var(--k); } .phero--big .phero__img { left: 0; width: 100%; height: 52%; aspect-ratio: auto; object-position: 50% 0; -webkit-mask: linear-gradient(to bottom, transparent, #000 6%, #000 56%, transparent 90%); mask: linear-gradient(to bottom, transparent, #000 6%, #000 56%, transparent 90%); } }
 
 /* --- Research: problems nobody has solved --- */
