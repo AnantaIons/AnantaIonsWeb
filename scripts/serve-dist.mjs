@@ -3,6 +3,7 @@
    checking of the real build. */
 
 import { createServer } from 'node:http';
+import { gzipSync } from 'node:zlib';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, resolve, normalize } from 'node:path';
 
@@ -29,8 +30,12 @@ createServer(async (req, res) => {
     } catch {
       if (!extname(file)) file = join(ROOT, p, 'index.html');
     }
-    const body = await readFile(file);
+    let body = await readFile(file);
+    /* GitHub Pages compresses text, so speed is measured the same way here. */
+    const zip = /text|javascript|json|svg|xml/.test(TYPES[extname(file)] || '') && /gzip/.test(req.headers['accept-encoding'] || '');
+    if (zip) body = gzipSync(body);
     res.writeHead(200, {
+      ...(zip ? { 'content-encoding': 'gzip' } : {}),
       'content-type': TYPES[extname(file)] || 'application/octet-stream',
       'cache-control': 'no-store',
       'x-content-type-options': 'nosniff',
