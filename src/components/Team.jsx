@@ -3,7 +3,8 @@ import { isSample, owner } from '../content/owner.js';
 import { Sample } from './Sample.jsx';
 
 /* The people, with names and photos. Nothing at all while owner.js has no
-   names. They stand by turns on the left and on the right. A person without a photo gets their initials in our ring, never a drawn face.
+   names. The first one, the founder, stands in the center, the
+   others by turns on the left and on the right. A person without a photo gets their initials in our ring, never a drawn face.
    Dummy people (sample.js) carry the words "Sample profiles". */
 const initials = (n) => n.replace(/^(Mr|Mrs|Ms|Miss|Dr)\.? /i, '').split(/\s+/).map((w) => w[0]).slice(0, 2).join('');
 
