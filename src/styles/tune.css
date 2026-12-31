@@ -29,27 +29,14 @@
 .masthead::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; background: rgba(8, 8, 8, .84); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); transition: opacity var(--transition-normal); }
 .masthead.is-scrolled::before, .masthead.is-open::before { opacity: 0; } .masthead.is-scrolled::after, .masthead.is-open::after { opacity: 1; } .masthead.is-open::after { background: var(--k); }
 
-/* After scrolling, on a wide screen, the header lives on the left wall. The
-   page keeps a margin there from the start, so nothing moves when it arrives. */
-@media (min-width: 1000px) and (min-height: 540px) {
-  :root { --rail: 96px; --gutter: clamp(116px, 9vw, 132px); }
-  .masthead:not(.is-rail) .masthead__inner { padding-inline: clamp(28px, 4.4vw, 64px); }
-  .masthead:not(.is-rail).is-scrolled::before { opacity: 1; } .masthead:not(.is-rail):not(.is-open)::after { opacity: 0; }
-  .masthead.is-rail { inset: 0 auto 0 0; width: var(--rail); }
-  .is-rail::after { border-right: 1px solid rgba(207, 162, 80, .2); animation: wall .5s cubic-bezier(.22, .8, .2, 1); }
-  .is-rail .masthead__inner { flex-direction: column; justify-content: space-between; gap: 8px; height: 100%; padding: 16px 0 18px; }
-  .is-rail .wordmark { flex-direction: column; gap: 7px; font-size: 14px; }
-  .is-rail .masthead__nav { flex-direction: column; align-items: center; gap: 2px; margin: 0; }
-  .is-rail .masthead__link { justify-content: center; width: var(--rail); padding: 0; font-size: 15px; }
-  .is-rail :is(a, button):focus-visible { outline-offset: -4px; }
-  .is-rail .masthead__tools { flex-direction: column; gap: 10px; }
-  .is-rail .masthead__cta { width: 76px; min-height: 46px; padding: 6px 8px; font-size: 14px; line-height: 1.15; text-align: center; white-space: normal; }
-  .is-rail .basket-btn { flex-direction: column; justify-content: center; gap: 3px; width: 76px; min-height: 56px; padding: 6px 4px; font-size: 14px; }
-  .is-rail .menu { position: absolute; left: 100%; top: 0; width: calc(100vw - var(--rail)); height: 100vh; height: 100dvh; border-top: 0; } .is-rail .menu__inner { padding-inline: clamp(20px, 3vw, 48px); }
-}
+/* Out of the way while the visitor scrolls down. The basket opens inside the
+   header, so the header must not be moved while the basket is open. */
+.masthead { transition: transform .42s cubic-bezier(.22, .8, .2, 1); }
+.masthead.is-away:not(.is-open, :has(:focus-visible)) { transform: translateY(-100%); }
+.masthead:has(.drawer) { transform: none !important; transition: none; }
+
 /* On a wide screen the header already shows these. */
 @media (min-width: 900px) { .menu__same { display: none; } }
-@keyframes wall { from { transform: translateX(-100%); } }
 
 /* Pages that open without a picture: clear the fixed header. */
 .hero--page { padding: calc(var(--header-h) + clamp(28px, 5vw, 72px)) 0 clamp(24px, 3vw, 48px); } .hero--page .lede { margin: 18px 0 14px; } .hero--page h1 { max-width: 18ch; } .hero--article + .section { padding-top: clamp(24px, 3vw, 48px); }

@@ -2,12 +2,38 @@ import Mark from './Mark.jsx';
 import Cycle from './Cycle.jsx';
 import WhatsAppFab from './WhatsAppFab.jsx';
 import { path } from '../lib/paths.js';
-import { contact, nav } from '../content/site.js';
+import { contact } from '../content/site.js';
 import { divisions } from '../content/divisions.js';
 
-/* Kept short on purpose: how to reach us, and the few pages the header does
-   not already show. The header stays with the visitor all the way down, so its
-   links are not repeated here. */
+/* A clear map of the site: from the end of any page a visitor can go anywhere. */
+const groups = [
+  ['Divisions', divisions.map((d) => [d.short, d.route])],
+  ['LED displays', [
+    ['Boards and prices', '/displays/#boards'],
+    ['Design your board', '/displays/#studio'],
+    ['Shops and schools', '/displays/#uses'],
+    ['Display solutions', '/displays/#solutions'],
+    ['How to order', '/displays/#order'],
+    ['Parts and kits', '/displays/#parts'],
+  ]],
+  ['Our work', [
+    ['Projects', '/projects/'],
+    ['Websites we design', '/digital/#work'],
+    ['Learning', '/learn/'],
+    ['Mentorship', '/learn/#mentorship'],
+    ['Journal', '/journal/'],
+    ['Explore', '/explore/'],
+  ]],
+  ['Company', [
+    ['Home', '/'],
+    ['About us', '/about/'],
+    ['Who leads the work', '/about/#people'],
+    ['Careers', '/careers/'],
+    ['Start a project', '/start/'],
+    ['Contact', '/start/#contact'],
+  ]],
+];
+
 export default function SiteFooter({ current }) {
   const year = new Date().getFullYear();
   const tel = contact.phone.value.replace(/\s/g, '');
@@ -24,15 +50,19 @@ export default function SiteFooter({ current }) {
             <li><a href={`mailto:${contact.email.value}`}>{contact.email.value}</a></li>
           </ul>
         </div>
-        {/* Only shown when scripts are off, where the header menu cannot open. */}
-        <ul className="site-footer__pages">
-          {[...divisions.map((d) => [d.name, d.route]), ...nav.map((n) => [n.label, n.href])].map(([l, h]) => <li key={h}><a href={path(h)}>{l}</a></li>)}
-        </ul>
+        <nav className="site-footer__map" aria-label="All sections">
+          {groups.map(([title, links]) => (
+            <div key={title}>
+              <h2>{title}</h2>
+              <ul>
+                {links.map(([l, h]) => <li key={h}><a href={path(h)} aria-current={current === h ? 'page' : undefined}>{l}</a></li>)}
+              </ul>
+            </div>
+          ))}
+        </nav>
         <div className="site-footer__end">
           <p>© {year} Ananta Ions. Made in India.</p>
           <ul>
-            <li><a href={path('/careers/')}>Careers</a></li>
-            <li><a href={path('/journal/')}>Journal</a></li>
             <li><a href={contact.github.value} rel="noopener noreferrer me" target="_blank">GitHub<span className="visually-hidden"> (opens in a new tab)</span></a></li>
             <li><a href={path('/llms.txt')}>For AI agents</a></li>
           </ul>

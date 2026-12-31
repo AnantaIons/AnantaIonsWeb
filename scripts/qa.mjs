@@ -206,9 +206,9 @@ for (const [route, frag] of [['/displays/', 'studio'], ['/displays/', 'layouts']
     const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (!el) return { ok: false, why: 'no such element' };
     const box = el.getBoundingClientRect();
-    // Scrolled, on a wide screen, the header is on the left wall and covers no height.
+    // Scrolled down, the header is out of the way and covers no height.
     const bar = document.querySelector('.masthead');
-    const header = bar.classList.contains('is-rail') ? 0 : bar.getBoundingClientRect().height;
+    const header = bar.classList.contains('is-away') ? 0 : bar.getBoundingClientRect().height;
     return { ok: box.top >= header - 4 && box.top < window.innerHeight, top: Math.round(box.top) };
   });
   check(r.ok, `${route}#${frag} lands on target`, `top ${r.top ?? r.why}`);

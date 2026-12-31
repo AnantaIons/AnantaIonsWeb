@@ -93,6 +93,7 @@ main:focus { outline: none; }
 .menu[hidden] { display: none; }
 .menu__inner { padding: clamp(20px, 3vw, 40px) var(--gutter) 40px; }
 .menu__divisions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 2px; }
+@media (min-width: 1000px) { .menu__divisions { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .menu__divisions a { position: relative; display: block; overflow: hidden; background: var(--k-2); text-decoration: none; }
 .menu__divisions img { width: 100%; aspect-ratio: 16 / 8.4; object-fit: cover; opacity: .72; transition: opacity var(--transition-normal); }
 .menu__divisions a:hover img, .menu__divisions a:focus-visible img, .menu__divisions a[aria-current] img { opacity: 1; }
@@ -267,7 +268,6 @@ input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 24p
 .cycle__light { --y: calc((100% - 44px) * 0.736); position: absolute; left: 10.22%; top: var(--y); width: 150px; height: 26px; margin: -13px 0 0 -75px; border-radius: 50%; background: radial-gradient(closest-side, #FFF1CF, rgba(255, 184, 74, .75) 12%, rgba(255, 150, 40, .25) 45%, transparent); mix-blend-mode: screen; animation: travel 11.2s linear infinite; }
 @keyframes travel { 0% { left: 10.22%; opacity: 0; } 3% { opacity: 1; } 85.7% { left: 89.78%; opacity: 1; } 92%, 100% { left: 89.78%; opacity: 0; } }
 @keyframes wake { 0% { color: #FFDFA0; } 13%, 94% { color: var(--ink-2); } 100% { color: #FFDFA0; } }
-@media (min-width: 1000px) and (min-height: 540px) { .cycle { padding-left: var(--rail); } }
 @media (max-width: 999px) { .cycle__in { width: 1240px; max-width: none; } .cycle li { font-size: 17px; } }
 @media (max-width: 999px) and (prefers-reduced-motion: no-preference) { .cycle__in { animation: pan 11.2s linear infinite; } }
 @keyframes pan { 0%, 4% { transform: none; } 82%, 96% { transform: translateX(calc(100vw - 1240px)); } 100% { transform: none; } }
@@ -277,9 +277,11 @@ input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 24p
 .site-footer__reach { display: flex; flex-wrap: wrap; gap: 4px 34px; } .site-footer__reach a { font-size: 17px; color: var(--ink); }
 .site-footer__end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-2); } .site-footer__end ul { display: flex; flex-wrap: wrap; gap: 4px 26px; }
 .site-footer li a { display: inline-flex; align-items: center; min-height: 40px; color: var(--ink-2); text-decoration: none; overflow-wrap: anywhere; } .site-footer .site-footer__reach a { color: var(--ink); } .site-footer li a:hover { color: var(--gold); }
-.site-footer__pages { display: none; } .no-js .site-footer__pages { display: flex; flex-wrap: wrap; gap: 4px 26px; padding-bottom: 28px; }
+.site-footer__map { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px clamp(20px, 3vw, 48px); padding: clamp(32px, 3.6vw, 52px) 0; border-top: 1px solid var(--line); }
+.site-footer__map h2 { margin-bottom: 10px; font: 500 21px/1.2 var(--font-d); color: var(--gold); } .site-footer__map a { font-size: 17px; } .site-footer__map a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 6px; }
+@media (max-width: 860px) { .site-footer__map { grid-template-columns: repeat(2, minmax(0, 1fr)); } .site-footer__map li a { min-height: 44px; } }
 @media (max-width: 1100px) { .site-footer__top { grid-template-columns: auto minmax(0, 1fr); } .site-footer__reach { grid-column: 1 / -1; padding-top: 12px; } }
-@media (max-width: 760px) { .site-footer__end { padding-right: 64px; } }
+@media (max-width: 1520px) { .site-footer__end { padding-right: 64px; } }
 .wa-fab { position: fixed; right: 16px; bottom: 16px; z-index: 40; display: inline-grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--k-3); color: var(--gold); border: 1px solid #7A6D60; text-decoration: none; } .wa-fab:hover { background: var(--gold); color: #14110A; } .wa-fab__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

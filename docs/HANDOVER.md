@@ -110,8 +110,8 @@ Without JavaScript, without WebGL, or with reduced motion, every page still work
 - **Who leads** (About, `#people`): Founder and Chief Technical Consultant, by title only. Never add names.
 - **Tab icon:** `public/favicon.svg` is the real mark drawn heavier for 16 px. After changing it, make `favicon-96.png` and `icon-180.png` again and raise `?v=` in `scripts/pages.mjs`.
 - **LED colours:** single-colour boards come in amber, red, white and green, and a visitor can switch the colour of all of them (`LedPicker.jsx`). Rangoli boards are drawn in moving full colour (`RgbBoard.jsx`). Unlit LEDs stay dark; only lit ones glow.
-- The footer stays short. It never repeats links that the header shows.
-- On a wide screen the header moves to the left wall once you scroll (`Masthead.jsx`, `.is-rail` in `tune.css`). `--gutter` keeps that margin free from the start, so nothing shifts. Phones keep the top bar.
+- The footer is a map of the whole site (`groups` in `SiteFooter.jsx`): divisions, LED displays, our work, company. Add every new page or main section there.
+- The header stays at the top on every width. It hides while the visitor scrolls down and returns when they scroll up, use the keyboard or open the menu (`Masthead.jsx`, `.is-away` in `tune.css`). The basket opens inside the header, so never move the header while `.drawer` exists.
 - **Website work is shown without client names** (`Digital.jsx`, `TEMPLATES`), and only on Digital, not on Projects. Who we built for is listed at the end of that page (`BUILT_FOR`). A site still being built says so and gets its link when it is live. Our own site is called our own, not a client.
 - The home page has no live demo and no Chakra section; those are on Projects and Research.
 
