@@ -16,13 +16,23 @@ import { companyOf } from '../content/divisions.js';
    with the keyboard.
 
    A page that belongs to one of our companies gets a second row: that
-   company's name and its own menu, in its own colour. */
+   company's name and its own menu, in its own colour.
+
+   The usual rules of a header hold (owner, 31 Dec 2026): logo on the left and
+   it leads home, plain words in the menu, the current page marked, one button
+   on the right, a menu button on phones, everything reachable by keyboard. */
 export default function Masthead({ current = '' }) {
   const [open, setOpen] = useState(false);
   const [shut, setShut] = useState(false);         // Escape puts the small menu away
   const [scrolled, setScrolled] = useState(false);
   const [away, setAway] = useState(false);
+  const [over, setOver] = useState(current === '/' ? 'night' : '');   // the story on Home says how light the picture under the header is
   const btn = useRef(null);
+
+  useEffect(() => {
+    const onOver = (e) => setOver(e.detail); window.addEventListener('ai-over', onOver);
+    return () => window.removeEventListener('ai-over', onOver);
+  }, []);
 
   useEffect(() => {
     let last = window.scrollY; let jump = 0;
@@ -57,7 +67,7 @@ export default function Masthead({ current = '' }) {
   const link = (n, cls) => <a className={cls} href={path(n.href)} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a>;
 
   return (
-    <header className={`masthead${scrolled ? ' is-scrolled' : ''}${away ? ' is-away' : ''}${open ? ' is-open' : ''}`}>
+    <header className={`masthead${over && !open ? ` ${over}` : ''}${scrolled ? ' is-scrolled' : ''}${away ? ' is-away' : ''}${open ? ' is-open' : ''}`}>
       <div className="masthead__inner">
         <a className="wordmark" href={path('/')} aria-label="Ananta Ions, home">
           <Mark size={34} />
@@ -87,7 +97,7 @@ export default function Masthead({ current = '' }) {
       </div>
       {co ? (
         <nav className="co" aria-label={co.name} data-tone={co.tone}>
-          <a className="co__name" href={path(co.route)} aria-current={current === co.route ? 'page' : undefined}><img src={path(`/world/p_${co.id}.webp`)} alt="" width="34" height="34" />{co.name}</a>
+          <a className="co__name" href={path(co.route)} aria-current={current === co.route ? 'page' : undefined}>{co.name}</a>
           <ul>{co.links.map(([l, h]) => <li key={h}><a href={path(h)} aria-current={current === h ? 'page' : undefined}>{l}</a></li>)}</ul>
         </nav>
       ) : null}

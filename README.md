@@ -1,6 +1,6 @@
 # Ananta Ions website
 
-We take on the hardest problems and stay until they are solved. The website of Ananta Ions, a technology, research and services company in India.
+Bring us the problem with no answer. The website of Ananta Ions, a technology, research and services company in India.
 
 **Live:** https://anantaions.github.io/AnantaIonsWeb/
 

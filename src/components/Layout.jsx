@@ -10,6 +10,7 @@ export default function Layout({ current, children }) {
   const tone = co?.tone || PAGES[current];
   return (
     <>
+      <span id="top" />
       <a className="skip-link" href="#main">Skip to content</a>
       <Masthead current={current} />
       <main id="main" tabIndex={-1} data-tone={tone} data-co={co ? '' : undefined}>{children}</main>

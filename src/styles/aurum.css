@@ -24,7 +24,7 @@
   --haldi-t: #14110A; --neel-t: #0B111B; --sindoor-t: #1A0F0B; --gulal-t: #190D13; --tamba-t: #17100B; --neem-t: #0A1510; --squares: rgb(141 180 226 / .13); --margin-line: rgb(240 135 106 / .5);
 }
 /* White solder mask instead of black. Same gold, same copper, darker where they are text. */
-:root[data-theme='light'] {
+:root[data-theme='light'], .daylight {
   color-scheme: light;
   --k: #F6F5F2; --kc: 246 245 242; --k-2: #EEECE7; --k-3: #FFFFFF; --line: #DAD5CC; --line-2: #B6AD9F; --edge: #8F8374; --off: #D6D0C5;
   --gold: #7E5712; --gold-hover: #5F400A; --fill: #D3A957; --fill-hover: #C49741; --pen: #94630F; --copper: #B0623A; --copper-hi: #93492A;
@@ -53,7 +53,7 @@
   --container: 1360px; --gutter: clamp(20px, 4.4vw, 64px); --section: clamp(80px, 9.4vw, 156px); --bar-h: 76px; --header-h: var(--bar-h);
 }
 /* These names point at others, so a dark part inside a light page needs them again. */
-.night { --bg-canvas: var(--k); --bg-surface: var(--k-3); --gold-text: var(--gold); --copper-text: var(--copper-hi); --info: var(--ink-2); --text-primary: var(--ink); --text-secondary: var(--ink-2); --text-muted: var(--ink-2); --border: var(--line); --border-strong: var(--line-2); --gradient-obsidian: linear-gradient(var(--k-2), var(--k-2)); --tech: var(--ink-2); --tech-soft: var(--k-3); color: var(--ink); background-color: var(--k); }
+.night, .daylight { --bg-canvas: var(--k); --bg-surface: var(--k-3); --gold-text: var(--gold); --copper-text: var(--copper-hi); --info: var(--ink-2); --text-primary: var(--ink); --text-secondary: var(--ink-2); --text-muted: var(--ink-2); --border: var(--line); --border-strong: var(--line-2); --gradient-obsidian: linear-gradient(var(--k-2), var(--k-2)); --tech: var(--ink-2); --tech-soft: var(--k-3); color: var(--ink); background-color: var(--k); }
 
 /* --- Base --- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -231,16 +231,17 @@ input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 24p
 @media (max-width: 999px) and (prefers-reduced-motion: no-preference) { .cycle.is-seen .cycle__in { animation-play-state: running; } }
 @keyframes pan { 0%, 4% { transform: none; } 82%, 96% { transform: translateX(calc(100vw - 1240px)); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .cycle__view { overflow-x: auto; } .cycle li { animation: none; } .cycle__light { display: none; } }
-.site-footer__top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px 22px; padding-bottom: clamp(36px, 4.4vw, 64px); }
-.site-footer__line { font: 400 clamp(20px, 1.7vw, 26px)/1.15 var(--font-d); }
-.site-footer__reach { display: flex; flex-wrap: wrap; gap: 4px 34px; } .site-footer__reach a { font-size: 15px; color: var(--ink); }
-.site-footer__end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--ink-2); } .site-footer__end ul { display: flex; flex-wrap: wrap; gap: 4px 26px; }
-.site-footer li a { display: inline-flex; align-items: center; min-height: 32px; color: var(--ink-2); text-decoration: none; overflow-wrap: anywhere; } .site-footer .site-footer__reach a { color: var(--ink); } .site-footer li a:hover { color: var(--gold); }
+.site-footer__top { display: grid; gap: 36px 24px; padding-bottom: clamp(36px, 4vw, 60px); }
+.site-footer__brand p { margin-top: 10px; max-width: 26ch; color: var(--ink-2); } .site-footer__brand .wordmark { font-size: 26px; }
+.site-footer__reach { display: grid; gap: 22px 24px; margin: 0; } .site-footer__reach dt { font-size: 14px; color: var(--ink-2); } .site-footer__reach dd { margin: 0; } .site-footer__reach a { display: inline-flex; align-items: center; min-height: 32px; font-size: 16px; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; } .site-footer__reach a:hover { color: var(--gold); } .site-footer__reach .where { font-size: 16px; color: var(--ink); line-height: 1.5; padding-top: 4px; }
+@media (min-width: 560px) { .site-footer__reach { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .site-footer__top { grid-template-columns: repeat(12, minmax(0, 1fr)); } .site-footer__brand { grid-column: 1 / 5; } .site-footer__reach { grid-column: 5 / 13; grid-template-columns: repeat(4, auto); justify-content: space-between; } .site-footer__reach .where { max-width: 24ch; } }
+.site-footer__end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-2); } .site-footer__end ul { display: flex; flex-wrap: wrap; gap: 0 26px; }
+.site-footer li a { display: inline-flex; align-items: center; min-height: 34px; color: var(--ink-2); text-decoration: none; overflow-wrap: anywhere; } .site-footer li a:hover { color: var(--gold); }
 .site-footer__map { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px clamp(18px, 2.4vw, 44px); padding: clamp(32px, 3.6vw, 52px) 0; border-top: 1px solid var(--line); }
 .site-footer__map h2 { margin-bottom: 6px; font: 500 17px/1.2 var(--font-d); color: var(--gold); } .site-footer__map a { font-size: 14.5px; } .site-footer__map a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 6px; }
 @media (max-width: 1099px) { .site-footer__map { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 860px) { .site-footer__map { grid-template-columns: repeat(2, minmax(0, 1fr)); } .site-footer__map li a { min-height: 40px; } }
-@media (max-width: 1100px) { .site-footer__top { grid-template-columns: auto minmax(0, 1fr); } .site-footer__reach { grid-column: 1 / -1; padding-top: 12px; } }
+@media (max-width: 860px) { .site-footer__map { grid-template-columns: repeat(2, minmax(0, 1fr)); } .site-footer li a, .site-footer__reach a { min-height: 44px; } }
 @media (max-width: 1520px) { .site-footer__end { padding-right: 64px; } }
 .wa-fab { position: fixed; right: 16px; bottom: 16px; z-index: 40; display: inline-grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--k-3); color: var(--gold); border: 1px solid var(--edge); text-decoration: none; } .wa-fab:hover { background: var(--fill); color: var(--on-fill); } .wa-fab__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 

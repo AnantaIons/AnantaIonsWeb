@@ -34,8 +34,8 @@ export const pages = [
     key: 'home', route: '/', file: 'index.html', component: 'Home',
     title: 'Ananta Ions | Technology, research and services in India',
     description:
-      'A technology, research and services company in India. We take on the hardest problems and stay ' +
-      'until they are solved. Who we are and what we stand by.',
+      'A technology, research and services company in India. Bring us the problem with no answer: we measure ' +
+      'it, build it, and hand over everything.',
     priority: '1.0',
   },
   {

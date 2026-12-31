@@ -10,9 +10,9 @@ import { owner } from './owner.js';
 
 export const site = {
   name: 'Ananta Ions',
-  /* The one promise: under the headline on Home, in llms.txt, in the
-     structured data and on the picture people see when they share a link. */
-  proposition: 'We take on the hardest problems and stay until they are solved.',
+  /* The one line: the headline on Home, in llms.txt, in the structured data
+     and on the picture people see when they share a link. */
+  proposition: 'Bring us the problem with no answer.',
   /* What kind of company this is, in the owner's own terms (31 Dec 2026). */
   kind: 'A technology, research and services company',
   description:
