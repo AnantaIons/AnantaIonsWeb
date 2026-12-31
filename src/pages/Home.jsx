@@ -52,7 +52,7 @@ export default function Home() {
           </a>
           <a className="tile-d" data-tone="gulal" href={path('/design-studio/')}>
             <Ink name="mark" />
-            <span className="make__copy"><span className="d-3" role="heading" aria-level="3">Products, logos, 3D</span><span>The ring, the pictures and these pencil notes were all made here.</span></span>
+            <span className="make__copy"><span className="d-3" role="heading" aria-level="3">Products, logos, 3D</span><span>The ring and the 3D pictures on this site were all made here.</span></span>
           </a>
           <a className="tile-e" data-tone="tamba" href={path('/shop/')}>
             <Shot name="s_com" alt="A coil wound with copper wire, capacitors, resistors and a chip" />
@@ -100,7 +100,6 @@ export default function Home() {
       <section className="last" data-tone="gulal" aria-labelledby="cta-title">
         <div className="container">
           <h2 className="d-1" id="cta-title">What do you need built?</h2>
-          <Note className="last__note">an engineer reads these, not a call centre.</Note>
           <div className="btn-row">
             <a className="btn btn--primary btn--lg" href={path('/start/')}>Tell us about it</a>
             <a className="btn btn--line btn--lg" href={waLink('Hello Ananta Ions, ')} target="_blank" rel="noopener noreferrer">WhatsApp {contact.phone.value}<span className="visually-hidden"> (opens in a new tab)</span></a>

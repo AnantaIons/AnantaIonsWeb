@@ -55,7 +55,7 @@ export default function Displays() {
   return (
     <Layout current="/displays/">
       <PageHero name={d.name} img="dis" alt={d.alt} title={`LED boards from ${FROM}.`}
-        lede="Plus GST, for a 3 × 0.5 ft board, complete and ready to hang. You type the words on your phone and a minute later the street can read them." note={['324 LEDs. a real board has more', 'left']}>
+        lede="Plus GST, for a 3 × 0.5 ft board, complete and ready to hang. You type the words on your phone and a minute later the street can read them.">
         <div className="btn-row">
           <Button href={waLink('Hello Ananta Ions, I want an LED board. Where it will go: ')} size="lg">Ask for a price on WhatsApp</Button>
           <Button href="#uses" variant="line" size="lg">See a board at work</Button>
@@ -120,6 +120,7 @@ export default function Displays() {
           </div>
           <details className="more more--big" id="parts">
             <summary>Building your own board? Parts and kits</summary>
+            <p className="price-note">The pictures of parts are drawn in 3D. The part you get can look a little different.</p>
             <div className="product-grid">{PARTS.map((p) => <ProductCard key={p.id} p={p} />)}</div>
             <div className="grid grid--2 kits-row">{KITS.map((k) => <Kit key={k.id} k={k} />)}</div>
           </details>

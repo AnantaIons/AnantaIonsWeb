@@ -1,6 +1,7 @@
 import Reel from './Reel.jsx';
 import BoardPrice from './BoardPrice.jsx';
 import { path } from '../lib/paths.js';
+import { Drawn } from './Shot.jsx';
 import { waLink } from '../lib/wa.js';
 import { solutions } from '../content/solutions.js';
 import { PRICES, batterySum, boardPrice, inr, sizeText } from '../content/pricing.js';
@@ -15,7 +16,7 @@ export default function Solutions() {
       const tab = copy ? -1 : undefined;
       return (
         <article key={s.id} className="sol">
-          <img src={path(s.img)} alt="" width="900" height="562" loading="lazy" draggable="false" />
+          <span className="sol__pic"><img src={path(s.img)} alt="" width="900" height="562" loading="lazy" draggable="false" /><Drawn /></span>
           <div className="sol__body">
             <h3 className="h-2">{s.title}</h3>
             <p className="sol__text">{s.text}</p>

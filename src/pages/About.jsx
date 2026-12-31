@@ -1,7 +1,7 @@
 import Layout from '../components/Layout.jsx';
 import Button from '../components/Button.jsx';
 import Mark from '../components/Mark.jsx';
-import Shot from '../components/Shot.jsx';
+import Shot, { Drawn } from '../components/Shot.jsx';
 import Team from '../components/Team.jsx';
 import { Section, PageHero } from '../components/Ui.jsx';
 import { path } from '../lib/paths.js';
@@ -63,6 +63,7 @@ export default function About() {
 
       <section className="join" id="careers" aria-labelledby="join-title">
         <Shot dir="/work" name="careers" small sizes="(max-width: 899px) 190vw, 100vw" w={2000} h={1000} alt="People working around a copper bench shaped like our ring, with one place open" />
+        <Drawn />
         <div className="container">
           <h2 className="d-2" id="join-title">We are looking for people</h2>
           <p className="lede">Interns in software and electronics, and two experts who know one subject deeply.</p>

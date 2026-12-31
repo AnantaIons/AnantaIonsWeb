@@ -2,9 +2,8 @@ import { useEffect, useState } from 'react';
 import { path } from '../lib/paths.js';
 import { moving } from '../lib/rest.js';
 import { waLink } from '../lib/wa.js';
-import Shot from './Shot.jsx';
+import Shot, { Drawn } from './Shot.jsx';
 import Universe from './Universe.jsx';
-import { Note } from './Hand.jsx';
 import { main } from '../content/divisions.js';
 import { site } from '../content/site.js';
 
@@ -52,7 +51,7 @@ export default function Opening() {
             <a className="btn btn--line btn--lg" href={waLink('Hello Ananta Ions, ')} target="_blank" rel="noopener noreferrer">Ask us on WhatsApp<span className="visually-hidden"> (opens in a new tab)</span></a>
           </div>
         </div>
-        <Note arrow="up" className="hero__note">our logo, drawn in 3D. <br />not a photo!</Note>
+        <Drawn />
       </section>
       <section className="sky" aria-label="Three main kinds of work"><Universe items={main} title="Three main kinds of work" /></section>
     </>

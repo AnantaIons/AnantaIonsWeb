@@ -105,7 +105,7 @@ export default function Digital() {
   return (
     <Layout current="/digital/">
       <PageHero name={d.name} img="dig" alt={d.alt} title="Eight websites you can open right now."
-        lede="Ours, our free learning site, and six demos for made-up businesses. Use them the way your customers would, then tell us which is closest to yours." note={['a web page, taken apart', 'left']}>
+        lede="Ours, our free learning site, and six demos for made-up businesses. Use them the way your customers would, then tell us which is closest to yours.">
         <div className="btn-row">
           <Button href={path('/start/?service=website')} size="lg">Get a quote</Button>
           <Button href="#work" variant="line" size="lg">See our work</Button>

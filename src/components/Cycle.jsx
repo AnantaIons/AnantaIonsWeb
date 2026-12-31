@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { path } from '../lib/paths.js';
+import { Drawn } from './Shot.jsx';
 
 /* How one kind of product is made, from the first idea to people using it.
    Each strip belongs to its own page and to no other: electronics on
@@ -27,7 +28,7 @@ export default function Cycle({ current = '' }) {
   const [id, what, stages] = kind;
   return (
     <div className={`cycle${seen ? ' is-seen' : ''}`} ref={box}>
-      <p className="cycle__what">{what}</p>
+      <p className="cycle__what">{what} <Drawn /></p>
       <div className="cycle__view">
         <div className="cycle__in">
           <div className="cycle__pics">

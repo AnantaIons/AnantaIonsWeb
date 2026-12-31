@@ -51,7 +51,7 @@ export default function SiteFooter({ current }) {
       <div className="container">
         <div className="site-footer__top">
           <Mark size={40} />
-          <p className="site-footer__line">Still reading? <span className="hand">say hello!</span></p>
+          <p className="site-footer__line">Still reading? Say hello.</p>
           <ul className="site-footer__reach">
             <li><a href={`https://wa.me/${contact.whatsapp.value}`} rel="noopener noreferrer" target="_blank">WhatsApp<span className="visually-hidden"> (opens in a new tab)</span></a></li>
             <li><a href={contact.instagram.value} rel="noopener noreferrer me" target="_blank">Instagram {contact.instagram.handle}<span className="visually-hidden"> (opens in a new tab)</span></a></li>
@@ -73,7 +73,6 @@ export default function SiteFooter({ current }) {
           <p>© {year} Ananta Ions. Made in India.</p>
           <ul>
             <li><a href={contact.github.value} rel="noopener noreferrer me" target="_blank">GitHub<span className="visually-hidden"> (opens in a new tab)</span></a></li>
-            <li><a href={path('/llms.txt')}>For AI agents</a></li>
           </ul>
         </div>
       </div>

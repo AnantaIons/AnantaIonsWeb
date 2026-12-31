@@ -24,7 +24,7 @@ export default function DesignStudio() {
   return (
     <Layout current="/design-studio/">
       <PageHero name={d.name} img="des" alt={d.alt} title="Everything you see here was made here."
-        lede="The ring, the 3D pictures, even the pencil notes. We can do the same for your product, your shop or your brand." note={['one strip of copper, 2.15 turns', 'left']}>
+        lede="The ring, the 3D pictures, even the drawings in our notebook. We can do the same for your product, your shop or your brand.">
         <div className="btn-row">
           <Button href={path('/start/?service=design')} size="lg">Start a design project</Button>
           <Button href="#work" variant="line" size="lg">See the work</Button>

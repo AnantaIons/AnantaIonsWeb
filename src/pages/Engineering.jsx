@@ -15,7 +15,7 @@ export default function Engineering() {
   return (
     <Layout current="/engineering/">
       <PageHero name={d.name} img="eng" alt={d.alt} title="We write firmware and design circuits."
-        lede="Mostly for things that stand alone somewhere: a pump in a field, a board on a wall, a sensor on a factory floor." note={['72 gold pads. not one of them round', 'left']}>
+        lede="Mostly for things that stand alone somewhere: a pump in a field, a board on a wall, a sensor on a factory floor.">
         <div className="btn-row">
           <Button href={path('/start/?service=engineering')} size="lg">Discuss your product</Button>
           <Button href="#board" variant="line" size="lg">Explore a circuit board</Button>

@@ -4,6 +4,7 @@ import LedPicker, { useLed } from './LedPicker.jsx';
 import { lay, wrap } from '../content/uses.js';
 import RECT from '../content/scenes.json';
 import { path } from '../lib/paths.js';
+import { Drawn } from './Shot.jsx';
 
 /* Working demonstrations of the real projects. Each one follows the rules the
    real system follows; every one is labelled as a simulation. */
@@ -23,6 +24,7 @@ function Campus() {
   return (
     <div className="net">
       <div className="scene scene--quad" aria-hidden="true">
+        <Drawn />
         <div className="scene__in">
           <img className="is-on" src={path('/work/day/quad.webp')} alt="" width="1600" height="800" loading="lazy" />
           {SITES.map(([k, , panels, idle]) => {

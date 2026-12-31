@@ -34,7 +34,7 @@ export default function Shop() {
     <Layout current="/shop/">
       <PageHero name={divisionById.components.name} img="com" alt={divisionById.components.alt}
         title="The parts we build with."
-        lede="Boards, chips and modules. Make a list, send it on WhatsApp, and we reply with today’s price." note={['30 turns of wire on this coil', 'left']}>
+        lede="Boards, chips and modules. Make a list, send it on WhatsApp, and we reply with today’s price.">
         <div className="btn-row">
           <Button href="#catalogue" size="lg">Explore components</Button>
           <Button href="#kits" variant="on-dark" size="lg">Shop by project</Button>
@@ -56,7 +56,8 @@ export default function Shop() {
       </Section>
 
       <Section soft labelledBy="catalogue-title" id="catalogue">
-        <SectionHead eyebrow="Catalogue" id="catalogue-title" title="All components" />
+        <SectionHead eyebrow="Catalogue" id="catalogue-title" title="All components"
+          lede="The pictures are drawn in 3D. The part you get can look a little different, so ask us for a photo of it." />
         <div className="shop-bar">
           <div className="shop-search">
             <Icon name="search" size={18} className="shop-search__icon" />

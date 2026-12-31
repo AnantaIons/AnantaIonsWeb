@@ -1,6 +1,5 @@
 import Button from './Button.jsx';
-import Shot from './Shot.jsx';
-import { Note } from './Hand.jsx';
+import Shot, { Drawn } from './Shot.jsx';
 import { path } from '../lib/paths.js';
 import { divisions } from '../content/divisions.js';
 
@@ -35,7 +34,7 @@ export function SectionHead({ title, id, lede, children, row }) {
    either, a quiet type-only opening. */
 const PLANET = { ...Object.fromEntries(divisions.map((d) => [d.name, d.id])), 'Ananta Learning': 'next' };
 
-export function PageHero({ name, title, lede, img, work, alt = '', note, children }) {
+export function PageHero({ name, title, lede, img, work, alt = '', children }) {
   const planet = PLANET[name];
   return (
     <section className={`phero${img || work ? ' phero--img' : ''}${work ? ' phero--wide' : ''}${img === 'learn' ? ' night' : ''}`} aria-labelledby="page-title">
@@ -48,7 +47,7 @@ export function PageHero({ name, title, lede, img, work, alt = '', note, childre
         {lede ? <p className="lede">{lede}</p> : null}
         {children}
       </div>
-      {note ? <Note arrow={note[1]} className="phero__note">{note[0]}</Note> : null}
+      {img || work ? <Drawn /> : null}
     </section>
   );
 }

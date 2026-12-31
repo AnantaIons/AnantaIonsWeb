@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { path } from '../lib/paths.js';
+import { Drawn } from './Shot.jsx';
 
 /* A generic connected controller (not any client's or our own product),
    modelled in 3D by scripts/world-3d/props.py. The view glides from part to
@@ -58,6 +59,7 @@ export default function PcbExplorer() {
             </button>
           ))}
         </div>
+        <Drawn />
         <div className="pcb__tools">
           <button type="button" className="demo__chip" onClick={() => { setTour(false); setNear(!near); }}>{near ? 'Whole board' : 'Look closer'}</button>
           <button type="button" className="demo__chip" aria-pressed={tour} onClick={() => setTour(!tour)}>{tour ? 'Pause tour' : 'Play tour'}</button>

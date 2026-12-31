@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import LedBoard from './LedBoard.jsx';
 import LedPicker from './LedPicker.jsx';
 import { path } from '../lib/paths.js';
+import { Drawn } from './Shot.jsx';
 import { BOARDS, TIMES, SHOPS, CAMPUS, PLACES, lay, linesFor } from '../content/uses.js';
 import { Ask } from './WhyDigital.jsx';
 import RECT from '../content/scenes.json';
@@ -82,6 +83,7 @@ export default function WorkDay() {
               </>}
             </div>
           </div>
+          <Drawn />
           <button type="button" className="day__play" onClick={() => d.setPlay(!d.play)}>{d.play ? 'Pause' : 'Play the day'}</button>
           </div>
           {s ? null : (
