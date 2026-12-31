@@ -41,12 +41,8 @@ td.addRule('absLinks', {
   },
 });
 
-/* A struck-through regular price would read as the real price once the
-   strike is lost, so say what it is. */
-td.addRule('strike', {
-  filter: ['s', 'del'],
-  replacement: (content) => (content.trim() ? `(regular price ${content.trim()}) ` : ''),
-});
+/* The crossed-out half of the home headline stays crossed out in Markdown. */
+td.addRule('strike', { filter: ['s', 'del'], replacement: (content) => (content.trim() ? `~~${content.trim()}~~` : '') });
 
 const toMarkdown = (html) => {
   const root = parse(html);

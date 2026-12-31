@@ -1,8 +1,8 @@
 import LedBoard from './LedBoard.jsx';
 import RgbBoard from './RgbBoard.jsx';
-import BoardPrice, { OLD_NOTE } from './BoardPrice.jsx';
+import BoardPrice from './BoardPrice.jsx';
 import LedPicker, { useLed } from './LedPicker.jsx';
-import { PRICE_LABEL, SERIES, SIZES, boardPrice, inr, sizeText } from '../content/pricing.js';
+import { SERIES, SIZES, boardPrice, inr, sizeText } from '../content/pricing.js';
 import { waLink } from '../lib/wa.js';
 
 /* Jyoti (single colour) / Rangoli (full colour): one switch, three boards.
@@ -29,7 +29,6 @@ export default function BoardSeries() {
                 <div className="pcard__body">
                   <p className="pcard__name">{name}</p>
                   <p className="pcard__size">{sizeText(z.panels)}</p>
-                  {PRICE_LABEL ? <p className="pcard__tag">{PRICE_LABEL}</p> : null}
                   <BoardPrice panels={z.panels} kind={se.kind} />
                   <a className="pcard__buy" href={waLink(`Hello Ananta Ions, I want the ${name} LED board (${sizeText(z.panels)}, ${inr(boardPrice(z.panels, se.kind).price)} + GST).${se.kind === 'single' && led ? ` LED colour: ${led}.` : ''}`)} target="_blank" rel="noopener noreferrer">
                     Order<span className="visually-hidden"> {name} on WhatsApp (opens in a new tab)</span>
@@ -41,7 +40,7 @@ export default function BoardSeries() {
         </ul>
       ))}
       <div className="pick__led"><LedPicker value={led || 'amber'} onPick={setLed} /></div>
-      <p className="pick__fine">{OLD_NOTE} Sample messages shown. For battery backup and other sizes, <a href="#studio">design your board</a>.</p>
+      <p className="pick__fine">Sample messages shown. For battery backup and other sizes, <a href="#studio">design your board</a>.</p>
     </div>
   );
 }

@@ -12,24 +12,6 @@ export const PRICES = {
   rgb: { id: 'rgb', name: 'Full colour', price: 3150, base: 2400, smallest: 7999,
     body: 'Every colour, with logos and pictures. Made for shop fronts and advertising.' },
 };
-/* Shown above our board prices while the company is launching; set to '' when
-   that is over. */
-export const PRICE_LABEL = 'Launch price';
-
-/* The price this site really asked from 22 Nov to 30 Dec 2026 (git history,
-   88f3bca to 7192fe3): six ready boards had a fixed price, and the size
-   calculator quoted every other size by the exact area at `rate`. Shown crossed
-   out beside the new price, with that date, and hidden by itself after `show`.
-   Never put a price here that was not really asked: that is misleading pricing
-   (Consumer Protection Act 2019, 2(47)). Boards with battery show none. */
-export const EARLIER = { from: '22 Nov', till: '30 Dec 2026', show: '2027-06-30', rate: { single: 2499, rgb: 4999 },
-  single: { '3x1': 7999, '6x2': 14999, '5x5': 29999 }, rgb: { '3x1': 12999, '6x2': 27999, '5x5': 59999 } };
-export function earlier([across, down], kind, now) {
-  const exact = (across * 320 * down * 160) / (304.8 * 304.8);
-  const was = EARLIER[kind][`${across}x${down}`] || Math.round((exact * EARLIER.rate[kind]) / 100) * 100 - 1;
-  return now && was > now ? { was, less: Math.round((1 - now / was) * 100) } : null;
-}
-
 /* Lithium battery backup adds its own rate per sq ft times a share: 1.8 on small
    boards, easing to 1.4 on large ones. It is a price rule only: no battery size
    and no running time stand behind it yet. Pages always show it as a sum:

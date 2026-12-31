@@ -289,7 +289,6 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .pcard__name { grid-column: 1; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
 .pcard__size { grid-column: 1; font-size: 15px; color: var(--text-secondary); }
 .pcard__price { grid-column: 1; margin-top: 8px; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
-.pcard__price s { font-size: 14px; font-weight: 500; color: var(--text-secondary); margin-left: 6px; }
 .pcard__buy { grid-column: 2; grid-row: 1 / 4; align-self: end; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 980px; background: var(--fill); color: #fff; font-weight: 600; text-decoration: none; }
 .pcard__buy:hover { background: var(--fill-hover); }
 .pick__fine { margin-top: 20px; text-align: center; font-size: 14px; color: var(--text-secondary); }
