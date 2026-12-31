@@ -32,7 +32,7 @@ Left aligned. One thought in each part of a page, and room around it. Lists are 
 ## Pictures
 
 - One object, one light, a dark room in the colour of the page (`scripts/world-3d/works.py`, the story in `story.py`).
-- No picture ends at an edge. In the dark its sides fade out (`--soft`), and a dark part of a page goes over into daylight through its own colour (`.melt`, `.dusk`): quiet and short, about a quarter of a screen (owner, 31 Dec 2026: soft, and not much space).
+- No picture ends at an edge. In the dark its sides fade out (`--soft`), and a dark part of a page goes over into daylight through its own colour (`.melt`, `.dusk`): quiet and short, and never with a visible line or band: two ramps with fine grain, not a CSS gradient (owner, 31 Dec 2026). On Home it has no colour.
 - The first picture of a page is loaded with the page (`FIRST` in `scripts/pages.mjs`), the others ahead of the visitor (`picturesAhead()` in `src/mount.jsx`).
 - No pictures of people, workshops or installed boards. Real photos go to `public/real/`.
 - No label that explains what everybody can see ("3D picture", "sample image").
