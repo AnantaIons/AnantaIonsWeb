@@ -10,7 +10,6 @@ import Case from '../components/Case.jsx';
 import Kit from '../components/Kit.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { Advantages, Payback, Questions } from '../components/WhyDigital.jsx';
-import Solutions from '../components/Solutions.jsx';
 import Terms from '../components/Terms.jsx';
 import { Melt, Section, SectionHead } from '../components/Ui.jsx';
 import { RealVideo } from '../components/Real.jsx';
@@ -25,8 +24,7 @@ const FROM = inr(boardPrice([3, 1]).price);
 /* Everything about LED boards (owner, 31 Dec 2026: "more tight and
    impactful", "short", "no need of redundant"). The product opens the page,
    the price comes second, and each board and each fact appears once: your name
-   on a board, boards and prices, where a board goes to work, four products no ready
-   board can be, what comes and how to order. The demos and the designer stay
+   on a board, boards and prices, all uses in one collection, what comes and how to order. The demos and the designer stay
    folded until somebody asks for them. */
 const PARTS = products.filter((p) => p.cat === 'led');
 const KITS = kits.filter((k) => k.display);
@@ -69,16 +67,11 @@ export default function Displays() {
         </Section>
 
         <Section className="night" labelledBy="uses-title" id="uses">
-          <span id="campus" />
-          <SectionHead id="uses-title" title="Where a board goes to work" />
+          <span id="campus" /><span id="solutions" />
+          <SectionHead id="uses-title" title="Uses" />
           <BoardDay />
+          <div className="case-pair" id="projects">{displayProjects.map((p) => <Case key={p.id} p={p} level={4} compact />)}</div>
           <Advantages />
-        </Section>
-
-        <Section labelledBy="sol-title" id="solutions">
-          <SectionHead id="sol-title" title="When a board has to do more" />
-          <Solutions />
-          <div className="case-pair" id="projects">{displayProjects.map((p) => <Case key={p.id} p={p} level={3} compact />)}</div>
         </Section>
 
         <Section soft labelledBy="order-title" id="order">

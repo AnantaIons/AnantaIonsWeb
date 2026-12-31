@@ -29,7 +29,7 @@ function restoreFragment() {
    Only what is still below the screen waits, and only after hydration, so
    nothing a visitor can already see ever blinks out; without JavaScript, or
    with reduced motion, everything is simply there. */
-const RISE = '.section-head .lede, .prog, .sols > li, .pcard, .product-card, .story, .work, .lib__card, .doors li, .team__list li, .order__steps li, .kitbox > *, .trace li, .kit, .worlds .world, .case__plan, .namesake, .deal__grid > *, .shop-ask, .aside, .card, .pdemo-wrap, .day, .pcb, .ways-sec__pic, .sorter';
+const RISE = '.section-head .lede, .prog, .pcard, .product-card, .story, .work, .lib__card, .doors li, .team__list li, .order__steps li, .kitbox > *, .trace li, .kit, .worlds .world, .case__plan, .namesake, .deal__grid > *, .shop-ask, .aside, .card, .pdemo-wrap, .day, .pcb, .ways-sec__pic, .sorter';
 const HEAD = '.words';
 const RULE = '.asks > li, .ways > div, .svc-list > div, .index-list a, .prow a, .hold li, .why__grid dl > div, .anat-list li';
 function comeBy() {

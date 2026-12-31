@@ -35,10 +35,11 @@ const out = (h) => /^https/.test(h);
 
 export default function About() {
   return (
-    <Layout current="/about/">
-      <PageHero title="Hard problems are our work."
+    <Layout current="/about/" over="night">
+      <PageHero big="abt" alt="Our copper ring with a gold ball in its gap. The name Ananta Ions is set into it in silver." title="Hard problems are our work."
         lede="We do the research, design the electronics and write the software. When a problem has no ready answer, we look for one and build it." />
 
+      <Melt />
       <Team />
 
       <Section tight className="about-ideas" labelledBy="vm-title">

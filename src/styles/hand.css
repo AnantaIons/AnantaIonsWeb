@@ -35,7 +35,7 @@
 .prows, .index-list { border-bottom: 1px solid var(--line-2); } .site-footer__map { border-top: 1px solid var(--line); }
 
 /* One corner for everything one can press. */
-.btn, .btn--sm, .chip-btn, .demo__chip, .ledpick button, .pick__switch, .pick__switch label, .pcard__buy, .basket-btn, .day__play, .uni__sectors button { border-radius: 4px; }
+.btn, .btn--sm, .chip-btn, .demo__chip, .ledpick button, .pick__switch, .pick__switch label, .pcard__buy, .basket-btn, .uni__sectors button { border-radius: 4px; }
 .theme { display: inline-grid; place-items: center; width: 46px; height: 46px; padding: 0; background: none; border: 0; color: var(--ink); cursor: pointer; } .theme:hover { color: var(--gold); }
 
 /* --- Explore: the world that is not there yet --- */
