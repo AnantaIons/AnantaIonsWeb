@@ -92,7 +92,7 @@ export default function About() {
         <h2 className="d-2" id="div-title">Six kinds of work, so far</h2>
         <p className="lede div-lede">There will be a seventh when somebody brings us a problem that needs it.</p>
         <ul className="index-list">
-          {divisions.map((d) => <li key={d.id}><a href={path(d.route)}><span>{d.name}</span><span>{d.line}</span></a></li>)}
+          {divisions.map((d) => <li key={d.id} data-tone={d.tone}><a href={path(d.route)}><span>{d.name}</span><span>{d.line}</span></a></li>)}
         </ul>
         <div className="btn-row"><Button href={path('/projects/')} variant="line">See our projects</Button></div>
       </Section>

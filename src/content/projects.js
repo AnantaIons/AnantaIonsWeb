@@ -11,7 +11,7 @@ export const stageOf = (s) => ({ Complete: 'done', Built: 'done', Live: 'done', 
 
 export const projects = [
   {
-    id: 'p10-display-controller', home: 'displays', verified: true, featured: true,
+    id: 'p10-display-controller', tone: 'sindoor', home: 'displays', verified: true, featured: true,
     title: 'Campus Display Network', domain: 'Custom LED display controller',
     status: 'In development', level: 2, demo: 'campus',
     summary: 'One person types a notice, and every board on the campus shows it.',
@@ -20,7 +20,7 @@ export const projects = [
     tech: ['LED display control', 'Embedded firmware', 'Wi-Fi', 'Web dashboard'],
   },
   {
-    id: 'industrial-iot-p10-monitor', verified: true, featured: true,
+    id: 'industrial-iot-p10-monitor', tone: 'sindoor', verified: true, featured: true,
     title: 'Factory Climate Monitor', domain: 'Smart electronic systems',
     status: 'Prototype', level: 3, demo: 'climate',
     photo: ['/work/board-clock.webp', 'Our red LED board showing the time, 04:35:55, and the date', 'the real board. more on Instagram'],
@@ -31,7 +31,7 @@ export const projects = [
     tech: ['ATmega2560', 'DHT22 sensor', 'DS3231 clock', 'Cellular modem', 'Relay control'],
   },
   {
-    id: 'gsm-sms-notice-board', home: 'displays', verified: true, featured: true,
+    id: 'gsm-sms-notice-board', tone: 'haldi', home: 'displays', verified: true, featured: true,
     title: 'GSM SMS Notice Board', domain: 'LED display technology',
     status: 'Built', level: 4, demo: 'sms',
     facts: [['98', 'tests on the code'], ['299', 'letters in one message'], ['2', 'saved copies, in case the power goes']],
@@ -41,7 +41,7 @@ export const projects = [
     tech: ['P10 LED panels', 'GSM modem', 'Embedded C', 'SMS control'],
   },
   {
-    id: 'gsm-remote-controller', verified: true, featured: true,
+    id: 'gsm-remote-controller', tone: 'neem', verified: true, featured: true,
     title: 'GSM Remote Switch', domain: 'Embedded firmware development',
     status: 'Complete', level: 4, demo: 'switch',
     facts: [['2', 'rings, then it hangs up'], ['53', 'tests on the code'], ['8', 'pins on the chip']],
@@ -54,7 +54,7 @@ export const projects = [
 
 projects.push(
   {
-    id: 'gsm-water-guard', verified: true, title: 'GSM Water Guard', domain: 'Smart electronic systems',
+    id: 'gsm-water-guard', tone: 'neel', verified: true, title: 'GSM Water Guard', domain: 'Smart electronic systems',
     status: 'Being tested', level: 3,
     facts: [['20 s', 'without water, and the pump is off'], ['1', 'SMS to tell you'], ['0', 'pins left on the chip']],
     summary: 'No water for 20 seconds, and the pump is off and you have an SMS.',
@@ -63,8 +63,9 @@ projects.push(
     tech: ['Embedded C', 'GSM modem', 'Water sensor', 'Pump protection'],
   },
   {
-    id: 'smart-pump-controller', verified: true, title: 'Smart Water Pump Controller', domain: 'IoT and connected devices',
+    id: 'smart-pump-controller', tone: 'tamba', verified: true, title: 'Smart Water Pump Controller', domain: 'IoT and connected devices',
     status: 'In development', level: 2,
+    facts: [['25 s', 'without water, and it stops'], ['60 min', 'is the longest it may run'], ['3', 'relays on the starter panel']],
     summary: 'Starts the pump when the tank is low, stops it when the tank is full.',
     problem: 'Tanks overflow or run dry because someone has to remember the switch.',
     approach: 'Level sensors start and stop the pump. A dry run or a very long run stops it. The phone app shows the level and can take over by hand.',
@@ -72,7 +73,7 @@ projects.push(
   },
 );
 projects.push({
-  id: 'gps-bell-timer', verified: true, title: 'GPS Bell Timer', domain: 'Smart electronic systems',
+  id: 'gps-bell-timer', tone: 'haldi', verified: true, title: 'GPS Bell Timer', domain: 'Smart electronic systems',
   status: 'Being built', level: 2,
   facts: [['15', 'bells a day'], ['2', 'bells, each on its own'], ['0', 'times you set its clock']],
   summary: 'Rings the school bell on time, every time. It takes the time from GPS satellites, so nobody sets its clock.',
@@ -81,7 +82,7 @@ projects.push({
   tech: ['ATtiny85', 'GPS receiver', '16 × 2 display', 'Two bell relays'],
 });
 projects.push({
-  id: 'lora-terminal', verified: true, title: 'LoRa Messaging Terminal', domain: 'IoT and connected devices',
+  id: 'lora-terminal', tone: 'gulal', verified: true, title: 'LoRa Messaging Terminal', domain: 'IoT and connected devices',
   status: 'Concept', level: 1,
   facts: [['0', 'SIM cards'], ['16', 'keys'], ['1', 'phone each, over Bluetooth']],
   summary: 'Type a message, and it reaches the other box by radio. No SIM card and no internet.',

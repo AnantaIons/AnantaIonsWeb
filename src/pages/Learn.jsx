@@ -54,7 +54,7 @@ export default function Learn() {
             <li key={p.id} id={p.id} className="lib__card">
               <a className="lib__plan" href={path(`/ink/light/block-${p.id}.svg`)} aria-label={`Block diagram of the ${p.title}, full size`}><Diagram id={p.id} /></a>
               <div className="lib__body">
-                <p className="lib__meta"><span>{LEVELS[p.level]}</span><span data-stage={stageOf(p.stage)}>{p.stage}</span></p>
+                <p className="lib__meta"><span data-level={p.level}>{LEVELS[p.level]}</span><span data-stage={stageOf(p.stage)}>{p.stage}</span></p>
                 <h3 className="h-2">{p.title}</h3>
                 <p>{p.text}</p>
                 <p className="lib__label">You will learn</p>

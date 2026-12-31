@@ -74,7 +74,7 @@ export default function Masthead({ current = '' }) {
         <div className="menu__inner">
           <ul className="menu__divisions">
             {divisions.map((d) => (
-              <li key={d.id}>
+              <li key={d.id} data-tone={d.tone}>
                 <a href={path(d.route)} aria-current={current.startsWith(d.route) ? 'page' : undefined}>
                   {open ? <img src={path(`/world/p_${d.id}.webp`)} alt="" width="360" height="360" /> : null}
                   <span>{d.short}</span>

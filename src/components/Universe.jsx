@@ -37,7 +37,7 @@ const orbit = (i, a, rx, ry, U) => {
   const [ex, ey, t, p] = ORBITS[i]; const w = wob(a, p); const x = Math.cos(a) * rx * w; const y = Math.sin(a) * ry * w; const c = Math.cos(t); const q = Math.sin(t);
   return [ex * U + x * c - y * q, ey * U + x * q + y * c];
 };
-const INK = { dark: { star: ['#F0C987', '#EDE7DE', 1], line: [207, 162, 80, 0.34], grow: [217, 143, 99, 0.17] }, light: { star: ['#A9741D', '#8F8678', 0.75], line: [104, 76, 24, 0.5], grow: [150, 84, 50, 0.2] } };
+const INK = { dark: { star: ['#F0C987', '#EDE7DE', 1], line: ['227,190,121', '141,180,226', '240,135,106', '233,154,180', '224,160,120', '140,203,166', 0.42], grow: [217, 143, 99, 0.17] }, light: { star: ['#A9741D', '#8F8678', 0.75], line: ['148,99,15', '47,95,158', '178,62,37', '166,58,98', '147,73,42', '44,117,84', 0.55], grow: [150, 84, 50, 0.2] } };
 
 const STARS = Array.from({ length: 190 }, (_, i) => {
   const h = (n) => { const x = Math.sin((i + 1) * n) * 43758.5453; return x - Math.floor(x); };
@@ -123,13 +123,12 @@ export default function Universe({ heading: H = 'h2', head = true }) {
         cx.beginPath(); cx.arc(mx + (x * W * p) / 2, H / 2 + (y * H * p) / 2, r * 0.8, 0, 6.29); cx.fill();
       });
       cx.globalAlpha = 1;
-      const [lr, lg, lb, la] = ink.line;
       lanes.forEach((ln, i) => {                                // one pencil stroke each, pressed harder on one side
         const rr = ln * U * spread; const a0 = ORBITS[i][3];
         for (let part = 0; part < 3; part += 1) {
           cx.beginPath();
           for (let j = part * 41; j <= (part + 1) * 41; j += 1) { const a = a0 + (j / LOOP) * 6.283; const [x, y] = orbit(i, a, rr * sx * (1 + j * 0.00007), rr * sy * (1 + j * 0.00007), U * spread); if (j === part * 41) cx.moveTo(mx + x, my + y); else cx.lineTo(mx + x, my + y); }
-          cx.strokeStyle = `rgba(${lr},${lg},${lb},${la * [1, 0.62, 0.82][part] * (1 - z)})`; cx.lineWidth = [1.5, 0.9, 1.2][part]; cx.lineCap = 'round'; cx.stroke();
+          cx.strokeStyle = `rgba(${ink.line[i]},${ink.line[6] * [1, 0.62, 0.82][part] * (1 - z)})`; cx.lineWidth = [1.5, 0.9, 1.2][part]; cx.lineCap = 'round'; cx.stroke();
         }
       });
       cx.lineWidth = 1;
@@ -144,7 +143,7 @@ export default function Universe({ heading: H = 'h2', head = true }) {
       /* sun */
       const sw = 3.2 * lerp(1, tall ? 0.7 : 0.74, k) * U * (1 + z * 0.9);
       sun.current.style.transform = `translate3d(${(mx - sw / 2).toFixed(1)}px, ${(my - sw / 2).toFixed(1)}px, 0) scale(${(sw / 1000).toFixed(4)})`;
-      sun.current.style.opacity = (1 - z).toFixed(3);
+      sun.current.style.opacity = (1 - z).toFixed(3); if (!el.dataset.live) el.dataset.live = 'sky';
 
       /* planets */
       if (planets) planets.begin(Math.round(W * gs), Math.round(H * gs));
@@ -194,18 +193,20 @@ export default function Universe({ heading: H = 'h2', head = true }) {
     s.wake = kick;
     const born = (p) => {
       if (dead) return;
-      planets = p; ready = performance.now(); setMode(p ? ' is-on' : ' is-on no-gl'); kick();
-      /* Before the visitor gets here, get everything ready in small steps, in
-         the moments when the page is not being scrolled. */
+      const show = () => { planets = p; ready = performance.now(); el.dataset.live = 'all'; kick(); };
+      if (!p) { setMode(' is-on no-gl'); show(); return; }
+      /* Everything is made ready first, in small steps while the page is not
+         being scrolled. Then all planets and names appear together. */
       const prepare = () => {
-        if (dead || !p || on) return;
-        if (!moving()) { p.begin(Math.round(W * dpr * q), Math.round(H * dpr * q)); if (!p.warm()) return; }
-        setTimeout(prepare, 160);
+        if (dead) return;
+        if (!moving()) { p.begin(Math.round(W * dpr * q), Math.round(H * dpr * q)); if (!p.warm()) { show(); return; } }
+        setTimeout(prepare, on ? 20 : 160);
       };
-      setTimeout(prepare, 300);
+      setTimeout(prepare, on ? 0 : 300);
     };
     const start = () => { if (!dead) createPlanets(glc.current, FONT, Object.fromEntries(divisions.map((d) => [d.planet, d.sectors.length])), still, born); };
     if (still || el.getBoundingClientRect().top < window.innerHeight) start(); else setTimeout(start, 1200);
+    const late = setTimeout(() => { el.dataset.live = 'all'; }, 4000);   // a slow computer still gets the names
     const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) kick(); else if (s.sel !== null) setSel(null); }, { rootMargin: '40px' });
     io.observe(el);
     const ro = new ResizeObserver(size); ro.observe(el);
@@ -213,7 +214,7 @@ export default function Universe({ heading: H = 'h2', head = true }) {
     size();
     const h = divisions.findIndex((d) => `#${d.id}` === window.location.hash);
     if (h >= 0) { setSel(h); s.last = h; }
-    return () => { dead = true; off(); window.removeEventListener('ai-theme', theme); cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); };
+    return () => { dead = true; clearTimeout(late); off(); window.removeEventListener('ai-theme', theme); cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); };
   }, []);
 
   const d = sel === null ? null : divisions[sel];
@@ -233,7 +234,7 @@ export default function Universe({ heading: H = 'h2', head = true }) {
       <ul className="uni__map">
         {divisions.map((v, i) => (
           <li key={v.id}>
-            <a ref={(n) => { nodes.current[i] = n; }} className="uni__node" href={path(v.route)} onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); open(i); }}>
+            <a ref={(n) => { nodes.current[i] = n; }} className="uni__node" data-tone={v.tone} href={path(v.route)} onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); open(i); }}>
               <img className="uni__still" src={path(`/world/p_${v.id}.webp`)} alt="" width="360" height="360" loading="lazy" />
               <span>{v.short}</span>
             </a>

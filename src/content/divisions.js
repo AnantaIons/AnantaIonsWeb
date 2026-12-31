@@ -2,13 +2,14 @@
    the capability plates, the menu, the footer and the structured data.
    deg     where the division sits around the ring on the 3D board
    planet  which surface the planet has (see components/planets.js)
-   sectors the kinds of work it does; each is a sector on the planet */
+   sectors the kinds of work it does; each is a sector on the planet
+   tone    its pigment: turmeric, indigo, vermilion, rose, copper or neem green */
 const R = 3.05;
 const at = (deg) => [R * Math.cos((deg * Math.PI) / 180), R * Math.sin((deg * Math.PI) / 180)];
 
 const list = [
   {
-    id: 'engineering', img: 'eng', route: '/engineering/', deg: 90, planet: 0,
+    id: 'engineering', img: 'eng', route: '/engineering/', tone: 'haldi', deg: 90, planet: 0,
     name: 'Ananta Engineering', short: 'Engineering',
     line: 'Firmware and circuits for small machines that work alone.',
     sectors: [
@@ -20,7 +21,7 @@ const list = [
     alt: 'A processor on a matte circuit board, with the Ananta Ions ring inlaid in gold.',
   },
   {
-    id: 'digital', img: 'dig', route: '/digital/', deg: 30, planet: 1,
+    id: 'digital', img: 'dig', route: '/digital/', tone: 'neel', deg: 30, planet: 1,
     name: 'Ananta Digital', short: 'Digital',
     line: 'Websites, and the tools behind them that your own people can run.',
     sectors: [
@@ -32,7 +33,7 @@ const list = [
     alt: 'A web page pulled apart into floating glass layers above a circuit board.',
   },
   {
-    id: 'displays', img: 'dis', route: '/displays/', deg: -30, planet: 2,
+    id: 'displays', img: 'dis', route: '/displays/', tone: 'sindoor', deg: -30, planet: 2,
     name: 'Ananta Displays', short: 'Displays',
     line: 'LED boards for shops and schools, with the price on the page.',
     sectors: [
@@ -44,7 +45,7 @@ const list = [
     alt: 'An LED matrix lit in amber, showing the Ananta Ions ring.',
   },
   {
-    id: 'design', img: 'des', route: '/design-studio/', deg: -90, planet: 3,
+    id: 'design', img: 'des', route: '/design-studio/', tone: 'gulal', deg: -90, planet: 3,
     name: 'Ananta Design Studio', short: 'Design Studio',
     line: 'Products, logos, 3D pictures and print.',
     sectors: [
@@ -56,7 +57,7 @@ const list = [
     alt: 'A copper ribbon curling upward in a spiral on a white plinth.',
   },
   {
-    id: 'components', img: 'com', route: '/shop/', deg: -150, planet: 4,
+    id: 'components', img: 'com', route: '/shop/', tone: 'tamba', deg: -150, planet: 4,
     name: 'Ananta Components', short: 'Components',
     line: 'The same parts we build with.',
     sectors: [
@@ -67,7 +68,7 @@ const list = [
     alt: 'A copper-wound inductor, capacitors, resistors and a chip on a circuit board.',
   },
   {
-    id: 'research', img: 'res', route: '/research/', deg: 150, planet: 5,
+    id: 'research', img: 'res', route: '/research/', tone: 'neem', deg: 150, planet: 5,
     name: 'Ananta Research', short: 'Research',
     line: 'Four questions we cannot answer yet.',
     sectors: [

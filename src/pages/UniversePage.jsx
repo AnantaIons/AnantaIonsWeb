@@ -14,7 +14,7 @@ export default function UniversePage() {
           <h2 className="d-2" id="sect-title">All of it, planet by planet</h2>
           <div className="worlds">
             {divisions.map((d) => (
-              <article key={d.id} className="world" aria-labelledby={`w-${d.id}`}>
+              <article key={d.id} className="world" data-tone={d.tone} aria-labelledby={`w-${d.id}`}>
                 <img src={path(`/world/p_${d.id}.webp`)} alt="" width="360" height="360" loading="lazy" />
                 <div>
                   <h3 className="h-1" id={`w-${d.id}`}><a href={path(d.route)}>{d.name}</a></h3>

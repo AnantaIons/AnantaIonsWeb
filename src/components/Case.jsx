@@ -23,7 +23,7 @@ export default function Case({ p, level = 2, compact }) {
     </dl>
   );
   if (compact) return (
-    <details className={`more case-s case-s--${p.demo}`} id={p.id}>
+    <details className={`more case-s case-s--${p.demo}`} data-tone={p.tone} id={p.id}>
       <summary>
         <span className="case-s__t"><H className="h-1">{p.title}</H><span>{p.summary}</span></span>
         <StageRing level={p.level} status={p.status} size={48} />
@@ -34,7 +34,7 @@ export default function Case({ p, level = 2, compact }) {
     </details>
   );
   return (
-    <article className="case" id={p.id} aria-labelledby={`${p.id}-t`}>
+    <article className="case" data-tone={p.tone} id={p.id} aria-labelledby={`${p.id}-t`}>
       <div className="container">
         <header className="case__head">
           <H className="d-2" id={`${p.id}-t`}>{p.title}</H>

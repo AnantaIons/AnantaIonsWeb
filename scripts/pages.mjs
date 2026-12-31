@@ -40,7 +40,7 @@ const html = (page) => {
 <link rel="canonical" href="${url}">${!INDEXABLE || page.indexable === false ? '\n<meta name="robots" content="noindex, nofollow">' : ''}
 <meta name="theme-color" content="#080808">
 <meta name="color-scheme" content="dark light">
-<script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F6F5F2"}}catch(e){}</script>
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F6F5F2"}}catch(e){}</script>
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ananta Ions">

@@ -37,28 +37,28 @@ export default function Home() {
       <section className="make" id="capabilities" aria-labelledby="caps-title">
         <div className="container make__head"><h2 className="d-2" id="caps-title">What we make</h2></div>
         <div className="make__grid">
-          <a className="tile-a" data-tone="displays" href={path('/displays/')}>
+          <a className="tile-a" data-tone="sindoor" href={path('/displays/')}>
             <Shot name="s_dis" alt="A matte black LED panel with the Ananta Ions ring lit in amber" />
             <span className="make__copy"><span className="d-3" role="heading" aria-level="3">LED boards for shops and schools</span><span>From {FROM} + GST for a 3 × 0.5 ft board. Every other size has its price on the page too.</span></span>
           </a>
           <Note arrow="left" className="make__n1">324 LEDs in this one. <br />yes, we counted.</Note>
-          <a className="tile-b" data-tone="digital" href={path('/digital/')}>
+          <a className="tile-b" data-tone="neel" href={path('/digital/')}>
             <img src={path('/work/web-saree.webp')} alt="An online saree shop we built, on a laptop and a phone" width="1500" height="1000" loading="lazy" />
             <span className="make__copy"><span className="d-3" role="heading" aria-level="3">Websites</span><span>In this saree shop the owner adds a saree, sets its price and uploads the photos. Nobody has to call us.</span></span>
           </a>
-          <a className="tile-c" data-tone="engineering" href={path('/engineering/')}>
+          <a className="tile-c" data-tone="haldi" href={path('/engineering/')}>
             <Ink name="bell" />
             <span className="make__copy"><span className="d-3" role="heading" aria-level="3">Firmware and circuits</span><span>This is on the bench now: a school bell that takes its time from GPS satellites, so nobody has to set the clock.</span></span>
           </a>
-          <a className="tile-d" data-tone="design" href={path('/design-studio/')}>
+          <a className="tile-d" data-tone="gulal" href={path('/design-studio/')}>
             <Ink name="mark" />
             <span className="make__copy"><span className="d-3" role="heading" aria-level="3">Products, logos, 3D</span><span>The ring, the pictures and these pencil notes were all made here.</span></span>
           </a>
-          <a className="tile-e" data-tone="components" href={path('/shop/')}>
+          <a className="tile-e" data-tone="tamba" href={path('/shop/')}>
             <Shot name="s_com" alt="A coil wound with copper wire, capacitors, resistors and a chip" />
             <span className="make__copy"><span className="d-3" role="heading" aria-level="3">Parts</span><span>ESP32, Arduino, GSM modules, LED panels. The ones we build with.</span></span>
           </a>
-          <a className="tile-f" data-tone="research" href={path('/research/')}>
+          <a className="tile-f" data-tone="neem" href={path('/research/')}>
             <span className="make__copy"><span className="d-3" role="heading" aria-level="3">And four ideas at the very start</span><span>A hand that can feel. A home assistant that keeps your secrets. A search for medicines. A bin that sorts. None of them works yet, and we say so.</span></span>
           </a>
         </div>
@@ -75,7 +75,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--soft bench" id="labs" aria-labelledby="labs-title">
+      <section className="section section--soft bench" data-tone="haldi" id="labs" aria-labelledby="labs-title">
         <div className="container">
           <h2 className="d-2" id="labs-title">On the bench now</h2>
           <Note className="bench__note">the ring shows how far each one <em>really</em> is</Note>
@@ -83,7 +83,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section deal" aria-labelledby="deal-title">
+      <section className="section deal" data-tone="neem" aria-labelledby="deal-title">
         <div className="container deal__grid">
           <div className="deal__get">
             <h2 className="d-2" id="deal-title">What you get from us</h2>
@@ -100,7 +100,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="last" aria-labelledby="cta-title">
+      <section className="last" data-tone="gulal" aria-labelledby="cta-title">
         <div className="container">
           <h2 className="d-1" id="cta-title">What do you need built?</h2>
           <Note className="last__note">an engineer reads these, not a call centre.</Note>
