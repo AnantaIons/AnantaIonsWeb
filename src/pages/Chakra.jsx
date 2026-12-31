@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
 import Layout from '../components/Layout.jsx';
+import Say from '../components/Say.jsx';
 import Button from '../components/Button.jsx';
 import { Melt, Section, SectionHead, PageHero, Trace, CtaStrip } from '../components/Ui.jsx';
 import { path } from '../lib/paths.js';
@@ -66,7 +67,7 @@ function Sorter() {
 export default function Chakra() {
   return (
     <Layout current="/research/" over="night">
-      <PageHero big="chk" alt="A round, fluted ivory bin with a copper ring as its opening" title={<>You drop it in.<br />Chakra sorts it.</>}
+      <PageHero big="chk" alt="A round, fluted ivory bin with a copper ring as its opening" title={['You drop it in.', 'Chakra sorts it.']}
         lede="A bin for your doorstep that sorts as you throw. Today it is an idea, and this is how it should work.">
         <div className="btn-row">
           <Button href="#sorter" size="lg">Try it</Button>
@@ -75,7 +76,7 @@ export default function Chakra() {
       </PageHero>
 
       <Section className="night law" labelledBy="law-title" id="law">
-        <h2 className="d-2" id="law-title">Sorting at home is now the law.</h2>
+        <Say className="d-2" id="law-title">Sorting at home is now the law.</Say>
         <p className="lede">Since 1 April 2026, India asks every home to keep wet, dry, sanitary and special care waste apart. Most kitchens still have one bin.</p>
         <p className="asks__from"><a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2219676" target="_blank" rel="noopener">Solid Waste Management Rules, 2026<span className="visually-hidden"> (opens in a new tab)</span></a></p>
       </Section>

@@ -1,7 +1,7 @@
 import Layout from '../components/Layout.jsx';
 import Button from '../components/Button.jsx';
 import MarkConstruction from '../components/MarkConstruction.jsx';
-import { Section, SectionHead, PageHero, Services, Trace, CtaStrip } from '../components/Ui.jsx';
+import { Melt, Section, SectionHead, PageHero, Services, Trace, CtaStrip } from '../components/Ui.jsx';
 import { path } from '../lib/paths.js';
 import { divisionById } from '../content/divisions.js';
 
@@ -15,21 +15,22 @@ const STEPS = [
 const WORK = [
   ['world/door-res', 'A hand with a feeling for flowers', 'Product concept for our research, from the joints to the light.'],
   ['work/research-chakra', 'Ananta Chakra', 'Product concept: a bin that should look at home beside the front door.'],
-  ['world/story-5', 'The Ananta Ions identity', 'One ring and one ion, carried from a line drawing to copper and gold.'],
+  ['world/door-ans', 'The Ananta Ions identity', 'One ring and one ion, carried from a line drawing to copper and gold.'],
   ['parts/esp32-devkit', 'Part portraits', 'Every part in our shop, modelled and lit in 3D as one family.'],
 ];
 
 export default function DesignStudio() {
   const d = divisionById.design;
   return (
-    <Layout current="/design-studio/">
-      <PageHero img="des" alt={d.alt} title="Everything you see here was made here."
+    <Layout current="/design-studio/" over="night">
+      <PageHero big="des" alt="Our ring three times: as a line drawing, as a clay model, and finished in copper" title="Everything you see here was made here."
         lede="We can do the same for your product, your shop or your brand.">
         <div className="btn-row">
           <Button href={path('/start/?service=design')} size="lg">Start a design project</Button>
           <Button href="#work" variant="line" size="lg">See the work</Button>
         </div>
       </PageHero>
+      <Melt />
 
       <Section labelledBy="svc-title" id="what">
         <SectionHead id="svc-title" title="What the studio does" />

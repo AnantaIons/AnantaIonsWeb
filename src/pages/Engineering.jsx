@@ -1,4 +1,5 @@
 import Layout from '../components/Layout.jsx';
+import Say from '../components/Say.jsx';
 import Button from '../components/Button.jsx';
 import PcbExplorer from '../components/PcbExplorer.jsx';
 import ProjectRow from '../components/ProjectRow.jsx';
@@ -36,13 +37,13 @@ export default function Engineering() {
 
       <section className="section notebook" id="notebook" aria-labelledby="nb-title">
         <div className="container">
-          <div className="notebook__head"><h2 className="d-2" id="nb-title">From the notebook</h2><p className="lede">What went wrong, and what we did about it.</p></div>
+          <div className="notebook__head"><Say className="d-2" id="nb-title">From the notebook</Say><p className="lede">What went wrong, and what we did about it.</p></div>
           <div className="notebook__grid"><Story s={stories.clockwave} /><Story s={stories.ringing} /><Story s={stories.chip} /><Story s={stories.gate} /></div>
         </div>
       </section>
 
       <Section labelledBy="work-title" id="work" className="bench">
-        <h2 className="d-2" id="work-title">On our bench now</h2>
+        <Say className="d-2" id="work-title">On our bench now</Say>
         <ul className="prows">{labProjects.map((p) => <ProjectRow key={p.id} p={p} />)}</ul>
         <p className="notebook__more"><a className="link-more" href={path('/projects/')}>All projects, with their block diagrams</a></p>
       </Section>

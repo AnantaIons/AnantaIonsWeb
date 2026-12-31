@@ -21,7 +21,7 @@ const BASE = process.env.BASE_PATH || '/';
 const INDEXABLE = process.env.INDEXABLE === 'true';
 const asset = (p) => `${BASE.replace(/\/$/, '')}${p}`;
 /* The opening picture of a page is fetched together with the page. */
-const FIRST = { home: 'story-1', engineering: 'work-eng', research: 'work-res', digital: 'work-dig', chakra: 'work-chk' };
+const FIRST = { home: 'story-1', engineering: 'work-eng', research: 'work-res', digital: 'work-dig', chakra: 'work-chk', careers: 'work-job', shop: 'work-com', 'design-studio': 'work-des' };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
   .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 

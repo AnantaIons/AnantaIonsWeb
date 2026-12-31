@@ -1,10 +1,10 @@
 import Layout from '../components/Layout.jsx';
+import Say from '../components/Say.jsx';
 import Button from '../components/Button.jsx';
 import Mark from '../components/Mark.jsx';
-import Shot from '../components/Shot.jsx';
 import Team from '../components/Team.jsx';
 import Icon from '../components/Icon.jsx';
-import { Section, PageHero } from '../components/Ui.jsx';
+import { Melt, Section, PageHero } from '../components/Ui.jsx';
 import { path } from '../lib/paths.js';
 import { divisions } from '../content/divisions.js';
 import { site } from '../content/site.js';
@@ -49,7 +49,7 @@ export default function About() {
       <section className="section deal" data-tone="neem" aria-labelledby="deal-title">
         <div className="container deal__grid">
           <div className="deal__get">
-            <h2 className="d-2" id="deal-title">What you get from us</h2>
+            <Say className="d-2" id="deal-title">What you get from us</Say>
             <ul>{GET.map((t) => <li key={t}><Icon name="check" size={24} />{t}</li>)}</ul>
           </div>
           <div className="deal__check">
@@ -67,7 +67,7 @@ export default function About() {
         <div className="namesake">
           <p className="namesake__sign" lang="sa">अन् + अन्त</p>
           <div>
-            <h2 className="d-2" id="name-title">Ananta: limitless</h2>
+            <Say className="d-2" id="name-title">Ananta: limitless</Say>
             <p className="lede">A Sanskrit word made of two. <i lang="sa-Latn">An</i> means without, and <i lang="sa-Latn">anta</i> means limit. For us it means there is no limit to what we can work on.</p>
             <p className="namesake__logo"><Mark size={44} />Our logo is a copper ring, completed by a gold ion.</p>
           </div>
@@ -75,21 +75,23 @@ export default function About() {
       </Section>
 
       <Section labelledBy="div-title">
-        <h2 className="d-2" id="div-title">What we do</h2>
+        <Say className="d-2" id="div-title">What we do</Say>
         <ul className="index-list">
           {divisions.map((d) => <li key={d.id} data-tone={d.tone}><a href={path(d.route)}><span>{d.name}</span><span>{d.line}</span></a></li>)}
         </ul>
         <div className="btn-row"><Button href={path('/projects/')} variant="line">See our projects</Button></div>
       </Section>
 
-      <section className="join" id="careers" aria-labelledby="join-title">
-        <Shot dir="/work" name="careers" small sizes="(max-width: 899px) 190vw, 100vw" w={2000} h={1000} alt="People working around a copper bench shaped like our ring, with one place open" />
+      <Melt into />
+      <section className="join night" id="careers" aria-labelledby="join-title">
+        <picture><source media="(max-width: 899px)" srcSet={path('/world/work-job-tall.webp')} /><img src={path('/world/work-job.webp')} alt="An empty chair. Its back is our copper ring, with a gold ball in the gap." width="1920" height="1080" loading="lazy" /></picture>
         <div className="container">
-          <h2 className="d-2" id="join-title">We are looking for people</h2>
+          <Say className="d-2" id="join-title">We are looking for people</Say>
           <p className="lede">Interns in software and electronics, and subject matter experts.</p>
           <div className="btn-row"><Button href={path('/careers/')} size="lg">See careers</Button></div>
         </div>
       </section>
+      <Melt />
     </Layout>
   );
 }

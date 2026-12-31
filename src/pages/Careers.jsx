@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import Layout from '../components/Layout.jsx';
+import Say from '../components/Say.jsx';
 import Mark from '../components/Mark.jsx';
-import { Section, SectionHead, PageHero } from '../components/Ui.jsx';
+import { Melt, Section, SectionHead, PageHero } from '../components/Ui.jsx';
 import Button from '../components/Button.jsx';
 import { path } from '../lib/paths.js';
 import { Free } from '../components/Icon.jsx';
@@ -25,13 +26,14 @@ export default function Careers() {
     f.name && `Name: ${f.name}`, intern && f.when && `Free: ${f.when}`, f.link && `My work: ${f.link}`, f.note && `${x.expert ? 'A problem I solved' : 'Something I made'}: ${f.note}`].filter(Boolean).join('\n');
   const mail = `mailto:${contact.email.value}?subject=${encodeURIComponent(`Careers: ${title}`)}&body=${encodeURIComponent(text)}`;
   return (
-    <Layout current="/careers/">
-      <PageHero work="careers" name="Careers" title="Come and work on hard problems."
+    <Layout current="/careers/" over="night">
+      <PageHero big="job" title="Come and work on hard problems."
         lede="Open now: interns in software and in electronics, and subject matter experts."
-        alt="People working around a copper bench shaped like our ring. In the gap a gold ion glows above an empty place.">
+        alt="An empty chair. Its back is our copper ring, with a gold ball in the gap.">
         <div className="btn-row"><Button href="#apply" size="lg">See the open places</Button></div>
       </PageHero>
 
+      <Melt />
       <div className="tight">
         <Section labelledBy="field-title" id="fields">
           <SectionHead id="field-title" title="Where would you fit?" lede="Do not send a list of skills. Show us one thing you made, and tell us what was hard about it. A college project counts." />
@@ -68,7 +70,7 @@ export default function Careers() {
 
         <Section soft labelledBy="look-title">
           <div className="why__grid">
-            <h2 className="d-2" id="look-title">Who fits in</h2>
+            <Say className="d-2" id="look-title">Who fits in</Say>
             <div>
               <dl>{LOOK_FOR.map(([t, b]) => <div key={t}><dt>{t}</dt><dd>{b}</dd></div>)}</dl>
               <p className="apply__learn">Want to practise first? <a href={path('/learn/')}>Build a real project with a mentor</a>.</p>

@@ -51,7 +51,7 @@
 .doors a { display: block; text-decoration: none; } .doors h3 { margin-top: 20px; } .doors p { margin-top: 6px; color: var(--ink-2); font-size: clamp(17px, 1.2vw, 19px); }
 .doors.night { background: #050505; padding-top: 0; } .doors__pic { display: block; overflow: hidden; height: clamp(250px, 34vw, 520px); -webkit-mask: var(--soft); -webkit-mask-composite: source-in; mask: var(--soft); mask-composite: intersect; }
 /* The day of the story ends, night falls, and in the dark the works light up. */
-.dusk { height: clamp(220px, 46vh, 460px); background: linear-gradient(to bottom in oklab, #DBD8D3, #E0B989 26%, #B86B43 50%, #4A1E10 72%, #050505); }
+.dusk { height: clamp(320px, 74vh, 680px); background: linear-gradient(to bottom, #DBD8D3 0%, #D5CFC8 7.1%, #CFC3B9 14.3%, #C7B3A6 21.4%, #BAA090 28.6%, #A98977 35.7%, #94725E 42.9%, #7A5B49 50%, #5E4739 57.1%, #45352B 64.3%, #2F251F 71.4%, #1E1916 78.6%, #12100E 85.7%, #0A0909 92.9%, #050505 100%); }
 .doors__pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.2, .7, .2, 1); } .doors a:hover img { transform: scale(1.035); } .doors a:hover h3 { color: var(--pen); }
 @media (min-width: 760px) { .doors ul { grid-template-columns: repeat(12, minmax(0, 1fr)); } .doors li:nth-child(4n + 1), .doors li:nth-child(4n) { grid-column: span 7; } .doors li:nth-child(4n + 2), .doors li:nth-child(4n + 3) { grid-column: span 5; } }
 

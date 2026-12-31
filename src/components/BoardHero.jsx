@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import LedBoard, { LED_COLOURS } from './LedBoard.jsx';
+import Say from './Say.jsx';
 import LedPicker, { useLed } from './LedPicker.jsx';
 import BoardPrice from './BoardPrice.jsx';
 import { lay } from '../content/uses.js';
@@ -50,7 +51,7 @@ export default function BoardHero({ title, lede }) {
       </div>
       <div className="container bhero__in">
         <div>
-          <h1 className="d-1" id="page-title">{title}</h1>
+          <Say as="h1" className="d-1" id="page-title">{title}</Say>
           <p className="lede">{lede}</p>
         </div>
         <div className="bhero__try">

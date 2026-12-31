@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { path } from '../lib/paths.js';
+import Say from './Say.jsx';
 import Ions from './Ions.jsx';
 
 /* The story at the top of the home page, told in colour (owner, 31 Dec 2026):
@@ -51,7 +52,7 @@ export default function Story({ chapters }) {
                 <img src={path(`/world/story-${i + 1}.webp`)} alt={c.alt} width="1760" height="990" {...(i ? { loading: 'lazy', decoding: 'async' } : { fetchpriority: 'high' })} />
               </picture>
               <div className="chapter__say">
-                <H className={c.word ? 'chapter__word' : 'chapter__line'}>{c.word || c.say}</H>
+                <Say as={H} className={c.word ? 'chapter__word' : 'chapter__line'}>{c.word || c.say}</Say>
                 {c.word ? <p className="chapter__line2">{c.say}</p> : null}
                 <p className="chapter__text">{c.text}</p>
                 {c.links ? <div className="btn-row">{c.links.map(([l, h], k) => <a key={h} className={`btn btn--lg ${k ? 'btn--line' : 'btn--primary'}`} href={h[0] === '#' ? h : path(h)}>{l}</a>)}</div> : null}

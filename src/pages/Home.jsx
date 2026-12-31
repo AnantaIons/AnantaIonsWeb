@@ -1,4 +1,5 @@
 import Layout from '../components/Layout.jsx';
+import Say from '../components/Say.jsx';
 import Story from '../components/Story.jsx';
 import { RealPhotos, RealVideo } from '../components/Real.jsx';
 import { Melt } from '../components/Ui.jsx';
@@ -48,7 +49,7 @@ export default function Home() {
       <div className="dusk" aria-hidden="true" />
       <section className="section doors night" id="work" aria-labelledby="work-title">
         <div className="container">
-          <h2 className="d-1" id="work-title">What we do</h2>
+          <Say className="d-1" id="work-title">What we do</Say>
           <ul>
             {main.map((d) => (
               <li key={d.id} data-tone={d.tone}>
@@ -67,7 +68,7 @@ export default function Home() {
 
       <section className="section hold" aria-labelledby="hold-title">
         <div className="container">
-          <h2 className="d-2" id="hold-title">What you can hold us to</h2>
+          <Say className="d-2" id="hold-title">What you can hold us to</Say>
           <ul>{HOLD.map(([say, how]) => <li key={say}><h3 className="h-2">{say}</h3><p>{how}</p></li>)}</ul>
         </div>
       </section>
@@ -77,14 +78,14 @@ export default function Home() {
       <section className="vision" aria-labelledby="vision-title">
         <div className="container">
           <p className="vision__name"><span lang="sa">अनन्त</span> <span>Ananta, limitless</span></p>
-          <h2 id="vision-title">Machines designed in India that people anywhere trust.</h2>
+          <Say id="vision-title">Machines designed in India that people anywhere trust.</Say>
           <a className="link-more" href={path('/about/')}>About Ananta Ions</a>
         </div>
       </section>
 
       <section className="last" aria-labelledby="cta-title">
         <div className="container">
-          <h2 className="d-1" id="cta-title">Tell us the problem.</h2>
+          <Say className="d-1" id="cta-title">Tell us the problem.</Say>
           <div className="btn-row">
             <a className="btn btn--primary btn--lg" href={path('/start/')}>Contact us</a>
             <a className="btn btn--line btn--lg" href={waLink('Hello Ananta Ions, ')} target="_blank" rel="noopener noreferrer">WhatsApp {contact.phone.value}<span className="visually-hidden"> (opens in a new tab)</span></a>

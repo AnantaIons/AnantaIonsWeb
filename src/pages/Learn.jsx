@@ -1,4 +1,5 @@
 import { stageOf } from '../content/projects.js';
+import Say from '../components/Say.jsx';
 import { useState } from 'react';
 import Layout from '../components/Layout.jsx';
 import Button from '../components/Button.jsx';
@@ -21,7 +22,7 @@ export default function Learn() {
   const shown = library.filter((p) => level < 0 || p.level === level);
   return (
     <Layout current="/learn/">
-      <PageHero img="learn" alt="An ESP32 board wired to an LED panel that spells LEARN, beside a copper screwdriver"
+      <PageHero learn alt="An ESP32 board wired to an LED panel that spells LEARN, beside a copper screwdriver"
         title="Build it yourself, with an engineer beside you."
         lede="From a Wi-Fi switch you can finish in a weekend to a pump controller we are still working out ourselves.">
         <div className="btn-row">
@@ -34,7 +35,7 @@ export default function Learn() {
       <Section labelledBy="mentor-title" id="mentorship">
         <div className="why__grid">
           <div>
-            <h2 className="d-2" id="mentor-title">We will not do it for you.</h2>
+            <Say className="d-2" id="mentor-title">We will not do it for you.</Say>
             <p className="lede learn__promise">We do not hand over finished projects. You build yours and we sit beside you, so in the viva you know every wire.</p>
           </div>
           <dl>{mentor.map(([t, b]) => <div key={t}><dt>{t}</dt><dd>{b}</dd></div>)}</dl>
@@ -89,7 +90,7 @@ export default function Learn() {
       </Section>
 
       <Section labelledBy="more-title" id="more">
-        <h2 className="d-2" id="more-title">Keep learning</h2>
+        <Say className="d-2" id="more-title">Keep learning</Say>
         <ul className="index-list">
           {more.map(([t, b, h]) => <li key={t}><Go href={h}><span>{t}</span><span>{b}</span></Go></li>)}
         </ul>

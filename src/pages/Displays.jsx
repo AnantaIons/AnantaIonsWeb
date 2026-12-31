@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import Layout from '../components/Layout.jsx';
+import Say from '../components/Say.jsx';
 import BoardHero from '../components/BoardHero.jsx';
 import BoardDay from '../components/BoardDay.jsx';
 import BoardStudio from '../components/BoardStudio.jsx';
@@ -84,7 +85,7 @@ export default function Displays() {
           <div className="kitbox" id="inside">
             <figure><BoardAnatomy /></figure>
             <div>
-              <h2 className="h-1">What comes in the box</h2>
+              <Say className="h-1">What comes in the box</Say>
               <ol className="anat-list">{ANATOMY.map(([t]) => <li key={t}>{t}</li>)}</ol>
             </div>
             <figure className="kitbox__photo">
@@ -94,12 +95,12 @@ export default function Displays() {
           </div>
           <div className="order">
             <div>
-              <h2 className="h-1" id="order-title">How to order</h2>
+              <Say className="h-1" id="order-title">How to order</Say>
               <ol className="order__steps">{ORDER_STEPS.map(([t, b]) => <li key={t}><strong>{t}</strong><span>{b}</span></li>)}</ol>
               <p className="price-note">{PRICE_NOTE}</p>
             </div>
             <div>
-              <h2 className="h-1" id="questions">Before you decide</h2>
+              <Say className="h-1" id="questions">Before you decide</Say>
               <Questions first={['When does it pay for itself?', <Payback />]} />
             </div>
           </div>
@@ -114,7 +115,7 @@ export default function Displays() {
         <Section labelledBy="studio-title" className="designer">
           <span id="pricing" /><span id="size" />
           <details id="studio">
-            <summary><span><h2 className="d-2" id="studio-title">Design your board</h2><span className="lede">Any size, any colour, your words. The price changes while you do it.</span></span></summary>
+            <summary><span><Say className="d-2" id="studio-title">Design your board</Say><span className="lede">Any size, any colour, your words. The price changes while you do it.</span></span></summary>
             <BoardStudio />
           </details>
         </Section>

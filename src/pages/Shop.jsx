@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import Layout from '../components/Layout.jsx';
+import Say from '../components/Say.jsx';
 import Button from '../components/Button.jsx';
 import Icon from '../components/Icon.jsx';
 import ProductCard from '../components/ProductCard.jsx';
-import { Section, SectionHead, PageHero, CtaStrip } from '../components/Ui.jsx';
+import { Melt, Section, SectionHead, PageHero, CtaStrip } from '../components/Ui.jsx';
 import { path } from '../lib/paths.js';
-import { divisionById } from '../content/divisions.js';
 import { waLink } from '../lib/wa.js';
 import Kit from '../components/Kit.jsx';
 import { categories, products as all, kits } from '../content/catalogue.js';
@@ -31,8 +31,8 @@ export default function Shop() {
   const live = categories.filter((c) => counts[c.id]);
 
   return (
-    <Layout current="/shop/">
-      <PageHero img="com" alt={divisionById.components.alt}
+    <Layout current="/shop/" over="night">
+      <PageHero big="com" alt="Capacitors, a copper coil, chips, resistors and a module, standing together like a town at night"
         title="The parts we build with."
         lede="Boards, chips and modules. Make a list, send it on WhatsApp, and we reply with today’s price.">
         <div className="btn-row">
@@ -40,8 +40,9 @@ export default function Shop() {
           <Button href="#kits" variant="line" size="lg">Shop by project</Button>
         </div>
       </PageHero>
+      <Melt />
 
-      <Section soft labelledBy="catalogue-title" id="catalogue">
+      <Section labelledBy="catalogue-title" id="catalogue">
         <SectionHead id="catalogue-title" title="All components"
           lede="Ask us for a photo of the exact part before you order." />
         <div className="shop-bar">
@@ -76,7 +77,7 @@ export default function Shop() {
 
       <Section soft labelledBy="how-title" id="how">
         <div className="demo-grid shop-how">
-          <h2 className="d-2" id="how-title">Nothing is charged until you confirm</h2>
+          <Say className="d-2" id="how-title">Nothing is charged until you confirm</Say>
           <ol className="order__steps">{ORDER_STEPS.map(([t, b]) => <li key={t}><strong>{t}</strong><span>{b}</span></li>)}</ol>
         </div>
       </Section>

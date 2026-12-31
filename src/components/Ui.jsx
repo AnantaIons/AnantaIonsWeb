@@ -1,6 +1,6 @@
 import Button from './Button.jsx';
-import Shot from './Shot.jsx';
 import Ions from './Ions.jsx';
+import Say from './Say.jsx';
 import { path } from '../lib/paths.js';
 
 /* Small layout pieces shared by every page. */
@@ -17,13 +17,13 @@ export function Section({ soft, dark, gold, copper, tight, id, labelledBy, child
 
 /* After a dark part in the light theme: the colour of the page fades up into
    daylight, so no picture ends at an edge. */
-export const Melt = () => <div className="melt" aria-hidden="true" />;
+export const Melt = ({ into }) => <div className={`melt${into ? ' melt--into' : ''}`} aria-hidden="true" />;
 
-export function SectionHead({ title, id, lede, children, row }) {
+export function SectionHead({ title, id, lede, children }) {
   return (
-    <div className={`section-head${row ? ' section-head--row' : ''}`}>
+    <div className="section-head">
       <div>
-        <h2 className="h-1" id={id}>{title}</h2>
+        <Say className="h-1" id={id}>{title}</Say>
         {lede ? <p className="lede">{lede}</p> : null}
       </div>
       {children}
@@ -32,21 +32,19 @@ export function SectionHead({ title, id, lede, children, row }) {
 }
 
 /* Page opening. `big` is the picture of the company, one object in a dark room
-   (scripts/world-3d/works.py); `img` and `work` are older pictures; without any
-   of them it is a quiet opening with words only. `name` is for a page that
+   (scripts/world-3d/works.py), and `learn` the desk of the Learn page; without
+   either it is a quiet opening with words only. `name` is for a page that
    belongs to no company: the header already shows a company's name. */
 
-export function PageHero({ name, title, lede, img, work, big, alt = '', children }) {
+export function PageHero({ name, title, lede, learn, big, alt = '', children }) {
   return (
-    <section className={`phero${img || work || big ? ' phero--img' : ''}${work ? ' phero--wide' : ''}${big ? ' phero--big' : ''}${img === 'learn' || big ? ' night' : ''}`} aria-labelledby="page-title">
+    <section className={`phero${learn || big ? ' phero--img night' : ''}${big ? ' phero--big' : ''}`} aria-labelledby="page-title">
       {big ? <picture><source media="(max-width: 899px)" srcSet={path(`/world/work-${big}-tall.webp`)} /><img className="phero__img" src={path(`/world/work-${big}.webp`)} alt={alt} width="2080" height="1170" fetchpriority="high" /></picture> : null}
-      {big || img === 'learn' ? <Ions /> : null}
-      {img === 'learn' ? <img className="phero__img" src={path('/world/s_learn.webp')} alt={alt} width="1400" height="1050" fetchpriority="high" /> : null}
-      {img && img !== 'learn' ? <Shot name={`s_${img}`} className="phero__img" alt={alt} first /> : null}
-      {work ? <Shot dir="/work" name={work} small sizes="(max-width: 899px) 190vw, 100vw" w={2000} h={1000} className="phero__img" alt={alt} first /> : null}
+      {big || learn ? <Ions /> : null}
+      {learn ? <img className="phero__img" src={path('/world/s_learn.webp')} alt={alt} width="1400" height="1050" fetchpriority="high" /> : null}
       <div className="container phero__copy">
         {name ? <p className="phero__name">{name}</p> : null}
-        <h1 className="d-1 d-1--page" id="page-title">{title}</h1>
+        <Say as="h1" className="d-1 d-1--page" id="page-title">{title}</Say>
         {lede ? <p className="lede">{lede}</p> : null}
         {children}
       </div>
@@ -85,7 +83,7 @@ export function CtaStrip({ title = 'Have something in mind?', body, cta = { labe
   return (
     <section className="cta" aria-labelledby="cta-title">
       <div className="container">
-        <h2 className="d-2" id="cta-title">{title}</h2>
+        <Say className="d-2" id="cta-title">{title}</Say>
         {body ? <p className="lede">{body}</p> : null}
         <div className="btn-row"><Button href={path(cta.href)} size="lg">{cta.label}</Button></div>
       </div>

@@ -29,18 +29,32 @@ function restoreFragment() {
    Only what is still below the screen waits, and only after hydration, so
    nothing a visitor can already see ever blinks out; without JavaScript, or
    with reduced motion, everything is simply there. */
-const RISE = '.section-head, .prog, .sols > li, .pcard, .product-card, .story, .work, .lib__card, .doors li, .team__list li, .order__steps li, .kitbox > *, .trace li, .kit, .worlds .world, .case__plan, .last .container, .vision .container, .namesake, .deal__grid > *, .shop-ask, .aside, .card, .pdemo-wrap, .day, .pcb, .ways-sec__pic, .sorter';
+const RISE = '.section-head .lede, .prog, .sols > li, .pcard, .product-card, .story, .work, .lib__card, .doors li, .team__list li, .order__steps li, .kitbox > *, .trace li, .kit, .worlds .world, .case__plan, .namesake, .deal__grid > *, .shop-ask, .aside, .card, .pdemo-wrap, .day, .pcb, .ways-sec__pic, .sorter';
+const HEAD = '.words';
 const RULE = '.asks > li, .ways > div, .svc-list > div, .index-list a, .prow a, .hold li, .why__grid dl > div, .anat-list li';
 function comeBy() {
   if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -7% 0px' });
+  const wait = new Set();
+  const show = (el) => { el.classList.add('is-in'); io.unobserve(el); wait.delete(el); };
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) show(e.target); }), { rootMargin: '0px 0px -7% 0px' });
+  window.addEventListener('scrollend', () => { wait.forEach((el) => { if (el.getBoundingClientRect().top < window.innerHeight) show(el); }); }, { passive: true });   // whoever jumps past something finds it there
   const fold = window.innerHeight; let row = -1; let k = 0;
-  document.querySelectorAll(`${RISE}, ${RULE}`).forEach((el) => {
+  document.querySelectorAll(`${RISE}, ${RULE}, ${HEAD}`).forEach((el) => {
     const r = el.getBoundingClientRect(); const top = Math.round(r.top);
-    if (top < fold || r.left >= window.innerWidth - 40 || el.parentElement.closest('.reveal, details:not([open])')) return;   // not what is folded away or beside the screen
+    if (top < fold || el.closest('.tale') || r.left >= window.innerWidth - 40 || el.parentElement.closest('.reveal, details:not([open])')) return;   // not what is folded away or beside the screen
     k = top === row ? k + 1 : 0; row = top;                    // side by side: one after the other
-    el.classList.add('reveal'); if (el.matches(RULE)) el.classList.add('rule');
-    el.style.setProperty('--d', `${Math.min(k, 5) * 90}ms`); io.observe(el);
+    el.classList.add(el.matches(HEAD) ? 'hush' : 'reveal'); if (el.matches(RULE)) el.classList.add('rule');
+    el.style.setProperty('--d', `${Math.min(k, 5) * 90}ms`); wait.add(el); io.observe(el);
+  });
+}
+
+/* The opening picture and its lights lean a little towards the pointer. Only on
+   a computer, and only inside the opening. */
+function lean() {
+  if (!window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
+  document.querySelectorAll('.phero--big, .tale__stage').forEach((el) => {
+    let q = 0;
+    el.addEventListener('pointermove', (e) => { if (!q) q = requestAnimationFrame(() => { q = 0; el.style.setProperty('--mx', (e.clientX / window.innerWidth).toFixed(2)); el.style.setProperty('--my', (e.clientY / window.innerHeight).toFixed(2)); }); }, { passive: true });
   });
 }
 
@@ -75,5 +89,5 @@ export default function mount(Page) {
   if (window.location.hash) {
     requestAnimationFrame(() => requestAnimationFrame(restoreFragment));
   }
-  requestAnimationFrame(() => requestAnimationFrame(() => { comeBy(); picturesAhead(); }));
+  requestAnimationFrame(() => requestAnimationFrame(() => { comeBy(); lean(); picturesAhead(); }));
 }

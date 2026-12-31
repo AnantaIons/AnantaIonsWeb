@@ -131,7 +131,7 @@ main:focus { outline: none; }
 /* --- Sections --- */
 .section { padding: var(--section) 0; } .section--soft { background: var(--k-2); } .section--tight { padding: clamp(24px, 4vw, 56px) 0 var(--section); }
 .section-head { margin-bottom: clamp(36px, 4.4vw, 72px); } .section-head .lede { margin-top: 18px; }
-.section-head--row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+
 .grid { display: grid; gap: 24px; } .grid--2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); } .grid--3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); } 
 .demo-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 104px); align-items: center; } .demo-grid .lede { margin: 16px 0 24px; }
 @media (max-width: 900px) { .demo-grid { grid-template-columns: minmax(0, 1fr); } }

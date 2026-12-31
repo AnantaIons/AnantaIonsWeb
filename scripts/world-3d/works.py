@@ -134,15 +134,17 @@ def job():
 # ---- rose: a line, a clay model, the finished ring ----
 def des():
     world((1,.3,.5),.004); room('s',(.085,.020,.040),0,.20); L=lit('dl',(1,.26,.44),3.6); CLAYW=rough_metal('clayw',(.62,.54,.50),.62,.80,.12,7,0); ION=mat('iond',(.95,.63,.20),1,.12,emit=(1,.55,.12),es=.45); e=.012
-    def wire():
-        for i in range(0,33):
-            a=A0+(A1-A0)*i/32; c,q=math.cos(a),math.sin(a); tube([((R0-e)*c,(R0-e)*q,-DEP/2),((R1+e)*c,(R1+e)*q,-DEP/2),((R1+e)*c,(R1+e)*q,DEP/2),((R0-e)*c,(R0-e)*q,DEP/2)],.0055 if i%8 else .009,L,cyc=True,res=2)
-        for r in(R0-e,1.0,R1+e): tube([(r*math.cos(A0+(A1-A0)*i/160),r*math.sin(A0+(A1-A0)*i/160),DEP/2) for i in range(161)],.0055,L,res=2)
-        tube([(1.0*math.cos(R(45))+.215*math.cos(R(9*i)),1.0*math.sin(R(45))+.215*math.sin(R(9*i)),DEP/2) for i in range(40)],.0055,L,cyc=True,res=2)
+    def wire():                                              # a clean line drawing: outline, centre lines, the ball
+        for a in(A0,A1): c,q=math.cos(a),math.sin(a); tube([((R0-e)*c,(R0-e)*q,-DEP/2),((R1+e)*c,(R1+e)*q,-DEP/2),((R1+e)*c,(R1+e)*q,DEP/2),((R0-e)*c,(R0-e)*q,DEP/2)],.0085,L,cyc=True,res=3)
+        for z in(-DEP/2,DEP/2):
+            for r in(R0-e,R1+e): tube([(r*math.cos(A0+(A1-A0)*i/200),r*math.sin(A0+(A1-A0)*i/200),z) for i in range(201)],.0085 if z>0 else .005,L,res=3)
+        tube([(1.0*math.cos(R(45))+.19*math.cos(R(6*i)),1.0*math.sin(R(45))+.19*math.sin(R(6*i)),DEP/2) for i in range(60)],.0085,L,cyc=True,res=3)
+        for k in range(-15,16):
+            for u,v in((1,0),(0,1)): tube([(k*.1*u,k*.1*v,DEP/2),((k*.1+.058)*u,(k*.1+.058)*v,DEP/2)],.0032,L,res=2)
     def solid(m,ion): ring(m,.022); sphere(gx,gy,0,.190,ion,64)
     for i,f in enumerate((lambda:solid(COPD,ION),lambda:solid(CLAYW,CLAYW),wire)): o=own(new(f)); g=group(o,(-.35+i*1.42,.0+i*1.75,.985),(R(90),0,R(-27))); g.scale=(.80,.80,.80)
     spot((3.6,5,8),(1.2,7.2,2.8),2300,(1,.16,.36),R(76)); rim((-4.6,2.2,3.8),(0,0,1.2),.6,4.4,300,(1,.70,.72)); rim((5.2,1.2,4.6),(1.6,2,1.2),.6,5,360,(1,.80,.70)); rim((-6.0,-4.8,2.6),(.4,.6,1.0),1.2,4.4,330,(1,.88,.80)); rim((2.6,-6.4,4.6),(.8,1,1),3,1.4,110,(1,.90,.86))
-    view((.72,.7,1.02),-90,7,9.8,60,-.205,.004,3.2,(-.35,0,.98))
+    view((.72,.7,1.02),-90,7,9.8,47,-.205,.004,3.2,(-.35,0,.98))
 
 # ---- copper: parts, lined up like a town at night ----
 def coil(turns=40,Rm=.50,r=.205,w=.030):
@@ -161,7 +163,7 @@ def com():
         c,q=math.cos(R(a)),math.sin(R(a)); f=lambda t:(x+t*c,y+t*q,.085); seg(f(-.44),f(.44),.012,.012,STEEL,12); seg(f(-.19),f(.19),.066,.066,CERAM,28); [seg(f(t-.018),f(t+.018),.069,.069,m,28) for t,m in((-.12,GOLDP),(-.04,DARKM),(.04,COPPER),(.12,GOLDP))]
     own([x for x in bpy.data.objects if x not in ids and x.type in('MESH','CURVE')])
     spot((3.6,4,7.6),(1.4,6.4,2.6),2300,(1,.36,.14),R(76)); rim((-4.6,2.4,3.6),(0,0,1.0),.6,4.4,460,(1,.74,.54)); rim((4.6,2.2,4.4),(1,0,1.0),.6,4.4,480,(1,.70,.46)); rim((-6.0,-4.8,2.6),(.2,0,.8),1.4,4.0,300,(1,.88,.76)); rim((3.0,-6.2,4.4),(.8,0,.8),3,1.4,130,(1,.84,.70))
-    view((.75,0,.98),-90,7,9.8,60,-.175,.010,4,(-.4,-.6,.8))
+    view((.75,0,.90),-90,7,9.8,46,-.152,.004,4,(-.4,-.6,.8))
 # ---- the research cards: same green room, 3:2, the object in the middle ----
 def touch():
     res(); aim((-.86,-.72,2.52),-74,7,5.0,70,(-.02,.03),1.6,(-.83,-.80,2.46)); cam.sensor_fit='HORIZONTAL'

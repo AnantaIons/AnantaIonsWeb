@@ -1,4 +1,5 @@
 import Layout from '../components/Layout.jsx';
+import Say from '../components/Say.jsx';
 import Universe from '../components/Universe.jsx';
 import { CtaStrip } from '../components/Ui.jsx';
 import { path } from '../lib/paths.js';
@@ -11,7 +12,7 @@ export default function UniversePage() {
       <section className="uni-page" aria-label="What we do"><Universe heading="h1" /></section>
       <section className="section" aria-labelledby="sect-title">
         <div className="container">
-          <h2 className="d-2" id="sect-title">All our work</h2>
+          <Say className="d-2" id="sect-title">All our work</Say>
           <div className="worlds">
             {divisions.map((d) => (
               <article key={d.id} className="world" data-tone={d.tone} aria-labelledby={`w-${d.id}`}>
